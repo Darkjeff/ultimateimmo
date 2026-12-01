@@ -667,6 +667,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      */
     function LibStatut($status, $mode = 0)
     {
+        $status = (int) $status;
         global $langs;
 
         if (empty($this->labelStatus) || empty($this->labelStatusShort)) {

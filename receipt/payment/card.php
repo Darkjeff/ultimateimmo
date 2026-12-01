@@ -234,7 +234,9 @@ $resql = $db->query($sql);
 if ($resql)
 {
 	$obj=$db->fetch_object($resql);
-	if ($obj) $fk_mode_reglement = $obj->mode_reglement_label;
+	if ($obj) {
+		$fk_mode_reglement = $obj->mode_reglement_label;
+	}
 	$db->free();
 }
 print '<tr><td>'.$langs->trans('Mode').'</td><td>'.$fk_mode_reglement.'</td></tr>';
@@ -482,13 +484,13 @@ if (! empty($conf->global->BILL_ADD_PAYMENT_VALIDATION))
 }
 */
 
-if ($action == '')
+if (GETPOST('action', 'aZ09') == '')
 {
 	if ($usercandelete)
 	{
 		if (! $disable_delete)
 		{
-			print '<a class="butActionDelete" href="card.php?id='.$id.'&amp;action=delete">'.$langs->trans('Delete').'</a>';
+			print '<a class="butActionDelete" href="card.php?id='.GETPOST('id', 'int').'&amp;action=delete">'.$langs->trans('Delete').'</a>';
 		}
 		else
 		{

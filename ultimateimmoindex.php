@@ -342,7 +342,6 @@ print '<th align=right>'.$langs->trans("MenuOwnersUpToDate").'</th>';
 print '<th align=right>'.$langs->trans("OwnersStatusResiliated").'</th>';
 print "</tr>\n";
 
-$ownertype = null; // stays null when the owner type table is empty
 foreach ($ImmoownerType as $key => $ownertype)
 {
 	print '<tr class="oddeven">';
@@ -355,10 +354,10 @@ foreach ($ImmoownerType as $key => $ownertype)
 }
 print '<tr class="liste_total">';
 print '<td class="liste_total">'.$langs->trans("Total").'</td>';
-print '<td class="liste_total" align="right">'.$SommeA.' '.$staticowner->LibStatut(-1,($ownertype ? $ownertype->label : null),0,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeB.' '.$staticowner->LibStatut(1,($ownertype ? $ownertype->label : null),0,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeC.' '.$staticowner->LibStatut(1,($ownertype ? $ownertype->label : null),$now,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeD.' '.$staticowner->LibStatut(0,($ownertype ? $ownertype->label : null),0,3).'</td>';
+print '<td class="liste_total" align="right">'.$SommeA.' '.$staticowner->LibStatut(-1,(!empty($ownertype) ? $ownertype->label : ''),0,3).'</td>';
+print '<td class="liste_total" align="right">'.$SommeB.' '.$staticowner->LibStatut(1,(!empty($ownertype) ? $ownertype->label : ''),0,3).'</td>';
+print '<td class="liste_total" align="right">'.$SommeC.' '.$staticowner->LibStatut(1,(!empty($ownertype) ? $ownertype->label : ''),$now,3).'</td>';
+print '<td class="liste_total" align="right">'.$SommeD.' '.$staticowner->LibStatut(0,(!empty($ownertype) ? $ownertype->label : ''),0,3).'</td>';
 print '</tr>';
 
 print "</table>\n";

@@ -39,10 +39,10 @@ require_once (DOL_DOCUMENT_ROOT . "/core/lib/date.lib.php");
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "bills", "other"));
 
 // Filter
-$year = $_GET ["year"];
-if ($year == 0)
+$year = (int) GETPOST("year", 'int');
+if (empty($year))
 {
-	$year_current = date ( "Y" );
+	$year_current = (int) date ( "Y" );
 	$year_start = $year_current;
 }
 else
@@ -608,12 +608,13 @@ print '<td align="right"><b>'.$langs->trans("Total").'</b></td></tr>';
 foreach( $value_array as $key=>$val)
 {
 	print '<tr class="oddeven"><td>' . $key. '</td>';
+	$total = 0;
 	foreach( $months_list as $month_num => $month_name )
 	{
 		print '<td align="right">' . $val [$month_num] . '</td>';
+		$total += (float) $val [$month_num];
 	}
-	// Column 13 of the query rows is the Total of the line
-	print '<td align="right"><b>' . $val [13] . '</b></td>';
+	print '<td align="right"><b>' . $total . '</b></td>';
 	print '</tr>';
 }
 print "</table>\n";
