@@ -84,9 +84,10 @@ class RenterStats extends Stats
 	 * Return the number of proposition by month for a given year
 	 *
      * @param   int		$year       Year
+     * @param   int		$format     0=Label of abscissa is a translated month, 1=Month number, 2=First letter of month
      * @return	array				Array of nb each month
 	 */
-	function getNbByMonth($year)
+	function getNbByMonth($year, $format = 0)
 	{
 		global $user;
 
@@ -98,7 +99,7 @@ class RenterStats extends Stats
 		$sql.= " GROUP BY dm";
         $sql.= $this->db->order('dm','DESC');
 
-		return $this->_getNbByMonth($year, $sql);
+		return $this->_getNbByMonth($year, $sql, $format);
 	}
 
 	/**
@@ -124,9 +125,10 @@ class RenterStats extends Stats
 	 * Return the number of subscriptions by month for a given year 
 	 *
      * @param   int		$year       Year
+     * @param   int		$format     0=Label of abscissa is a translated month, 1=Month number, 2=First letter of month
      * @return	array				Array of amount each month
 	 */
-	function getAmountByMonth($year)
+	function getAmountByMonth($year, $format = 0)
 	{
 		global $user;
 
@@ -138,7 +140,7 @@ class RenterStats extends Stats
 		$sql.= " GROUP BY dm";
         $sql.= $this->db->order('dm','DESC');
 
-		return $this->_getAmountByMonth($year, $sql);
+		return $this->_getAmountByMonth($year, $sql, $format);
 	}
 
 	/**
