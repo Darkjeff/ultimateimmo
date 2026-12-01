@@ -137,6 +137,15 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    `date_creation` automatique et `fk_user_creat` = utilisateur), et
    l'ALTER de `tms` porte maintenant `default CURRENT_TIMESTAMP on
    update CURRENT_TIMESTAMP`.
+14. `class/immorenter.class.php` (`ImmoRenter::create()`, dont le
+   `createCommon()` surchargé est une copie vieillie du core,
+   découvert par le test fonctionnel) : après l'INSERT,
+   `$this->birth = $this->db->jdate($res->birth)` lit une propriété
+   du résultat de la requête (booléen/objet résultat, pas une ligne
+   de donnée) → warning PHP « Attempt to read property "birth" on
+   true » et écrasement de `$this->birth` par null juste après la
+   création. Ligne supprimée : la valeur déjà convertie par
+   `setSaveQuery()` reste intouchée.
 
 À la résolution de chaque cas : retirer les exceptions correspondantes
 des deux baselines dans le même commit (sinon elles se régénèrent au
@@ -168,6 +177,10 @@ de défauts réels du module, indépendants de la CI :
    pas les colonnes `date_creation` et `fk_user_creat` NOT NULL que
    `sql/update.sql` ajoute à `llx_ultimateimmo_building` → la création
    d'un immeuble échoue sur toute base en sql_mode strict.
+6. Correctif `ImmoRenter::create()` (cas 14 ci-dessus) :
+   `$this->birth = $this->db->jdate($res->birth)` lit une propriété
+   du résultat de l'INSERT au lieu d'une ligne de donnée → warning
+   PHP et `birth` écrasé à null juste après la création.
 
 Un second PR, de remise en forme cette fois, à proposer seulement
 après discussion (changement large, 111 pages) : la conversion au

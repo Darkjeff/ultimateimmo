@@ -107,7 +107,7 @@ suspecte ; croiser avec le log artifact.
 
 ## Défauts connus
 
-Recensement et détail dans TODO.md (cas 1 à 13), alimentés par les
+Recensement et détail dans TODO.md (cas 1 à 14), alimentés par les
 baselines, le smoke et le test fonctionnel. Les pages exclues du
 smoke le sont dans `.ci/smoke-pages.txt` avec la raison en
 commentaire.
@@ -121,6 +121,8 @@ Résumé : signatures `RenterStats`, require `immoindice_list.php`,
 rejetées en sql_mode strict), `ImmoBuilding` (colonnes
 `date_creation`/`fk_user_creat` NOT NULL de `sql/update.sql` absentes
 de `$fields`, et `tms` ajouté sans `default CURRENT_TIMESTAMP`),
+`ImmoRenter::create()` (lecture d'une propriété du résultat de
+l'INSERT et écrasement de `birth` à null juste après la création),
 puis, après discussion, la conversion
 au bootstrap. La CI reste propre au fork tant que la matrice n'est
 pas verte de bout en bout.
@@ -171,3 +173,9 @@ Historique des mises à jour :
   amont initiale).
 - 01.12.2026 : cas 13 (`ImmoBuilding`) découvert par le test
   fonctionnel, inscrit (défaults connus et candidats PR amont).
+- 01.12.2026 : cas 14 (`ImmoRenter::create()`, lecture de
+  `$res->birth` sur le résultat de l'INSERT) découvert par le test
+  fonctionnel, inscrit (défaults connus et candidats PR amont) ;
+  l'étape d'annotations du test fonctionnel cible maintenant les
+  lignes FAIL/PHP de la log (le plafond d'annotations masquait la
+  ligne d'échec réelle).

@@ -330,7 +330,6 @@ class ImmoRenter extends CommonObject
 
 		if (!$error) {
 			$this->id = $this->db->last_insert_id(MAIN_DB_PREFIX . $this->table_element);
-			$this->birth = $this->db->jdate($res->birth);
 		}
 
 		// If we have a field ref with a default value of (PROV)
