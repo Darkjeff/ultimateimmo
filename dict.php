@@ -734,7 +734,7 @@ if ($id) {
 					// Active
 					print '<td align="center" class="nowrap">';
 					if ($canbedisabled && isset($obj->active)) {
-						print '<a href="' . $url . 'action=' . $acts[$obj->active] . '">' . $actl[$obj->active] . '</a>';
+						print '<a href="' . $url . 'action=' . $acts[$obj->active] . '&token=' . newToken() . '">' . $actl[$obj->active] . '</a>';
 					} else {
 						if (isset($obj->code) && in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO'))) {
 							print $langs->trans("AlwaysActive");
@@ -750,7 +750,7 @@ if ($id) {
 
 					// Modify link
 					if ($canbemodified) {
-						print '<td align="center"><a class="reposition" href="' . $url . 'action=edit">' . img_edit() . '</a></td>';
+						print '<td align="center"><a class="reposition" href="' . $url . 'action=edit&token=' . newToken() . '">' . img_edit() . '</a></td>';
 					} else {
 						print '<td>&nbsp;</td>';
 					}
@@ -759,7 +759,7 @@ if ($id) {
 					if ($iserasable) {
 						print '<td align="center">';
 						if ($user->admin) {
-							print '<a href="' . $url . 'action=delete">' . img_delete() . '</a>';
+							print '<a href="' . $url . 'action=delete&token=' . newToken() . '">' . img_delete() . '</a>';
 						}
 						//else print '<a href="#">'.img_delete().'</a>';    // Some dictionary can be edited by other profile than admin
 						print '</td>';

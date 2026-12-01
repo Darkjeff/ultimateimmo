@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 46), fed by the
+Census and details in TODO.md (cases 1 to 47), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -309,3 +309,11 @@ Update history:
   actionmodify update, activate and disable toggle, delete
   confirmation, marker gone afterwards. Tab 6 stays out (not
   writable through its dictionary).
+
+- 2026-12-02: case 47 recorded: the dict row links of
+  activate/disable/edit/delete carry the token (Dolibarr 19+
+  answers 403 to a sensitive GET action without one, so
+  disabling or deleting a dictionary row was impossible
+  through the page; core admin/dict.php carries the token on
+  the same links); the workflow harness keeps its labels in
+  locals and reads the sensitive GETs with the token.

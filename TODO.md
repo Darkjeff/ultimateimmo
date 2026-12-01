@@ -534,6 +534,25 @@ Warning/Deprecated/Notice now failures):
     from stays covered by the plain GET pass of the 8 tabs, and
     no row enters the database outside the code under test.
 
+47. The dict workflow of case 46 found a defect the seeded
+    smoke could not see: the activate/disable/edit/delete row
+    links of dict.php carry no token, and Dolibarr 19+
+    (main.inc.php, both 20.0.4 and 24.0.4) refuses a GET whose
+    action matches /^(confirm_)?(add|classify|close|confirm|
+    copy|del|disable|enable|remove|set|unset|update|save)/
+    without one: the disable and delete row links answer 403
+    "refused by CSRF protection (Token not provided)" to a
+    real user, and the delete of a dictionary row has been
+    impossible through the page since those versions. The core
+    admin/dict.php appends &token=' . newToken() . ' to the
+    same three links (24.0.4 lines 2424, 2429, 2748); the
+    module copy now does the same on its toggle, edit and
+    delete links. The workflow harness also passed its what
+    label through globals (chained error messages) and its
+    sensitive GETs without the token: both fixed (local
+    variables, token on the edit, disable, activate and
+    delete reads, mirroring the page links).
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
@@ -601,6 +620,12 @@ of the CI:
     `immobuilding`, `immoindice` and `immocost` rights the descriptor
     never declares (PHP 8 warnings, checks always false); plus the
     phantom `creer`/`create` right reads of case 20.
+13. Dict row action links without token (case 47 above): the
+    activate/disable/edit/delete links of dict.php carry no
+    token, and Dolibarr 19+ answers 403 to a sensitive GET action
+    without one, so disabling or deleting a dictionary row has
+    been impossible through the page; the core admin/dict.php
+    carries the token on the same links.
 12. Rights migration on reactivation (case 32 above): permissions
     declared by a newer version are registered but granted to nobody
     on an installation that activated the module earlier; grant them

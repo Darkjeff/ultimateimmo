@@ -139,7 +139,8 @@ base="http://127.0.0.1:${port}"
 
 dict_request() {
 	# dict_request <file> <what> <url> [curl arguments...]
-	file="$1"; what="$2"; url="$3"; shift 3
+	local file="$1" what="$2" url="$3" code
+	shift 3
 	code=$(curl -sS -L -o "${file}" -w '%{http_code}' "$@" "${base}${url}")
 	if [ "${code}" != "200" ]; then
 		echo "ERROR: ${what} answered ${code}"
@@ -157,7 +158,7 @@ dict_request() {
 
 dict_workflow() {
 	# dict_workflow <tabid> <add field>... -- <modify field>...
-	tabid="$1"
+	local tabid="$1" addfields=() modifyfields=() jar file page what token rowid postargs field code
 	shift
 	addfields=()
 	while [ $# -gt 0 ] && [ "$1" != "--" ]; do
@@ -211,7 +212,7 @@ dict_workflow() {
 	fi
 
 	# The edit form, then the update through actionmodify.
-	if ! dict_request "${file}" "${what} on the edit form" "${page}&rowid=${rowid}&action=edit" -b "${jar}" -c "${jar}"; then
+	if ! dict_request "${file}" "${what} on the edit form" "${page}&rowid=${rowid}&action=edit&token=${token}" -b "${jar}" -c "${jar}"; then
 		return
 	fi
 	postargs=(-b "${jar}" -c "${jar}" --data-urlencode "token=${token}" --data-urlencode "actionmodify=Modify" --data-urlencode "rowid=${rowid}")
@@ -223,7 +224,7 @@ dict_workflow() {
 	fi
 
 	# Toggle, the way the page does it: plain GET links.
-	if ! dict_request "${file}" "${what} on disable" "${page}&rowid=${rowid}&action=disable" -b "${jar}" -c "${jar}"; then
+	if ! dict_request "${file}" "${what} on disable" "${page}&rowid=${rowid}&action=disable&token=${token}" -b "${jar}" -c "${jar}"; then
 		return
 	fi
 	if ! grep -qF -- "${dict_marker}" "${file}"; then
@@ -231,13 +232,13 @@ dict_workflow() {
 		failed=1
 		return
 	fi
-	if ! dict_request "${file}" "${what} on activate" "${page}&rowid=${rowid}&action=activate" -b "${jar}" -c "${jar}"; then
+	if ! dict_request "${file}" "${what} on activate" "${page}&rowid=${rowid}&action=activate&token=${token}" -b "${jar}" -c "${jar}"; then
 		return
 	fi
 
 	# Delete: the confirmation page of the link, then the
 	# confirmed delete the dialog posts.
-	if ! dict_request "${file}" "${what} on the delete confirmation" "${page}&rowid=${rowid}&action=delete" -b "${jar}" -c "${jar}"; then
+	if ! dict_request "${file}" "${what} on the delete confirmation" "${page}&rowid=${rowid}&action=delete&token=${token}" -b "${jar}" -c "${jar}"; then
 		return
 	fi
 	if ! dict_request "${file}" "${what} on the delete" "${page}" -b "${jar}" -c "${jar}" \
