@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 35), fed by the
+Census and details in TODO.md (cases 1 to 36), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -239,4 +239,11 @@ Update history:
   unguarded `$_SERVER["QUERY_STRING"]` in `ajax/box.php`,
   `$lastID` read outside its branch in `ajax/addtype.php`, one
   raw `$conf->global->GOOGLE_GMAPS_ZOOM_LEVEL` read left in
-  `admin/gmaps.php`, all fixed).
+  `admin/gmaps.php`, all fixed; case 36 recorded: raw status
+  index in the `LibStatut()` of eight classes cast to int,
+  `$extrafields->attribute_computed` loops of the cost type list
+  pages moved to the core isset pattern, isset added before the
+  `is_array` computed test of the cost detail list, raw `$_GET`
+  year reads of three stats pages moved to
+  `(int) GETPOST("year", 'int')`, empty fetchAll result guarded
+  in `compteur/stats_by_year.php`).

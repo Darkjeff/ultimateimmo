@@ -58,7 +58,7 @@ if (GETPOSTISSET('search_compteur_type_id') && GETPOST('search_compteur_type_id'
 	$res=$compteur_type->fetchAll('','',0,0,array('active'=>1));
 	if (!is_array($res) && $res<0) {
 		setEventMessages($compteur_type->error,$compteur_type->errors,'errors');
-	}else {
+	} elseif (is_array($res) && count($res) > 0) {
 		$search['compteur_type_id']=reset($res)->id;
 	}
 

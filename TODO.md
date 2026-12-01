@@ -340,6 +340,28 @@ Warning/Deprecated/Notice now failures):
     `ajax/addtype.php` targets the `c_gestionparc_*` tables of the
     gestparc module, which this module does not ship: the endpoint
     is dead code that can only answer `{name,id:0}`.
+36. Second batch of module warnings the module-lines scan reads
+    (found by the matrix): `LibStatut()` of eight classes
+    (`immoproperty`, `immobuilding`, `immocompteur`,
+    `immocompteur_cost`, `immoindice`, `immoowner`, `immoreceipt`,
+    `immospreadzone`) indexes `labelStatus[$status]` with the raw
+    status, an empty string for a fresh or partial object ->
+    "Undefined array key" (fixed with an int cast, an empty status
+    reads as draft); `cost/immocost_type_list.php` and
+    `cost_type/immocost_type_list.php` loop on
+    `$extrafields->attribute_computed`, a property that exists
+    nowhere (the core structure is `attributes[element]['computed']`)
+    -> two warnings per page (fixed with the core isset pattern);
+    `cost_detail/immocost_detail_list.php` tested
+    `is_array($extrafields->attributes[...]['computed'])` on an
+    element whose key is missing, which warns too (isset added
+    first); `cost/cost_renter.php`, `result/result2.php` and
+    `receipt/payment/stats.php` read the year from raw `$_GET`
+    (`Undefined array key` when absent, plus the case 10 PHP 8
+    `'' == 0` defect on the first two; all three now read
+    `(int) GETPOST("year", 'int')` with `empty()`);
+    `compteur/stats_by_year.php` called `reset($res)->id` on an
+    empty fetchAll result -> "read property on false" (guarded).
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

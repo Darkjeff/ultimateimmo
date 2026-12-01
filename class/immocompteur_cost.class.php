@@ -816,6 +816,7 @@ class ImmoCompteur_Cost extends CommonObject
 	 */
 	public function LibStatut($status, $mode = 0)
 	{
+		$status = (int) $status;
 		// phpcs:enable
 		if (empty($this->labelStatus) || empty($this->labelStatusShort)) {
 			global $langs;
