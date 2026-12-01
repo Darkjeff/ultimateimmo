@@ -311,6 +311,18 @@ Warning/Deprecated/Notice now failures):
     `(int) GETPOST("year", 'int')` with `(int) date("Y")` on the
     empty branch, and the three matching baseline entries removed
     (they no longer regenerate).
+34. The hardened smoke failed on warnings the module cannot fix
+    (found by the matrix): the CI core instance itself warns on
+    every run under the built-in PHP server and the forced
+    authentication (`QUERY_STRING` and `SERVER_ADMIN` in
+    `main.inc.php`, `dol_loginmesg` in
+    `core/login/functions_forceuser.php`, present in both 20.0.4
+    and 24.0.4), so the final server-log scan of
+    `.ci/scripts/smoke-pages.sh` failed every run since the
+    hardening. Fixed: the scan now flags only the lines of the
+    module and of the router (the core lines belong to the
+    upstream issue tracker, the per-page body check still catches
+    any warning a module page prints, whatever file raised it).
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

@@ -101,7 +101,12 @@ removed: no page may include it directly anymore. CLI scripts
      create forms are covered too (the `?action=create` URLs of
      the owner, property, renter, rent, receipt, cost and prepaid
      charges cards); exclusions are documented there, never
-     silent.
+     silent. The final server-log scan flags only the lines of
+     the module and of the router: the CI core instance itself
+     warns under the built-in server and the forced
+     authentication (`QUERY_STRING`, `SERVER_ADMIN`,
+     `dol_loginmesg`), those lines belong to Dolibarr, not to
+     this module.
 
 GitHub Actions annotations are capped at 10 per job: a
 "complete" failure list from annotations alone is always suspect;
@@ -113,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 33), fed by the
+Census and details in TODO.md (cases 1 to 34), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -225,4 +230,8 @@ Update history:
   version reach the users that already hold an older permission of
   the module; case 33 recorded: dead `$class` ternaries removed
   from `dict.php` and the `cost_supplier.php` year typed as int,
-  with the three matching phpstan baseline entries removed).
+  with the three matching phpstan baseline entries removed; case
+  34 recorded: the final server-log scan of the smoke targets the
+  module lines only, the warnings of the CI core instance
+  (`QUERY_STRING`, `SERVER_ADMIN`, `dol_loginmesg`) are out of
+  scope).

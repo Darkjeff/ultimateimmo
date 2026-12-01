@@ -109,9 +109,18 @@ for page in "${pages[@]}"; do
 	fi
 done
 
-if grep -qiE '(PHP (Fatal error|Parse error|Warning|Deprecated|Notice))' "${log}"; then
-	echo "ERROR: the server log holds a PHP error or warning"
-	grep -iE -m5 '(PHP (Fatal error|Parse error|Warning|Deprecated|Notice))' "${log}" | cut -c1-300
+# The server log is scanned at the end. The core itself warns under
+# the built-in server and the forced authentication of this CI
+# (QUERY_STRING and SERVER_ADMIN in main.inc.php, dol_loginmesg in
+# core/login/functions_forceuser.php): those warnings belong to
+# Dolibarr, not to this module, and would fail every run. Only the
+# lines of the module and of the router are failures here; the
+# per-page body check above still catches any warning a module page
+# prints, whatever file raised it.
+loglines=$(grep -iE '(PHP (Fatal error|Parse error|Warning|Deprecated|Notice))' "${log}" | grep -E '/custom/ultimateimmo/|smoke-router\.php' || true)
+if [ -n "${loglines}" ]; then
+	echo "ERROR: the server log holds a PHP error or warning of the module"
+	printf '%s\n' "${loglines}" | head -5 | cut -c1-300
 	failed=1
 fi
 
