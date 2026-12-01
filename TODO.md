@@ -38,6 +38,13 @@
       quittance, paiement, charge, mise à jour du bail, suppression
       de tout), rejouable via le marqueur `UITEST`. Découvre et
       corrige au passage le cas 12 (`ImmoPayment::create()`).
+- [x] Évaluation de l'amont : `main` Darkjeff/ultimateimmo n'a pas
+      bougé depuis la base du fork (`10d8f6c83a8`) ; `main_php8`
+      (44 commits WIP PHP 8, 108 fichiers) évalué, aucune reprise
+      nécessaire (ne corrige aucun défaut recensé ici, notre branche
+      est déjà verte sous PHP 8.3, et la fusion entrerait en conflit
+      avec la conversion au bootstrap). Décision détaillée dans
+      SPECIFICATION.md.
 
 ## Analyses statiques - nettoyage en batch
 
