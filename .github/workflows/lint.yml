@@ -29,7 +29,7 @@ jobs:
           find admin ajax building class compteur compteurcost core cost \
                cost_detail cost_type css indice js lib owner owner_type \
                payment property public receipt rent renter result scripts \
-               .ci/scripts dashboard.php dict.php main.inc.php ultimateimmoindex.php \
+               .ci/scripts dashboard.php dict.php ultimateimmoindex.php \
                -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
 
   pre-commit:

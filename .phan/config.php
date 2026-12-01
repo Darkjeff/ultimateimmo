@@ -67,7 +67,6 @@ return [
 		'.ci/dolibarr-runtime.php',
 		'dashboard.php',
 		'dict.php',
-		'main.inc.php',
 		'ultimateimmoindex.php',
 	],
 

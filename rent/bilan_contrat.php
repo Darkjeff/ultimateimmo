@@ -24,12 +24,11 @@
  * \brief Page fiche locataire
  */
 
-// Dolibarr environment
-$res=@include("../main.inc.php");
-if (! $res && file_exists("../main.inc.php")) $res=@include("../main.inc.php");
-if (! $res && file_exists("../../main.inc.php")) $res=@include("../../main.inc.php");
-if (! $res && file_exists("../../../main.inc.php")) $res=@include("../../../main.inc.php");
-if (! $res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+if (!file_exists(__DIR__.'/../core/bootstrap.php')) {
+	die('Module ultimateimmo is not installed or the bootstrap is missing.');
+}
+require_once __DIR__.'/../core/bootstrap.php';
 
 // Class
 dol_include_once ( "/ultimateimmo/class/immorent.class.php" );

@@ -47,7 +47,6 @@ parameters:
 		- scripts
 		- dashboard.php
 		- dict.php
-		- main.inc.php
 		- ultimateimmoindex.php
 	scanDirectories:
 		- dolibarr/htdocs/core
