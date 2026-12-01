@@ -159,6 +159,16 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    CURRENT_TIMESTAMP` ajouté dans les deux CREATE, et deux
    `MODIFY COLUMN` correspondants dans `sql/update.sql` pour les
    installations existantes.
+16. `sql/llx_ultimateimmo_building_extrafields.sql` manquant
+   (découvert par le test fonctionnel) : `ImmoBuilding` déclare
+   `isextrafieldmanaged = 1` mais le module ne livre pas la table
+   `llx_ultimateimmo_building_extrafields`, seule classe du module
+   dans ce cas. `CommonObject::deleteExtraFields()` fait un DELETE
+   inconditionnel sur `{table_element}_extrafields` (pas de
+   court-circuit si `array_options` est vide, vérifié dans le core
+   20.0.4) → toute suppression d'un immeuble échoue sur « Table
+   ... doesn't exist ». Corrigé : table ajoutée au schéma du module
+   (copie du modèle de `llx_ultimateimmo_immoproperty_extrafields`).
 
 À la résolution de chaque cas : retirer les exceptions correspondantes
 des deux baselines dans le même commit (sinon elles se régénèrent au
@@ -201,6 +211,10 @@ de défauts réels du module, indépendants de la CI :
    module → tout INSERT sans `tms` est rejeté en sql_mode strict
    (défaut MariaDB 11.4 et MySQL 5.7+), donc création impossible
    d'un paiement ou d'une charge.
+8. Correctif table `llx_ultimateimmo_building_extrafields` manquante
+   (cas 16 ci-dessus) : `ImmoBuilding` déclare `isextrafieldmanaged =
+   1` mais la table extrafields n'est pas livrée → toute suppression
+   d'un immeuble échoue sur « Table ... doesn't exist ».
 
 Un second PR, de remise en forme cette fois, à proposer seulement
 après discussion (changement large, 111 pages) : la conversion au

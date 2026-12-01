@@ -107,7 +107,7 @@ suspecte ; croiser avec le log artifact.
 
 ## Défauts connus
 
-Recensement et détail dans TODO.md (cas 1 à 15), alimentés par les
+Recensement et détail dans TODO.md (cas 1 à 16), alimentés par les
 baselines, le smoke et le test fonctionnel. Les pages exclues du
 smoke le sont dans `.ci/smoke-pages.txt` avec la raison en
 commentaire.
@@ -126,6 +126,9 @@ l'INSERT et écrasement de `birth` à null juste après la création),
 schéma `tms` sans `default CURRENT_TIMESTAMP` dans
 `llx_ultimateimmo_immopayment` et `llx_ultimateimmo_immocost`
 (corrigé dans les CREATE et via `MODIFY` dans `sql/update.sql`),
+table `llx_ultimateimmo_building_extrafields` manquante
+(`ImmoBuilding` déclare les extrafields mais le module ne livre pas
+la table, toute suppression échoue),
 puis, après discussion, la conversion
 au bootstrap. La CI reste propre au fork tant que la matrice n'est
 pas verte de bout en bout.
@@ -185,3 +188,6 @@ Historique des mises à jour :
 - 01.12.2026 : cas 15 (`tms` sans `default CURRENT_TIMESTAMP` dans
   les CREATE de `immopayment` et `immocost`) découvert par le test
   fonctionnel, inscrit (défauts connus et candidats PR amont).
+- 01.12.2026 : cas 16 (table `llx_ultimateimmo_building_extrafields`
+  manquante, suppression d'un immeuble impossible) découvert par le
+  test fonctionnel, inscrit (défauts connus et candidats PR amont).
