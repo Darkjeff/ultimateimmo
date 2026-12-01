@@ -447,7 +447,6 @@ if ($id) {
 			// Define field friendly name from its technical name
 			$valuetoshow = ucfirst($fieldlist[$field]); // By default
 			$valuetoshow = $langs->trans($valuetoshow); // try to translate
-			$class = '';
 			if ($fieldlist[$field] == 'libelle' || $fieldlist[$field] == 'label') {
 				if ($id != 25) {
 					$valuetoshow = $form->textwithtooltip($langs->trans("Label"), $langs->trans("LabelUsedByDefault"), 2, 1, img_help(1, ''));
@@ -456,7 +455,7 @@ if ($id) {
 				}
 			}
 			if ($valuetoshow != '') {
-				print '<td' . ($class ? ' class="' . $class . '"' : '') . '>';
+				print '<td>';
 				if (!empty($tabhelp[$id][$value]) && preg_match('/^http(s*):/i', $tabhelp[$id][$value])) {
 					print '<a href="' . $tabhelp[$id][$value] . '" target="_blank">' . $valuetoshow . ' ' . img_help(1, $valuetoshow) . '</a>';
 				} else if (!empty($tabhelp[$id][$value])) {
@@ -885,7 +884,6 @@ function fieldList($fieldlist, $obj = '', $tabname = '', $context = '')
 			//    if ($fieldlist[$field]=='sortorder') $fieldlist[$field]='position';
 
 			$classtd = '';
-			$class = '';
 			if ($fieldlist[$field] == 'libelle' || $fieldlist[$field] == 'label') {
 				$classtd = 'centpercent';
 			}
@@ -903,7 +901,7 @@ function fieldList($fieldlist, $obj = '', $tabname = '', $context = '')
 			if ($fieldlist[$field] == 'date_start' || $fieldlist[$field] == 'date_end') {
 				print $form->selectDate((isset($obj->{$fieldlist[$field]}) ? $obj->{$fieldlist[$field]} : ''), $fieldlist[$field].'_'.$context,0,0,1);
 			} elseif (!$transfound && $fieldlist[$field] != 'code') {
-				print '<input type="text" class="flat' . ($class ? ' ' . $class : '') . '" value="' . (isset($obj->{$fieldlist[$field]}) ? $obj->{$fieldlist[$field]} : '') . '" name="' . $fieldlist[$field] . '" required="required">';
+				print '<input type="text" class="flat" value="' . (isset($obj->{$fieldlist[$field]}) ? $obj->{$fieldlist[$field]} : '') . '" name="' . $fieldlist[$field] . '" required="required">';
 			}
 			print '</td>';
 		}

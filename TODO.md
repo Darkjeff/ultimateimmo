@@ -299,6 +299,18 @@ Warning/Deprecated/Notice now failures):
     of the module, right after `_init()` (idempotent: `INSERT
     IGNORE` on `uk_user_rights entity, fk_user, fk_id`; no-op on a
     fresh install, where no user holds a module permission yet).
+33. phpstan baseline drift after the cases above (found by the
+    matrix): the case 22 initialization of `$class` made the two
+    `$class` ternaries of `dict.php` provably always false (the
+    module never sets `$class` non-empty), and the case 10 year
+    handling of `cost_supplier.php` changed the inferred type of
+    `$year` from `string|false` to `string`, so the four
+    `dol_get_first_day()`/`dol_get_last_day()` calls reported
+    non-ignorable type errors. Fixed: the dead ternaries removed
+    (with the write-only `$class` initializations), `$year` read as
+    `(int) GETPOST("year", 'int')` with `(int) date("Y")` on the
+    empty branch, and the three matching baseline entries removed
+    (they no longer regenerate).
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

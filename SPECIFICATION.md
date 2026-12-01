@@ -94,7 +94,7 @@ removed: no page may include it directly anymore. CLI scripts
      building, renter, lease, receipt, payment, cost, lease update,
      delete everything), replayable (`UITEST` marker, leftovers of
      a previous run purged at start);
-  3. per-page smoke (`.ci/scripts/smoke-pages.sh`,
+  4. per-page smoke (`.ci/scripts/smoke-pages.sh`,
      `.ci/smoke-pages.txt`): 200, no PHP error (fatal errors,
      uncaught errors, but also warnings, deprecations and notices:
      a page that emits any of them fails), expected view marker;
@@ -105,11 +105,15 @@ removed: no page may include it directly anymore. CLI scripts
 
 GitHub Actions annotations are capped at 10 per job: a
 "complete" failure list from annotations alone is always suspect;
-cross-check with the log artifact.
+cross-check with the log artifact. The smoke and functional test
+annotation steps surface the FAIL/ERROR and PHP
+Warning/Deprecated/Notice lines first, so the ten visible
+annotations carry the failing operation, not the surrounding
+output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 30), fed by the
+Census and details in TODO.md (cases 1 to 33), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -219,4 +223,6 @@ Update history:
   the descriptor, and rights migration on reactivation in
   `modUltimateimmo::init()`, so permissions added by a newer
   version reach the users that already hold an older permission of
-  the module).
+  the module; case 33 recorded: dead `$class` ternaries removed
+  from `dict.php` and the `cost_supplier.php` year typed as int,
+  with the three matching phpstan baseline entries removed).
