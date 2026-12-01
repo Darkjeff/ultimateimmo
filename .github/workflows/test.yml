@@ -1,7 +1,8 @@
 # Instance tests of the module against a real Dolibarr: the PHPUnit files
-# of test/phpunit, one process per file, then the page smoke over every
-# page of the module (see .ci/smoke-pages.txt). The instance setup
-# (MariaDB service, Dolibarr sources and demo dump held by the
+# of test/phpunit, one process per file, then the functional rental test
+# (every usual rental management operation once), then the page smoke
+# over every page of the module (see .ci/smoke-pages.txt). The instance
+# setup (MariaDB service, Dolibarr sources and demo dump held by the
 # actions/cache entry, demo dump retagged with install/step5.php,
 # conf.php with forced authentication) follows
 # mdeweerd/dolibarr_module_bankimport (.github/workflows/test.yml),
@@ -217,6 +218,22 @@ jobs:
               exit 1
             fi
           fi
+
+      # Every usual rental management operation runs at least once
+      # against the real instance: owner, property, building, renter,
+      # rent, receipt, payment, cost, update of the rent, then the
+      # deletion of everything. The script wipes its own leftovers first,
+      # so it is re-iterable.
+      - name: Run the functional rental test
+        run: |
+          set -o pipefail
+          php .ci/scripts/functional-rental-test.php 2>&1 | tee functional-rental.log
+      - name: Surface the functional test failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s functional-rental.log ]; then exit 0; fi
+          tail -12 functional-rental.log | cut -c1-400 | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
 
       # Every page of the module has to open: 200, no PHP error in the
       # body or the server log, and the marker of an allowed view on

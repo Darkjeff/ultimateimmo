@@ -31,6 +31,13 @@
       famille agenda passe à 10 exclusions documentées (cas 7),
       `cost_supplier.php` corrigée (cas 10) et `bilan_contrat.php`
       exclue (cas 11).
+- [x] Test fonctionnel de gestion locative
+      (`.ci/scripts/functional-rental-test.php`, étape du workflow
+      `test.yml`) : chaque opération habituelle au moins une fois
+      (création propriétaire, bien, immeuble, locataire, bail,
+      quittance, paiement, charge, mise à jour du bail, suppression
+      de tout), rejouable via le marqueur `UITEST`. Découvre et
+      corrige au passage le cas 12 (`ImmoPayment::create()`).
 
 ## Analyses statiques - nettoyage en batch
 
@@ -97,6 +104,19 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    avant tout rendu ; et `rent_prepare_head()` n'est définie nulle
    part (la fonction réelle est `immorentPrepareHead()` de
    `lib/immorent.lib.php`). Page morte, à reconstruire.
+12. `class/immopayment.class.php` (`ImmoPayment::create()`, découvert
+   par le test fonctionnel, pas par les baselines) : l'INSERT
+   n'écrivait pas `ref`, `status` ni `fk_payment`, colonnes NOT NULL
+   sans défaut de `llx_ultimateimmo_immopayment` → rejet de
+   l'INSERT en sql_mode strict (défaut de MariaDB 11.4), donc
+   enregistrement d'un paiement impossible ; en sql_mode permissif
+   la ligne naissait avec `ref` vide. Corrigé : `ref` insérée à
+   `'(PROV)'` puis passée à `'(PROV<id>)'` (motif de
+   `CommonObject::createCommon()`), `status` à 1, `fk_payment` à 0.
+   Même famille, non corrigé (hors périmètre du test) : l'action
+   `add` de `payment/immopayment_card.php` ne remplit jamais
+   `$payment->amounts`, donc `create()` y échoue sur « TotalAmount=0
+   do nothing » ; seule l'action `addall` crée un paiement.
 
 À la résolution de chaque cas : retirer les exceptions correspondantes
 des deux baselines dans le même commit (sinon elles se régénèrent au
@@ -120,6 +140,10 @@ de défauts réels du module, indépendants de la CI :
    PHP 8 quand `year` est absent (`'' == 0` vaut false depuis PHP 8) →
    `TypeError` fatale sur la navigation par année ; remplacé par
    `if (empty($year))`.
+4. Correctif `ImmoPayment::create()` (cas 12 ci-dessus) : colonnes
+   NOT NULL `ref`, `status`, `fk_payment` absentes de l'INSERT →
+   rejet en sql_mode strict (par défaut sur MariaDB 11.4 et MySQL
+   5.7+), enregistrement d'un paiement impossible.
 
 Un second PR, de remise en forme cette fois, à proposer seulement
 après discussion (changement large, 111 pages) : la conversion au

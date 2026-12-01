@@ -398,10 +398,13 @@ class ImmoPayment extends CommonObject
 		$this->db->begin();
 
 		if ($totalamount != 0) {
-			$sql = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immopayment (fk_receipt, date_creation, date_payment, amount,";
+			// ref, status and fk_payment are NOT NULL without default value
+			// in the table, so a strict sql_mode (MariaDB 11.4 default)
+			// rejects the INSERT without them.
+			$sql = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immopayment (ref, status, fk_payment, fk_receipt, date_creation, date_payment, amount,";
 			$sql .= " fk_mode_reglement, fk_property, fk_renter, fk_rent, num_payment, note_public, fk_user_creat, fk_account, ";
 			$sql .= "fk_owner)";
-			$sql .= " VALUES (" . $this->fk_receipt . ", '" . $this->db->idate($now) . "',";
+			$sql .= " VALUES ('(PROV)', 1, 0, " . $this->fk_receipt . ", '" . $this->db->idate($now) . "',";
 			$sql .= " '" . $this->db->idate($this->date_payment) . "',";
 			$sql .= " " . $totalamount . ",";
 			$sql .= " " . $this->fk_mode_reglement . ",'" . $this->db->escape($this->fk_property) . "','" .
@@ -415,7 +418,15 @@ class ImmoPayment extends CommonObject
 			$resql = $this->db->query($sql);
 			if ($resql) {
 				$this->id = $this->db->last_insert_id(MAIN_DB_PREFIX . "ultimateimmo_immopayment");
-				$this->ref = $this->id;
+				// Same provisional reference pattern as CommonObject::createCommon.
+				$sql = "UPDATE " . MAIN_DB_PREFIX . "ultimateimmo_immopayment SET ref = '(PROV" . (int) $this->id . ")' WHERE (ref = '(PROV)' OR ref = '') AND rowid = " . (int) $this->id;
+				$resqlupdate = $this->db->query($sql);
+				if ($resqlupdate === false) {
+					$error++;
+					$this->errors[] = $this->db->lasterror();
+				} else {
+					$this->ref = '(PROV' . $this->id . ')';
+				}
 			} else {
 				$error++;
 			}
