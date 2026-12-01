@@ -146,6 +146,19 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    true » et écrasement de `$this->birth` par null juste après la
    création. Ligne supprimée : la valeur déjà convertie par
    `setSaveQuery()` reste intouchée.
+15. `sql/llx_ultimateimmo_immopayment.sql` et
+   `sql/llx_ultimateimmo_immocost.sql` (découvert par le test
+   fonctionnel) : `tms timestamp NOT NULL` sans `default
+   CURRENT_TIMESTAMP`, contrairement à toutes les autres tables du
+   module (owner, property, renter, rent, receipt) → avec
+   `explicit_defaults_for_timestamp` = ON (défaut MariaDB 11.4),
+   tout INSERT qui n'écrit pas `tms` est rejeté en sql_mode strict ;
+   `ImmoPayment::create()` (SQL à la main) et `ImmoCost::create()`
+   (`createCommon()`, qui exclut les champs timestamp vides de
+   l'INSERT) n'écrivent jamais `tms`. Corrigé : `default
+   CURRENT_TIMESTAMP` ajouté dans les deux CREATE, et deux
+   `MODIFY COLUMN` correspondants dans `sql/update.sql` pour les
+   installations existantes.
 
 À la résolution de chaque cas : retirer les exceptions correspondantes
 des deux baselines dans le même commit (sinon elles se régénèrent au
@@ -181,6 +194,13 @@ de défauts réels du module, indépendants de la CI :
    `$this->birth = $this->db->jdate($res->birth)` lit une propriété
    du résultat de l'INSERT au lieu d'une ligne de donnée → warning
    PHP et `birth` écrasé à null juste après la création.
+7. Correctif schéma `tms` (cas 15 ci-dessus) :
+   `llx_ultimateimmo_immopayment` et `llx_ultimateimmo_immocost`
+   déclarent `tms timestamp NOT NULL` sans `default
+   CURRENT_TIMESTAMP`, contrairement à toutes les autres tables du
+   module → tout INSERT sans `tms` est rejeté en sql_mode strict
+   (défaut MariaDB 11.4 et MySQL 5.7+), donc création impossible
+   d'un paiement ou d'une charge.
 
 Un second PR, de remise en forme cette fois, à proposer seulement
 après discussion (changement large, 111 pages) : la conversion au

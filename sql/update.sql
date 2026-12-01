@@ -43,6 +43,9 @@ ALTER TABLE llx_ultimateimmo_immocost_type add fk_user_creat integer NOT NULL in
 
 ALTER TABLE llx_ultimateimmo_immocost CHANGE COLUMN fk_user_create fk_user_creat integer;
 
+ALTER TABLE llx_ultimateimmo_immopayment MODIFY COLUMN tms timestamp NOT NULL default CURRENT_TIMESTAMP;
+ALTER TABLE llx_ultimateimmo_immocost MODIFY COLUMN tms timestamp NOT NULL default CURRENT_TIMESTAMP;
+
 ALTER TABLE llx_ultimateimmo_immoproperty ADD COLUMN section_cadastrale varchar(32) after country_id;
 ALTER TABLE llx_ultimateimmo_immoproperty ADD COLUMN parcelle_cadastrale varchar(32) after section_cadastrale;
 ALTER TABLE llx_ultimateimmo_immoproperty ADD COLUMN num_prm_edf varchar(32) after parcelle_cadastrale;

@@ -36,7 +36,7 @@ CREATE TABLE llx_ultimateimmo_immopayment(
 	note_public text,  
 	date_payment datetime NOT NULL, 	-- payment date
 	date_creation datetime NOT NULL, 	-- date de creation
-	tms timestamp NOT NULL, 
+	tms timestamp NOT NULL default CURRENT_TIMESTAMP, 
 	fk_user_creat integer NOT NULL, 	-- utilisateur qui a cree l'info
 	fk_user_modif integer, 				-- utilisateur qui a modifie l'info
 	import_key varchar(14), 
