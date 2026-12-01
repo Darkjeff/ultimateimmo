@@ -20,6 +20,12 @@
 - [x] Pages du smoke en échec au premier run : 2 exclusions documentées
       dans `.ci/smoke-pages.txt` (défauts réels, cas 6 et 7
       ci-dessous), jamais de suppression silencieuse.
+- [x] Matrice 20.0.4/24.0.4, 10 pages en échec aux deux runs :
+      `receipt/payment/card.php` (include de main) corrigée par le
+      bootstrap `main.inc.php` racine, `indice/immoindice_list.php`
+      (require d'une classe inexistante) et les signatures
+      `RenterStats` corrigées ; les 8 autres pages agenda sont des
+      exclusions documentées (cas 7, famille).
 
 ## Analyses statiques - nettoyage en batch
 
@@ -56,9 +62,12 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    renvoie false sur erreur, pas un négatif) → erreurs SQL non
    détectées ; la page répond 500 sur un appel sans lien locataire
    (exclue du smoke, voir `.ci/smoke-pages.txt`).
-7. `building/immobuilding_agenda.php` : `llxHeader`/`llxFooter` ne sont
-   appelés que si `$object->id > 0` → sans id, la page répond 200 vide,
-   sans message d'erreur (exclue du smoke, voir `.ci/smoke-pages.txt`).
+7. Famille des onglets agenda (9 pages exclues du smoke, voir
+   `.ci/smoke-pages.txt`) : `llxHeader`/`llxFooter` ne sont appelés que
+   si `$object->id > 0` → sans id, la page répond 200 vide, sans message
+   d'erreur. `rent/immorent_agenda.php` et `renter/immorenter_agenda.php`
+   ne sont pas exclues : leur `restrictedArea()` déclenche la page
+   `accessforbidden` complète (qui porte le marqueur du smoke).
 8. `scripts/immocost.php:101` et les 9 autres `scripts/*.php` : le bloc
    `if ($result < 0) { $error; dol_print_error($db, ...); }` --
    l'instruction `$error;` est sans effet (`$error++` attendu), le
