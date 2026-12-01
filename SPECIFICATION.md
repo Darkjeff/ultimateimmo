@@ -285,9 +285,17 @@ Update history:
   none of type, and code only in tabs 1 to 5); the year of
   cost_supplier.php is cast to string at the dol_sanitizeFileName
   call (phpstan), and the renter list initializes its date filters
-  with dol_mktime() on int-cast reads and skips the
-  _dtstart/_dtend helper entries in the SQL column loop.
-- 2026-12-01: case 44 recorded: the eight LibStatut() calls of
-  ultimateimmoindex.php pass the display mode (4) instead of the
-  owner-type label that sat in the argument by mistake (the extra
-  arguments were silently dropped by PHP).
+  with dol_mktime() and skips the _dtstart/_dtend helper entries in
+  the SQL column loop.
+
+- 2026-12-01: case 44 recorded: the index passes the integer mode 4
+  to ImmoOwner::LibStatut (phan: the owner-type label went into the
+  $mode parameter, 8 calls); the GETPOST date parameters of the
+  renter date filters are cast to int for dol_mktime() (phpstan);
+  the receipt card writes (addall, paid, regulcharge_confirm,
+  confirm_delete, confirm_delete_paiement, confirm_validate,
+  confirm_clone) require POST like validaterent, paid checks the
+  write permission and the ClassifyPaid link is a POST form button
+  with token; the CI activation seeds one row in each dictionary
+  table empty in CI (diagnostic, compteur type, indice) so the
+  dict smoke exercises the row loop of all 8 tabs.

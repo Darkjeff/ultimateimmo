@@ -118,7 +118,7 @@ if ($reshook < 0) setEventMessages($hookmanager->error, $hookmanager->errors, 'e
 
 if (empty($reshook)) {
 
-	if ($action == 'regulcharge_confirm') {
+	if ($action == 'regulcharge_confirm' && $_SERVER['REQUEST_METHOD'] == 'POST') {
 		//$dt_start = dol_mktime(0, 0, 0, GETPOST('dt_startmonth', 'int'), GETPOST('dt_startday', 'int'), GETPOST('dt_startyear', 'int'));
 		$dt_start =GETPOST('dt_start','int');
 		//$dt_end = dol_mktime(23, 59, 59, GETPOST('dt_endmonth', 'int'), GETPOST('dt_endday', 'int'), GETPOST('dt_endyear', 'int'));
@@ -165,7 +165,7 @@ if (empty($reshook)) {
 	/**
 	 *    Classify paid
 	 */
-	if ($action == 'paid') {
+	if ($action == 'paid' && $_SERVER['REQUEST_METHOD'] == 'POST' && $permissiontoadd) {
 		$receipt = new ImmoReceipt($db);
 		$receipt->fetch($id);
 		$result = $receipt->set_paid($user);
@@ -175,7 +175,7 @@ if (empty($reshook)) {
 	/**
 	 *    Delete rental
 	 */
-	if ($action == 'confirm_delete' && $_REQUEST["confirm"] == 'yes' && $permissiontodelete) {
+	if ($action == 'confirm_delete' && $_SERVER['REQUEST_METHOD'] == 'POST' && $_REQUEST["confirm"] == 'yes' && $permissiontodelete) {
 		$receipt = new ImmoReceipt($db);
 		$receipt->fetch($id);
 		$result = $receipt->delete($user);
@@ -187,7 +187,7 @@ if (empty($reshook)) {
 			setEventMessages(null, $receipt->errors, 'errors');
 		}
 	} // Delete payment
-	elseif ($action == 'confirm_delete_paiement' && $confirm == 'yes' && $permissiontodelete) {
+	elseif ($action == 'confirm_delete_paiement' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontodelete) {
 		$receipt->fetch($id);
 		if ($receipt->status == ImmoReceipt::STATUS_VALIDATED && $receipt->paye == 0) {
 			$paiement = new ImmoPayment($db);
@@ -203,7 +203,7 @@ if (empty($reshook)) {
 	}
 
 	// Validation
-	if ($action == 'confirm_validate' && $confirm == 'yes' && $permissiontoadd) {
+	if ($action == 'confirm_validate' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontoadd) {
 		$result = $object->validate($user);
 
 		if ($result >= 0) {
@@ -290,7 +290,7 @@ if (empty($reshook)) {
 	include DOL_DOCUMENT_ROOT . '/core/actions_printing.inc.php';
 
 	// Action clone object
-	if ($action == 'confirm_clone' && $confirm == 'yes' && $permissiontoadd) {
+	if ($action == 'confirm_clone' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontoadd) {
 		$objectutil = dol_clone($object, 1);   // To avoid to denaturate loaded object when setting some properties for clone. We use native clone to keep this->db valid.
 		$objectutil->date = dol_mktime(12, 0, 0, GETPOST('newdatemonth', 'int'), GETPOST('newdateday', 'int'), GETPOST('newdateyear', 'int'));
 		$objectutil->socid = $socid;
@@ -373,7 +373,7 @@ if (empty($reshook)) {
 	 * Add all rental
 	 */
 
-	if ($action == 'addall') {
+	if ($action == 'addall' && $_SERVER['REQUEST_METHOD'] == 'POST' && $permissiontoadd) {
 		$error = 0;
 		$date_echeance = dol_mktime(12, 0, 0, GETPOST('echmonth', 'int'), GETPOST('echday', 'int'), GETPOST('echyear', 'int'));
 
@@ -1455,7 +1455,13 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 
 			// Classify 'paid'
 			if ($receipt->paye == 0 && round($remaintopay) <= 0) {
-				print '<div class="inline-block divButAction"><a class="butAction" href="' . $_SERVER['PHP_SELF'] . '?action=paid&id=' . $id . '">' . $langs->trans('ClassifyPaid') . '</a></div>';
+				print '<div class="inline-block divButAction">';
+			print '<form method="post" action="' . $_SERVER['PHP_SELF'] . '?id=' . $id . '">';
+			print '<input type="hidden" name="token" value="' . newToken() . '">';
+			print '<input type="hidden" name="action" value="paid">';
+			print '<button type="submit" class="butAction">' . $langs->trans('ClassifyPaid') . '</button>';
+			print '</form>';
+			print '</div>';
 			}
 
 			// Clone

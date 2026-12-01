@@ -478,24 +478,50 @@ Warning/Deprecated/Notice now failures):
     rebuilt from the POSTed date fields with dol_mktime() and the
     SQL column loop skips the _dtstart/_dtend entries, so the
     date search works without an undefined key reaching the SQL
-    builder. The month, day and year reads take (int) casts
-    because phpstan sees GETPOST() as a string function whatever
-    its filter, the same convention as the year filters of case
-    36.
-44. Phan on the review side: ImmoOwner::LibStatut() takes the
-    display mode as its second argument, but the eight calls of
-    ultimateimmoindex.php passed the owner-type label there and
-    kept two more arguments (0/$now and 3) that PHP silently
-    dropped: the label never reached the output, and the badge
-    rendered from the accidental string mode. The calls now pass
-    the display mode (4, badge with the status label, the same
-    rendering as before under the default configuration) and no
-    extra arguments, and the total row no longer reads $ownertype
-    outside the loop. The review findings line up with the cases
-    above: its dict.php id=1 warning was the unguarded row read
-    of case 42 in disguise, and its immorenter_list.php dol_mktime
-    phpstan errors are the rebuilt filters of case 43 before the
-    int casts.
+    builder. of module warnings the create forms of the smoke
+    read: the card pages test `$val['notnull'] > 0` while many
+    `$fields` entries of the classes carry no `notnull` key ->
+    "Undefined array key" on every create and edit form
+    (the core pattern is `!empty($val['notnull'])`; guarded on
+    `immoproperty_card`, `immopayment_card`, `immorenter_card`,
+    `location_card`, `immorent_card`, `immoreceipt_card`,
+    `immoowner_type_card`); `property/immoproperty_compteur.php`
+    reads `$optioncss` and `$search` (`search_fk_immoproperty`,
+    `search_compteur_type_id`) without initialization when the page
+    is opened without parameters (all initialized, `$search` as an
+    array read through GETPOST);
+    `receipt/immoreceipt_card.php` reads `$backtopageforcancel`
+    without initialization (GETPOST added) and `$tmpcode` on the
+    reference branch when `code_auto` is empty (initialized to an
+    empty string).
+
+44. Local review batch. (a) phan: the 8 ImmoOwner::LibStatut calls
+    of the index page passed the owner-type label as the $mode
+    argument (the function takes ($status, $mode); the extra
+    arguments were ignored and the string landed in the badge
+    branch of dolGetStatus by accident): all 8 calls now pass the
+    integer mode 4, which renders the badge the accidental string
+    mode was already rendering. (b) phpstan: GETPOST() returns a
+    string even with the int filter, so the dol_mktime() calls of
+    the renter date filters pass strings to their int parameters:
+    the 6 date parameters of each call are cast to int. (c) The
+    receipt card still wrote on GET: addall (creates the receipts
+    of every checked rent, had no POST requirement and no
+    permission check), paid (set_paid behind a GET link),
+    regulcharge_confirm, confirm_delete, confirm_delete_paiement,
+    confirm_validate and confirm_clone now require POST like
+    validaterent (case 40); paid also checks the write permission
+    and the ClassifyPaid link became a POST form button carrying
+    the token. quittance and chargeloc stay GET-reachable: they
+    only generate a PDF, no UI link or hook calls them, and the
+    visible Quittance button uses builddoc like the core document
+    pages. (d) The dict smoke walks the 8 tabs but the module data
+    seeds only dicts 2 to 6, so tabs 1 (diagnostic), 7 (compteur
+    type) and 8 (indice) rendered an empty row loop in CI:
+    activate-module.php seeds one row per otherwise empty
+    dictionary table (INSERT IGNORE, fixed rowid, CI script only)
+    so the smoke exercises the row render, toggle and delete paths
+    of all 8 tabs.
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

@@ -137,3 +137,28 @@ if ($granted < 1) {
 	fwrite(STDERR, "No " . $rightsclass . " right was granted to the CI user: the page smoke would read the module pages as a forbidden zone.\n");
 	exit(1);
 }
+
+// The dict smoke walks all 8 dictionary tabs, but the module data
+// seeds only dicts 2 to 6: tabs 1 (diagnostic), 7 (compteur type)
+// and 8 (indice) stay empty in CI and their row loop never runs.
+// Seed one row per otherwise empty dictionary table so the smoke
+// exercises the row render there too. INSERT IGNORE on a fixed
+// rowid: idempotent on any rerun, and this file never ships with
+// the module (CI script only).
+$dictseed = array(
+	array('c_ultimateimmo_diagnostic', '(rowid, code, entity, label, active)', "(999001, 'CI_DIAG', 1, 'CI diagnostic row', 1)"),
+	array('c_ultimateimmo_immocompteur_type', '(rowid, ref, entity, label, active)', "(999002, 'CI_METER', 1, 'CI compteur type row', 1)"),
+	array('ultimateimmo_immoindice', '(rowid, date_start, date_end, type_indice, amount, active)', "(999003, '2026-01-01 00:00:00', '2026-12-31 23:59:59', 'CI indice row', 1.0, 1)"),
+);
+foreach ($dictseed as $seed) {
+	$resql = $db->query(
+		'INSERT IGNORE INTO ' . MAIN_DB_PREFIX . $seed[0]
+		. ' ' . $seed[1]
+		. ' VALUES ' . $seed[2]
+	);
+	if (!$resql) {
+		fwrite(STDERR, 'Cannot seed ' . $seed[0] . ': ' . $db->lasterror() . "\n");
+		exit(1);
+	}
+}
+echo "Dictionary rows seeded for the dict tabs empty in CI (1, 7, 8)\n";
