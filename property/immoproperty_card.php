@@ -660,7 +660,7 @@ if (getDolGlobalInt('ULTIMATEIMMO_USE_GOOGLE') == 1 && ! empty($conf->global->GO
 		  function initialize() {
 			var latlng = new google.maps.LatLng(0, 0);
 			var myOptions = {
-			  zoom: <?php echo ($conf->global->GOOGLE_GMAPS_ZOOM_LEVEL >= 1 && $conf->global->GOOGLE_GMAPS_ZOOM_LEVEL <= 10)?$conf->global->GOOGLE_GMAPS_ZOOM_LEVEL:8; ?>,
+			  zoom: <?php echo (getDolGlobalInt('GOOGLE_GMAPS_ZOOM_LEVEL') >= 1 && getDolGlobalInt('GOOGLE_GMAPS_ZOOM_LEVEL') <= 10)?getDolGlobalInt('GOOGLE_GMAPS_ZOOM_LEVEL'):8; ?>,
 			  center: latlng,
 			  mapTypeId: google.maps.MapTypeId.ROADMAP,  // ROADMAP, SATELLITE, HYBRID, TERRAIN
 			  fullscreenControl: true

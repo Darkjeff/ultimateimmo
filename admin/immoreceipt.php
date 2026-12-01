@@ -143,7 +143,7 @@ else if ($action == 'set') {
 } else if ($action == 'del') {
 	$ret = delDocumentModel($value, $type);
 	if ($ret > 0) {
-		if ($conf->global->ULTIMATEIMMO_ADDON_PDF == "$value") dolibarr_del_const($db, 'ULTIMATEIMMO_ADDON_PDF', $conf->entity);
+		if (getDolGlobalString('ULTIMATEIMMO_ADDON_PDF') == "$value") dolibarr_del_const($db, 'ULTIMATEIMMO_ADDON_PDF', $conf->entity);
 	}
 }
 
@@ -219,8 +219,8 @@ foreach ($dirmodels as $reldir) {
 
 					if ($module->isEnabled()) {
 						// Show modules according to features level
-						if ($module->version == 'development'  && $conf->global->MAIN_FEATURES_LEVEL < 2) continue;
-						if ($module->version == 'experimental' && $conf->global->MAIN_FEATURES_LEVEL < 1) continue;
+						if ($module->version == 'development'  && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 2) continue;
+						if ($module->version == 'experimental' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 1) continue;
 
 						print '<tr class="oddeven"><td>' . $module->name . "</td><td>\n";
 						print $module->info();
@@ -343,8 +343,8 @@ foreach ($dirmodels as $reldir) {
 							$module = new $classname($db);
 
 							$modulequalified = 1;
-							if ($module->version == 'development'  && $conf->global->MAIN_FEATURES_LEVEL < 2) $modulequalified = 0;
-							if ($module->version == 'experimental' && $conf->global->MAIN_FEATURES_LEVEL < 1) $modulequalified = 0;
+							if ($module->version == 'development'  && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 2) $modulequalified = 0;
+							if ($module->version == 'experimental' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 1) $modulequalified = 0;
 
 							if ($modulequalified) {
 								print '<tr class="oddeven"><td width="100">';
@@ -369,7 +369,7 @@ foreach ($dirmodels as $reldir) {
 
 								// Default
 								print "<td align=\"center\">";
-								if ($conf->global->ULTIMATEIMMO_ADDON_PDF == $name) {
+								if (getDolGlobalString('ULTIMATEIMMO_ADDON_PDF') == $name) {
 									print img_picto($langs->trans("Default"), 'on');
 								} else {
 									print '<a href="' . $_SERVER["PHP_SELF"] . '?action=setdoc&amp;value=' . $name . '&amp;scan_dir=' . $module->scandir . '&amp;label=' . urlencode($module->name) . '&token='.newToken().'" alt="' . $langs->trans("Default") . '">' . img_picto($langs->trans("Disabled"), 'off') . '</a>';

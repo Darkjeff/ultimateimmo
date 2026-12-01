@@ -209,7 +209,16 @@ Warning/Deprecated/Notice now failures):
     `admin/gmaps.php` (`ULTIMATEIMMO_USE_GOOGLE`,
     `GOOGLE_API_SERVERKEY`), `admin/public.php`
     (`ULTIMATEIMMO_EMAIL_MUST_EXISTS`, `ULTIMATEIMMO_SHOW_COMPANY_LOGO`).
-    Fixed with `getDolGlobalInt()`/`getDolGlobalString()`.
+    Fixed with `getDolGlobalInt()`/`getDolGlobalString()`. Second pass
+    after the smoke got strict about warnings: raw `MAIN_FEATURES_LEVEL`
+    reads in `admin/immoreceipt.php`, `admin/immopayment.php`,
+    `admin/public.php` and `dict.php` (plus `dict.php` reading
+    `MAIN_MODULE_*` through `$conf->global->$const_name`), the raw
+    `ULTIMATEIMMO_ADDON_PDF` read of the model table in
+    `admin/immoreceipt.php` (unset until the user picks a default PDF
+    model) and the raw `GOOGLE_GMAPS_ZOOM_LEVEL` reads of the map block
+    in `property/immoproperty_card.php` (unset when Google maps are on
+    without a zoom level), all guarded the same way.
 22. `dict.php`: the add-entry title row loop reads `$valuetoshow` and
     `$class` before any assignment (only label fields set them) ->
     undefined variable warnings on every dictionary page; the core

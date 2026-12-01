@@ -63,7 +63,7 @@ if ($action == 'setvarother') {
         $error++;
     }
 
-	if ($conf->global->MAIN_FEATURES_LEVEL >= 2)
+	if (getDolGlobalInt('MAIN_FEATURES_LEVEL') >= 2)
     {
     	$param_show_company_logo = GETPOST('ULTIMATEIMMO_SHOW_COMPANY_LOGO', 'alpha');
     	$res = dolibarr_set_const($db, 'ULTIMATEIMMO_SHOW_COMPANY_LOGO', $param_show_company_logo, 'chaine', 0, '', $conf->entity);
