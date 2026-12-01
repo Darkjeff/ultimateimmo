@@ -22,9 +22,10 @@
 # retagged with step5.php.
 #
 # Version pinning of the ultimateimmo CI: the module declares
-# need_dolibarr_version 20.0 and no maximum; the CI runs 24.0.4 (latest
-# stable of the 24.0 series), the effective minimum AND maximum: the
-# declared 20.0 is deliberately not tested.
+# need_dolibarr_version 20.0 and no maximum; the test matrix runs one
+# instance per Dolibarr release: 20.0.4 (latest patch of the declared
+# minimum series) and 24.0.4 (latest stable). DOLIBARR_TEST_REF is set
+# per matrix job by the workflow.
 set -euo pipefail
 
 : "${DB_HOST:=127.0.0.1}" ; : "${DB_PORT:=3306}" ; : "${DB_NAME:=dolibarr}"

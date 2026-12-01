@@ -9,10 +9,9 @@
 # as a real copy in htdocs/custom the way a developer does it.
 #
 # Version pinning of the ultimateimmo CI: the module declares
-# need_dolibarr_version 20.0 and no maximum; the test instance runs
-# the exact release 24.0.4 (latest stable of the 24.0 series), the
-# effective minimum AND maximum: the declared 20.0 is deliberately
-# not tested.
+# need_dolibarr_version 20.0 and no maximum; the test matrix runs one
+# job per Dolibarr release: 20.0.4 (latest patch of the declared
+# minimum series) and 24.0.4 (latest stable of the 24.0 series).
 name: test
 permissions:
   contents: read
@@ -26,10 +25,9 @@ env:
   DOLIBARR_ROOT: /home/runner/dolibarr
   DOLIBARR_HTDOCS: /home/runner/dolibarr/htdocs
   DOLIBARR_DOCUMENTS_ROOT: /home/runner/dolibarr/documents
-  # Dolibarr release the test instance runs against. The demo dump ships
-  # at the .0 of the series; the guard step below proves the retag with
-  # step5.php is sound for this exact tag.
-  DOLIBARR_TEST_REF: "24.0.4"
+  # The Dolibarr release under test comes from the job matrix (env
+  # below). The demo dump ships at the .0 of the series; the guard
+  # step proves the retag with step5.php is sound for each tested tag.
   MODULE: ultimateimmo
   MODULE_CLASS: modUltimateimmo
   RIGHTS_CLASS: ultimateimmo
@@ -43,6 +41,14 @@ env:
 jobs:
   phpunit-smoke:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # One job per Dolibarr release: latest patch of the declared
+        # minimum series, and latest stable.
+        dolibarr: ["20.0.4", "24.0.4"]
+    env:
+      DOLIBARR_TEST_REF: ${{ matrix.dolibarr }}
     services:
       mariadb:
         image: mariadb:11.4
@@ -232,6 +238,6 @@ jobs:
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: dolibarr-server-log
+          name: dolibarr-server-log-${{ matrix.dolibarr }}
           path: php-server.log
           retention-days: 2

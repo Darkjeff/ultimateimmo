@@ -7,9 +7,10 @@
 # file_list).
 #
 # Version pinning of the ultimateimmo CI: the module declares
-# need_dolibarr_version 20.0 and no maximum; the analysis runs against
-# the exact tag 24.0.4 (latest stable of the 24.0 series), the effective
-# minimum AND maximum: the declared 20.0 is deliberately not tested.
+# need_dolibarr_version 20.0 and no maximum; the static analysis scans
+# the exact tag 24.0.4 (latest stable of the 24.0 series) only. The
+# declared minimum 20.0 is exercised by the test matrix (test.yml),
+# not by static analysis.
 #
 # The module is existing code being brought under analysis, so each
 # analyser works from a generated baseline: only NEW findings fail the

@@ -4,8 +4,9 @@
 
 - [x] Workflows GitHub Actions : `lint.yml` (php -l + pre-commit),
       `analyse.yml` (phpstan puis phan, baselines auto-générées et
-      commises au premier run), `test.yml` (instance Dolibarr 24.0.4
-      réelle, activation du module, smoke de chaque page).
+      commises au premier run), `test.yml` (matrice d'instances
+      Dolibarr 20.0.4 et 24.0.4, activation du module, smoke de
+      chaque page).
 - [x] Baselines phpstan (placeholder `PLACEHOLDER`) et phan (fichier
       absent : généré au premier run par le workflow, puis commis).
 - [x] Premier run : les baselines phpstan et phan atterrissent sur la
