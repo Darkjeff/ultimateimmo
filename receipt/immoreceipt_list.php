@@ -146,7 +146,7 @@ if ($user->socid > 0) accessforbidden();
  * Actions
  */
 
-if ($action == 'validaterent') {
+if ($action == 'validaterent' && $_SERVER['REQUEST_METHOD'] == 'POST' && $permissiontoadd) {
 	$error = 0;
 
 	$db->begin();
@@ -488,6 +488,14 @@ print '<input type="hidden" name="page" value="' . $page . '">';
 print '<input type="hidden" name="contextpage" value="' . $contextpage . '">';
 
 $newcardbutton = dolGetButtonTitle($langs->trans('New'), '', 'fa fa-plus-circle', dol_buildpath('/ultimateimmo/receipt/immoreceipt_card.php', 1) . '?action=create&backtopage=' . urlencode($_SERVER['PHP_SELF']), '', $permissiontoadd);
+// The Validate-the-payments action writes to the database (three
+// UPDATE statements), so it runs on POST with the CSRF token, not
+// on the bare GET the menu used to send. The button posts through
+// the list form: its name/value pair overrides the hidden
+// action=list input (PHP keeps the last posted value).
+if ($permissiontoadd) {
+	$newcardbutton .= '<button type="submit" name="action" value="validaterent" class="btn btn-mini reposition" title="' . $langs->trans('MenuValidateReceipt') . '"><span class="fa fa-check"></span> ' . $langs->trans('MenuValidateReceipt') . '</button>';
+}
 
 print_barre_liste($title, $page, $_SERVER["PHP_SELF"], $param, $sortfield, $sortorder, $massactionbutton, $num, $nbtotalofrecords, 'object_' . $object->picto, 0, $newcardbutton, '', $limit, 0, 0, 1);
 

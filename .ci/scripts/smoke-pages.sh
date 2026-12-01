@@ -33,6 +33,14 @@ inventory="$(cd "$(dirname "$0")/.." && pwd)/smoke-pages.txt"
 # router runs each requested page from the directory of that page,
 # the way Apache serves.
 router="$(cd "$(dirname "$0")" && pwd)/smoke-router.php"
+dolibarr_log="${DOLIBARR_DOCUMENTS_ROOT:-}/dolibarr.log"
+# Only this step's requests are judged below: the functional test
+# ran against the same instance before, and its log entries are
+# not this step's failures. The Dolibarr file log (enabled by the
+# activation at DEBUG level) starts empty here.
+if [ -f "${dolibarr_log}" ]; then
+	rm -f "${dolibarr_log}"
+fi
 php -S "127.0.0.1:${port}" -t "${htdocs}" "${router}" > "${log}" 2>&1 &
 server=$!
 trap 'kill "${server}" 2>/dev/null || true' EXIT
@@ -122,6 +130,19 @@ if [ -n "${loglines}" ]; then
 	echo "ERROR: the server log holds a PHP error or warning of the module"
 	printf '%s\n' "${loglines}" | head -30 | cut -c1-300
 	failed=1
+fi
+
+# Dolibarr's own log is read as well: its ERR/WARN entries hold
+# the database errors and module log entries the PHP server log
+# does not. The DEBUG lines only inform; the per-page body check
+# and the server log above already hold the PHP warnings.
+if [ -n "${DOLIBARR_DOCUMENTS_ROOT:-}" ] && [ -f "${dolibarr_log}" ]; then
+	loglines=$(grep -aE ' (ERR|WARN) ' "${dolibarr_log}" | grep -aE 'ultimateimmo' || true)
+	if [ -n "${loglines}" ]; then
+		echo "ERROR: dolibarr.log holds an ERR/WARN entry of the module"
+		printf '%s\n' "${loglines}" | head -30 | cut -c1-300
+		failed=1
+	fi
 fi
 
 rm -rf "${tmp}"

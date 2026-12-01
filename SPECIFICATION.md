@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 39), fed by the
+Census and details in TODO.md (cases 1 to 41), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -272,3 +272,10 @@ Update history:
   MAIN_DB_PREFIX instead of a hardcoded llx_ table prefix in its
   deductible-charges query; ImmoPayment::$fields fk_mode_reglement
   is a sellist on c_paiement instead of a plain integer.
+- 2026-12-01: cases 40 and 41 recorded: the validaterent action of
+  the receipt list requires POST and the write permission, the
+  menu entry points at the plain list, and a button posts the
+  action through the list form (write-on-GET closed); the CI
+  activation enables the Dolibarr file log at DEBUG level and the
+  smoke scans dolibarr.log for the module ERR/WARN entries,
+  judging only its own requests.

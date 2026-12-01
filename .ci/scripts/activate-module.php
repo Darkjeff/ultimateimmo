@@ -89,6 +89,29 @@ if (!$constrow || $constrow->value === null || $constrow->value === '') {
 }
 echo 'Activation const ' . $constname . ' = ' . $constrow->value . ' (entity ' . (int) $constrow->entity . ")\n";
 
+// The page smoke reads Dolibarr's own log as well: the file
+// handler and the DEBUG level give the smoke the database errors
+// and module log entries the PHP server log does not hold. The
+// syslog "module" is a const row, not an activation: isModEnabled
+// ('syslog') gates dol_syslog(), so the row comes with the two
+// settings the admin Syslog page would write.
+$syslogconsts = array(
+	'MAIN_MODULE_SYSLOG' => array('1', 'module'),
+	'SYSLOG_HANDLERS' => array('["modSyslogFile"]', 'text'),
+	'SYSLOG_LEVEL' => array('7', 'int'),
+);
+foreach ($syslogconsts as $name => $spec) {
+	$resql = $db->query(
+		'REPLACE INTO ' . MAIN_DB_PREFIX . 'const (name, entity, value, type, visible, note)'
+		. " VALUES ('" . $db->escape($name) . "', " . (int) $conf->entity . ", '" . $db->escape($spec[0]) . "', '" . $db->escape($spec[1]) . "', 0, '')"
+	);
+	if (!$resql) {
+		fwrite(STDERR, 'Cannot set ' . $name . ': ' . $db->lasterror() . "\n");
+		exit(1);
+	}
+}
+echo "Syslog file handler enabled at DEBUG level\n";
+
 // The CI reads the pages as user 1 (conf.php forces the authentication to
 // that user). A Dolibarr admin does not implicitly hold the rights of a
 // module - User::loadRights() adds only the user-module rights to an

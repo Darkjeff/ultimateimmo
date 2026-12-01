@@ -974,7 +974,7 @@ class modUltimateimmo extends DolibarrModules
 			'titre' => 'MenuValidateReceipt',
 			'mainmenu' => 'properties',
 			'leftmenu' => 'ultimateimmo_immoreceipt_validaterent',
-			'url' => '/ultimateimmo/receipt/immoreceipt_list.php?action=validaterent',
+			'url' => '/ultimateimmo/receipt/immoreceipt_list.php',
 			'langs' => 'ultimateimmo@ultimateimmo',
 			// Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position' => 1100 + $r,

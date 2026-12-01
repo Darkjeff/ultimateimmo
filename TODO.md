@@ -430,7 +430,31 @@ Warning/Deprecated/Notice now failures):
     the field is now sellist:c_paiement:libelle:id. Audit of
     the other link fields: fk_soc, fk_owner, fk_renter,
     fk_property, fk_rent, fk_receipt, fk_account all carry
-    integer:Class:path lists already. of module warnings the create forms of the smoke
+    integer:Class:path lists already.
+40. The receipt list's validaterent action runs three UPDATE
+    statements on a bare GET (the menu entry pointed at
+    receipt/immoreceipt_list.php?action=validaterent, so one
+    click on the menu wrote the database, and the action carried
+    no CSRF protection at all): the action now requires POST and
+    the write permission, the menu entry points at the plain list,
+    and a "Validate the payments" button posts the action through
+    the list form (its name/value pair overrides the hidden
+    action=list input; PHP keeps the last posted value), so the
+    CSRF token of the list form is part of the write. The
+    create/createall URLs flagged next to it only print a form
+    (the write happens on POST with the token), and the smoke list
+    keeps them as plain reads.
+41. The smoke now reads Dolibarr's own log as well, on top of the
+    PHP server log and the page bodies: the activation enables
+    the syslog file handler and the DEBUG level (SYSLOG_HANDLERS,
+    SYSLOG_LEVEL=7, MAIN_MODULE_SYSLOG for the isModEnabled
+    ('syslog') gate of dol_syslog), the smoke deletes
+    dolibarr.log before serving anything so only this step's
+    requests are judged, then it fails on any ERR or WARN line of
+    the module. DEBUG lines only inform: the pages above already
+    hold the PHP warnings, and the log level keeps the diagnostic
+    depth the review asked for without turning debug chatter
+    into failures. of module warnings the create forms of the smoke
     read: the card pages test `$val['notnull'] > 0` while many
     `$fields` entries of the classes carry no `notnull` key ->
     "Undefined array key" on every create and edit form
