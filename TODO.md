@@ -415,7 +415,22 @@ Warning/Deprecated/Notice now failures):
     guarded). class/immoowner.class.php: the LibStatut(-1, ...)
     calls of the index page index labelStatus[-1], a status the
     map does not hold ("Undefined array key -1"); the missing
-    entries fall back to an empty label. of module warnings the create forms of the smoke
+    entries fall back to an empty label.
+39. Local review findings: dict.php guards its delete link with
+    $user->rights->gestionparc->dict, a permission of the
+    gestionparc module, not shipped with ultimateimmo
+    ("Undefined property stdClass::$gestionparc", and the icon
+    never shows); the guard is now $user->admin.
+    result/result.php hardcodes the llx_ table prefix in its
+    deductible-charges query (four tables); an install with a
+    different DB prefix fails with "table ... does not exist";
+    the query uses MAIN_DB_PREFIX now. class/immopayment.class.php:
+    fk_mode_reglement is a plain integer, so the payment form
+    prints a free text input instead of the payment-mode list;
+    the field is now sellist:c_paiement:libelle:id. Audit of
+    the other link fields: fk_soc, fk_owner, fk_renter,
+    fk_property, fk_rent, fk_receipt, fk_account all carry
+    integer:Class:path lists already. of module warnings the create forms of the smoke
     read: the card pages test `$val['notnull'] > 0` while many
     `$fields` entries of the classes carry no `notnull` key ->
     "Undefined array key" on every create and edit form

@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 38), fed by the
+Census and details in TODO.md (cases 1 to 39), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -266,3 +266,9 @@ Update history:
   row total; ultimateimmoindex.php guards $ownertype on the
   total row; ImmoOwner::LibStatut falls back to an empty label
   for an unknown status.
+- 2026-12-01: case 39 recorded: dict.php guards its delete link
+  with $user->admin instead of the gestionparc permission of a
+  module not shipped with ultimateimmo; result/result.php uses
+  MAIN_DB_PREFIX instead of a hardcoded llx_ table prefix in its
+  deductible-charges query; ImmoPayment::$fields fk_mode_reglement
+  is a sellist on c_paiement instead of a plain integer.
