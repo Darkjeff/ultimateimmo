@@ -42,7 +42,7 @@ $action=GETPOST('action');
 
 // Filter
 $year = GETPOST('year');
-if ($year == 0) {
+if (empty($year)) {
 	$year_current = strftime("%Y", time());
 	$year_start = $year_current;
 } else {
