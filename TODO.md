@@ -101,3 +101,36 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
 À la résolution de chaque cas : retirer les exceptions correspondantes
 des deux baselines dans le même commit (sinon elles se régénèrent au
 run suivant), puis résoudre les cas restants en batch.
+
+## PR à proposer en amont (Darkjeff/ultimateimmo)
+
+À préparer quand la branche `mdeweerd` est verte ; ne rien
+implémenter avant. Base : la branche par défaut de l'amont (pas
+`main_php8`, qui ne corrige aucun de ces défauts). Trois correctifs
+de défauts réels du module, indépendants de la CI :
+
+1. `fa5e109` — signatures `RenterStats::getNbByMonth()` /
+   `getAmountByMonth()` : ajout du paramètre `$format` attendu par les
+   parents `Stats` (identiques en Dolibarr 20.0.4 et 24.0.4) ;
+   corrige deux erreurs phpstan non ignorables.
+2. `ccf0b43` — `indice/immoindice_list.php` : require de la classe à
+   un chemin inexistant → erreur fatale ; remplacé par
+   `dol_include_once('/ultimateimmo/class/immoindice.class.php')`.
+3. `33ee1e7` — `cost/cost_supplier.php` : `if ($year == 0)` faux sur
+   PHP 8 quand `year` est absent (`'' == 0` vaut false depuis PHP 8) →
+   `TypeError` fatale sur la navigation par année ; remplacé par
+   `if (empty($year))`.
+
+Un second PR, de remise en forme cette fois, à proposer seulement
+après discussion (changement large, 111 pages) : la conversion au
+bootstrap `core/bootstrap.php` (`c21a815` + fixups `01bc213` et
+`112c544`, retrait du `main.inc.php` racine `0bb6b63`), qui rend le
+chargement de `main.inc.php` indépendant du répertoire de travail du
+serveur et du raccord de déploiement (`htdocs/custom/ultimateimmo`
+ou `htdocs/ultimateimmo`). Le nettoyage des `$i++` morts
+(`result.php`, `result2.php`, `cost_renter.php`) voyage dans le même
+PR.
+
+La CI elle-même (workflows, baselines, smoke) reste propre au fork
+tant que la matrice n'est pas verte de bout en bout ; les cas 1 à 11
+ci-dessus, une fois corrigés, alimenteront les PR suivants.
