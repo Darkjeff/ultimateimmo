@@ -132,7 +132,7 @@ $cleanup = array(
 	array('ultimateimmo_immopayment', 'num_payment'),
 	array('ultimateimmo_immoreceipt', 'label'),
 	array('ultimateimmo_immocost', 'ref'),
-	array('ultimateimmo_immorent', 'nomlocataire'),
+	array('ultimateimmo_immorent', 'periode'),
 	array('ultimateimmo_building', 'label'),
 	array('ultimateimmo_immoproperty', 'label'),
 	array('ultimateimmo_immorenter', 'lastname'),
@@ -228,13 +228,14 @@ $rent = new ImmoRent($db);
 $rent->fk_property = $propertyid;
 $rent->fk_owner = $ownerid;
 $rent->fk_renter = $renterid;
-$rent->nomlocataire = $marker . '-Locataire';
 $rent->location_type_id = 1;
 $rent->rentamount = 750;
 $rent->chargesamount = 50;
 $rent->totalamount = 800;
 $rent->deposit = 750;
-$rent->periode = 'Mensuel';
+// periode carries the marker: nomlocataire is only a query alias in the
+// class, not a column of llx_ultimateimmo_immorent.
+$rent->periode = $marker . '-Periode';
 $rent->date_start = $datestart;
 $rent->date_end = $dateend;
 $rent->date_next_rent = $datestart;
