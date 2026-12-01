@@ -7818,18 +7818,6 @@ parameters:
 			path: cost/cost_supplier.php
 
 		-
-			message: '#^Parameter \#1 \$year of function dol_get_first_day expects int, string\|false given\.$#'
-			identifier: argument.type
-			count: 2
-			path: cost/cost_supplier.php
-
-		-
-			message: '#^Parameter \#1 \$year of function dol_get_last_day expects int, string\|false given\.$#'
-			identifier: argument.type
-			count: 2
-			path: cost/cost_supplier.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 1
@@ -8411,11 +8399,6 @@ parameters:
 			count: 2
 			path: dict.php
 
-		-
-			message: '#^Ternary operator condition is always false\.$#'
-			identifier: ternary.alwaysFalse
-			count: 1
-			path: dict.php
 
 		-
 			message: '#^Ternary operator condition is always true\.$#'
