@@ -120,7 +120,7 @@ done
 loglines=$(grep -iE '(PHP (Fatal error|Parse error|Warning|Deprecated|Notice))' "${log}" | grep -E '/custom/ultimateimmo/|smoke-router\.php' || true)
 if [ -n "${loglines}" ]; then
 	echo "ERROR: the server log holds a PHP error or warning of the module"
-	printf '%s\n' "${loglines}" | head -5 | cut -c1-300
+	printf '%s\n' "${loglines}" | head -30 | cut -c1-300
 	failed=1
 fi
 

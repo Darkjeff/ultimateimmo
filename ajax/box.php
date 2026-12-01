@@ -42,7 +42,7 @@ dol_include_once('ultimateimmo/class/ultimateimmo_infobox.class.php');
 
  top_httphead();
 
- print '<!-- Ajax page called with url '.dol_escape_htmltag($_SERVER["PHP_SELF"]).'?'.dol_escape_htmltag($_SERVER["QUERY_STRING"]).' -->'."\n";
+ print '<!-- Ajax page called with url '.dol_escape_htmltag($_SERVER["PHP_SELF"]).'?'.dol_escape_htmltag(isset($_SERVER["QUERY_STRING"]) ? $_SERVER["QUERY_STRING"] : '').' -->'."\n";
 
  // Add a box
 if ($boxid > 0 && $zone !='' && $userid > 0)

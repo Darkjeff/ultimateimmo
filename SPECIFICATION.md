@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 34), fed by the
+Census and details in TODO.md (cases 1 to 35), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -234,4 +234,9 @@ Update history:
   34 recorded: the final server-log scan of the smoke targets the
   module lines only, the warnings of the CI core instance
   (`QUERY_STRING`, `SERVER_ADMIN`, `dol_loginmesg`) are out of
-  scope).
+  scope; case 35 recorded: page-offset variables read before
+  assignment on the compteur and building document pages,
+  unguarded `$_SERVER["QUERY_STRING"]` in `ajax/box.php`,
+  `$lastID` read outside its branch in `ajax/addtype.php`, one
+  raw `$conf->global->GOOGLE_GMAPS_ZOOM_LEVEL` read left in
+  `admin/gmaps.php`, all fixed).

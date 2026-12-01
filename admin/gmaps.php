@@ -138,7 +138,7 @@ print '<tr class="oddeven">';
 print '<td>' . $langs->trans("GoogleZoomLevel") . '</td>';
 print '<td align="center" width="20">&nbsp;</td>';
 print '<td align="center" width="100">';
-print '<input class="flat" name="GOOGLE_GMAPS_ZOOM_LEVEL" id="GOOGLE_GMAPS_ZOOM_LEVEL" value="' . (isset($_POST["GOOGLE_GMAPS_ZOOM_LEVEL"]) ? $_POST["GOOGLE_GMAPS_ZOOM_LEVEL"] : $conf->global->GOOGLE_GMAPS_ZOOM_LEVEL) . '" size="2">';
+print '<input class="flat" name="GOOGLE_GMAPS_ZOOM_LEVEL" id="GOOGLE_GMAPS_ZOOM_LEVEL" value="' . (isset($_POST["GOOGLE_GMAPS_ZOOM_LEVEL"]) ? $_POST["GOOGLE_GMAPS_ZOOM_LEVEL"] : getDolGlobalString('GOOGLE_GMAPS_ZOOM_LEVEL')) . '" size="2">';
 print '</td></tr>';
 
 print '</table>';

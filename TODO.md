@@ -323,6 +323,23 @@ Warning/Deprecated/Notice now failures):
     module and of the router (the core lines belong to the
     upstream issue tracker, the per-page body check still catches
     any warning a module page prints, whatever file raised it).
+35. Warnings of module pages the first smoke scans could not see
+    (found by the matrix once the server-log scan reads the module
+    lines): `compteur/immocompteur_document.php` and
+    `building/immobuilding_document.php` compute the page offset
+    from `$liste_limit`, a variable that exists nowhere on those
+    pages (they define `$limit`), so the offset was always 0
+    against a null; `ajax/box.php` reads `$_SERVER["QUERY_STRING"]`
+    without a guard (undefined when the ajax endpoint is called
+    without parameters); `ajax/addtype.php` reads `$lastID` outside
+    the branch that assigns it; `admin/gmaps.php` still read
+    `$conf->global->GOOGLE_GMAPS_ZOOM_LEVEL` raw in the zoom input
+    (the case 21 pass had missed this one). Fixed respectively with
+    `$limit`, an `isset()` guard, a `$lastID = 0` initialization
+    and `getDolGlobalString()`. Same family, noted: the INSERT of
+    `ajax/addtype.php` targets the `c_gestionparc_*` tables of the
+    gestparc module, which this module does not ship: the endpoint
+    is dead code that can only answer `{name,id:0}`.
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

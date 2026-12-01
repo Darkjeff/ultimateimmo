@@ -51,6 +51,7 @@ dol_include_once('/gestionparc/class/device.class.php');
 $inputType = GETPOST('typeName');
 $objectType = GETPOST('typeObject');
 $ret = 0;
+$lastID = 0;
 
 if (!empty($inputType)) {
     $sql = 'INSERT INTO '.MAIN_DB_PREFIX.'c_gestionparc_'.$objectType.'types (code, label, active)
