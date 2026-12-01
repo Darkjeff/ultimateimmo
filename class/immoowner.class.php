@@ -667,7 +667,6 @@ class ImmoOwner extends CommonObjectUltimateImmo
      */
     function LibStatut($status, $mode = 0)
     {
-        $status = (int) $status;
         global $langs;
 
         if (empty($this->labelStatus) || empty($this->labelStatusShort)) {
@@ -687,7 +686,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
         if ($status == self::STATUS_CANCELED)
             $statusType = 'status6';
 
-        return dolGetStatus($this->labelStatus[$status], $this->labelStatusShort[$status], '', $statusType, $mode);
+        return dolGetStatus($this->labelStatus[$status] ?? '', $this->labelStatusShort[$status] ?? '', '', $statusType, $mode);
     }
 
     /**

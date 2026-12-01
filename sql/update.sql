@@ -59,3 +59,35 @@ UPDATE llx_c_ultimateimmo_immoproperty_type SET label = 'Boutique' WHERE code = 
 UPDATE llx_c_ultimateimmo_immoproperty_type SET label = 'Immeuble' WHERE code = 'BUL' AND label = 'Building';
 -- 'target' used -1, which Dolibarr renders as the empty option of the select
 UPDATE llx_ultimateimmo_immoproperty SET target = 3 WHERE target = -1;
+
+-- New permissions (immobuilding, immoindice, immocost, read/write/delete):
+-- on an existing installation, grant each one to every user who already
+-- held the matching module root permission, so the descriptor change is
+-- not breaking on reactivation. Idempotent.
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113083 FROM llx_user_rights ur
+WHERE ur.fk_id = 113050 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113083);
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113084 FROM llx_user_rights ur
+WHERE ur.fk_id = 113051 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113084);
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113085 FROM llx_user_rights ur
+WHERE ur.fk_id = 113052 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113085);
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113086 FROM llx_user_rights ur
+WHERE ur.fk_id = 113050 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113086);
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113087 FROM llx_user_rights ur
+WHERE ur.fk_id = 113051 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113087);
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113088 FROM llx_user_rights ur
+WHERE ur.fk_id = 113052 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113088);
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113089 FROM llx_user_rights ur
+WHERE ur.fk_id = 113050 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113089);
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113090 FROM llx_user_rights ur
+WHERE ur.fk_id = 113051 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113090);
+INSERT INTO llx_user_rights (entity, fk_user, fk_id)
+SELECT ur.entity, ur.fk_user, 113091 FROM llx_user_rights ur
+WHERE ur.fk_id = 113052 AND NOT EXISTS (SELECT 1 FROM llx_user_rights x WHERE x.entity = ur.entity AND x.fk_user = ur.fk_user AND x.fk_id = 113091);

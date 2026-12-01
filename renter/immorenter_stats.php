@@ -41,6 +41,7 @@ $userid = GETPOST('userid', 'int');
 if ($userid < 0) $userid = 0;
 $socid = GETPOST('socid', 'int');
 if ($socid < 0) $socid = 0;
+$id = GETPOST('id', 'int');
 
 // Security check - Protection if external user
 //if ($user->societe_id > 0) access_forbidden();

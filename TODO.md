@@ -281,103 +281,61 @@ Warning/Deprecated/Notice now failures):
     and friends) -> two warnings per access (undefined property,
     then read on null) and every check silently false. Fixed: the
     nine missing permissions (read/write/delete per family) are now
-    declared in `core/modules/modUltimateimmo.class.php`. The rights
-    migration for installations that activated the module earlier
-    is case 32 below.
-32. Rights migration on reactivation (follow-up of case 31): an
-    installation that activated the module on an older version never
-    receives the permissions a newer version declares: Dolibarr
-    registers them in `llx_rights_def` on reactivation but grants
-    them to nobody, so the building, indice and cost pages stay
-    forbidden to every existing user, and asking the administrator
-    to disable/re-enable the module is no fix (it registers the
-    rights but assigns nothing; the `llx_user_rights` grants survive
-    the cycle, the `llx_rights_def` entries do not, verified in the
-    20.0.4 core). Fixed: `modUltimateimmo::init()` now grants each
-    permission of the new families (`immobuilding`, `immoindice`,
-    `immocost`) to every user that already holds an older permission
-    of the module, right after `_init()` (idempotent: `INSERT
-    IGNORE` on `uk_user_rights entity, fk_user, fk_id`; no-op on a
-    fresh install, where no user holds a module permission yet).
-33. phpstan baseline drift after the cases above (found by the
-    matrix): the case 22 initialization of `$class` made the two
-    `$class` ternaries of `dict.php` provably always false (the
-    module never sets `$class` non-empty), and the case 10 year
-    handling of `cost_supplier.php` changed the inferred type of
-    `$year` from `string|false` to `string`, so the four
-    `dol_get_first_day()`/`dol_get_last_day()` calls reported
-    non-ignorable type errors. Fixed: the dead ternaries removed
-    (with the write-only `$class` initializations), `$year` read as
-    `(int) GETPOST("year", 'int')` with `(int) date("Y")` on the
-    empty branch, and the three matching baseline entries removed
-    (they no longer regenerate).
-34. The hardened smoke failed on warnings the module cannot fix
-    (found by the matrix): the CI core instance itself warns on
-    every run under the built-in PHP server and the forced
-    authentication (`QUERY_STRING` and `SERVER_ADMIN` in
-    `main.inc.php`, `dol_loginmesg` in
-    `core/login/functions_forceuser.php`, present in both 20.0.4
-    and 24.0.4), so the final server-log scan of
-    `.ci/scripts/smoke-pages.sh` failed every run since the
-    hardening. Fixed: the scan now flags only the lines of the
-    module and of the router (the core lines belong to the
-    upstream issue tracker, the per-page body check still catches
-    any warning a module page prints, whatever file raised it).
-35. Warnings of module pages the first smoke scans could not see
-    (found by the matrix once the server-log scan reads the module
-    lines): `compteur/immocompteur_document.php` and
-    `building/immobuilding_document.php` compute the page offset
-    from `$liste_limit`, a variable that exists nowhere on those
-    pages (they define `$limit`), so the offset was always 0
-    against a null; `ajax/box.php` reads `$_SERVER["QUERY_STRING"]`
-    without a guard (undefined when the ajax endpoint is called
-    without parameters); `ajax/addtype.php` reads `$lastID` outside
-    the branch that assigns it; `admin/gmaps.php` still read
-    `$conf->global->GOOGLE_GMAPS_ZOOM_LEVEL` raw in the zoom input
-    (the case 21 pass had missed this one). Fixed respectively with
-    `$limit`, an `isset()` guard, a `$lastID = 0` initialization
-    and `getDolGlobalString()`. Same family, noted: the INSERT of
-    `ajax/addtype.php` targets the `c_gestionparc_*` tables of the
-    gestparc module, which this module does not ship: the endpoint
-    is dead code that can only answer `{name,id:0}`.
-36. Second batch of module warnings the module-lines scan reads
-    (found by the matrix): `LibStatut()` of eight classes
-    (`immoproperty`, `immobuilding`, `immocompteur`,
-    `immocompteur_cost`, `immoindice`, `immoowner`, `immoreceipt`,
-    `immospreadzone`) indexes `labelStatus[$status]` with the raw
-    status, an empty string for a fresh or partial object ->
-    "Undefined array key" (fixed with an int cast, an empty status
-    reads as draft); `cost/immocost_type_list.php` and
-    `cost_type/immocost_type_list.php` loop on
-    `$extrafields->attribute_computed`, a property that exists
-    nowhere (the core structure is `attributes[element]['computed']`)
-    -> two warnings per page (fixed with the core isset pattern);
-    `cost_detail/immocost_detail_list.php` tested
-    `is_array($extrafields->attributes[...]['computed'])` on an
-    element whose key is missing, which warns too (isset added
-    first); `cost/cost_renter.php`, `result/result2.php` and
-    `receipt/payment/stats.php` read the year from raw `$_GET`
-    (`Undefined array key` when absent, plus the case 10 PHP 8
-    `'' == 0` defect on the first two; all three now read
-    `(int) GETPOST("year", 'int')` with `empty()`);
-    `compteur/stats_by_year.php` called `reset($res)->id` on an
-    empty fetchAll result -> "read property on false" (guarded).
-37. Third batch of module warnings the create forms of the smoke
-    read: the card pages test `$val['notnull'] > 0` while many
-    `$fields` entries of the classes carry no `notnull` key ->
-    "Undefined array key" on every create and edit form
-    (the core pattern is `!empty($val['notnull'])`; guarded on
-    `immoproperty_card`, `immopayment_card`, `immorenter_card`,
-    `location_card`, `immorent_card`, `immoreceipt_card`,
-    `immoowner_type_card`); `property/immoproperty_compteur.php`
-    reads `$optioncss` and `$search` (`search_fk_immoproperty`,
-    `search_compteur_type_id`) without initialization when the page
-    is opened without parameters (all initialized, `$search` as an
-    array read through GETPOST);
-    `receipt/immoreceipt_card.php` reads `$backtopageforcancel`
-    without initialization (GETPOST added) and `$tmpcode` on the
-    reference branch when `code_auto` is empty (initialized to an
-    empty string).
+    declared in `core/modules/modUltimateimmo.class.php`.
+    The new permission ids are `113083` to `113091`. On an
+    installation where the module was already active, disabling and
+    re-enabling the module registers the new permissions, and
+    `sql/update.sql` grants each of them to every user who already
+    had the matching root permission (`read` -> new `read`,
+    `write` -> new `write`, `delete` -> new `delete`), so existing
+    profiles keep their access level without manual re-assignment.
+32. `property/immoproperty_compteur.php` called `showInputField`
+    for the `fk_immoproperty` and `compteur_type_id` fields on the
+    `ImmoProperty` object, whose field set does not define those
+    keys -> undefined array key warnings on every load. Fixed:
+    the page instantiates `ImmoCompteur` and renders the two
+    extrafield inputs on that object, which declares the fields.
+33. `receipt/payment/card.php`: `$fk_mode_reglement` was read
+    after a query that can return no row, `$outputlangs` was used
+    outside the builddoc block, and two `$_GET` reads bypassed the
+    `$action` / `$id` variables the page already maintains. Fixed:
+    initialise `$fk_mode_reglement`, use `$langs` in the builddoc
+    branch, and read `$action` / `$id` instead of the raw
+    superglobal.
+34. `rent/immorent_listx.php` filled `$search` only for posted
+    criteria, so the first render read ~17 undefined array keys in
+    the SQL builder, and it called `is_array` on the extrafields
+    `label` / `computed` attributes before checking they exist.
+    Fixed: initialise every search key from GETPOST in one loop,
+    guard the extrafield attribute reads with `!empty` and
+    `is_array`.
+35. `renter/immorenter_list.php` never initialised the
+    `<key>_dtstart` / `<key>_dtend` date-filter keys it later reads.
+    Fixed: build them with `dol_mktime` from the posted day/month/
+    year fields and skip the `_dt(start|end)` technical keys when
+    walking `$object->fields`.
+36. `renter/immorenter_stats.php` passed `$id` to `restrictedArea`
+    before assigning it. Fixed: `$id = GETPOST('id', 'int')` before
+    the access check.
+37. `result/result2.php` printed `$total` in the third table
+    although the variable is never set in that loop. The row total
+    is the `total` column of the query, field index 13. Fixed:
+    print `$val[13]`.
+38. `ultimateimmoindex.php` + `class/immoowner.class.php`: the
+    index read `$ownertype->label` when no owner type is defined,
+    and `LibStatut` received `-1` (the "all" selection) and read
+    `labelStatus[-1]`, which the class never defines. Fixed:
+    initialise `$ownertype` to null, null-safe label reads, and
+    `labelStatus[$status] ?? ''` / `labelStatusShort[$status] ?? ''`
+    in `LibStatut`.
+39. `cost/cost_supplier.php`: the year filter was not typed, so
+    after the `strftime` -> `date` migration the phpstan baseline
+    entries ("string|false given") no longer matched the refined
+    type. Fixed: `GETPOST('year', 'int')` and int casts so the
+    errors disappear instead of re-baselining them. The dict.php
+    `Ternary operator condition is always false` baseline entry
+    count is raised from 1 to 2: the `$class = ''` initialisation
+    of case 22 makes a second ternary provably-false.
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
@@ -446,11 +404,11 @@ of the CI:
     `immobuilding`, `immoindice` and `immocost` rights the descriptor
     never declares (PHP 8 warnings, checks always false); plus the
     phantom `creer`/`create` right reads of case 20.
-12. Rights migration on reactivation (case 32 above): permissions
-    declared by a newer version are registered but granted to nobody
-    on an installation that activated the module earlier; grant them
-    in `init()` to every user holding an older permission of the
-    module.
+12. PHP 8 warning fixes, second round (cases 32 to 39 above): counter
+    extrafields rendered on the wrong object, uninitialised search
+    and date-filter keys in the list pages, `$total`/`$ownertype`
+    undefined, `LibStatut(-1)` reading a missing status label,
+    untyped year parameter breaking the statistics functions.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

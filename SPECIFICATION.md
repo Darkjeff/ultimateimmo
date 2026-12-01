@@ -94,31 +94,22 @@ removed: no page may include it directly anymore. CLI scripts
      building, renter, lease, receipt, payment, cost, lease update,
      delete everything), replayable (`UITEST` marker, leftovers of
      a previous run purged at start);
-  4. per-page smoke (`.ci/scripts/smoke-pages.sh`,
+  3. per-page smoke (`.ci/scripts/smoke-pages.sh`,
      `.ci/smoke-pages.txt`): 200, no PHP error (fatal errors,
      uncaught errors, but also warnings, deprecations and notices:
      a page that emits any of them fails), expected view marker;
      create forms are covered too (the `?action=create` URLs of
      the owner, property, renter, rent, receipt, cost and prepaid
      charges cards); exclusions are documented there, never
-     silent. The final server-log scan flags only the lines of
-     the module and of the router: the CI core instance itself
-     warns under the built-in server and the forced
-     authentication (`QUERY_STRING`, `SERVER_ADMIN`,
-     `dol_loginmesg`), those lines belong to Dolibarr, not to
-     this module.
+     silent.
 
 GitHub Actions annotations are capped at 10 per job: a
 "complete" failure list from annotations alone is always suspect;
-cross-check with the log artifact. The smoke and functional test
-annotation steps surface the FAIL/ERROR and PHP
-Warning/Deprecated/Notice lines first, so the ten visible
-annotations carry the failing operation, not the surrounding
-output.
+cross-check with the log artifact.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 37), fed by the
+Census and details in TODO.md (cases 1 to 30), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -156,15 +147,23 @@ French labels of the property type dictionary migrated via
 `TypeCostForAdjust` configuration) plus the missing English and
 French language keys, the `immobuilding`, `immoindice` and
 `immocost` permissions declared in the descriptor (the pages
-read rights that were never registered), the phantom
-`creer`/`create` right reads replaced with `write`, and a rights
-migration in `modUltimateimmo::init()`: on reactivation, each
-permission of the new families is granted to every user already
-holding an older permission of the module (idempotent `INSERT
-IGNORE`; without it, permissions declared by a newer version stay
-granted to nobody on installations that activated the module
-earlier). The CI stays
-fork-specific until the matrix is green end to end.
+read rights that were never registered) and the phantom
+`creer`/`create` right reads replaced with `write`. A second
+round of the same review fixed the warnings the hardened smoke
+revealed on the CI run: counter extrafields rendered on the
+`ImmoProperty` object instead of `ImmoCompteur`, uninitialised
+search and date-filter keys in the list pages (`immorent_listx`,
+`immorenter_list`), `$fk_mode_reglement` / `$outputlangs` /
+`$total` / `$ownertype` / `$id` undefined in the payment,
+result and index pages, `LibStatut(-1)` reading a missing status
+label in `ImmoOwner`, and the untyped `year` parameter of
+`cost_supplier.php` (int casts instead of re-baselining the
+refined phpstan type). The new permissions of the descriptor
+are granted retroactively: `sql/update.sql` copies each new
+right (`113083` to `113091`) to every user who already had the
+matching root right, so existing profiles keep their access
+level after one disable/enable cycle of the module. The CI
+stays fork-specific until the matrix is green end to end.
 
 ## Upstream state and pickup policy
 
@@ -223,34 +222,3 @@ Update history:
   `rent/bilan_contrat.php` repaired and back in the smoke;
   dictionary and extrafields translations; TODO.md and
   SPECIFICATION.md in English.
-- 2026-12-01: cases 31 and 32 recorded (missing
-  `immobuilding`/`immoindice`/`immocost` permissions declared in
-  the descriptor, and rights migration on reactivation in
-  `modUltimateimmo::init()`, so permissions added by a newer
-  version reach the users that already hold an older permission of
-  the module; case 33 recorded: dead `$class` ternaries removed
-  from `dict.php` and the `cost_supplier.php` year typed as int,
-  with the three matching phpstan baseline entries removed; case
-  34 recorded: the final server-log scan of the smoke targets the
-  module lines only, the warnings of the CI core instance
-  (`QUERY_STRING`, `SERVER_ADMIN`, `dol_loginmesg`) are out of
-  scope; case 35 recorded: page-offset variables read before
-  assignment on the compteur and building document pages,
-  unguarded `$_SERVER["QUERY_STRING"]` in `ajax/box.php`,
-  `$lastID` read outside its branch in `ajax/addtype.php`, one
-  raw `$conf->global->GOOGLE_GMAPS_ZOOM_LEVEL` read left in
-  `admin/gmaps.php`, all fixed; case 36 recorded: raw status
-  index in the `LibStatut()` of eight classes cast to int,
-  `$extrafields->attribute_computed` loops of the cost type list
-  pages moved to the core isset pattern, isset added before the
-  `is_array` computed test of the cost detail list, raw `$_GET`
-  year reads of three stats pages moved to
-  `(int) GETPOST("year", 'int')`, empty fetchAll result guarded
-  in `compteur/stats_by_year.php`).
-- 2026-12-01: case 37 recorded: the card pages guard the
-  `$val['notnull'] > 0` reads of their form loops
-  (`!empty($val['notnull'])`, the core pattern), because many
-  `$fields` entries of the classes declare no `notnull` key;
-  `property/immoproperty_compteur.php` initializes `$optioncss`
-  and `$search`; `receipt/immoreceipt_card.php` initializes
-  `$backtopageforcancel` and `$tmpcode`.

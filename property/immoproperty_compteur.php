@@ -27,6 +27,7 @@ require_once __DIR__.'/../core/bootstrap.php';
 
 // Class
 dol_include_once ( "/ultimateimmo/class/immoproperty.class.php" );
+dol_include_once ( "/ultimateimmo/class/immocompteur.class.php" );
 require_once ('../class/immoproperty.class.php');
 require_once ('../lib/immoproperty.lib.php');
 
@@ -35,11 +36,6 @@ $langs->load ( "ultimateimmo@ultimateimmo" );
 
 $id = GETPOST ( 'id', 'int' );
 $ref = GETPOST('ref', 'alpha');
-$optioncss = GETPOST('optioncss', 'alpha');
-
-$search = array();
-$search['fk_immoproperty'] = GETPOST('search_fk_immoproperty', 'int');
-$search['compteur_type_id'] = GETPOST('search_compteur_type_id', 'int');
 
 $mesg = '';
 
@@ -52,6 +48,14 @@ $to_date = dol_mktime(23, 59, 59, GETPOST('todtmonth', 'int'), GETPOST('todtday'
  */
 $object = new ImmoProperty($db);
 $object->fetch($id, $ref);
+
+// Search filters
+$search = array();
+$search['fk_immoproperty'] = GETPOST('search_fk_immoproperty', 'int');
+$search['compteur_type_id'] = GETPOST('search_compteur_type_id', 'int');
+
+// The meter filters render through the meter fields, not the property ones
+$compteurobject = new ImmoCompteur($db);
 
 llxheader ( '', $langs->trans("Property").' | '.$langs->trans("Bilan"), '' );
 
@@ -115,13 +119,13 @@ if ($resql) {
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 print '<td class="left">';
-print $object->showInputField($object->fields['fk_immoproperty'], 'fk_immoproperty', $search['fk_immoproperty'], '', '', 'search_', 'maxwidth150', 1);
+print $compteurobject->showInputField($compteurobject->fields['fk_immoproperty'], 'fk_immoproperty', $search['fk_immoproperty'], '', '', 'search_', 'maxwidth150', 1);
 print '</td>';
 print '<td colspan="1"></td>';
 
 
 print '<td class="left">';
-print $object->showInputField($object->fields['compteur_type_id'], 'compteur_type_id', $search['compteur_type_id'], '', '', 'search_', 'maxwidth150', 1);
+print $compteurobject->showInputField($compteurobject->fields['compteur_type_id'], 'compteur_type_id', $search['compteur_type_id'], '', '', 'search_', 'maxwidth150', 1);
 print '</td>';
 print '<td colspan="6"></td>';
 // Action column

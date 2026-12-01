@@ -41,16 +41,16 @@ $action=GETPOST('action');
 
 
 // Filter
-$year = (int) GETPOST("year", 'int');
+$year = GETPOST('year', 'int');
 if (empty($year)) {
 	$year_current = (int) date("Y");
 	$year_start = $year_current;
 } else {
-	$year_current = $year;
-	$year_start = $year;
+	$year_current = (int) $year;
+	$year_start = (int) $year;
 }
 
-$filename = 'chargefourn_' . dol_sanitizeFileName((string) $year_start) . '.pdf';
+$filename = 'chargefourn_' . dol_sanitizeFileName($year_start) . '.pdf';
 $filedir = $conf->ultimateimmo->dir_output . '/chargefourn/';
 
 

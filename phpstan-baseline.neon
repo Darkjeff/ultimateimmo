@@ -8399,6 +8399,11 @@ parameters:
 			count: 2
 			path: dict.php
 
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 2
+			path: dict.php
 
 		-
 			message: '#^Ternary operator condition is always true\.$#'
