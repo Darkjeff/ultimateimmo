@@ -29,10 +29,11 @@ require_once __DIR__.'/../core/bootstrap.php';
 
 // Class
 dol_include_once ( "/ultimateimmo/class/immorent.class.php" );
-require_once ('../core/lib/ultimateimmo.lib.php');
+dol_include_once ( "/ultimateimmo/lib/immorent.lib.php" );
 
 // Langs
 $langs->load ( "ultimateimmo@ultimateimmo" );
+$langs->load ( "compta" );
 
 $id = GETPOST ( 'id', 'int' );
 $ref = GETPOST('ref', 'alpha');
@@ -46,21 +47,21 @@ $limit = $conf->liste_limit;
 *
 */
 
-llxheader ( '', $langs->trans ( "bilancontrat" ), '' );
+llxheader ( '', $langs->trans ( "Bilan" ), '' );
 
 $contrat = new ImmoRent ( $db );
-$result = $contrat->fetch ( $id );
-$head = rent_prepare_head ( $contrat );
+$result = ($id > 0) ? $contrat->fetch ( $id ) : -1;
+$head = immorentPrepareHead ( $contrat );
 
 dol_fiche_head ( $head, 'bilan', $langs->trans ( "Bilan" ), 0, 'agreement' );
 
 $sql = "(SELECT l.date_start as date , l.total_amount as debit, 0 as credit , l.label as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
-$sql .= " WHERE l.fk_rent =" . $id;
+$sql .= " WHERE l.fk_rent =" . (int) $id;
 $sql .= ")";
 $sql .= "UNION (SELECT p.date_payment as date, 0 as debit , p.amount as credit, p.note_public as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
-$sql .= " WHERE p.fk_rent =" . $id;
+$sql .= " WHERE p.fk_rent =" . (int) $id;
 $sql .= ")";
 $sql .= "ORDER BY date";
 
@@ -82,7 +83,7 @@ if ($result) {
 		
 		$objp = $db->fetch_object ( $result );
 		$var = ! $var;
-		print "<tr $bc[$var]>";
+		print "<tr class=\"oddeven\">";
 		
 		print '<td>' . dol_print_date ( $db->jdate ( $objp->date ), 'day' ) . '</td>';
 		print '<td>' . $objp->debit . '</td>';

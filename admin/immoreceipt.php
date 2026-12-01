@@ -222,7 +222,7 @@ foreach ($dirmodels as $reldir) {
 						if ($module->version == 'development'  && $conf->global->MAIN_FEATURES_LEVEL < 2) continue;
 						if ($module->version == 'experimental' && $conf->global->MAIN_FEATURES_LEVEL < 1) continue;
 
-						print '<tr class="oddeven"><td>' . $module->nom . "</td><td>\n";
+						print '<tr class="oddeven"><td>' . $module->name . "</td><td>\n";
 						print $module->info();
 						print '</td>';
 
@@ -439,17 +439,17 @@ print '<tr><td>';
 print $form->textwithpicto($langs->trans("FreeLegalTextOnReceipts"), $langs->trans("AddCRIfTooLong") . '<br><br>' . $htmltext, 1, 'help', '', 0, 2, 'freetexttooltip') . '<br>';
 $variablename = 'ULTIMATEIMMO_FREE_TEXT';
 if (empty($conf->global->PDF_ALLOW_HTML_FOR_FREE_TEXT)) {
-	print '<textarea name="' . $variablename . '" class="flat" cols="120">' . $conf->global->$variablename . '</textarea>';
+	print '<textarea name="' . $variablename . '" class="flat" cols="120">' . getDolGlobalString($variablename) . '</textarea>';
 } else {
 	include_once DOL_DOCUMENT_ROOT . '/core/class/doleditor.class.php';
-	$doleditor = new DolEditor($variablename, $conf->global->$variablename, '', 80, 'dolibarr_notes');
+	$doleditor = new DolEditor($variablename, getDolGlobalString($variablename), '', 80, 'dolibarr_notes');
 	print $doleditor->Create();
 }
 print "</td></tr>\n";
 
 print '<tr><td>';
 print $form->textwithpicto($langs->trans("WatermarkOnDraftImmoCards"), $htmltext, 1, 'help', '', 0, 2, 'watermarktooltip') . '<br>';
-print '<input size="50" class="flat" type="text" name="ULTIMATEIMMO_DRAFT_WATERMARK" value="' . $conf->global->ULTIMATEIMMO_DRAFT_WATERMARK . '">';
+print '<input size="50" class="flat" type="text" name="ULTIMATEIMMO_DRAFT_WATERMARK" value="' . getDolGlobalString('ULTIMATEIMMO_DRAFT_WATERMARK') . '">';
 print "</td></tr>\n";
 
 print '<tr><td>';
@@ -470,7 +470,7 @@ if (!empty($dataArray)) {
 	if (empty($conf->global->{$variablename})) {
 		$selectedArray=array();
 	} else {
-		$selectedArray=explode(',', $conf->global->{$variablename});
+		$selectedArray=explode(',', getDolGlobalString($variablename));
 	}
 	print $form::multiselectarray($variablename,$dataArray,$selectedArray);
 }
@@ -509,9 +509,9 @@ print '<td align="center" width="100">';
 if ($conf->use_javascript_ajax) {
 	print ajax_constantonoff('ULTIMATEIMMO_MANDATAIRE_DETAILS');
 } else {
-	if ($conf->global->ULTIMATEIMMO_MANDATAIRE_DETAILS == 0) {
+	if (getDolGlobalInt('ULTIMATEIMMO_MANDATAIRE_DETAILS') == 0) {
 		print '<a href="' . $_SERVER['PHP_SELF'] . '?action=set_ULTIMATEIMMO_MANDATAIRE_DETAILS&token='.newToken().'">' . img_picto($langs->trans("Disabled"), 'off') . '</a>';
-	} else if ($conf->global->ULTIMATEIMMO_MANDATAIRE_DETAILS == 1) {
+	} else if (getDolGlobalInt('ULTIMATEIMMO_MANDATAIRE_DETAILS') == 1) {
 		print '<a href="' . $_SERVER['PHP_SELF'] . '?action=del_ULTIMATEIMMO_MANDATAIRE_DETAILS&token='.newToken().'">' . img_picto($langs->trans("Enabled"), 'on') . '</a>';
 	}
 }
@@ -526,9 +526,9 @@ print '<td align="center" width="100">';
 if ($conf->use_javascript_ajax) {
 	print ajax_constantonoff('ULTIMATEIMMO_COLOCATAIRE_DETAILS');
 } else {
-	if ($conf->global->ULTIMATEIMMO_COLOCATAIRE_DETAILS == 0) {
+	if (getDolGlobalInt('ULTIMATEIMMO_COLOCATAIRE_DETAILS') == 0) {
 		print '<a href="' . $_SERVER['PHP_SELF'] . '?action=set_ULTIMATEIMMO_COLOCATAIRE_DETAILS&token='.newToken().'">' . img_picto($langs->trans("Disabled"), 'off') . '</a>';
-	} else if ($conf->global->ULTIMATEIMMO_COLOCATAIRE_DETAILS == 1) {
+	} else if (getDolGlobalInt('ULTIMATEIMMO_COLOCATAIRE_DETAILS') == 1) {
 		print '<a href="' . $_SERVER['PHP_SELF'] . '?action=del_ULTIMATEIMMO_COLOCATAIRE_DETAILS&token='.newToken().'">' . img_picto($langs->trans("Enabled"), 'on') . '</a>';
 	}
 }

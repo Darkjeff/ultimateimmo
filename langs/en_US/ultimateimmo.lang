@@ -375,3 +375,25 @@ MyPageName = My page name
 #
 MyWidget = My widget
 MyWidgetDescription = My widget description
+
+# Extrafields admin tabs and complementary object names
+ExtraFieldsProperty = Extra fields (Properties)
+ExtraFieldsRenter = Extra fields (Renters)
+ExtraFieldsOwner = Extra fields (Owners)
+ExtraFieldsPayment = Extra fields (Payments)
+ExtraFieldsReceipt = Extra fields (Receipts)
+ExtraFieldsRent = Extra fields (Rents)
+ImmoOwners = Owners
+ImmoProperties = Properties
+ImmoRenters = Renters
+ImmoReceipts = Receipts
+ImmoRents = Rents
+LinkToOwnerType = Linked to owner type
+
+# Target of a property (rent, sale, other)
+ImmoTargetRent = Rent
+ImmoTargetSale = Sale
+ImmoTargetOther = Other
+
+# Cost types for adjustment are not configured
+MissingTypeCostForAdjust = The cost types for adjustment are not configured. Set them in the module setup (TypeCostForAdjust).

@@ -77,7 +77,7 @@ if ($action == 'updateMask')
 
 if ($action == 'setmodel')
 {
-	dolibarr_set_const($db, "ULTIMATEPAYMENT_ADDON_NUMBER",$value,'chaine',0,'',$conf->entity);
+	dolibarr_set_const($db, "ULTIMATEIMMO_ADDON_NUMBER",$value,'chaine',0,'',$conf->entity);
 }
 
 
@@ -159,7 +159,7 @@ foreach ($dirmodels as $reldir)
                         print '</td>'."\n";
 
 						print '<td align="center">';
-						if ($conf->global->ULTIMATEPAYMENT_ADDON_NUMBER == $file)
+						if ($conf->global->ULTIMATEIMMO_ADDON_NUMBER == $file)
 						{
 							print img_picto($langs->trans("Activated"),'switch_on');
 						}

@@ -575,8 +575,8 @@ if ($result >= 0) {
 if ($action == 'create') {
 	print load_fiche_titre($langs->transnoentitiesnoconv("MenuNewImmoReceipt"), '', 'object_' . $object->picto);
 
-	$year_current = strftime("%Y", dol_now());
-	$pastmonth = strftime("%m", dol_now());
+	$year_current = date("Y", dol_now());
+	$pastmonth = date("m", dol_now());
 	$pastmonthyear = $year_current;
 	if ($pastmonth == 0) {
 		$pastmonth = 12;

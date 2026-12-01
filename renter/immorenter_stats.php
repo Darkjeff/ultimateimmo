@@ -47,7 +47,7 @@ if ($socid < 0) $socid = 0;
 if ($user->societe_id > 0) $socid = $user->societe_id;
 $result = restrictedArea($user, 'ultimateimmo', $id);
 
-$year = strftime("%Y", time());
+$year = date("Y");
 $startyear = $year - 2;
 $endyear = $year;
 

@@ -21,12 +21,12 @@ INSERT INTO llx_c_ultimateimmo_immoreceipt_status(rowid,code,label,active) VALUE
 INSERT INTO llx_c_ultimateimmo_immorent_type(rowid,code,label,active) VALUES (1, 'EMPTY_HOUSING', 'Logement vide', 1);
 INSERT INTO llx_c_ultimateimmo_immorent_type(rowid,code,label,active) VALUES (2, 'FURNISHED_APARTMENT', 'Logement meublé', 1);
 
-INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (1, 'APA', 'Apartment', 1);
-INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (2, 'HOU', 'Individual house', 1);
-INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (3, 'LOC', 'Business premises', 1);
-INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (4, 'SHO', 'Shop', 1);
+INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (1, 'APA', 'Appartement', 1);
+INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (2, 'HOU', 'Maison individuelle', 1);
+INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (3, 'LOC', 'Local commercial', 1);
+INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (4, 'SHO', 'Boutique', 1);
 INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (5, 'GAR', 'Garage', 1);
-INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (6, 'BUL', 'Building', 1);
+INSERT INTO llx_c_ultimateimmo_immoproperty_type(rowid,code,label,active) VALUES (6, 'BUL', 'Immeuble', 1);
 
 INSERT INTO llx_c_ultimateimmo_juridique(rowid,code,label,active) VALUES (1, 'MONO_PROP', 'Mono propriété', 1);
 INSERT INTO llx_c_ultimateimmo_juridique(rowid,code,label,active) VALUES (2, 'CO_PROP', 'Copropriété', 1);

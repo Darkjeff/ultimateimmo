@@ -50,3 +50,12 @@ ALTER TABLE llx_ultimateimmo_immoproperty ADD COLUMN section_cadastrale varchar(
 ALTER TABLE llx_ultimateimmo_immoproperty ADD COLUMN parcelle_cadastrale varchar(32) after section_cadastrale;
 ALTER TABLE llx_ultimateimmo_immoproperty ADD COLUMN num_prm_edf varchar(32) after parcelle_cadastrale;
 ALTER TABLE llx_ultimateimmo_immoproperty ADD COLUMN num_internet_line varchar(32) after num_prm_edf;
+
+-- Property type labels in French, like the other dictionaries of the module
+UPDATE llx_c_ultimateimmo_immoproperty_type SET label = 'Appartement' WHERE code = 'APA' AND label = 'Apartment';
+UPDATE llx_c_ultimateimmo_immoproperty_type SET label = 'Maison individuelle' WHERE code = 'HOU' AND label = 'Individual house';
+UPDATE llx_c_ultimateimmo_immoproperty_type SET label = 'Local commercial' WHERE code = 'LOC' AND label = 'Business premises';
+UPDATE llx_c_ultimateimmo_immoproperty_type SET label = 'Boutique' WHERE code = 'SHO' AND label = 'Shop';
+UPDATE llx_c_ultimateimmo_immoproperty_type SET label = 'Immeuble' WHERE code = 'BUL' AND label = 'Building';
+-- 'target' used -1, which Dolibarr renders as the empty option of the select
+UPDATE llx_ultimateimmo_immoproperty SET target = 3 WHERE target = -1;

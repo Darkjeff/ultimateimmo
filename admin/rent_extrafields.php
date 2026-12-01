@@ -62,7 +62,7 @@ require DOL_DOCUMENT_ROOT.'/core/actions_extrafields.inc.php';
  * View
  */
 
-$textobject = $langs->transnoentitiesnoconv("Rents");
+$textobject = $langs->transnoentitiesnoconv("ImmoRents");
 
 $help_url='';
 llxHeader('', $langs->trans('UltimateimmoSetup'));

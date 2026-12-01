@@ -147,7 +147,7 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 		}
 
 		$date = empty($object->date_creation) ? dol_now() : $object->date_creation;
-		$yymm = strftime("%y%m",$date);
+		$yymm = date("ym", $date);
 
 		if ($max >= (pow(10, 4) - 1)) $num = $max+1;	// If counter > 9999, we do not format on 4 chars, we take number as it is
 		else $num = sprintf("%04s", $max+1);

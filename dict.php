@@ -444,6 +444,10 @@ if ($id) {
 				$withentity = getEntity($tabname[$id]);
 				continue;
 			}
+			// Define field friendly name from its technical name
+			$valuetoshow = ucfirst($fieldlist[$field]); // By default
+			$valuetoshow = $langs->trans($valuetoshow); // try to translate
+			$class = '';
 			if ($fieldlist[$field] == 'libelle' || $fieldlist[$field] == 'label') {
 				if ($id != 25) {
 					$valuetoshow = $form->textwithtooltip($langs->trans("Label"), $langs->trans("LabelUsedByDefault"), 2, 1, img_help(1, ''));

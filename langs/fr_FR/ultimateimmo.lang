@@ -51,9 +51,9 @@ UltimateimmoPublicInterfaceForbidden = L'interface publique pour les tickets n'a
 ExtraFieldsProperty = Attributs supplémentaires (Propriétés)
 ExtraFieldsRenter = Attributs supplémentaires (Locataires)
 ExtraFieldsOwner = Attributs supplémentaires (Propriétaires)
-ExtraFieldsPayment =  = Attributs supplémentaires (Paiements)
+ExtraFieldsPayment = Attributs supplémentaires (Paiements)
 ExtraFieldsReceipt = Attributs supplémentaires (Quittances)
-ExtraFieldsRent =  = Attributs supplémentaires (Locations)
+ExtraFieldsRent = Attributs supplémentaires (Locations)
 EnumerationOfPartsAndCommonEquipment=Énumération des parties et équipements commun.
 UltimateImmoEquipementGardiennage=Gardiennage
 UltimateImmoEquipementInterphone=lnterphone
@@ -467,3 +467,14 @@ CounterNotAllowedInput=Vous ne pouvez pas saisir un relevé de compteur sur ce c
 RenterLetToPay=Encours locataire
 
 NbCost=Nombre de charge
+
+# Complementary object names used by the extrafields admin pages
+ImmoOwners = Propriétaires
+
+# Target of a property (rent, sale, other)
+ImmoTargetRent = Location
+ImmoTargetSale = Vente
+ImmoTargetOther = Autre
+
+# Cost types for adjustment are not configured
+MissingTypeCostForAdjust = Les types de charges pour l'ajustement ne sont pas configurés. Définissez-les dans la configuration du module (Ajustement des coûts).

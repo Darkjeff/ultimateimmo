@@ -37,7 +37,7 @@ require_once (DOL_DOCUMENT_ROOT.'/core/lib/functions2.lib.php');
 class pdf_quittance extends ModelePDFUltimateimmo
 {
 	 /**
-     * @var DoliDb Database handler
+     * @var DoliDB Database handler
      */
     public $db;
 
@@ -227,7 +227,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 			$default_font_size = pdf_getPDFFontSize($outputlangs);	// Must be after pdf_getInstance
 			$pdf->SetAutoPageBreak(1, 0);
 
-			$heightforinfotot = 50+(4*$nbpayments);	// Height reserved to output the info and total part and payment part
+			$heightforinfotot = 50;	// Height reserved to output the info and total part and payment part
 			$heightforfreetext= (isset($conf->global->MAIN_PDF_FREETEXT_HEIGHT)?$conf->global->MAIN_PDF_FREETEXT_HEIGHT:5);	// Height reserved to output the free text on last page
 			$heightforfooter = $this->marge_basse + (empty($conf->global->MAIN_GENERATE_DOCUMENTS_SHOW_FOOT_DETAILS)?12:22);	// Height reserved to output the footer (value include bottom margin)
 

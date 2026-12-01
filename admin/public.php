@@ -35,6 +35,7 @@ $langs->loadLangs(array("ultimateimmo@ultimateimmo", "admin"));
 // Parameters
 $value = GETPOST('value', 'alpha');
 $action = GETPOST('action', 'alpha');
+$backtopage = GETPOST('backtopage', 'alpha');
 
 if (! $user->admin) accessforbidden();
 
@@ -141,7 +142,7 @@ if (! empty($conf->global->ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE))
         print ajax_constantonoff('ULTIMATEIMMO_EMAIL_MUST_EXISTS');
     } else {
         $arrval = array('0' => $langs->trans("No"), '1' => $langs->trans("Yes"));
-        print $form->selectarray("ULTIMATEIMMO_EMAIL_MUST_EXISTS", $arrval, $conf->global->ULTIMATEIMMO_EMAIL_MUST_EXISTS);
+        print $form->selectarray("ULTIMATEIMMO_EMAIL_MUST_EXISTS", $arrval, getDolGlobalString('ULTIMATEIMMO_EMAIL_MUST_EXISTS'));
     }
     print '</td>';
     print '<td align="center">';
@@ -156,7 +157,7 @@ if (! empty($conf->global->ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE))
     	print ajax_constantonoff('ULTIMATEIMMO_SHOW_COMPANY_LOGO');
     } else {
     	$arrval = array('0' => $langs->trans("No"), '1' => $langs->trans("Yes"));
-    	print $form->selectarray("ULTIMATEIMMO_SHOW_COMPANY_LOGO", $arrval, $conf->global->ULTIMATEIMMO_SHOW_COMPANY_LOGO);
+    	print $form->selectarray("ULTIMATEIMMO_SHOW_COMPANY_LOGO", $arrval, getDolGlobalString('ULTIMATEIMMO_SHOW_COMPANY_LOGO'));
     }
     print '</td>';
     print '<td align="center">';

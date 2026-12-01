@@ -42,7 +42,7 @@ $langs->loadLangs(array("ultimateimmo@ultimateimmo", "bills", "other"));
 $year = $_GET ["year"];
 if ($year == 0)
 {
-	$year_current = strftime ( "%Y", time () );
+	$year_current = date ( "Y" );
 	$year_start = $year_current;
 }
 else

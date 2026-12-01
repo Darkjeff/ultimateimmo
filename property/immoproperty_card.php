@@ -634,7 +634,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	include DOL_DOCUMENT_ROOT . '/core/tpl/card_presend.tpl.php';
 }
 
-if ($conf->global->ULTIMATEIMMO_USE_GOOGLE == 1 && ! empty($conf->global->GOOGLE_API_SERVERKEY))
+if (getDolGlobalInt('ULTIMATEIMMO_USE_GOOGLE') == 1 && ! empty($conf->global->GOOGLE_API_SERVERKEY))
 {
 	if ($action != 'create' && $action != 'edit')
 	{

@@ -1,59 +1,59 @@
-# SPECIFICATION.md - ultimateimmo, fork mdeweerd
+# SPECIFICATION.md - ultimateimmo, mdeweerd fork
 
-Document vivant : toute évolution de la branche `mdeweerd` (reprise
-depuis l'amont, ajout ou correction de fonction, évolution de la CI,
-découverte de défaut) se traduit ici par une mise à jour datée et
-référencée au commit correspondant, au moment du commit. Ce fichier ne
-décrit pas l'historique (c'est le rôle de git et de TODO.md), il
-décrit l'état présent attendu du module.
+Living document: every change to the `mdeweerd` branch (pick from
+upstream, feature added or fixed by us, CI change, defect discovery)
+is reflected here by a dated update referencing the corresponding
+commit, at commit time. This file does not describe history (that
+is the role of git and TODO.md), it describes the expected present
+state of the module.
 
-## Objet et périmètre
+## Object and scope
 
-Module Dolibarr de gestion locative immobilière, hérité de
-Darkjeff/ultimateimmo. Entités gérées et familles de pages :
+Dolibarr module for rental property management, inherited from
+Darkjeff/ultimateimmo. Managed entities and page families:
 
-- Propriétaire (bailleur) : `ImmoOwner`, `owner/`, types
-  `ImmoOwner_Type`.
-- Bien : `ImmoProperty`, `property/`, types et dictionnaire
+- Owner (lessor): `ImmoOwner`, `owner/`, types `ImmoOwner_Type`.
+- Property: `ImmoProperty`, `property/`, types and dictionary
   `c_ultimateimmo_immoproperty_type`.
-- Immeuble : `ImmoBuilding`, `building/` (rattaché à un bien).
-- Locataire : `ImmoRenter`, `renter/`, types `ImmoRenter_Type`.
-- Bail (loyer) : `ImmoRent`, `rent/`, types de location
+- Building: `ImmoBuilding`, `building/` (attached to a property).
+- Renter (tenant): `ImmoRenter`, `renter/`, types `ImmoRenter_Type`.
+- Lease (rent): `ImmoRent`, `rent/`, lease types
   `c_ultimateimmo_immorent_type`.
-- Quittance : `ImmoReceipt`, `receipt/`, statuts
+- Receipt (quittance): `ImmoReceipt`, `receipt/`, statuses
   `c_ultimateimmo_immoreceipt_status`.
-- Paiement : `ImmoPayment`, `payment/`, lien banque via
+- Payment: `ImmoPayment`, `payment/`, bank link through
   `addPaymentToBank()`.
-- Charges : `ImmoCost`, `ImmoCost_Detail`, `ImmoCost_Type`,
-  `cost/`, `cost_detail/`, `cost_type/`.
-- Compteurs et coûts associés : `ImmoCompteur`, `ImmoCompteur_Cost`,
+- Costs: `ImmoCost`, `ImmoCost_Detail`, `ImmoCost_Type`, `cost/`,
+  `cost_detail/`, `cost_type/`.
+- Meters and related costs: `ImmoCompteur`, `ImmoCompteur_Cost`,
   `compteur/`, `compteurcost/`.
-- Indices (rente) : `Immoindice`, `indice/`.
-- Tableaux de bord et statistiques : `dashboard.php`,
+- Indices (annuity): `Immoindice`, `indice/`.
+- Dashboards and statistics: `dashboard.php`,
   `immorenterstats.class.php`, boxes.
 
-Tables du module : préfixe `llx_ultimateimmo_*`, dictionnaires
-`llx_c_ultimateimmo_*` (données de référence chargées par
-`sql/data.sql` à l'activation).
+Module tables: prefix `llx_ultimateimmo_*`, dictionaries
+`llx_c_ultimateimmo_*` (reference data loaded by `sql/data.sql` at
+activation).
 
-## Environnement technique
+## Technical environment
 
-- PHP 8.x (CI sur 8.3, analyse statique calée 8.2+).
-- Dolibarr : le descripteur déclare `need_dolibarr_version` 20.0 sans
-  maximum ; la CI couvre 20.0.4 (dernier patch de la série minimum
-  déclarée) et 24.0.4 (dernière stable).
-- Base : MariaDB 11.4 en `sql_mode` strict par défaut (le module doit
-  donc fournir toute colonne NOT NULL sans défaut lors des INSERT,
-  voir le correctif ImmoPayment ci-dessous).
-- Déploiement : copie réelle du dépôt dans
-  `htdocs/custom/ultimateimmo` (jamais un lien symbolique, les pages
-  résolvent leurs includes contre le répertoire réel du script).
+- PHP 8.x (CI on 8.3, static analysis pinned 8.2+).
+- Dolibarr: the descriptor declares `need_dolibarr_version` 20.0
+  with no maximum; CI covers 20.0.4 (latest patch of the declared
+  minimum series) and 24.0.4 (latest stable).
+- Database: MariaDB 11.4 with `sql_mode` strict by default (the
+  module must therefore provide every NOT NULL column without
+  default on INSERT, see the ImmoPayment fix below).
+- Deployment: real copy of the repository in
+  `htdocs/custom/ultimateimmo` (never a symbolic link, pages
+  resolve their includes against the real directory of the
+  script).
 
-## Chargement de l'environnement Dolibarr
+## Dolibarr environment loading
 
-Chaque page du module charge l'environnement Dolibarr par le bootstrap
-du module, copié verbatim de
-mdeweerd/dolibarr-eosvalidation (`core/bootstrap.php`) :
+Every page of the module loads the Dolibarr environment through the
+module bootstrap, copied verbatim from
+mdeweerd/dolibarr-eosvalidation (`core/bootstrap.php`):
 
 ```php
 if (!file_exists(__DIR__ . '<rel>/core/bootstrap.php')) {
@@ -62,132 +62,146 @@ if (!file_exists(__DIR__ . '<rel>/core/bootstrap.php')) {
 require_once __DIR__ . '<rel>/core/bootstrap.php';
 ```
 
-avec `<rel>` = '' à la racine, '/..' à profondeur 1, '/../..' à
-profondeur 2. Le bootstrap localise `main.inc.php` de l'instance quel
-que soit le raccord de déploiement (`htdocs/custom/ultimateimmo` ou
-`htdocs/ultimateimmo`). Le `main.inc.php` racine historique est
-supprimé : aucune page ne doit plus l'inclure directement. Les
-scripts CLI (`scripts/*.php`) utilisent `master.inc.php` et restent
-hors de ce périmètre.
+with `<rel>` = '' at the root, '/..' at depth 1, '/../..' at depth
+2. The bootstrap locates `main.inc.php` of the instance whatever
+the deployment hookup (`htdocs/custom/ultimateimmo` or
+`htdocs/ultimateimmo`). The historical root `main.inc.php` is
+removed: no page may include it directly anymore. CLI scripts
+(`scripts/*.php`) use `master.inc.php` and stay out of this scope.
 
-## CI (branche `mdeweerd`, workflows dans `.github/workflows/`)
+## CI (`mdeweerd` branch, workflows in `.github/workflows/`)
 
-- `lint.yml` : `php -l` sur tout le dépôt + hooks pre-commit.
-- `analyse.yml` : phpstan niveau 10 puis phan, sur cœur Dolibarr
-  24.0.4 uniquement ; findings existants figés dans
-  `phpstan-baseline.neon` et `.phan/baseline.txt`
-  (`reportUnmatchedIgnoredErrors: false`, donc un nettoyage de code
-  n'exige pas de purge immédiate de la baseline). Règle : un cas de
-  baseline qui correspond à un défaut réel est inscrit dans TODO.md,
-  corrigé, et ses exceptions retirées de la baseline dans le même
-  commit. La baseline ne grandit jamais sans raison écrite dans
-  TODO.md.
-- `test.yml` : matrice Dolibarr 20.0.4 / 24.0.4 (MariaDB 11.4,
-  instance de démonstration retagée par `install/step5.php`,
-  `conf.php` en authentification forcée), puis dans l'ordre :
-  1. activation du module et octroi des droits
-     (`.ci/scripts/activate-module.php`, ce qui rejoue le
-     descripteur : SQL, constantes, menus, permissions, données de
-     référence) ;
-  2. fichiers PHPUnit de `test/phpunit`, un processus par fichier ;
-  3. test fonctionnel de gestion locative
-     (`.ci/scripts/functional-rental-test.php`) : chaque opération
-     habituelle au moins une fois (création propriétaire, bien,
-     immeuble, locataire, bail, quittance, paiement, charge, mise à
-     jour du bail, suppression de tout), rejouable (marqueur
-     `UITEST`, reste d'un run précédent purgé au départ) ;
-  4. smoke par page (`.ci/scripts/smoke-pages.sh`,
-     `.ci/smoke-pages.txt`) : 200, pas d'erreur PHP, marqueur de vue
-     autorisée ; les exclusions y sont documentées, jamais
-     silencieuses.
+- `lint.yml`: `php -l` over the whole repository + pre-commit hooks.
+- `analyse.yml`: phpstan level 10 then phan, on Dolibarr core 24.0.4
+  only; existing findings frozen in `phpstan-baseline.neon` and
+  `.phan/baseline.txt` (`reportUnmatchedIgnoredErrors: false`, so a
+  code cleanup does not require an immediate baseline purge). Rule:
+  a baseline case that matches a real defect is recorded in
+  TODO.md, fixed, and its exceptions removed from the baseline in
+  the same commit. The baseline never grows without a written
+  reason in TODO.md.
+- `test.yml`: Dolibarr 20.0.4 / 24.0.4 matrix (MariaDB 11.4, demo
+  instance retagged by `install/step5.php`, `conf.php` with forced
+  authentication), then in order:
+  1. module activation and rights grant
+     (`.ci/scripts/activate-module.php`, which replays the
+     descriptor: SQL, constants, menus, permissions, reference
+     data);
+  2. PHPUnit files of `test/phpunit`, one process per file;
+  3. functional rental test
+     (`.ci/scripts/functional-rental-test.php`): every usual
+     rental operation at least once (create owner, property,
+     building, renter, lease, receipt, payment, cost, lease update,
+     delete everything), replayable (`UITEST` marker, leftovers of
+     a previous run purged at start);
+  3. per-page smoke (`.ci/scripts/smoke-pages.sh`,
+     `.ci/smoke-pages.txt`): 200, no PHP error (fatal errors,
+     uncaught errors, but also warnings, deprecations and notices:
+     a page that emits any of them fails), expected view marker;
+     create forms are covered too (the `?action=create` URLs of
+     the owner, property, renter, rent, receipt, cost and prepaid
+     charges cards); exclusions are documented there, never
+     silent.
 
-Annotations GitHub Actions plafonnées à 10 par job : une liste
-d'échecs « complète » issue des annotations seule est toujours
-suspecte ; croiser avec le log artifact.
+GitHub Actions annotations are capped at 10 per job: a
+"complete" failure list from annotations alone is always suspect;
+cross-check with the log artifact.
 
-## Défauts connus
+## Known defects
 
-Recensement et détail dans TODO.md (cas 1 à 16), alimentés par les
-baselines, le smoke et le test fonctionnel. Les pages exclues du
-smoke le sont dans `.ci/smoke-pages.txt` avec la raison en
-commentaire.
+Census and details in TODO.md (cases 1 to 30), fed by the
+baselines, the smoke and the functional test. Pages excluded from
+the smoke are listed in `.ci/smoke-pages.txt` with the reason in
+comment.
 
-## Correctifs portés par ce fork (candidats PR amont)
+## Fixes carried by this fork (upstream PR candidates)
 
-Liste détaillée dans TODO.md, section « PR à proposer en amont ».
-Résumé : signatures `RenterStats`, require `immoindice_list.php`,
-`cost_supplier.php` (`empty($year)`), `ImmoPayment::create()`
-(colonnes NOT NULL `ref`, `status`, `fk_payment` absentes de l'INSERT,
-rejetées en sql_mode strict), `ImmoBuilding` (colonnes
-`date_creation`/`fk_user_creat` NOT NULL de `sql/update.sql` absentes
-de `$fields`, et `tms` ajouté sans `default CURRENT_TIMESTAMP`),
-`ImmoRenter::create()` (lecture d'une propriété du résultat de
-l'INSERT et écrasement de `birth` à null juste après la création),
-schéma `tms` sans `default CURRENT_TIMESTAMP` dans
-`llx_ultimateimmo_immopayment` et `llx_ultimateimmo_immocost`
-(corrigé dans les CREATE et via `MODIFY` dans `sql/update.sql`),
-table `llx_ultimateimmo_building_extrafields` manquante
-(`ImmoBuilding` déclare les extrafields mais le module ne livre pas
-la table, toute suppression échoue),
-puis, après discussion, la conversion
-au bootstrap. La CI reste propre au fork tant que la matrice n'est
-pas verte de bout en bout.
+Detailed list in TODO.md, section "Upstream PRs to propose".
+Summary: `RenterStats` signatures, require of
+`immoindice_list.php`, `cost_supplier.php` (`empty($year)`),
+`ImmoPayment::create()` (NOT NULL columns `ref`, `status`,
+`fk_payment` missing from the INSERT, rejected in strict
+sql_mode), `ImmoBuilding` (NOT NULL columns `date_creation` /
+`fk_user_creat` from `sql/update.sql` missing from `$fields`, and
+`tms` added without `default CURRENT_TIMESTAMP`),
+`ImmoRenter::create()` (read of a property of the INSERT result
+and overwrite of `birth` to null just after creation), `tms`
+schema without `default CURRENT_TIMESTAMP` in
+`llx_ultimateimmo_immopayment` and `llx_ultimateimmo_immocost`
+(fixed in the CREATE statements and via `MODIFY` in
+`sql/update.sql`), missing `llx_ultimateimmo_building_extrafields`
+table (`ImmoBuilding` declares extrafields but the module does
+not ship the table, any delete fails),
+then, after discussion, the
+bootstrap conversion. The local review round of 01.12.2026 added
+the PHP 8 warning fixes (undefined variables and properties in
+admin and card pages, `getDolGlobalString` / `getDolGlobalInt`
+instead of raw property access on `$conf->global`, dead
+`strftime()` calls replaced by `date()`, wrong module constant
+`ULTIMATEPAYMENT_ADDON_NUMBER` corrected,
+`rent/bilan_contrat.php` repaired and back in the smoke,
+dictionary row title in `dict.php`, `$textobject` keys of the
+extrafields admin pages, `target` labels of `ImmoProperty`,
+French labels of the property type dictionary migrated via
+`sql/update.sql`, translatable message for the missing
+`TypeCostForAdjust` configuration) plus the missing English and
+French language keys. The CI stays fork-specific until the matrix
+is green end to end.
 
-## État de l'amont et politique de reprise
+## Upstream state and pickup policy
 
-Base du fork : `main` de Darkjeff/ultimateimmo, commit `10d8f6c83a8`
-(20.04.2026).
+Fork base: `main` of Darkjeff/ultimateimmo, commit `10d8f6c83a8`
+(2026-04-20).
 
-Évaluations faites (voir aussi TODO.md) :
+Evaluations done (see also TODO.md):
 
-- `main` amont n'a pas bougé depuis la base du fork (aucun commit à
-  rejouer).
-- `main_php8` amont (44 commits « WIP for PHP 8 compatibility and
-  warning », 108 fichiers, août 2025) : évalué, aucune reprise
-  nécessaire. Il ne corrige aucun des défauts réels recensés ici
-  (RenterStats, immoindice_list, agenda, ImmoPayment), et notre
-  branche est déjà verte sous PHP 8.3 (lint, phpstan, phan, smoke,
-  test fonctionnel). Une fusion en bloc entrerait en conflit avec la
-  conversion au bootstrap (111 pages). Politique : reprise ciblée
-  (cherry-pick de commits précis) seulement si un avertissement
-  d'exécution PHP 8 se manifeste dans un log réel.
+- Upstream `main` has not moved since the fork base (no commit to
+  replay).
+- Upstream `main_php8` (44 commits "WIP for PHP 8 compatibility
+  and warning", 108 files, August 2025): evaluated, no pickup
+  needed. It fixes none of the real defects listed here
+  (RenterStats, immoindice_list, agenda, ImmoPayment), and our
+  branch is already green under PHP 8.3 (lint, phpstan, phan,
+  smoke, functional test). A bulk merge would conflict with the
+  bootstrap conversion (111 pages). Policy: targeted pickup
+  (cherry-pick of specific commits) only if a PHP 8 runtime
+  warning shows up in a real log.
 
-Règle : à chaque découverte d'une évolution amont (nouveau commit sur
-une branche amont), évaluer les commits un à un contre les défauts
-connus et l'état de notre CI, décider (reprendre ou non), et inscrire
-la décision datée ici. Ne jamais fusionner une branche amont en bloc
-sans évaluation écrite.
+Rule: at every discovery of an upstream change (new commit on an
+upstream branch), evaluate the commits one by one against the
+known defects and the state of our CI, decide (pick or not), and
+record the dated decision here. Never bulk merge an upstream
+branch without a written evaluation.
 
-## Règle de maintien de ce document
+## Maintenance rule for this document
 
-Toute évolution de la branche `mdeweerd` met à jour ce fichier dans
-le même commit :
+Every change to the `mdeweerd` branch updates this file in the
+same commit:
 
-- reprise depuis l'amont : décision d'évaluation inscrite dans la
-  section précédente, périmètre mis à jour si l'amont ajoute une
-  fonction ;
-- ajout de fonction par nous : section Objet et périmètre et, si
-  applicable, CI (test qui la couvre) mises à jour ;
-- correction de défaut : inscrite dans les sections Défauts connus
-  et/ou Correctifs portés, avec le renvoi TODO.md ;
-- évolution de la CI : section CI mise à jour.
+- pickup from upstream: evaluation decision recorded in the
+  previous section, scope updated if upstream adds a feature;
+- feature added by us: Object and scope section and, where
+  applicable, CI (the test covering it) updated;
+- defect fix: recorded in the Known defects and/or Fixes carried
+  sections, with the TODO.md cross-reference;
+- CI change: CI section updated.
 
-Historique des mises à jour :
+Update history:
 
-- 01.12.2026 : création du document (CI matrice 20.0.4/24.0.4,
-  bootstrap, smoke, test fonctionnel de gestion locative, évaluation
-  amont initiale).
-- 01.12.2026 : cas 13 (`ImmoBuilding`) découvert par le test
-  fonctionnel, inscrit (défaults connus et candidats PR amont).
-- 01.12.2026 : cas 14 (`ImmoRenter::create()`, lecture de
-  `$res->birth` sur le résultat de l'INSERT) découvert par le test
-  fonctionnel, inscrit (défaults connus et candidats PR amont) ;
-  l'étape d'annotations du test fonctionnel cible maintenant les
-  lignes FAIL/PHP de la log (le plafond d'annotations masquait la
-  ligne d'échec réelle).
-- 01.12.2026 : cas 15 (`tms` sans `default CURRENT_TIMESTAMP` dans
-  les CREATE de `immopayment` et `immocost`) découvert par le test
-  fonctionnel, inscrit (défauts connus et candidats PR amont).
-- 01.12.2026 : cas 16 (table `llx_ultimateimmo_building_extrafields`
-  manquante, suppression d'un immeuble impossible) découvert par le
-  test fonctionnel, inscrit (défauts connus et candidats PR amont).
+- 2026-12-01: document creation (CI matrix 20.0.4/24.0.4,
+  bootstrap, smoke, functional rental test, initial upstream
+  evaluation).
+- 2026-12-01: cases 13 to 16 discovered by the functional test
+  and recorded (known defects and upstream PR candidates):
+  `ImmoBuilding` (`$fields` missing `date_creation` /
+  `fk_user_creat`, `tms` without default),
+  `ImmoRenter::create()` reading `$res->birth` on the INSERT
+  result, `tms` without `default CURRENT_TIMESTAMP` in the
+  `immopayment` and `immocost` CREATE statements, missing
+  `llx_ultimateimmo_building_extrafields` table.
+- 2026-12-01: local review round (cases 17 to 30): smoke now
+  fails on warnings, deprecations and notices, and covers the
+  create forms; PHP 8 warning fixes in admin and card pages;
+  `rent/bilan_contrat.php` repaired and back in the smoke;
+  dictionary and extrafields translations; TODO.md and
+  SPECIFICATION.md in English.

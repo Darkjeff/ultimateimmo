@@ -279,7 +279,7 @@ test_check(abs((float) $receipt->total_amount - 860.0) < 0.00001, 'ImmoReceipt t
 $checkreceipt = new ImmoReceipt($db);
 test_check($checkreceipt->fetch($receiptid) > 0 && $checkreceipt->label === $receipt->label, 'ImmoReceipt fetched back');
 
-// Operation: record the payment of the receipt (règlement).
+// Operation: record the payment of the receipt (payment).
 $payment = new ImmoPayment($db);
 $payment->fk_receipt = $receiptid;
 $payment->fk_rent = $rentid;

@@ -19,14 +19,14 @@
 /custom/ultimateimmo/ajax/addtype.php
 /custom/ultimateimmo/ajax/ajax_get_vis_link_datas.php
 /custom/ultimateimmo/ajax/box.php
-# Exclu : endpoint ajax du portail locataire ; il repond 500 quand la
-# session n'a pas de lien locataire (defaut reel, cas 6 du TODO.md).
+# Excluded: ajax endpoint of the renter portal; it answers 500 when
+# the session holds no renter link (real defect, case 6 of TODO.md).
 # /custom/ultimateimmo/ajax/publiccounter.php
-# Exclu : sans id, llxHeader n'est pas appele et la page repond 200 vide
-# (defaut reel, cas 7 du TODO.md).
+# Excluded: without an id, llxHeader is never called and the page
+# answers an empty 200 (real defect, case 7 of TODO.md).
 # /custom/ultimateimmo/building/immobuilding_agenda.php
-# Exclu : famille des pages agenda (cas 7 du TODO.md) : sans id,
-# llxHeader n'est pas appele et la page repond 200 vide.
+# Excluded: agenda page family (case 7 of TODO.md): without an id,
+# llxHeader is never called and the page answers an empty 200.
 # /custom/ultimateimmo/compteur/immocompteur_agenda.php
 # /custom/ultimateimmo/cost/immocost_agenda.php
 # /custom/ultimateimmo/cost_detail/immocost_detail_agenda.php
@@ -87,7 +87,16 @@
 /custom/ultimateimmo/payment/stats.php
 /custom/ultimateimmo/property/diagnostic.php
 /custom/ultimateimmo/property/equipement.php
-/custom/ultimateimmo/property/immoproperty_card.php
+# Create forms of the main cards: they run their own code paths and
+# used to hold undefined variable/property warnings the plain card
+# URL never exercised.
+/custom/ultimateimmo/owner/immoowner_card.php?action=create
+/custom/ultimateimmo/property/immoproperty_card.php?action=create
+/custom/ultimateimmo/renter/immorenter_card.php?action=create
+/custom/ultimateimmo/rent/immorent_card.php?action=create
+/custom/ultimateimmo/receipt/immoreceipt_card.php?action=create
+/custom/ultimateimmo/cost/immocost_card.php?action=create
+/custom/ultimateimmo/cost/immopreadcharges_card.php?action=create
 /custom/ultimateimmo/property/immoproperty_compteur.php
 /custom/ultimateimmo/property/immoproperty_document.php
 /custom/ultimateimmo/property/immoproperty_list.php
@@ -102,11 +111,10 @@
 /custom/ultimateimmo/receipt/payment/paiement.php
 /custom/ultimateimmo/receipt/payment/stats.php
 /custom/ultimateimmo/receipt/stats.php
-# Exclu : require_once('../core/lib/ultimateimmo.lib.php') vise un
-# fichier absent du module et rent_prepare_head() n'est definie
-# nulle part ; la page repond 500 avant tout rendu (defaut reel,
-# cas 10 du TODO.md).
-# /custom/ultimateimmo/rent/bilan_contrat.php
+# Fixed: the page now includes lib/immorent.lib.php and uses
+# immorentPrepareHead() (the old rent_prepare_head() and the
+# ../core/lib/ultimateimmo.lib.php path never existed).
+/custom/ultimateimmo/rent/bilan_contrat.php
 /custom/ultimateimmo/rent/immorent_card.php
 /custom/ultimateimmo/rent/immorent_document.php
 /custom/ultimateimmo/rent/immorent_list.php

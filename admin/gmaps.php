@@ -44,6 +44,7 @@ $def = array();
 $action = GETPOST('action', 'alpha');
 $actiontest = GETPOST('test', 'alpha');
 $actionsave = GETPOST('save', 'alpha');
+$backtopage = GETPOST('backtopage', 'alpha');
 
 /*
  * Actions
@@ -125,9 +126,9 @@ print '<td align="center" width="100">';
 if ($conf->use_javascript_ajax) {
     print ajax_constantonoff('ULTIMATEIMMO_USE_GOOGLE');
 } else {
-    if ($conf->global->ULTIMATEIMMO_USE_GOOGLE == 0) {
+    if (getDolGlobalInt('ULTIMATEIMMO_USE_GOOGLE') == 0) {
         print '<a href="' . $_SERVER['PHP_SELF'] . '?action=set_ULTIMATEIMMO_USE_GOOGLE">' . img_picto($langs->trans("Disabled"), 'off') . '</a>';
-    } else if ($conf->global->ULTIMATEIMMO_USE_GOOGLE == 1) {
+    } else if (getDolGlobalInt('ULTIMATEIMMO_USE_GOOGLE') == 1) {
         print '<a href="' . $_SERVER['PHP_SELF'] . '?action=del_ULTIMATEIMMO_USE_GOOGLE">' . img_picto($langs->trans("Enabled"), 'on') . '</a>';
     }
 }
@@ -155,7 +156,7 @@ print "</tr>";
 print '<tr class="oddeven">';
 print '<td>' . $langs->trans("GOOGLE_API_SERVERKEY") . "</td>";
 print "<td>";
-print '<input class="flat" type="text" size="64" name="GOOGLE_API_SERVERKEY" value="' . $conf->global->GOOGLE_API_SERVERKEY . '">';
+print '<input class="flat" type="text" size="64" name="GOOGLE_API_SERVERKEY" value="' . getDolGlobalString('GOOGLE_API_SERVERKEY') . '">';
 print '</td>';
 print '<td>';
 print $langs->trans("KeepEmptyYoUsePublicQuotaOfAPI", "Geocoding API") . '<br>';

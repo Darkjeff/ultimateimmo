@@ -78,9 +78,9 @@ for page in "${pages[@]}"; do
 		location=$(curl -sS -o /dev/null -D - "http://127.0.0.1:${port}${page}" | { grep -i '^location:' || true; } | tr -d '\r')
 		echo "ERROR: ${page} answered ${code} ${location}"
 		failed=1
-	elif grep -qiE '(Fatal error|Parse error|Uncaught [A-Za-z]*(Error|Exception))' "${body}"; then
-		echo "ERROR: ${page} holds a PHP error"
-		grep -iE -m3 '(Fatal error|Parse error|Uncaught )' "${body}" | cut -c1-300
+	elif grep -qiE '(Fatal error|Parse error|Uncaught [A-Za-z]*(Error|Exception)|(Warning|Deprecated|Notice):.*on line)' "${body}"; then
+		echo "ERROR: ${page} holds a PHP error or warning"
+		grep -iE -m3 '(Fatal error|Parse error|Uncaught |Warning:|Deprecated:|Notice:)' "${body}" | cut -c1-300
 		failed=1
 	else
 		# A page that answers 200 without its feature is the "200 with
@@ -109,9 +109,9 @@ for page in "${pages[@]}"; do
 	fi
 done
 
-if grep -qiE '(PHP Fatal error|PHP Parse error)' "${log}"; then
-	echo "ERROR: the server log holds a PHP error"
-	grep -iE -m5 '(PHP Fatal error|PHP Parse error)' "${log}" | cut -c1-300
+if grep -qiE '(PHP (Fatal error|Parse error|Warning|Deprecated|Notice))' "${log}"; then
+	echo "ERROR: the server log holds a PHP error or warning"
+	grep -iE -m5 '(PHP (Fatal error|Parse error|Warning|Deprecated|Notice))' "${log}" | cut -c1-300
 	failed=1
 fi
 
