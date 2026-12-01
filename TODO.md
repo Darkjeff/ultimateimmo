@@ -199,7 +199,11 @@ Warning/Deprecated/Notice now failures):
     the project area of the banner, while the descriptor declares
     read/write/delete and no `creer` -> warning "Undefined property:
     stdClass::$creer" after an owner is created. Fixed:
-    `$user->rights->ultimateimmo->write`.
+    `$user->rights->ultimateimmo->write`. Same phantom right read as
+    `creer` or `create` in the note, document, agenda, card, list and
+    type pages of the owner, owner_type, payment, rent, renter,
+    cost, cost_type, cost_detail and property families (every check
+    was silently false): all replaced with the real `write` right.
 21. Unguarded reads of unset constants on fresh installs (PHP 8
     warns on `stdClass` property access):
     `property/immoproperty_card.php` (`ULTIMATEIMMO_USE_GOOGLE`,
@@ -271,6 +275,15 @@ Warning/Deprecated/Notice now failures):
     `bilancontrat`, absent from the lang files, lowercase
     `llxheader` and untranslated `debit`/`credit` headers; title key
     now `Bilan`, `compta` lang loaded, row class `oddeven`.
+31. The descriptor never declares the `immobuilding`, `immoindice`
+    and `immocost` permissions that the building, indice and prepaid
+    charges pages check (`$user->rights->ultimateimmo->immobuilding->write`
+    and friends) -> two warnings per access (undefined property,
+    then read on null) and every check silently false. Fixed: the
+    nine missing permissions (read/write/delete per family) are now
+    declared in `core/modules/modUltimateimmo.class.php`. On an
+    installation where the module was already active, disable and
+    re-enable the module once to register the new permissions.
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
@@ -335,6 +348,10 @@ of the CI:
     of the property type dictionary, module keys for the extrafields
     admin pages, `DoliDB` docblocks, translatable
     `MissingTypeCostForAdjust` message.
+11. Missing descriptor permissions (case 31 above): the code checks
+    `immobuilding`, `immoindice` and `immocost` rights the descriptor
+    never declares (PHP 8 warnings, checks always false); plus the
+    phantom `creer`/`create` right reads of case 20.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

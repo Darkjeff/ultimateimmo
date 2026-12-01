@@ -137,9 +137,9 @@ if ($object->id)
 	print dol_get_fiche_end();
 
 	$modulepart = 'ultimateimmo';
-	//$permission = $user->rights->ultimateimmo->create;
+	//$permission = $user->rights->ultimateimmo->write;
 	$permission = 1;
-	//$permtoedit = $user->rights->ultimateimmo->create;
+	//$permtoedit = $user->rights->ultimateimmo->write;
 	$permtoedit = 1;
 	$param = '&id=' . $object->id;
 

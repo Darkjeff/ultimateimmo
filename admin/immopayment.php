@@ -146,7 +146,7 @@ foreach ($dirmodels as $reldir)
 						if ($module->version == 'development'  && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 2) continue;
 						if ($module->version == 'experimental' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 1) continue;
 
-						print '<tr class="oddeven"><td>'.$module->nom."</td><td>\n";
+						print '<tr class="oddeven"><td>'.$module->name."</td><td>\n";
 						print $module->info();
 						print '</td>';
 

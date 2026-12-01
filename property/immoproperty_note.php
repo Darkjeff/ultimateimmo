@@ -57,7 +57,7 @@ include DOL_DOCUMENT_ROOT . '/core/actions_fetchobject.inc.php';  // Must be inc
 if ($id > 0 || !empty($ref)) $upload_dir = $conf->ultimateimmo->multidir_output[$object->entity > 0 ? $object->entity : $conf->entity] . "/" . $object->id;
 
 $permissionnote = 1;
-//$permissionnote=$user->rights->ultimateimmo->creer;	// Used by the include of actions_setnotes.inc.php
+//$permissionnote=$user->rights->ultimateimmo->write;	// Used by the include of actions_setnotes.inc.php
 $permissiontoadd = $user->rights->ultimateimmo->property->write;
 
 

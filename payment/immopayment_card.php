@@ -746,7 +746,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 			}
 
 			/*
-    		if ($user->rights->ultimateimmo->create)
+    		if ($user->rights->ultimateimmo->write)
     		{
     			if ($object->status == 1)
     		 	{

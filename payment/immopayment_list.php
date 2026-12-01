@@ -722,7 +722,7 @@ if (in_array('builddoc', $arrayofmassactions) && ($nbtotalofrecords === '' || $n
 
 	$filedir = $diroutputmassaction;
 	$genallowed = $user->rights->ultimateimmo->read;
-	$delallowed = $user->rights->ultimateimmo->create;
+	$delallowed = $user->rights->ultimateimmo->write;
 
 	print $formfile->showdocuments('massfilesarea_ultimateimmo', '', $filedir, $urlsource, 0, $delallowed, '', 1, 1, 0, 48, 1, $param, $title, '', '', '', null, $hidegeneratedfilelistifempty);
 }

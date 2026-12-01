@@ -133,7 +133,7 @@ schema without `default CURRENT_TIMESTAMP` in
 table (`ImmoBuilding` declares extrafields but the module does
 not ship the table, any delete fails),
 then, after discussion, the
-bootstrap conversion. The local review round of 01.12.2026 added
+bootstrap conversion. The local review round of 2026-12-01 added
 the PHP 8 warning fixes (undefined variables and properties in
 admin and card pages, `getDolGlobalString` / `getDolGlobalInt`
 instead of raw property access on `$conf->global`, dead
@@ -145,8 +145,11 @@ extrafields admin pages, `target` labels of `ImmoProperty`,
 French labels of the property type dictionary migrated via
 `sql/update.sql`, translatable message for the missing
 `TypeCostForAdjust` configuration) plus the missing English and
-French language keys. The CI stays fork-specific until the matrix
-is green end to end.
+French language keys, the `immobuilding`, `immoindice` and
+`immocost` permissions declared in the descriptor (the pages
+read rights that were never registered) and the phantom
+`creer`/`create` right reads replaced with `write`. The CI stays
+fork-specific until the matrix is green end to end.
 
 ## Upstream state and pickup policy
 

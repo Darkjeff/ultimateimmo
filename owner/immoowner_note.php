@@ -57,7 +57,7 @@ if ($id > 0 || !empty($ref)) $upload_dir = $conf->ultimateimmo->multidir_output[
 
 $socid = GETPOST('socid', 'int');
 $permissionnote = 1;
-//$permissionnote=$user->rights->ultimateimmo->creer;	// Used by the include of actions_setnotes.inc.php
+//$permissionnote=$user->rights->ultimateimmo->write;	// Used by the include of actions_setnotes.inc.php
 
 
 /*
@@ -102,7 +102,7 @@ if ($id > 0 || !empty($ref)) {
 	{
 	    $langs->load("projects");
 	    $morehtmlref.='<br>'.$langs->trans('Project') . ' ';
-	    if ($user->rights->ultimateimmo->creer)
+	    if ($user->rights->ultimateimmo->write)
 	    {
 	        if ($action != 'classify')
 	        {
