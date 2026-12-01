@@ -272,7 +272,6 @@ foreach( $value_array as $key=>$val )
 	}
 	print '<td align="right"><b>' . $total . '</b></td>';
 	print '</tr>';
-	$i ++;
 }
 print "</table>\n";
 print '</td><td valign="top" width="70%" class="notopnoleftnoright">';

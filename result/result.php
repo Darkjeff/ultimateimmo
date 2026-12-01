@@ -313,7 +313,6 @@ foreach ($value_array as $key => $val) {
 	}
 	print '<td align="right"><b>' . price($total) . '</b></td>';
 	print '</tr>';
-	$i++;
 }
 //Total Ligne
 $total=0;
@@ -453,7 +452,6 @@ foreach ($dataRevenueFiscal as $key => $val) {
 	}
 	print '<td align="right"><b>' . price($total) . '</b></td>';
 	print '</tr>';
-	$i++;
 }
 //Total Ligne
 $total=0;
@@ -585,7 +583,6 @@ foreach ($dataRevenueNet as $key => $val) {
 	}
 	print '<td align="right"><b>' . price($total) . '</b></td>';
 	print '</tr>';
-	$i++;
 }
 //Total Ligne
 $total=0;
