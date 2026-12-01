@@ -362,6 +362,22 @@ Warning/Deprecated/Notice now failures):
     `(int) GETPOST("year", 'int')` with `empty()`);
     `compteur/stats_by_year.php` called `reset($res)->id` on an
     empty fetchAll result -> "read property on false" (guarded).
+37. Third batch of module warnings the create forms of the smoke
+    read: the card pages test `$val['notnull'] > 0` while many
+    `$fields` entries of the classes carry no `notnull` key ->
+    "Undefined array key" on every create and edit form
+    (the core pattern is `!empty($val['notnull'])`; guarded on
+    `immoproperty_card`, `immopayment_card`, `immorenter_card`,
+    `location_card`, `immorent_card`, `immoreceipt_card`,
+    `immoowner_type_card`); `property/immoproperty_compteur.php`
+    reads `$optioncss` and `$search` (`search_fk_immoproperty`,
+    `search_compteur_type_id`) without initialization when the page
+    is opened without parameters (all initialized, `$search` as an
+    array read through GETPOST);
+    `receipt/immoreceipt_card.php` reads `$backtopageforcancel`
+    without initialization (GETPOST added) and `$tmpcode` on the
+    reference branch when `code_auto` is empty (initialized to an
+    empty string).
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

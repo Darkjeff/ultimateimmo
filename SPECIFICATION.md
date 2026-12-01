@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 36), fed by the
+Census and details in TODO.md (cases 1 to 37), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -247,3 +247,10 @@ Update history:
   year reads of three stats pages moved to
   `(int) GETPOST("year", 'int')`, empty fetchAll result guarded
   in `compteur/stats_by_year.php`).
+- 2026-12-01: case 37 recorded: the card pages guard the
+  `$val['notnull'] > 0` reads of their form loops
+  (`!empty($val['notnull'])`, the core pattern), because many
+  `$fields` entries of the classes declare no `notnull` key;
+  `property/immoproperty_compteur.php` initializes `$optioncss`
+  and `$search`; `receipt/immoreceipt_card.php` initializes
+  `$backtopageforcancel` and `$tmpcode`.

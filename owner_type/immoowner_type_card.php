@@ -160,7 +160,7 @@ if ($action == 'create')
 		print '<tr id="field_'.$key.'">';
 		print '<td';
 		print ' class="titlefieldcreate';
-		if ($val['notnull'] > 0) print ' fieldrequired';
+		if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '"';
 		print '>';

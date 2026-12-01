@@ -35,6 +35,11 @@ $langs->load ( "ultimateimmo@ultimateimmo" );
 
 $id = GETPOST ( 'id', 'int' );
 $ref = GETPOST('ref', 'alpha');
+$optioncss = GETPOST('optioncss', 'alpha');
+
+$search = array();
+$search['fk_immoproperty'] = GETPOST('search_fk_immoproperty', 'int');
+$search['compteur_type_id'] = GETPOST('search_compteur_type_id', 'int');
 
 $mesg = '';
 
