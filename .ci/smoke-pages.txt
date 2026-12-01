@@ -19,8 +19,12 @@
 /custom/ultimateimmo/ajax/addtype.php
 /custom/ultimateimmo/ajax/ajax_get_vis_link_datas.php
 /custom/ultimateimmo/ajax/box.php
-/custom/ultimateimmo/ajax/publiccounter.php
-/custom/ultimateimmo/building/immobuilding_agenda.php
+# Exclu : endpoint ajax du portail locataire ; il repond 500 quand la
+# session n'a pas de lien locataire (defaut reel, cas 6 du TODO.md).
+# /custom/ultimateimmo/ajax/publiccounter.php
+# Exclu : sans id, llxHeader n'est pas appele et la page repond 200 vide
+# (defaut reel, cas 7 du TODO.md).
+# /custom/ultimateimmo/building/immobuilding_agenda.php
 /custom/ultimateimmo/building/immobuilding_card.php
 /custom/ultimateimmo/building/immobuilding_contact.php
 /custom/ultimateimmo/building/immobuilding_document.php

@@ -4,29 +4,37 @@
 # php-lint job runs it with PHP installed).
 # Locally: pipx install pre-commit (or pip), then `pre-commit install`.
 #
-# The module code is legacy being brought under CI: the whitespace
-# fixers deliberately skip it (a full-tree run would rewrite hundreds
-# of untouched lines); they cover the CI infrastructure and the docs,
-# and the module-wide whitespace cleanup is tracked as a batch item in
-# TODO.md instead of blocking every commit on it.
-files: .*\.(php|md|sh|bash|yaml|yml|json)$
+# The formatting hooks cover only the CI-owned files of this repository.
+# The module tree is legacy being brought under CI: its files carry
+# trailing whitespace and missing final newlines (modulebuilder.txt,
+# README.md, .gitattributes, ci.sh, phpdoc.dist.xml, .gitlab-ci.yml and
+# the module sources), a full-tree run would rewrite hundreds of
+# untouched lines, and that cleanup is tracked as a batch item in
+# TODO.md instead of blocking every commit on it. The inherited
+# .gitlab-ci.yml (dead GitLab config) stays out of the YAML check.
+files: ^(\.github/|\.ci/|\.phan/)(.*)$|^(\.pre-commit-config\.yaml|\.gitignore|TODO\.md|phpstan\.neon\.dist|phpstan-baseline\.neon)$|\.php$
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: check-merge-conflict
       - id: check-yaml
+        # Only the YAML files this repository owns.
+        files: ^\.github/workflows/.*\.ya?ml$|^\.pre-commit-config\.yaml$
       - id: check-json
         # The module tree carries no JSON; keep the hook to the CI files
         # that can actually break a build.
         files: ^(\.github/|\.ci/|\.phan/).*\.json$|^\.pre-commit-config\.yaml$
       - id: end-of-file-fixer
-        exclude: ^(admin|ajax|building|class|compteur|compteurcost|core|cost|cost_detail|cost_type|css|indice|js|lib|owner|owner_type|payment|property|public|receipt|rent|renter|result|scripts|langs|sql|includes|dev|doc|img|build)/
+        # CI-owned files only: the module sources are skipped on purpose
+        # (several of them lack their final newline).
+        files: ^(\.github/|\.ci/|\.phan/)(.*)$|^(\.pre-commit-config\.yaml|\.gitignore|TODO\.md|phpstan\.neon\.dist|phpstan-baseline\.neon)$
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
-        exclude: ^(admin|ajax|building|class|compteur|compteurcost|core|cost|cost_detail|cost_type|css|indice|js|lib|owner|owner_type|payment|property|public|receipt|rent|renter|result|scripts|langs|sql|includes|dev|doc|img|build)/
+        files: ^(\.github/|\.ci/|\.phan/)(.*)$|^(\.pre-commit-config\.yaml|\.gitignore|TODO\.md|phpstan\.neon\.dist|phpstan-baseline\.neon)$
       - id: mixed-line-ending
         args: [--fix=lf]
+        files: ^(\.github/|\.ci/|\.phan/)(.*)$|^(\.pre-commit-config\.yaml|\.gitignore|TODO\.md|phpstan\.neon\.dist|phpstan-baseline\.neon)$
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.11.0.1-1
     hooks:

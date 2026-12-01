@@ -8,21 +8,65 @@
       réelle, activation du module, smoke de chaque page).
 - [x] Baselines phpstan (placeholder `PLACEHOLDER`) et phan (fichier
       absent : généré au premier run par le workflow, puis commis).
-- [ ] Premier run : vérifier que les trois workflows passent et que les
-      deux baselines atterrissent sur la branche.
-- [ ] Pages du smoke en échec au premier run : corriger la page, ou
-      ajouter le paramètre/le cas prévu, ou documenter l'exclusion dans
-      `.ci/smoke-pages.txt` avec la raison (jamais de suppression
-      silencieuse).
+- [x] Premier run : les baselines phpstan et phan atterrissent sur la
+      branche (commits du bot) ; l'instance se monte, le module
+      s'active, 109 pages sur 111 passent le smoke.
+- [ ] lint : restreindre les hooks de remise en forme aux fichiers CI
+      (les fichiers racine hérités du module -- `ci.sh`, `.gitlab-ci.yml`,
+      `README.md`, `.gitattributes`, `modulebuilder.txt`,
+      `phpdoc.dist.xml` -- portent des espaces de fin ou n'ont pas de
+      saut de final ; nettoyage du module suivi en batch ci-dessous).
+- [x] Pages du smoke en échec au premier run : 2 exclusions documentées
+      dans `.ci/smoke-pages.txt` (défauts réels, cas 6 et 7
+      ci-dessous), jamais de suppression silencieuse.
 
 ## Analyses statiques - nettoyage en batch
 
 Rappel de la règle : chaque cas phpstan/phan qui correspond à un vrai
-problème de fonctionnalité est ajouté ci-dessous ; à la résolution, les
+problème de fonctionnalité est cité ci-dessous ; à la résolution, les
 exceptions similaires des baselines (`phpstan-baseline.neon`,
 `.phan/baseline.txt`) sont retirées dans le même commit, et les cas
-restants sont résolus en batch. Les baselines ne grandissent jamais
-sans raison écrite ici.
+restants sont résolus en batch. Les baselines ne grandiront
+jamais sans raison écrite ici.
 
-(à remplir après le premier run d'analyse : cas à évaluer un par un,
-fichier + symptôme + impact fonctionnel estimé.)
+Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
+24.0.4) :
+
+1. `renter/location_card.php:80` : `access_forbidden()` n'existe pas
+   dans Dolibarr 24.0.4 (la fonction du cœur est `accessforbidden()`,
+   core/lib/security.lib.php) → erreur fatale dès qu'un utilisateur
+   externe atteint la page.
+2. `ajax/ajax_get_vis_link_datas.php:57` :
+   `getNodesAndEdgesFromEquipment()` définie nulle part → erreur fatale
+   sur ce point d'entrée ajax.
+3. `ajax/box.php:84` : `UltimateImmoInfoBox::InfoBox::saveboxorder(...)` ;
+   la méthode est `UltimateImmoInfoBox::saveboxorder()` (le `::InfoBox::`
+   intermédiaire est invalide) → erreur fatale sur l'ajax de tri des
+   boîtes.
+4. `cost/cost_supplier.php:72` : `chargefourn_pdf_create()` n'existe
+   plus dans Dolibarr 24.0.4 → erreur fatale sur l'action builddoc.
+5. `renter/immorenter_stats.php:97` :
+   `new RenterStats($db, $socid, $mode, $userid, $morefilter)` alors que
+   le constructeur est `($db, $socid, $userid)` → `$mode` arrive dans
+   `$userid`, statistiques fausses.
+6. `ajax/publiccounter.php` : `$renterId` utilisé non défini quand
+   l'utilisateur n'a pas de lien socpeople, et les tests d'erreur
+   `if ($resql < 0)` ne se déclenchent jamais (`query()` du cœur
+   renvoie false sur erreur, pas un négatif) → erreurs SQL non
+   détectées ; la page répond 500 sur un appel sans lien locataire
+   (exclue du smoke, voir `.ci/smoke-pages.txt`).
+7. `building/immobuilding_agenda.php` : `llxHeader`/`llxFooter` ne sont
+   appelés que si `$object->id > 0` → sans id, la page répond 200 vide,
+   sans message d'erreur (exclue du smoke, voir `.ci/smoke-pages.txt`).
+8. `scripts/immocost.php:101` et les 9 autres `scripts/*.php` : le bloc
+   `if ($result < 0) { $error; dol_print_error($db, ...); }` --
+   l'instruction `$error;` est sans effet (`$error++` attendu), le
+   compteur d'erreur ne s'incrémente jamais sur ce chemin.
+9. `core/modules/ultimateimmo/doc/` et `core/modules/ultimateimmo/pdf/` :
+   `pdf_bail_vide.modules.php` et `pdf_quittance.modules.php` existent
+   en deux copies divergentes (PhanRedefineClass) → la classe chargée
+   dépend de l'ordre d'inclusion, une des deux copies est morte.
+
+À la résolution de chaque cas : retirer les exceptions correspondantes
+des deux baselines dans le même commit (sinon elles se régénèrent au
+run suivant), puis résoudre les cas restants en batch.
