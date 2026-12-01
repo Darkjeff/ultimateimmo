@@ -346,6 +346,10 @@ foreach ($ImmoownerType as $key => $ownertype)
 {
 	print '<tr class="oddeven">';
 	print '<td>'.$ownertype->getNomUrl(1, dol_size(32)).'</td>';
+	// LibStatut() takes the display mode as its second argument
+// (4 = badge with the status label). The owner-type label used
+// to sit in that argument by mistake, and the trailing 0/$now/3
+// arguments were silently dropped by PHP (case 43 of TODO.md).
 	print '<td align="right">'.(isset($OwnerToValidate[$key]) && $OwnerToValidate[$key] > 0?$OwnerToValidate[$key]:'').' '.$staticowner->LibStatut(-1, 4).'</td>';
 	print '<td align="right">'.(isset($OwnersValidated[$key]) && ($OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0) > 0) ? $OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0):'').' '.$staticowner->LibStatut(1, 4).'</td>';
 	print '<td align="right">'.(isset($OwnerUpToDate[$key]) && $OwnerUpToDate[$key] > 0 ? $OwnerUpToDate[$key]:'').' '.$staticowner->LibStatut(1, 4).'</td>';
