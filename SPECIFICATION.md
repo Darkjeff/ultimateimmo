@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 42), fed by the
+Census and details in TODO.md (cases 1 to 43), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -279,7 +279,11 @@ Update history:
   activation enables the Dolibarr file log at DEBUG level and the
   smoke scans dolibarr.log for the module ERR/WARN entries,
   judging only its own requests.
-- 2026-12-01: case 42 recorded: cost_supplier.php builds its
-  chargefourn file name from the string form of the year again
-  after a stale duplicate of the case-38 batch had dropped the
-  cast and failed the CI phpstan job.
+- 2026-12-01: cases 42 and 43 recorded: the eight dictionary tabs
+  are in the smoke list and the shared row loop of dict.php guards
+  its code, type and active reads (the module dictionaries select
+  none of type, and code only in tabs 1 to 5); the year of
+  cost_supplier.php is cast to string at the dol_sanitizeFileName
+  call (phpstan), and the renter list initializes its date filters
+  with dol_mktime() and skips the _dtstart/_dtend helper entries in
+  the SQL column loop.

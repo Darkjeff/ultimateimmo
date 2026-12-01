@@ -80,6 +80,10 @@ $search_country_id = GETPOST('search_country_id', 'int');
 $search = array();
 foreach ($object->fields as $key => $val) {
 	$search[$key] = GETPOST('search_'.$key, 'alpha');
+	if (!empty($val['type']) && preg_match('/^(date|timestamp|datetime)/', $val['type'])) {
+		$search[$key.'_dtstart'] = dol_mktime(0, 0, 0, GETPOST('search_'.$key.'_dtstartmonth', 'int'), GETPOST('search_'.$key.'_dtstartday', 'int'), GETPOST('search_'.$key.'_dtstartyear', 'int'));
+		$search[$key.'_dtend'] = dol_mktime(23, 59, 59, GETPOST('search_'.$key.'_dtendmonth', 'int'), GETPOST('search_'.$key.'_dtendday', 'int'), GETPOST('search_'.$key.'_dtendyear', 'int'));
+	}
 }
 
 // List of fields to search into when doing a "search in all"
@@ -202,6 +206,8 @@ if ($object->ismultientitymanaged == 1) $sql .= " WHERE t.entity IN (" . getEnti
 else $sql .= " WHERE 1 = 1";
 foreach ($search as $key => $val) {
 	if ($key == 'status' && $search[$key] == -1) continue;
+	// The _dtstart/_dtend entries are filter display helpers, not SQL columns
+	if (preg_match('/_dt(start|end)$/', $key)) continue;
 	$mode_search = (($object->isInt($object->fields[$key]) || $object->isFloat($object->fields[$key])) ? 1 : 0);
 	if (strpos($object->fields[$key]['type'], 'integer:') === 0) {
 		if ($search[$key] == '-1') $search[$key] = '';

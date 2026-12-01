@@ -455,15 +455,30 @@ Warning/Deprecated/Notice now failures):
     hold the PHP warnings, and the log level keeps the diagnostic
     depth the review asked for without turning debug chatter
     into failures.
-42. phpstan red on the branch head after the case-38 batch: an
-    interrupted duplicate push of that batch (superseded on the
-    branch) rewrote cost/cost_supplier.php from a stale tree and
-    dropped the (string) cast of case 33 at the
-    dol_sanitizeFileName call, so the CI failed with
-    "Parameter #1 $str of function dol_sanitizeFileName expects
-    string|null, int given" at line 53. The cast is restored; the
-    year filter keeps its int typing, and the file name is built
-    from the string form of that int. of module warnings the create forms of the smoke
+42. The dictionary tabs id=1 to id=8 were smoke-listed only as the
+    tab index, so the row loop of dict.php never ran in the CI:
+    its shared code reads $obj->code, $obj->type and $obj->active
+    unguarded, and the module dictionaries select none of type,
+    select code only in tabs 1 to 5 (tabs 6, 7 and 8 carry ref or
+    date columns), and tab 6 selects status instead of active.
+    The reads are guarded now, and the eight tab URLs are in the
+    smoke list. Known point left open on purpose: the descriptor
+    of dictionary 6 declares the table
+    c_ultimateimmo_immocost_type while the table is
+    ultimateimmo_immocost_type and carries no active column, so
+    adding entries through that tab cannot work; the cost types
+    are managed through their own pages, and the smoke keeps the
+    tab as a read.
+43. cost_supplier.php passes an int year to dol_sanitizeFileName()
+    (the CI and the local review agree on the line): the year is
+    cast to string at the call. The renter list only guarded its
+    selectDate() reads: the _dtstart/_dtend filter values were
+    never initialized, and the SQL column loop would trip over
+    the helper keys the day they exist. The date filters are
+    rebuilt from the POSTed date fields with dol_mktime() and the
+    SQL column loop skips the _dtstart/_dtend entries, so the
+    date search works without an undefined key reaching the SQL
+    builder. of module warnings the create forms of the smoke
     read: the card pages test `$val['notnull'] > 0` while many
     `$fields` entries of the classes carry no `notnull` key ->
     "Undefined array key" on every create and edit form

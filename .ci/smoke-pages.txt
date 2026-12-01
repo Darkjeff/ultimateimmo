@@ -70,6 +70,17 @@
 /custom/ultimateimmo/css/ultimateimmo.css.php
 /custom/ultimateimmo/dashboard.php
 /custom/ultimateimmo/dict.php
+# Each dictionary tab is a page of its own: the tabs 1 to 8 read
+# different tables and hit different property reads (code, type,
+# active) in the shared row loop (case 42 of TODO.md).
+/custom/ultimateimmo/dict.php?id=1
+/custom/ultimateimmo/dict.php?id=2
+/custom/ultimateimmo/dict.php?id=3
+/custom/ultimateimmo/dict.php?id=4
+/custom/ultimateimmo/dict.php?id=5
+/custom/ultimateimmo/dict.php?id=6
+/custom/ultimateimmo/dict.php?id=7
+/custom/ultimateimmo/dict.php?id=8
 /custom/ultimateimmo/indice/immoindice_card.php
 /custom/ultimateimmo/indice/immoindice_list.php
 /custom/ultimateimmo/js/ultimateimmo.js.php

@@ -704,12 +704,12 @@ if ($id) {
 					if (isset($obj->type) && in_array($obj->type, array('system', 'systemauto'))) {
 						$iserasable = 0;
 					}
-					if (in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO')) || in_array($obj->type, array('systemauto'))) {
+					if ((isset($obj->code) && in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO'))) || (isset($obj->type) && in_array($obj->type, array('systemauto')))) {
 						$canbedisabled = 0;
 						$canbedisabled = 0;
 					}
 					$canbemodified = $iserasable;
-					if ($obj->code == 'RECEP') {
+					if (isset($obj->code) && $obj->code == 'RECEP') {
 						$canbemodified = 1;
 					}
 					if ($tabname[$id] == MAIN_DB_PREFIX . "c_actioncomm") {
@@ -733,10 +733,10 @@ if ($id) {
 
 					// Active
 					print '<td align="center" class="nowrap">';
-					if ($canbedisabled) {
+					if ($canbedisabled && isset($obj->active)) {
 						print '<a href="' . $url . 'action=' . $acts[$obj->active] . '">' . $actl[$obj->active] . '</a>';
 					} else {
-						if (in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO'))) {
+						if (isset($obj->code) && in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO'))) {
 							print $langs->trans("AlwaysActive");
 						} else if (isset($obj->type) && in_array($obj->type, array('systemauto')) && empty($obj->active)) {
 							print $langs->trans("Deprecated");
