@@ -147,8 +147,14 @@ French labels of the property type dictionary migrated via
 `TypeCostForAdjust` configuration) plus the missing English and
 French language keys, the `immobuilding`, `immoindice` and
 `immocost` permissions declared in the descriptor (the pages
-read rights that were never registered) and the phantom
-`creer`/`create` right reads replaced with `write`. The CI stays
+read rights that were never registered), the phantom
+`creer`/`create` right reads replaced with `write`, and a rights
+migration in `modUltimateimmo::init()`: on reactivation, each
+permission of the new families is granted to every user already
+holding an older permission of the module (idempotent `INSERT
+IGNORE`; without it, permissions declared by a newer version stay
+granted to nobody on installations that activated the module
+earlier). The CI stays
 fork-specific until the matrix is green end to end.
 
 ## Upstream state and pickup policy
@@ -208,3 +214,9 @@ Update history:
   `rent/bilan_contrat.php` repaired and back in the smoke;
   dictionary and extrafields translations; TODO.md and
   SPECIFICATION.md in English.
+- 2026-12-01: cases 31 and 32 recorded (missing
+  `immobuilding`/`immoindice`/`immocost` permissions declared in
+  the descriptor, and rights migration on reactivation in
+  `modUltimateimmo::init()`, so permissions added by a newer
+  version reach the users that already hold an older permission of
+  the module).

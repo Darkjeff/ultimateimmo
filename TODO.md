@@ -281,9 +281,24 @@ Warning/Deprecated/Notice now failures):
     and friends) -> two warnings per access (undefined property,
     then read on null) and every check silently false. Fixed: the
     nine missing permissions (read/write/delete per family) are now
-    declared in `core/modules/modUltimateimmo.class.php`. On an
-    installation where the module was already active, disable and
-    re-enable the module once to register the new permissions.
+    declared in `core/modules/modUltimateimmo.class.php`. The rights
+    migration for installations that activated the module earlier
+    is case 32 below.
+32. Rights migration on reactivation (follow-up of case 31): an
+    installation that activated the module on an older version never
+    receives the permissions a newer version declares: Dolibarr
+    registers them in `llx_rights_def` on reactivation but grants
+    them to nobody, so the building, indice and cost pages stay
+    forbidden to every existing user, and asking the administrator
+    to disable/re-enable the module is no fix (it registers the
+    rights but assigns nothing; the `llx_user_rights` grants survive
+    the cycle, the `llx_rights_def` entries do not, verified in the
+    20.0.4 core). Fixed: `modUltimateimmo::init()` now grants each
+    permission of the new families (`immobuilding`, `immoindice`,
+    `immocost`) to every user that already holds an older permission
+    of the module, right after `_init()` (idempotent: `INSERT
+    IGNORE` on `uk_user_rights entity, fk_user, fk_id`; no-op on a
+    fresh install, where no user holds a module permission yet).
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
@@ -352,6 +367,11 @@ of the CI:
     `immobuilding`, `immoindice` and `immocost` rights the descriptor
     never declares (PHP 8 warnings, checks always false); plus the
     phantom `creer`/`create` right reads of case 20.
+12. Rights migration on reactivation (case 32 above): permissions
+    declared by a newer version are registered but granted to nobody
+    on an installation that activated the module earlier; grant them
+    in `init()` to every user holding an older permission of the
+    module.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the
