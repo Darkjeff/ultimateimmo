@@ -203,7 +203,7 @@ dict_workflow() {
 		failed=1
 		return
 	fi
-	rowid=$(perl -0777 -ne "print \\$1 if /${dict_marker}(?:(?!<\\/tr>).)*?rowid=(\\d+)/s" "${file}")
+	rowid=$(perl -0777 -ne "print \$1 if /${dict_marker}(?:(?!<\/tr>).)*?rowid=(\d+)/s" "${file}")
 	if [ -z "${rowid}" ]; then
 		echo "ERROR: ${what} renders the added row without its rowid"
 		failed=1
@@ -240,8 +240,8 @@ dict_workflow() {
 	if ! dict_request "${file}" "${what} on the delete confirmation" "${page}&rowid=${rowid}&action=delete" -b "${jar}" -c "${jar}"; then
 		return
 	fi
-	if ! dict_request "${file}" "${what} on the delete" "${page}" -b "${jar}" -c "${jar}" \\
-		--data-urlencode "token=${token}" --data-urlencode "action=confirm_delete" \\
+	if ! dict_request "${file}" "${what} on the delete" "${page}" -b "${jar}" -c "${jar}" \
+		--data-urlencode "token=${token}" --data-urlencode "action=confirm_delete" \
 		--data-urlencode "confirm=yes" --data-urlencode "rowid=${rowid}"; then
 		return
 	fi
@@ -264,7 +264,7 @@ dict_workflow 3 code="${dict_marker}" 'label=CI smoke dict row' -- code="${dict_
 dict_workflow 4 code="${dict_marker}" 'label=CI smoke dict row' -- code="${dict_marker}" 'label=CI smoke dict row 2'
 dict_workflow 5 code="${dict_marker}" 'label=CI smoke dict row' -- code="${dict_marker}" 'label=CI smoke dict row 2'
 dict_workflow 7 ref="${dict_marker}" 'label=CI smoke dict row' -- ref="${dict_marker}" 'label=CI smoke dict row 2'
-dict_workflow 8 "type_indice=${dict_marker}" 'amount=1.25' date_start_addday=1 date_start_addmonth=1 date_start_addyear=2026 date_end_addday=31 date_end_addmonth=12 date_end_addyear=2026 \\
+dict_workflow 8 "type_indice=${dict_marker}" 'amount=1.25' date_start_addday=1 date_start_addmonth=1 date_start_addyear=2026 date_end_addday=31 date_end_addmonth=12 date_end_addyear=2026 \
 	-- "type_indice=${dict_marker}" 'amount=1.5' date_start_editday=2 date_start_editmonth=2 date_start_edityear=2026 date_end_editday=30 date_end_editmonth=11 date_end_edityear=2026
 
 # The server log is scanned at the end. The core itself warns under
