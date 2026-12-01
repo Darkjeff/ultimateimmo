@@ -454,7 +454,16 @@ Warning/Deprecated/Notice now failures):
     the module. DEBUG lines only inform: the pages above already
     hold the PHP warnings, and the log level keeps the diagnostic
     depth the review asked for without turning debug chatter
-    into failures. of module warnings the create forms of the smoke
+    into failures.
+42. phpstan red on the branch head after the case-38 batch: an
+    interrupted duplicate push of that batch (superseded on the
+    branch) rewrote cost/cost_supplier.php from a stale tree and
+    dropped the (string) cast of case 33 at the
+    dol_sanitizeFileName call, so the CI failed with
+    "Parameter #1 $str of function dol_sanitizeFileName expects
+    string|null, int given" at line 53. The cast is restored; the
+    year filter keeps its int typing, and the file name is built
+    from the string form of that int. of module warnings the create forms of the smoke
     read: the card pages test `$val['notnull'] > 0` while many
     `$fields` entries of the classes carry no `notnull` key ->
     "Undefined array key" on every create and edit form

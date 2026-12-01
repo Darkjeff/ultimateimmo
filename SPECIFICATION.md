@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 41), fed by the
+Census and details in TODO.md (cases 1 to 42), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -279,3 +279,7 @@ Update history:
   activation enables the Dolibarr file log at DEBUG level and the
   smoke scans dolibarr.log for the module ERR/WARN entries,
   judging only its own requests.
+- 2026-12-01: case 42 recorded: cost_supplier.php builds its
+  chargefourn file name from the string form of the year again
+  after a stale duplicate of the case-38 batch had dropped the
+  cast and failed the CI phpstan job.

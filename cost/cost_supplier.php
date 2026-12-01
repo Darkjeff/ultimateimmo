@@ -50,7 +50,7 @@ if (empty($year)) {
 	$year_start = (int) $year;
 }
 
-$filename = 'chargefourn_' . dol_sanitizeFileName($year_start) . '.pdf';
+$filename = 'chargefourn_' . dol_sanitizeFileName((string) $year_start) . '.pdf';
 $filedir = $conf->ultimateimmo->dir_output . '/chargefourn/';
 
 
