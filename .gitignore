@@ -1,1 +1,10 @@
-
+# Files downloaded or generated for the CI analysis and the local test
+# runs (see .github/workflows/analyse.yml, .github/workflows/test.yml).
+dolibarr/
+dolibarr.tar.gz
+documents/
+phpstan.phar
+phan.phar
+phpunit.phar
+php-server.log
+*.swp

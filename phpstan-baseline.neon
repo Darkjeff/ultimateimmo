@@ -1,0 +1,7 @@
+# PLACEHOLDER: no baseline yet.
+# The first analyse.yml run replaces this file with the generated
+# PHPStan baseline (see .github/workflows/analyse.yml); from then on
+# only NEW findings fail the job, and the shrinking of this file is the
+# progress bar of the batch resolution (TODO.md).
+parameters:
+	ignoreErrors: []
