@@ -515,6 +515,25 @@ Warning/Deprecated/Notice now failures):
     only) so the smoke exercises the row render, toggle and delete
     paths of all 8 tabs.
 
+46. The CI-only dictionary seeds of case 45 are withdrawn: they
+    changed only what the CI instance holds, while a user
+    activation keeps the diagnostic, compteur-type and indice
+    tables empty (upstream ships no data for them either), so the
+    smoke was still reading a state no user runs. The dict smoke
+    now performs the user workflow itself: for every writable
+    tab (1 to 5, 7 and 8; tab 6 stays out, its INSERT targets
+    the nonexistent c_ultimateimmo_immocost_type and the cost
+    types have their own pages) it adds a row through the POST
+    form of dict.php (session cookie and token of the page, the
+    actionadd submit the form carries), requires the row to
+    render, opens the edit form (the selectDate of the indice
+    dates included), updates the row through actionmodify,
+    toggles it through the activate and disable links, walks the
+    delete confirmation and removes the row, requiring the
+    marker to be gone afterwards. The empty state a user starts
+    from stays covered by the plain GET pass of the 8 tabs, and
+    no row enters the database outside the code under test.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.

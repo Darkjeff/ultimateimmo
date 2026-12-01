@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 45), fed by the
+Census and details in TODO.md (cases 1 to 46), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -300,3 +300,12 @@ Update history:
   activation seeds one row in each dictionary table empty in CI
   (diagnostic, compteur type, indice) so the dict smoke exercises
   the row loop of all 8 tabs.
+
+- 2026-12-02: case 46 recorded: the CI-only dictionary seeds of
+  case 45 are withdrawn (a user activation keeps those tables
+  empty); the dict smoke performs the user workflow on every
+  writable tab instead: add through the form POST (session
+  cookie and token), row render required, edit form and
+  actionmodify update, activate and disable toggle, delete
+  confirmation, marker gone afterwards. Tab 6 stays out (not
+  writable through its dictionary).

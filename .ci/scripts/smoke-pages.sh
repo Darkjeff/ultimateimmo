@@ -117,6 +117,156 @@ for page in "${pages[@]}"; do
 	fi
 done
 
+# The dictionary tabs are the one place where a pure page smoke
+# reads a state a user never runs: the module data fills dicts 2
+# to 6 only, and a user receives the diagnostic, compteur-type
+# and indice tables empty (upstream ships no data for them) and
+# fills them through the add form of dict.php. Exercise exactly
+# that, from the empty state the module ships: add a row through
+# the POST form (the session cookie and the token of the page,
+# the actionadd submit the form carries), read the row back,
+# open the edit form, update the row through actionmodify, toggle
+# it with the activate and disable links, walk the delete
+# confirmation and remove the row again. The smoke then judges
+# the add, render, edit, toggle and delete paths a user runs on
+# the dict tabs, and no row enters the database behind the back
+# of the code under test. Tab 6 (cost types) stays out: its
+# dictionary INSERT targets a table that does not exist, and
+# the cost types have their own management pages (TODO.md,
+# known limitations).
+dict_marker='CISMDICT'
+base="http://127.0.0.1:${port}"
+
+dict_request() {
+	# dict_request <file> <what> <url> [curl arguments...]
+	file="$1"; what="$2"; url="$3"; shift 3
+	code=$(curl -sS -L -o "${file}" -w '%{http_code}' "$@" "${base}${url}")
+	if [ "${code}" != "200" ]; then
+		echo "ERROR: ${what} answered ${code}"
+		failed=1
+		return 1
+	fi
+	if grep -qiE '(Fatal error|Parse error|Uncaught [A-Za-z]*(Error|Exception)|(Warning|Deprecated|Notice):.*on line)' "${file}"; then
+		echo "ERROR: ${what} holds a PHP error or warning"
+		grep -iE -m3 '(Fatal error|Parse error|Uncaught |Warning:|Deprecated:|Notice:)' "${file}" | cut -c1-300
+		failed=1
+		return 1
+	fi
+	return 0
+}
+
+dict_workflow() {
+	# dict_workflow <tabid> <add field>... -- <modify field>...
+	tabid="$1"
+	shift
+	addfields=()
+	while [ $# -gt 0 ] && [ "$1" != "--" ]; do
+		addfields+=("$1")
+		shift
+	done
+	[ $# -gt 0 ] && shift
+	modifyfields=("$@")
+
+	jar="${tmp}/dict-${tabid}-cookies"
+	file="${tmp}/dict-${tabid}.html"
+	page="/custom/ultimateimmo/dict.php?id=${tabid}"
+	what="dict.php?id=${tabid}"
+
+	# The tab first: it opens the session (the cookie jar) and
+	# prints the token the add form posts.
+	if ! dict_request "${file}" "${what} on the read" "${page}" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	token=$(grep -o 'name="token" value="[^"]*"' "${file}" | head -1 | sed -e 's/.*value="//' -e 's/"$//')
+	if [ -z "${token}" ]; then
+		echo "ERROR: ${what} carries no token to add a row with"
+		failed=1
+		return
+	fi
+
+	# Add, the way the form does (the submit button is actionadd).
+	postargs=(-b "${jar}" -c "${jar}" --data-urlencode "token=${token}" --data-urlencode "actionadd=Add")
+	for field in "${addfields[@]}"; do
+		postargs+=(--data-urlencode "${field}")
+	done
+	if ! dict_request "${file}" "${what} on the add" "${page}" "${postargs[@]}"; then
+		return
+	fi
+
+	# The row must be rendered now, and its rowid is the one its
+	# own toggle link carries.
+	if ! dict_request "${file}" "${what} after the add" "${page}" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	if ! grep -qF -- "${dict_marker}" "${file}"; then
+		echo "ERROR: ${what} does not render the added row"
+		failed=1
+		return
+	fi
+	rowid=$(perl -0777 -ne "print \\$1 if /${dict_marker}(?:(?!<\\/tr>).)*?rowid=(\\d+)/s" "${file}")
+	if [ -z "${rowid}" ]; then
+		echo "ERROR: ${what} renders the added row without its rowid"
+		failed=1
+		return
+	fi
+
+	# The edit form, then the update through actionmodify.
+	if ! dict_request "${file}" "${what} on the edit form" "${page}&rowid=${rowid}&action=edit" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	postargs=(-b "${jar}" -c "${jar}" --data-urlencode "token=${token}" --data-urlencode "actionmodify=Modify" --data-urlencode "rowid=${rowid}")
+	for field in "${modifyfields[@]}"; do
+		postargs+=(--data-urlencode "${field}")
+	done
+	if ! dict_request "${file}" "${what} on the modify" "${page}" "${postargs[@]}"; then
+		return
+	fi
+
+	# Toggle, the way the page does it: plain GET links.
+	if ! dict_request "${file}" "${what} on disable" "${page}&rowid=${rowid}&action=disable" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	if ! grep -qF -- "${dict_marker}" "${file}"; then
+		echo "ERROR: ${what} does not render the row after disable"
+		failed=1
+		return
+	fi
+	if ! dict_request "${file}" "${what} on activate" "${page}&rowid=${rowid}&action=activate" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+
+	# Delete: the confirmation page of the link, then the
+	# confirmed delete the dialog posts.
+	if ! dict_request "${file}" "${what} on the delete confirmation" "${page}&rowid=${rowid}&action=delete" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	if ! dict_request "${file}" "${what} on the delete" "${page}" -b "${jar}" -c "${jar}" \\
+		--data-urlencode "token=${token}" --data-urlencode "action=confirm_delete" \\
+		--data-urlencode "confirm=yes" --data-urlencode "rowid=${rowid}"; then
+		return
+	fi
+
+	# The row must be gone.
+	if ! dict_request "${file}" "${what} after the delete" "${page}" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	if grep -qF -- "${dict_marker}" "${file}"; then
+		echo "ERROR: ${what} still renders the deleted row"
+		failed=1
+		return
+	fi
+	echo "  ok   ${what} add, read, edit, toggle, delete (rowid ${rowid})"
+}
+
+dict_workflow 1 code="${dict_marker}" 'label=CI smoke dict row' -- code="${dict_marker}" 'label=CI smoke dict row 2'
+dict_workflow 2 code="${dict_marker}" 'label=CI smoke dict row' -- code="${dict_marker}" 'label=CI smoke dict row 2'
+dict_workflow 3 code="${dict_marker}" 'label=CI smoke dict row' -- code="${dict_marker}" 'label=CI smoke dict row 2'
+dict_workflow 4 code="${dict_marker}" 'label=CI smoke dict row' -- code="${dict_marker}" 'label=CI smoke dict row 2'
+dict_workflow 5 code="${dict_marker}" 'label=CI smoke dict row' -- code="${dict_marker}" 'label=CI smoke dict row 2'
+dict_workflow 7 ref="${dict_marker}" 'label=CI smoke dict row' -- ref="${dict_marker}" 'label=CI smoke dict row 2'
+dict_workflow 8 "type_indice=${dict_marker}" 'amount=1.25' date_start_addday=1 date_start_addmonth=1 date_start_addyear=2026 date_end_addday=31 date_end_addmonth=12 date_end_addyear=2026 \\
+	-- "type_indice=${dict_marker}" 'amount=1.5' date_start_editday=2 date_start_editmonth=2 date_start_edityear=2026 date_end_editday=30 date_end_editmonth=11 date_end_edityear=2026
+
 # The server log is scanned at the end. The core itself warns under
 # the built-in server and the forced authentication of this CI
 # (QUERY_STRING and SERVER_ADMIN in main.inc.php, dol_loginmesg in
