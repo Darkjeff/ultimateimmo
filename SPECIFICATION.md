@@ -107,7 +107,7 @@ suspecte ; croiser avec le log artifact.
 
 ## Défauts connus
 
-Recensement et détail dans TODO.md (cas 1 à 12), alimentés par les
+Recensement et détail dans TODO.md (cas 1 à 13), alimentés par les
 baselines, le smoke et le test fonctionnel. Les pages exclues du
 smoke le sont dans `.ci/smoke-pages.txt` avec la raison en
 commentaire.
@@ -118,7 +118,9 @@ Liste détaillée dans TODO.md, section « PR à proposer en amont ».
 Résumé : signatures `RenterStats`, require `immoindice_list.php`,
 `cost_supplier.php` (`empty($year)`), `ImmoPayment::create()`
 (colonnes NOT NULL `ref`, `status`, `fk_payment` absentes de l'INSERT,
-rejetées en sql_mode strict), puis, après discussion, la conversion
+rejetées en sql_mode strict), `ImmoBuilding` (colonnes
+`date_creation`/`fk_user_creat` NOT NULL de `sql/update.sql` absentes
+de `$fields`), puis, après discussion, la conversion
 au bootstrap. La CI reste propre au fork tant que la matrice n'est
 pas verte de bout en bout.
 
@@ -166,3 +168,5 @@ Historique des mises à jour :
 - 01.12.2026 : création du document (CI matrice 20.0.4/24.0.4,
   bootstrap, smoke, test fonctionnel de gestion locative, évaluation
   amont initiale).
+- 01.12.2026 : cas 13 (`ImmoBuilding`) découvert par le test
+  fonctionnel, inscrit (défaults connus et candidats PR amont).

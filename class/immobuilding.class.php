@@ -103,10 +103,17 @@ class ImmoBuilding extends CommonObject
 		'rowid' => array('type'=>'integer', 'label'=>'TechnicalID', 'enabled'=>'1', 'position'=>10, 'notnull'=>1, 'visible'=>2,),
 		'label' => array('type'=>'varchar(255)', 'label'=>'Label', 'enabled'=>'1', 'position'=>15, 'notnull'=>0, 'visible'=>1,),
 		'fk_property' => array('type' => 'integer:ImmoProperty:ultimateimmo/class/immoproperty.class.php', 'label' => 'Property', 'visible' => 1, 'enabled' => 1, 'position' => 35, 'notnull' => -1, 'index' => 1, 'foreignkey' => 'ultimateimmo_immoproperty.rowid', 'searchall' => 1, 'help' => "LinkToProperty"),
+		// date_creation and fk_user_creat are NOT NULL without default value
+		// in the table (added by sql/update.sql), so createCommon() must
+		// write them, the way the other classes of the module do.
+		'date_creation' => array('type'=>'datetime', 'label'=>'DateCreation', 'enabled'=>1, 'visible'=>-2, 'position'=>500, 'notnull'=>1,),
+		'fk_user_creat' => array('type'=>'integer:User:user/class/user.class.php', 'label'=>'UserAuthor', 'enabled'=>1, 'visible'=>-2, 'position'=>510, 'notnull'=>1,),
 	);
 	public $rowid;
 	public $label;
 	public $fk_property;
+	public $date_creation;
+	public $fk_user_creat;
 	// END MODULEBUILDER PROPERTIES
 
 	/**

@@ -124,6 +124,16 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    `add` de `payment/immopayment_card.php` ne remplit jamais
    `$payment->amounts`, donc `create()` y échoue sur « TotalAmount=0
    do nothing » ; seule l'action `addall` crée un paiement.
+13. `class/immobuilding.class.php` (`ImmoBuilding::create()`, découvert
+   par le test fonctionnel) : `sql/update.sql` ajoute `date_creation`
+   et `fk_user_creat` NOT NULL sans défaut à
+   `llx_ultimateimmo_building`, mais `$fields` ne les liste pas →
+   `createCommon()` ne les écrit pas → rejet de l'INSERT en sql_mode
+   strict ; la création d'un immeuble depuis la fiche bien
+   (`property/immoproperty_card.php`) échoue donc sur toute base
+   stricte. Corrigé : les deux colonnes ajoutées à `$fields` (avec
+   déclaration des propriétés), `createCommon()` les remplit
+   (`date_creation` automatique, `fk_user_creat` = utilisateur).
 
 À la résolution de chaque cas : retirer les exceptions correspondantes
 des deux baselines dans le même commit (sinon elles se régénèrent au
@@ -151,6 +161,10 @@ de défauts réels du module, indépendants de la CI :
    NOT NULL `ref`, `status`, `fk_payment` absentes de l'INSERT →
    rejet en sql_mode strict (par défaut sur MariaDB 11.4 et MySQL
    5.7+), enregistrement d'un paiement impossible.
+5. Correctif `ImmoBuilding` (cas 13 ci-dessus) : `$fields` ne couvre
+   pas les colonnes `date_creation` et `fk_user_creat` NOT NULL que
+   `sql/update.sql` ajoute à `llx_ultimateimmo_building` → la création
+   d'un immeuble échoue sur toute base en sql_mode strict.
 
 Un second PR, de remise en forme cette fois, à proposer seulement
 après discussion (changement large, 111 pages) : la conversion au
