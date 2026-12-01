@@ -346,18 +346,22 @@ foreach ($ImmoownerType as $key => $ownertype)
 {
 	print '<tr class="oddeven">';
 	print '<td>'.$ownertype->getNomUrl(1, dol_size(32)).'</td>';
-	print '<td align="right">'.(isset($OwnerToValidate[$key]) && $OwnerToValidate[$key] > 0?$OwnerToValidate[$key]:'').' '.$staticowner->LibStatut(-1,$ownertype->label,0,3).'</td>';
-	print '<td align="right">'.(isset($OwnersValidated[$key]) && ($OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0) > 0) ? $OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0):'').' '.$staticowner->LibStatut(1,$ownertype->label,0,3).'</td>';
-	print '<td align="right">'.(isset($OwnerUpToDate[$key]) && $OwnerUpToDate[$key] > 0 ? $OwnerUpToDate[$key]:'').' '.$staticowner->LibStatut(1,$ownertype->label,$now,3).'</td>';
-	print '<td align="right">'.(isset($OwnersResiliated[$key]) && $OwnersResiliated[$key]> 0 ?$OwnersResiliated[$key]:'').' '.$staticowner->LibStatut(0,$ownertype->label,0,3).'</td>';
+	// LibStatut() takes the display mode as its second argument
+// (4 = badge with the status label). The owner-type label used
+// to sit in that argument by mistake, and the trailing 0/$now/3
+// arguments were silently dropped by PHP (case 43 of TODO.md).
+	print '<td align="right">'.(isset($OwnerToValidate[$key]) && $OwnerToValidate[$key] > 0?$OwnerToValidate[$key]:'').' '.$staticowner->LibStatut(-1, 4).'</td>';
+	print '<td align="right">'.(isset($OwnersValidated[$key]) && ($OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0) > 0) ? $OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0):'').' '.$staticowner->LibStatut(1, 4).'</td>';
+	print '<td align="right">'.(isset($OwnerUpToDate[$key]) && $OwnerUpToDate[$key] > 0 ? $OwnerUpToDate[$key]:'').' '.$staticowner->LibStatut(1, 4).'</td>';
+	print '<td align="right">'.(isset($OwnersResiliated[$key]) && $OwnersResiliated[$key]> 0 ?$OwnersResiliated[$key]:'').' '.$staticowner->LibStatut(0, 4).'</td>';
 	print "</tr>\n";
 }
 print '<tr class="liste_total">';
 print '<td class="liste_total">'.$langs->trans("Total").'</td>';
-print '<td class="liste_total" align="right">'.$SommeA.' '.$staticowner->LibStatut(-1,(!empty($ownertype) ? $ownertype->label : ''),0,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeB.' '.$staticowner->LibStatut(1,(!empty($ownertype) ? $ownertype->label : ''),0,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeC.' '.$staticowner->LibStatut(1,(!empty($ownertype) ? $ownertype->label : ''),$now,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeD.' '.$staticowner->LibStatut(0,(!empty($ownertype) ? $ownertype->label : ''),0,3).'</td>';
+print '<td class="liste_total" align="right">'.$SommeA.' '.$staticowner->LibStatut(-1, 4).'</td>';
+print '<td class="liste_total" align="right">'.$SommeB.' '.$staticowner->LibStatut(1, 4).'</td>';
+print '<td class="liste_total" align="right">'.$SommeC.' '.$staticowner->LibStatut(1, 4).'</td>';
+print '<td class="liste_total" align="right">'.$SommeD.' '.$staticowner->LibStatut(0, 4).'</td>';
 print '</tr>';
 
 print "</table>\n";

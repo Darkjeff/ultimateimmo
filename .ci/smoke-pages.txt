@@ -70,9 +70,8 @@
 /custom/ultimateimmo/css/ultimateimmo.css.php
 /custom/ultimateimmo/dashboard.php
 /custom/ultimateimmo/dict.php
-# Each dictionary tab is a page of its own: the tabs 1 to 8 read
-# different tables and hit different property reads (code, type,
-# active) in the shared row loop (case 42 of TODO.md).
+# Every dictionary of the module, one URL per id (1..8, descriptor
+# order): the plain dict.php URL above only exercises the index.
 /custom/ultimateimmo/dict.php?id=1
 /custom/ultimateimmo/dict.php?id=2
 /custom/ultimateimmo/dict.php?id=3
