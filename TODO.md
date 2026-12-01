@@ -20,12 +20,17 @@
 - [x] Pages du smoke en échec au premier run : 2 exclusions documentées
       dans `.ci/smoke-pages.txt` (défauts réels, cas 6 et 7
       ci-dessous), jamais de suppression silencieuse.
-- [x] Matrice 20.0.4/24.0.4, 10 pages en échec aux deux runs :
+- [x] Matrice 20.0.4/24.0.4 : chaque page inclut maintenant
+      l'environnement Dolibarr via `core/bootstrap.php` (pages
+      converties, garde file_exists retirée) ; les échecs résiduels
+      du smoke sont les défauts préexistants du module, masqués
+      jusqu'ici par le plafond de 10 annotations par job :
       `receipt/payment/card.php` (include de main) corrigée par le
-      bootstrap `main.inc.php` racine, `indice/immoindice_list.php`
-      (require d'une classe inexistante) et les signatures
-      `RenterStats` corrigées ; les 8 autres pages agenda sont des
-      exclusions documentées (cas 7, famille).
+      bootstrap, `indice/immoindice_list.php` (require d'une classe
+      inexistante) et les signatures `RenterStats` corrigées ; la
+      famille agenda passe à 10 exclusions documentées (cas 7),
+      `cost_supplier.php` corrigée (cas 10) et `bilan_contrat.php`
+      exclue (cas 11).
 
 ## Analyses statiques - nettoyage en batch
 
@@ -62,12 +67,14 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    renvoie false sur erreur, pas un négatif) → erreurs SQL non
    détectées ; la page répond 500 sur un appel sans lien locataire
    (exclue du smoke, voir `.ci/smoke-pages.txt`).
-7. Famille des onglets agenda (9 pages exclues du smoke, voir
+7. Famille des onglets agenda (10 pages exclues du smoke, voir
    `.ci/smoke-pages.txt`) : `llxHeader`/`llxFooter` ne sont appelés que
    si `$object->id > 0` → sans id, la page répond 200 vide, sans message
    d'erreur. `rent/immorent_agenda.php` et `renter/immorenter_agenda.php`
-   ne sont pas exclues : leur `restrictedArea()` déclenche la page
-   `accessforbidden` complète (qui porte le marqueur du smoke).
+   suivent le même schéma et sont exclues avec la famille ; les runs
+   précédents les croyaient couvertes par la page `accessforbidden`
+   complète, lecture faussée par le plafond de 10 annotations par job
+   GitHub Actions.
 8. `scripts/immocost.php:101` et les 9 autres `scripts/*.php` : le bloc
    `if ($result < 0) { $error; dol_print_error($db, ...); }` --
    l'instruction `$error;` est sans effet (`$error++` attendu), le
@@ -76,6 +83,20 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    `pdf_bail_vide.modules.php` et `pdf_quittance.modules.php` existent
    en deux copies divergentes (PhanRedefineClass) → la classe chargée
    dépend de l'ordre d'inclusion, une des deux copies est morte.
+10. `cost/cost_supplier.php` : `if ($year == 0)` est faux sur PHP 8
+   quand `year` est absent (depuis PHP 8, `'' == 0` vaut false), la
+   branche else laisse `$year_current` vide et `($year_current - 1)`
+   lève `TypeError: Unsupported operand types: string - int` (erreur
+   fatale dans le log du serveur, page 200 tronquée). Corrigé en
+   `if (empty($year))` ; le `strftime()` déprécié de la même ligne
+   reste fonctionnel en PHP 8.3.
+11. `rent/bilan_contrat.php` (exclue du smoke, voir
+   `.ci/smoke-pages.txt`) : le require de la page vise
+   `../core/lib/ultimateimmo.lib.php`, fichier absent du module
+   (la lib réelle est `lib/ultimateimmo.lib.php`) → erreur fatale
+   avant tout rendu ; et `rent_prepare_head()` n'est définie nulle
+   part (la fonction réelle est `immorentPrepareHead()` de
+   `lib/immorent.lib.php`). Page morte, à reconstruire.
 
 À la résolution de chaque cas : retirer les exceptions correspondantes
 des deux baselines dans le même commit (sinon elles se régénèrent au

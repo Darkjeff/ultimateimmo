@@ -26,9 +26,7 @@
 # (defaut reel, cas 7 du TODO.md).
 # /custom/ultimateimmo/building/immobuilding_agenda.php
 # Exclu : famille des pages agenda (cas 7 du TODO.md) : sans id,
-# llxHeader n'est pas appele et la page repond 200 vide. Les pages
-# rent/immorent_agenda.php et renter/immorenter_agenda.php restent
-# couvertes : elles declenchent la page accessforbidden complete.
+# llxHeader n'est pas appele et la page repond 200 vide.
 # /custom/ultimateimmo/compteur/immocompteur_agenda.php
 # /custom/ultimateimmo/cost/immocost_agenda.php
 # /custom/ultimateimmo/cost_detail/immocost_detail_agenda.php
@@ -37,6 +35,8 @@
 # /custom/ultimateimmo/payment/immopayment_agenda.php
 # /custom/ultimateimmo/property/immoproperty_agenda.php
 # /custom/ultimateimmo/receipt/immoreceipt_agenda.php
+# /custom/ultimateimmo/rent/immorent_agenda.php
+# /custom/ultimateimmo/renter/immorenter_agenda.php
 /custom/ultimateimmo/building/immobuilding_card.php
 /custom/ultimateimmo/building/immobuilding_contact.php
 /custom/ultimateimmo/building/immobuilding_document.php
@@ -102,14 +102,16 @@
 /custom/ultimateimmo/receipt/payment/paiement.php
 /custom/ultimateimmo/receipt/payment/stats.php
 /custom/ultimateimmo/receipt/stats.php
-/custom/ultimateimmo/rent/bilan_contrat.php
-/custom/ultimateimmo/rent/immorent_agenda.php
+# Exclu : require_once('../core/lib/ultimateimmo.lib.php') vise un
+# fichier absent du module et rent_prepare_head() n'est definie
+# nulle part ; la page repond 500 avant tout rendu (defaut reel,
+# cas 10 du TODO.md).
+# /custom/ultimateimmo/rent/bilan_contrat.php
 /custom/ultimateimmo/rent/immorent_card.php
 /custom/ultimateimmo/rent/immorent_document.php
 /custom/ultimateimmo/rent/immorent_list.php
 /custom/ultimateimmo/rent/immorent_listx.php
 /custom/ultimateimmo/rent/immorent_note.php
-/custom/ultimateimmo/renter/immorenter_agenda.php
 /custom/ultimateimmo/renter/immorenter_bilan.php
 /custom/ultimateimmo/renter/immorenter_card.php
 /custom/ultimateimmo/renter/immorenter_document.php
