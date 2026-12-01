@@ -44,11 +44,7 @@
 //if (! defined('NOBROWSERNOTIF'))     		 define('NOBROWSERNOTIF', '1');				// Disable browser notification
 
 // Load Dolibarr environment through the bootstrap of the module
-if (!file_exists(__DIR__.'/../core/bootstrap.php')) {
-	die('Module ultimateimmo is not installed or the bootstrap is missing.');
-}
 require_once __DIR__.'/../core/bootstrap.php';
-}
 
 dol_include_once('/ultimateimmo/class/immobuilding.class.php');
 dol_include_once('/ultimateimmo/lib/ultimateimmo_immobuilding.lib.php');

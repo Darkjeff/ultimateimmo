@@ -34,11 +34,7 @@ if (!defined('NOREQUIREAJAX')) {
 }
 
 // Load Dolibarr environment through the bootstrap of the module
-if (!file_exists(__DIR__.'/../core/bootstrap.php')) {
-	die('Module ultimateimmo is not installed or the bootstrap is missing.');
-}
 require_once __DIR__.'/../core/bootstrap.php';
-}
 
 dol_include_once('/ultimateimmo/class/immocompteur.class.php');
 dol_include_once('/ultimateimmo/class/immorenter.class.php');

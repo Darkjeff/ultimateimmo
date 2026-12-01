@@ -41,9 +41,6 @@
 //if (! defined("NOREDIRECTBYMAINTOLOGIN"))  define('NOREDIRECTBYMAINTOLOGIN',1);		// The main.inc.php does not make a redirect if not logged, instead show simple error message
 
 // Load Dolibarr environment through the bootstrap of the module
-if (!file_exists(__DIR__.'/../core/bootstrap.php')) {
-	die('Module ultimateimmo is not installed or the bootstrap is missing.');
-}
 require_once __DIR__.'/../core/bootstrap.php';
 
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formcompany.class.php';

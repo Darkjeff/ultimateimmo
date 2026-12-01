@@ -26,9 +26,6 @@
 define('NOCSRFCHECK',1);
 
 // Load Dolibarr environment through the bootstrap of the module
-if (!file_exists(__DIR__.'/../core/bootstrap.php')) {
-	die('Module ultimateimmo is not installed or the bootstrap is missing.');
-}
 require_once __DIR__.'/../core/bootstrap.php';
 
 require_once(DOL_DOCUMENT_ROOT . "/core/lib/admin.lib.php");
