@@ -80,7 +80,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/date.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/company.lib.php';
 
 // load ultimateimmo libraries
-require_once __DIR__.'/class/immoindice.class.php';
+dol_include_once('/ultimateimmo/class/immoindice.class.php');
 
 // for other modules
 //dol_include_once('/othermodule/class/otherobject.class.php');
