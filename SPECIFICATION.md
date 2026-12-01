@@ -120,7 +120,8 @@ Résumé : signatures `RenterStats`, require `immoindice_list.php`,
 (colonnes NOT NULL `ref`, `status`, `fk_payment` absentes de l'INSERT,
 rejetées en sql_mode strict), `ImmoBuilding` (colonnes
 `date_creation`/`fk_user_creat` NOT NULL de `sql/update.sql` absentes
-de `$fields`), puis, après discussion, la conversion
+de `$fields`, et `tms` ajouté sans `default CURRENT_TIMESTAMP`),
+puis, après discussion, la conversion
 au bootstrap. La CI reste propre au fork tant que la matrice n'est
 pas verte de bout en bout.
 

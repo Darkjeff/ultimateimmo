@@ -34,7 +34,7 @@ ALTER TABLE llx_ultimateimmo_immocompteur ADD COLUMN compteur_type_id integer AF
 
 
 ALTER TABLE llx_ultimateimmo_building add date_creation datetime NOT NULL after fk_property;
-ALTER TABLE llx_ultimateimmo_building add tms timestamp NOT NULL after date_creation;
+ALTER TABLE llx_ultimateimmo_building add tms timestamp NOT NULL default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP after date_creation;
 ALTER TABLE llx_ultimateimmo_building add fk_user_creat integer NOT NULL after tms;
 ALTER TABLE llx_ultimateimmo_building add fk_user_modif integer after fk_user_creat;
 

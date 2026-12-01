@@ -125,15 +125,18 @@ Cas confirmés au premier run (phpstan niveau 10, phan, cœur Dolibarr
    `$payment->amounts`, donc `create()` y échoue sur « TotalAmount=0
    do nothing » ; seule l'action `addall` crée un paiement.
 13. `class/immobuilding.class.php` (`ImmoBuilding::create()`, découvert
-   par le test fonctionnel) : `sql/update.sql` ajoute `date_creation`
-   et `fk_user_creat` NOT NULL sans défaut à
-   `llx_ultimateimmo_building`, mais `$fields` ne les liste pas →
-   `createCommon()` ne les écrit pas → rejet de l'INSERT en sql_mode
-   strict ; la création d'un immeuble depuis la fiche bien
-   (`property/immoproperty_card.php`) échoue donc sur toute base
-   stricte. Corrigé : les deux colonnes ajoutées à `$fields` (avec
-   déclaration des propriétés), `createCommon()` les remplit
-   (`date_creation` automatique, `fk_user_creat` = utilisateur).
+   par le test fonctionnel) : `sql/update.sql` ajoute `date_creation`,
+   `fk_user_creat` et `tms` NOT NULL sans défaut à
+   `llx_ultimateimmo_building`, mais `$fields` ne liste pas les deux
+   premières et l'ALTER de `tms` oublie `default CURRENT_TIMESTAMP`
+   (contrairement à toutes les autres tables du module) → rejet de
+   l'INSERT en sql_mode strict ; la création d'un immeuble depuis la
+   fiche bien (`property/immoproperty_card.php`) échoue donc sur toute
+   base stricte. Corrigé : les deux colonnes ajoutées à `$fields`
+   (avec déclaration des propriétés, `createCommon()` les remplit,
+   `date_creation` automatique et `fk_user_creat` = utilisateur), et
+   l'ALTER de `tms` porte maintenant `default CURRENT_TIMESTAMP on
+   update CURRENT_TIMESTAMP`.
 
 À la résolution de chaque cas : retirer les exceptions correspondantes
 des deux baselines dans le même commit (sinon elles se régénèrent au
