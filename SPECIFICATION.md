@@ -1162,3 +1162,11 @@ Update history:
   the same OtherRents link as its agenda and note siblings,
   its fk_soc urlencode feed is a (string) cast too (the
   phan tail surfaced it one finding after the others).
+
+- 2026-12-02: analysis baselines regenerated after the
+  property batch and the phan follow-up casts (the procedure
+  is in the CI section): both baseline files were reset to
+  their placeholders so the analyse workflow snapshots the
+  current findings and commits them with the workflow token.
+  The baselines left to shrink from: phpstan 536 message
+  blocks over 3217 lines, phan 829 lines.
