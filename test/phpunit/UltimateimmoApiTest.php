@@ -287,4 +287,49 @@ final class UltimateimmoApiTest extends TestCase
 		$this->assertArrayHasKey('error', $refusedwrite, 'The save tool must refuse the read-only user');
 		$this->assertStringContainsString('write right', $refusedwrite['error'], 'The refusal must name the missing right');
 	}
+
+	/**
+	 * One save/get/delete round trip through the MCP tools, the same
+	 * walk the api smoke drives over the MCP protocol on the releases
+	 * carrying the ai module: in process the answer of a failing
+	 * tool is the exception itself, so a defect the HTTP smoke can
+	 * only name as an internal error fails here with its message.
+	 */
+	public function testMcpToolsWalkOneCrudRoundTrip()
+	{
+		if (!class_exists('McpTool')) {
+			$this->markTestSkipped('No core McpTool class in this Dolibarr: the ai module ships it from 24.0');
+		}
+		global $conf;
+
+		$user = $this->loadCiUser(1);
+		$tools = new UltimateimmoMcpTools($this->db, $user, $conf);
+
+		$ownerid = $tools->execute('ultimateimmo_immoowners_save', array('data' => array(
+			'ref' => 'CISMMCP-TEST-OWNER',
+			'civility_id' => 3,
+			'firstname' => 'Marie',
+			'lastname' => 'Cismcp',
+			'email' => 'cismcp-test-owner@example.com',
+			'address' => '1 rue de la Gare',
+			'zip' => '75001',
+			'town' => 'Paris',
+			'phone' => '0102030405',
+			'status' => 1,
+		)));
+		$this->assertIsInt($ownerid, 'The save tool must answer the id of the new record');
+		$this->assertGreaterThan(0, $ownerid, 'The save tool must answer a real id');
+
+		$owner = $tools->execute('ultimateimmo_immoowners_get', array('id' => $ownerid));
+		$this->assertIsObject($owner, 'The get tool must answer the record');
+		$this->assertSame('CISMMCP-TEST-OWNER', $owner->ref, 'The get tool must answer the record as the save tool wrote it');
+
+		$deleted = $tools->execute('ultimateimmo_immoowners_delete', array('id' => $ownerid));
+		$this->assertIsArray($deleted, 'The delete tool must answer the success array of the route');
+		$this->assertSame(200, $deleted['success']['code'], 'The delete tool must answer the success code of the route');
+
+		$missing = $tools->execute('ultimateimmo_immoowners_get', array('id' => $ownerid));
+		$this->assertIsArray($missing, 'The get tool must answer the missing record as an error array');
+		$this->assertStringContainsString('404', $missing['error'], 'The get tool must answer the 404 of the deleted record');
+	}
 }

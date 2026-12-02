@@ -230,8 +230,6 @@ class UltimateimmoMcpTools extends McpTool
 			// protocol wants the message in the answer, not a fatal.
 			return array('error' => 'Route ' . $route . ' answered ' . $e->getCode() . ' for the tool ' . $toolName . ': ' . $e->getMessage());
 		}
-
-		return array('error' => "Unknown tool '" . $toolName . "'.");
 	}
 
 	/**

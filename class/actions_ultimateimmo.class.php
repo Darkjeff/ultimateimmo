@@ -461,11 +461,11 @@ class ActionsUltimateimmo
      * (20.0.x) never run the context, and the class_exists guard
      * keeps the tool class load inert everywhere else.
      *
-     * @param   array           $parameters     Hook parameters: the db, user and conf of the ai tool handler
-     * @param   object|null     $object         The object of the hook caller
-     * @param   string          $action         The action of the caller page
-     * @param   HookManager     $hookmanager    The hook manager
-     * @return  int                             0
+     * @param   array<string, mixed>  $parameters  Hook parameters: the db, user and conf of the ai tool handler
+     * @param   object|null           $object      The object of the hook caller
+     * @param   string                $action      The action of the caller page
+     * @param   HookManager           $hookmanager The hook manager
+     * @return  int                                0
      */
     function addMcpTools($parameters, &$object, &$action, $hookmanager)
     {
@@ -477,11 +477,15 @@ class ActionsUltimateimmo
 
         dol_include_once('/ultimateimmo/class/ultimateimmomcptools.class.php');
 
-        $mcpuser = null;
+        // The ai tool handler always passes the service user and the
+        // conf in the hook parameters; the fallbacks keep the hook
+        // valid wherever a caller omits them.
         if (isset($parameters['user']) && $parameters['user'] instanceof User) {
             $mcpuser = $parameters['user'];
+        } else {
+            global $user;
+            $mcpuser = $user;
         }
-        $mcpconf = null;
         if (isset($parameters['conf']) && $parameters['conf'] instanceof Conf) {
             $mcpconf = $parameters['conf'];
         } else {

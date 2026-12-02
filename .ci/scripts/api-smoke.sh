@@ -270,6 +270,17 @@ mcp() {
 	return 0
 }
 
+# mcpexpect <what> <actual> <wanted> <file>: the expect of the MCP
+# block, with the raw JSON-RPC answer riding on the failure line:
+# the tool refusals live in its error message, an assert alone
+# would hide them.
+mcpexpect() {
+	if [ "$2" != "$3" ]; then
+		echo "ERROR: $1 is '$2', expected '$3' :: $(head -c 400 "$4" 2>/dev/null | tr -d '\r' | tr -s ' \n' ' ')"
+		failed=1
+	fi
+}
+
 mcprobe=$(curl -sS -o "${tmp}/mcp_probe.json" -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":0,"method":"ping","params":{}}' "${mcpurl}")
 if [ "${mcprobe}" = "404" ]; then
 	echo "  mcp smoke: no ai module on this release, skipped"
@@ -278,31 +289,34 @@ elif [ "${mcprobe}" != "401" ]; then
 	failed=1
 else
 	mcp "${tmp}/mcp_init.json" "mcp initialize" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-smoke","version":"1"}}}' || true
-	expect "the mcp server name" "$(jsonv "${tmp}/mcp_init.json" 'd["result"]["serverInfo"]["name"]')" "Dolibarr MCP Server"
+	mcpexpect "the mcp server name" "$(jsonv "${tmp}/mcp_init.json" 'd["result"]["serverInfo"]["name"]')" "Dolibarr MCP Server" "${tmp}/mcp_init.json"
 	mcp "${tmp}/mcp_401.json" "mcp initialize without a key" 401 "" '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' || true
 
 	mcp "${tmp}/mcp_tools.json" "mcp tools/list" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' || true
-	expect "mcp tools/list carries the authorizations tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_authorizations" in [x["name"] for x in d["result"]["tools"]]')" "True"
-	expect "mcp tools/list carries the owner search tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immoowners_search" in [x["name"] for x in d["result"]["tools"]]')" "True"
-	expect "mcp tools/list carries the owner save tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immoowners_save" in [x["name"] for x in d["result"]["tools"]]')" "True"
-	expect "mcp tools/list carries no save tool of the dict routes" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immopropertytypes_save" in [x["name"] for x in d["result"]["tools"]]')" "False"
+	mcpexpect "mcp tools/list carries the authorizations tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_authorizations" in [x["name"] for x in d["result"]["tools"]]')" "True" "${tmp}/mcp_tools.json"
+	mcpexpect "mcp tools/list carries the owner search tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immoowners_search" in [x["name"] for x in d["result"]["tools"]]')" "True" "${tmp}/mcp_tools.json"
+	mcpexpect "mcp tools/list carries the owner save tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immoowners_save" in [x["name"] for x in d["result"]["tools"]]')" "True" "${tmp}/mcp_tools.json"
+	mcpexpect "mcp tools/list carries no save tool of the dict routes" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immopropertytypes_save" in [x["name"] for x in d["result"]["tools"]]')" "False" "${tmp}/mcp_tools.json"
 
 	mcp "${tmp}/mcp_auth.json" "mcp tools/call authorizations" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"ultimateimmo_authorizations","arguments":{}}}' || true
-	expect "the mcp authorizations module" "$(jsonv "${tmp}/mcp_auth.json" 't["module"]')" "ultimateimmo"
-	expect "the mcp authorizations allow immoowners GET" "$(jsonv "${tmp}/mcp_auth.json" '[r["GET"] for r in t["routes"] if r["route"] == "immoowners"][0]')" "True"
+	mcpexpect "the mcp authorizations module" "$(jsonv "${tmp}/mcp_auth.json" 't["module"]')" "ultimateimmo" "${tmp}/mcp_auth.json"
+	mcpexpect "the mcp authorizations allow immoowners GET" "$(jsonv "${tmp}/mcp_auth.json" '[r["GET"] for r in t["routes"] if r["route"] == "immoowners"][0]')" "True" "${tmp}/mcp_auth.json"
 
 	mcp "${tmp}/mcp_owner.json" "mcp tools/call immoowners save" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"ultimateimmo_immoowners_save","arguments":{"data":{"ref":"CISMMCP-OWNER","civility_id":3,"firstname":"Marie","lastname":"Cismcp","email":"cismcp-owner@example.com","address":"1 rue de la Gare","zip":"75001","town":"Paris","phone":"0102030405","status":1}}}}' || true
 	mcpownerid=$(jsonv "${tmp}/mcp_owner.json" 'str(t) if isinstance(t, int) else ""')
-	expectid "mcp tools/call immoowners save" "${mcpownerid}"
+	if ! printf '%s' "${mcpownerid}" | grep -qE '^[1-9][0-9]*$'; then
+		echo "ERROR: mcp tools/call immoowners save returned '${mcpownerid}', expected the id of the new record :: $(head -c 400 "${tmp}/mcp_owner.json" 2>/dev/null | tr -d '\r' | tr -s ' \n' ' ')"
+		failed=1
+	fi
 
 	mcp "${tmp}/mcp_ownerget.json" "mcp tools/call immoowners get" 200 "${mcpkey}" "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"name\":\"ultimateimmo_immoowners_get\",\"arguments\":{\"id\":${mcpownerid}}}}" || true
-	expect "the mcp owner ref on the read" "$(jsonv "${tmp}/mcp_ownerget.json" 't["ref"]')" "CISMMCP-OWNER"
+	mcpexpect "the mcp owner ref on the read" "$(jsonv "${tmp}/mcp_ownerget.json" 't["ref"]')" "CISMMCP-OWNER" "${tmp}/mcp_ownerget.json"
 
 	mcp "${tmp}/mcp_ownerdel.json" "mcp tools/call immoowners delete" 200 "${mcpkey}" "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"tools/call\",\"params\":{\"name\":\"ultimateimmo_immoowners_delete\",\"arguments\":{\"id\":${mcpownerid}}}}" || true
-	expect "the mcp owner delete success code" "$(jsonv "${tmp}/mcp_ownerdel.json" 't["success"]["code"]')" "200"
+	mcpexpect "the mcp owner delete success code" "$(jsonv "${tmp}/mcp_ownerdel.json" 't["success"]["code"]')" "200" "${tmp}/mcp_ownerdel.json"
 
 	mcp "${tmp}/mcp_owner404.json" "mcp tools/call immoowners get of the deleted owner" 200 "${mcpkey}" "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"ultimateimmo_immoowners_get\",\"arguments\":{\"id\":${mcpownerid}}}}" || true
-	expect "the mcp get of the deleted owner answers the JSON-RPC error code" "$(jsonv "${tmp}/mcp_owner404.json" 'd["error"]["code"]')" "-32000"
+	mcpexpect "the mcp get of the deleted owner answers the JSON-RPC error code" "$(jsonv "${tmp}/mcp_owner404.json" 'd["error"]["code"]')" "-32000" "${tmp}/mcp_owner404.json"
 fi
 
 if [ "${failed}" -eq 0 ]; then
