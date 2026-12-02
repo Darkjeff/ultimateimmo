@@ -94,10 +94,14 @@ echo 'Activation const ' . $constname . ' = ' . $constrow->value . ' (entity ' .
 // and module log entries the PHP server log does not hold. The
 // syslog "module" is a const row, not an activation: isModEnabled
 // ('syslog') gates dol_syslog(), so the row comes with the two
-// settings the admin Syslog page would write.
+// settings the admin Syslog page would write. The handler value is
+// the FILE name under core/modules/syslog (admin/syslog.php stores
+// the file basename, and Conf::setValues requires that exact
+// file): "modSyslogFile" would leave the handlers list empty and
+// dol_syslog would write nowhere.
 $syslogconsts = array(
 	'MAIN_MODULE_SYSLOG' => array('1', 'module'),
-	'SYSLOG_HANDLERS' => array('["modSyslogFile"]', 'text'),
+	'SYSLOG_HANDLERS' => array('["mod_syslog_file"]', 'text'),
 	'SYSLOG_LEVEL' => array('7', 'int'),
 );
 foreach ($syslogconsts as $name => $spec) {

@@ -529,9 +529,12 @@ fi
 # Dolibarr's own log is read as well: its ERR/WARN entries hold
 # the database errors and module log entries the PHP server log
 # does not. The DEBUG lines only inform; the per-page body check
-# and the server log above already hold the PHP warnings.
+# and the server log above already hold the PHP warnings. The ERR
+# line of the expected refusal of the MCP smoke (the get of the
+# deleted owner answers a 404 the tools report as a refused
+# route) belongs to the smoke traffic, not to the module.
 if [ -n "${DOLIBARR_DOCUMENTS_ROOT:-}" ] && [ -f "${dolibarr_log}" ]; then
-	loglines=$(grep -aE ' (ERR|WARN) ' "${dolibarr_log}" | grep -aE 'ultimateimmo' || true)
+	loglines=$(grep -aE ' (ERR|WARN) ' "${dolibarr_log}" | grep -aE 'ultimateimmo' | grep -av 'answered 404 for the tool' || true)
 	if [ -n "${loglines}" ]; then
 		echo "ERROR: dolibarr.log holds an ERR/WARN entry of the module"
 		printf '%s\n' "${loglines}" | head -30 | cut -c1-300
