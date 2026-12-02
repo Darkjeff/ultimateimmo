@@ -79,12 +79,12 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	public $version = 'dolibarr';
 
 	/**
-	 * @var int page_largeur
+	 * @var float page_largeur
 	 */
 	public $page_largeur;
 
 	/**
-	 * @var int page_hauteur
+	 * @var float page_hauteur
 	 */
 	public $page_hauteur;
 
@@ -94,22 +94,22 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	public $format;
 
 	/**
-	 * @var int marge_gauche
+	 * @var float marge_gauche
 	 */
 	public $marge_gauche;
 
 	/**
-	 * @var int marge_droite
+	 * @var float marge_droite
 	 */
 	public $marge_droite;
 
 	/**
-	 * @var int marge_haute
+	 * @var float marge_haute
 	 */
 	public $marge_haute;
 
 	/**
-	 * @var int marge_basse
+	 * @var float marge_basse
 	 */
 	public $marge_basse;
 
