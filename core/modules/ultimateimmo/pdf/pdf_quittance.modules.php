@@ -75,12 +75,12 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	public $version = 'dolibarr';
 
 	/**
-     * @var int page_largeur
+     * @var float page_largeur
      */
     public $page_largeur;
 	
 	/**
-     * @var int page_hauteur
+     * @var float page_hauteur
      */
     public $page_hauteur;
 	
@@ -90,22 +90,22 @@ class pdf_quittance extends ModelePDFUltimateimmo
     public $format;
 	
 	/**
-     * @var int marge_gauche
+     * @var float marge_gauche
      */
 	public $marge_gauche;
 	
 	/**
-     * @var int marge_droite
+     * @var float marge_droite
      */
 	public $marge_droite;
 	
 	/**
-     * @var int marge_haute
+     * @var float marge_haute
      */
 	public $marge_haute;
 	
 	/**
-     * @var int marge_basse
+     * @var float marge_basse
      */
 	public $marge_basse;
 
@@ -925,14 +925,14 @@ class pdf_quittance extends ModelePDFUltimateimmo
         $rank = $rank + 10;
         $this->cols['photo'] = array(
             'rank' => $rank,
-            'width' => (empty($conf->global->MAIN_DOCUMENTS_WITH_PICTURE_WIDTH)?20:$conf->global->MAIN_DOCUMENTS_WITH_PICTURE_WIDTH), // in mm
+            'width' => (float) (empty($conf->global->MAIN_DOCUMENTS_WITH_PICTURE_WIDTH) ? 20 : $conf->global->MAIN_DOCUMENTS_WITH_PICTURE_WIDTH), // in mm
             'status' => false,
             'title' => array(
                 'textkey' => 'Photo',
                 'label' => ' '
             ),
             'content' => array(
-                'padding' => array(0,0,0,0), // Like css 0 => top , 1 => right, 2 => bottom, 3 => left
+                'padding' => array(0.0, 0.0, 0.0, 0.0), // Like css 0 => top , 1 => right, 2 => bottom, 3 => left
             ),
             'border-left' => false, // remove left line separator
         );
@@ -947,7 +947,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $this->cols['vat'] = array(
 	        'rank' => $rank,
 	        'status' => false,
-	        'width' => 16, // in mm
+	        'width' => 16.0, // in mm
 	        'title' => array(
 	            'textkey' => 'VAT'
 	        ),
@@ -962,7 +962,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['subprice'] = array(
 	        'rank' => $rank,
-	        'width' => 19, // in mm
+	        'width' => 19.0, // in mm
 	        'status' => true,
 	        'title' => array(
 	            'textkey' => 'PriceUHT'
@@ -973,7 +973,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['qty'] = array(
 	        'rank' => $rank,
-	        'width' => 16, // in mm
+	        'width' => 16.0, // in mm
 	        'status' => true,
 	        'title' => array(
 	            'textkey' => 'Qty'
@@ -984,7 +984,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['progress'] = array(
 	        'rank' => $rank,
-	        'width' => 19, // in mm
+	        'width' => 19.0, // in mm
 	        'status' => false,
 	        'title' => array(
 	            'textkey' => 'Progress'
@@ -1000,7 +1000,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['unit'] = array(
 	        'rank' => $rank,
-	        'width' => 11, // in mm
+	        'width' => 11.0, // in mm
 	        'status' => false,
 	        'title' => array(
 	            'textkey' => 'Unit'
@@ -1014,7 +1014,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['discount'] = array(
 	        'rank' => $rank,
-	        'width' => 13, // in mm
+	        'width' => 13.0, // in mm
 	        'status' => false,
 	        'title' => array(
 	            'textkey' => 'ReductionShort'
@@ -1028,7 +1028,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['totalexcltax'] = array(
 	        'rank' => $rank,
-	        'width' => 26, // in mm
+	        'width' => 26.0, // in mm
 	        'status' => true,
 	        'title' => array(
 	            'textkey' => 'TotalHT'
