@@ -715,7 +715,7 @@ class ImmoReceipt extends CommonObject
 		$sql .= ' LEFT JOIN ' . MAIN_DB_PREFIX . 'c_paiement as cp ON pm.fk_mode_reglement = cp.id';
 
 		if (!empty($id)) $sql .= ' WHERE t.rowid = ' . $id;
-		else $sql .= ' WHERE t.ref = ' . $this->quote($ref, $this->fields['ref']);
+		else $sql .= ' WHERE t.ref = ' . $this->quote((string) $ref, $this->fields['ref']);
 
 		dol_syslog(get_class($this) . "::fetch", LOG_DEBUG);
 		$res = $this->db->query($sql);

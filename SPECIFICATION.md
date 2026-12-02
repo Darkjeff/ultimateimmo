@@ -1239,3 +1239,13 @@ Update history:
   classname being found and starts the model file list before
   the scan loop; the renter stats page starts the graph legend
   array.
+
+- 2026-12-02: phan follow-up, the nullable regressions of the
+  obvious-fix batch: the five custom fetchCommon implementations
+  (owner, payment, property, receipt, rent) cast $ref to string at
+  the quote() feed like the core fetchCommon guards it (the branch
+  only runs when $id is empty and the head guard already returned
+  when $ref was empty too); the four pdf models (pdf quittance,
+  both bail_vide copies and doc etatpaiement) free their result set
+  only when the query returned one, the write_file fall-through
+  used to call free() on the null initialiser.

@@ -659,7 +659,7 @@ class ImmoPayment extends CommonObject
 
 		dol_syslog(get_class($this) . "::fetch", LOG_DEBUG);
 		if (!empty($id)) $sql .= ' WHERE t.rowid = ' . $id;
-		else $sql .= ' WHERE t.ref = ' . $this->quote($ref, $this->fields['ref']);
+		else $sql .= ' WHERE t.ref = ' . $this->quote((string) $ref, $this->fields['ref']);
 		if ($morewhere) $sql .= $morewhere;
 
 		$res = $this->db->query($sql);

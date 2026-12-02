@@ -425,7 +425,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
         if (!empty($id))
             $sql .= ' WHERE t.rowid = ' . $id;
         else
-            $sql .= ' WHERE t.ref = ' . $this->quote($ref, $this->fields['ref']);
+            $sql .= ' WHERE t.ref = ' . $this->quote((string) $ref, $this->fields['ref']);
         if ($morewhere)
             $sql .= $morewhere;
 

@@ -618,7 +618,9 @@ class pdf_quittance extends ModelePDFUltimateimmo
 					}
 				}*/
 			}
-			$this->db->free($resql);
+			if ($resql) {
+				$this->db->free($resql);
+			}
 
 			$pdf->Close();
 

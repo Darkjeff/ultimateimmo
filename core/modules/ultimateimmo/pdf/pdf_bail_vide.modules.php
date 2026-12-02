@@ -1525,7 +1525,9 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 				$this->_pagefoot($pdf, $object, $outputlangs);
 				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
 			}
-			$this->db->free($resql);
+			if ($resql) {
+				$this->db->free($resql);
+			}
 
 			$pdf->Close();
 
