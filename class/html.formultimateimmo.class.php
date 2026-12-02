@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2013-2014  Florian Henry   	<florian.henry@open-concept.pro>
  * Copyright (C) 2015 		Alexandre Spangaro  <aspangaro@zendsi.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
