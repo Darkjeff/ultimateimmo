@@ -1340,3 +1340,17 @@ Update history:
   then 409 and the account holds the line, and the read-only key is
   refused on generate and addtobank; a phpunit guard test refuses
   every generate payload without its mandatory fields.
+
+- 2026-12-02: the three TODO items of the phase close: the
+  formatting hooks were already restricted to the CI files by the
+  current pre-commit config, the phase 2 routes and their smoke
+  landed in the commits above, and the touched files entered the
+  two analysers with no baseline addition.
+
+- 2026-12-02: two fixes after the first run of the phase 2 smoke:
+  the dangling trigger guard of ImmoReceipt::validate() (the
+  call_trigger line is commented but the if on $result stayed, a
+  PHP warning the api run surfaced) is commented too and its
+  phpstan baseline entry leaves with it, and the bank lines check
+  matches the payment line on its label, because the core
+  Account::create() writes the initial Sold line of a new account.

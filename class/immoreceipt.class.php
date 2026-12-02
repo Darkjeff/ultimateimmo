@@ -1160,9 +1160,9 @@ class ImmoReceipt extends CommonObject
 		if (!$error && !$notrigger) {
 			// Call trigger
 			//$result = $this->call_trigger('IMMORECEIPT_VALIDATE', $user);
-			if ($result < 0) {
-				$error++;
-			}
+			//if ($result < 0) {
+			//	$error++;
+			//}
 			// End call triggers
 		}
 

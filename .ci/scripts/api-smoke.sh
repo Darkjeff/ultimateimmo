@@ -287,7 +287,10 @@ api "${tmp}/atb409.json" "add the payment to the bank account again" 409 "${admi
 	"${apibase}/ultimateimmo/immopayments/${paymentid}/addtobank" || true
 
 api "${tmp}/blines.json" "GET the lines of the bank account" 200 "${adminkey}" "${apibase}/bankaccounts/${bankaccountid}/lines" || true
-expect "the bank account holds one line" "$(jsonv "${tmp}/blines.json" 'len(d)')" "1"
+# The core Account::create() writes the initial Sold line of the
+# account, so the payment line is matched on its label, never on the
+# count of the lines.
+expect "the bank account holds the payment line" "$(jsonv "${tmp}/blines.json" 'len([l for l in d if l.get("label") == "CISMAPI bank line"])')" "1"
 
 api "${tmp}/p_del.json" "DELETE the immopayment" 200 "${adminkey}" -X DELETE "${apibase}/ultimateimmo/immopayments/${paymentid}" || true
 expect "the payment delete success code" "$(jsonv "${tmp}/p_del.json" 'd["success"]["code"]')" "200"

@@ -853,12 +853,6 @@ parameters:
 			path: class/immoreceipt.class.php
 
 		-
-			message: '#^Variable \$result might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
 			message: '#^Variable \$socid in empty\(\) is never defined\.$#'
 			identifier: empty.variable
 			count: 1
