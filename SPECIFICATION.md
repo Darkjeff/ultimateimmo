@@ -1130,3 +1130,13 @@ Update history:
   card rounds its string amount after a (float) cast, and
   the ten newly unmatched baseline entries are pruned
   (546 to 536 blocks, 3277 to 3218 lines).
+
+- 2026-12-02: the float property typing of the pdf models
+  tripped the int margins of the module pagefoot helper:
+  pdf_ultimate_pagefoot now declares $marge_basse,
+  $marge_gauche and $page_hauteur as float like the core
+  pdf_pagefoot signature, which the three callers feed
+  float page metrics; and ImmoRenter_Type::$renters is
+  string|array<mixed> because listRentersForRenterType
+  stores its renter cache in the property the varchar
+  field tag used to type as a plain string.

@@ -102,7 +102,7 @@ class ImmoRenter_Type extends CommonObject
 	 */
 	public $label;
 	/**
-	 * @var string Renters
+	 * @var string|array<mixed> Renters, or the renter cache of listRentersForRenterType
 	 */
 	public $renters;
 	/**
