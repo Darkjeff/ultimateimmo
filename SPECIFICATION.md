@@ -1111,3 +1111,22 @@ Update history:
   through price2num() so the string amount properties receive
   strings; ImmoReceipt::$paye stays int|string because the
   card views reuse it to carry the translated status label.
+
+- 2026-12-02: the property typing tripped the phpstan
+  constructs the old mixed properties had allowed. Fixed
+  at the source: the ImmoPayment create() clean block now
+  assigns its non-nullable columns directly with (string)
+  and (int) casts instead of isset() guards (the nullable
+  note_public, fk_account and fk_user_* columns keep their
+  guards), ImmoPayment::$fk_owner is int|null because the
+  INSERT tests isset() to emit the NULL literal, the
+  status properties of ImmoOwner, ImmoProperty, ImmoReceipt
+  and ImmoRenter follow the nullable reality of the tooltip
+  and permission guards as int|null with an (int) cast at
+  the four LibStatut() calls, ImmoPaymentLine::$date_payment
+  is int|string to match its empty-string default,
+  ImmopropertyLine follows the core types on country_id
+  (int) and drops the string default of tms, the payment
+  card rounds its string amount after a (float) cast, and
+  the ten newly unmatched baseline entries are pruned
+  (546 to 536 blocks, 3277 to 3218 lines).

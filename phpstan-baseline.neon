@@ -703,12 +703,6 @@ parameters:
 			path: class/immoowner.class.php
 
 		-
-			message: '#^Property ImmoOwner\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
 			message: '#^Method ImmoOwner_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
@@ -775,12 +769,6 @@ parameters:
 			path: class/immopayment.class.php
 
 		-
-			message: '#^Parameter \#1 \$string of function trim expects string, int given\.$#'
-			identifier: argument.type
-			count: 3
-			path: class/immopayment.class.php
-
-		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
 			count: 1
@@ -789,12 +777,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPaymentLine\:\:\$date_payment \(int\) does not accept default value of type string\.$#'
-			identifier: property.defaultValue
 			count: 1
 			path: class/immopayment.class.php
 
@@ -849,12 +831,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
 			count: 1
 			path: class/immoproperty.class.php
 
@@ -932,12 +908,6 @@ parameters:
 
 		-
 			message: '#^Property ImmoReceipt\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
 			path: class/immoreceipt.class.php
@@ -1088,12 +1058,6 @@ parameters:
 
 		-
 			message: '#^Property ImmoRenter\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
 			path: class/immorenter.class.php
@@ -2335,12 +2299,6 @@ parameters:
 			path: owner/immoowner_card.php
 
 		-
-			message: '#^Property ImmoOwner\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: owner/immoowner_card.php
-
-		-
 			message: '#^Unreachable statement \- code above always terminates\.$#'
 			identifier: deadCode.unreachable
 			count: 1
@@ -2545,12 +2503,6 @@ parameters:
 			path: property/immoproperty_card.php
 
 		-
-			message: '#^Property ImmoProperty\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: property/immoproperty_card.php
-
-		-
 			message: '#^Variable \$address in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -2666,12 +2618,6 @@ parameters:
 
 		-
 			message: '#^Property ImmoReceipt\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: receipt/immoreceipt_card.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
 			path: receipt/immoreceipt_card.php
@@ -3020,12 +2966,6 @@ parameters:
 
 		-
 			message: '#^Property ImmoRenter\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: renter/immorenter_card.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
 			path: renter/immorenter_card.php
