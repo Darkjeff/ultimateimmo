@@ -766,13 +766,18 @@ implementation steps, each one its own commit:
       reusable in process by the MCP tools.
 - [x] The two read-only type routes (immopropertytypes,
       immocompteurtypes), dict family read.
-- [ ] api smoke (`.ci/scripts/api-smoke.sh`, called by
+- [x] api smoke (`.ci/scripts/api-smoke.sh`, called by
       `smoke-pages.sh` after the page smoke): `status`, the
       authorizations answer of the admin key, one full CRUD round
-      trip per rights family (immorenters, immorents,
-      immoreceipts at minimum), the 403 matrix with the read-only
-      key, 404 on a missing id, no PHP error in the answers nor in
-      the server log tail.
+      trip through the rental chain (immoowners,
+      immopropertytypes, immoproperties, immorenters, immorents,
+      immoreceipts), the 403 matrix with the read-only key, 404 on
+      a missing id, no PHP error in the answers; the log scans of
+      the page smoke read the api requests too. The smoke router
+      serves `/api/index.php` and its PATH_INFO routes the way it
+      serves the module pages, because the relative
+      `../main.inc.php` include of the api entry must resolve
+      wherever the server was started from.
 - [ ] PHPUnit (test/phpunit): the rights map helper and its
       derived route matrix, and the `_validate` /
       `_checkValForAPI` behavior of one api class (mandatory

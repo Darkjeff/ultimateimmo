@@ -690,3 +690,18 @@ Update history:
   helper; the routes map of the dispatcher is the single source
   of truth of the permissions, and `authorizations` answers from
   it.
+
+- 2026-12-02: api smoke implemented (`.ci/scripts/api-smoke.sh`,
+  called by the page smoke after the compteur workflow). The smoke
+  router now serves `/api/index.php` and its PATH_INFO routes the
+  way it serves the module pages, with the server variables a
+  front controller of Apache sets, because the api entry includes
+  `../main.inc.php` relatively and must resolve wherever the
+  built-in server was started from. The smoke asserts the core
+  `status` (200 with the admin key, 401 without any key), the
+  authorizations answer of both keys, a full CRUD round trip
+  through the rental chain with the fields of the functional
+  rental test (owner, property type from the dictionary data,
+  property, renter, rent, receipt, then the deletes walking the
+  chain back up), 404 on a missing id, and the refusal matrix of
+  the read-only key (list 200, writes 403).

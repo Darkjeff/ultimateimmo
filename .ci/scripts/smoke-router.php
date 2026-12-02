@@ -32,6 +32,30 @@
 
 $__smoke_uri = isset($_SERVER['REQUEST_URI']) ? explode('?', $_SERVER['REQUEST_URI'], 2)[0] : '';
 $__smoke_file = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . rawurldecode($__smoke_uri);
+
+// The api entry serves its routes through a PATH_INFO appended to
+// /api/index.php, which never matches a file above. Serve it the
+// way the module pages are served: from the directory of the entry
+// script, with the server variables a front controller of Apache
+// sets (SCRIPT_NAME and REQUEST_URI of the entry, PATH_INFO of the
+// route), so the relative "../main.inc.php" include of api/index.php
+// resolves wherever the server was started from and restler
+// derives the same request path it derives under Apache.
+$__smoke_apifile = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/api/index.php';
+if (substr($__smoke_uri, 0, 14) === '/api/index.php' && is_file($__smoke_apifile)) {
+	$__smoke_pathinfo = rawurldecode(substr($__smoke_uri, 14));
+	if ($__smoke_pathinfo === '' || $__smoke_pathinfo[0] === '/') {
+		chdir(dirname($__smoke_apifile));
+		$_SERVER['SCRIPT_FILENAME'] = $__smoke_apifile;
+		$_SERVER['SCRIPT_NAME'] = '/api/index.php';
+		$_SERVER['PHP_SELF'] = '/api/index.php';
+		$_SERVER['PATH_INFO'] = $__smoke_pathinfo;
+		$_SERVER['ORIG_PATH_INFO'] = $__smoke_pathinfo;
+		require $__smoke_apifile;
+		return true;
+	}
+}
+
 if (is_file($__smoke_file) && substr($__smoke_file, -4) === '.php') {
 	chdir(dirname($__smoke_file));
 	$_SERVER['SCRIPT_FILENAME'] = $__smoke_file;

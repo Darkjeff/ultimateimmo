@@ -500,6 +500,17 @@ compteur_workflow() {
 }
 compteur_workflow
 
+# The REST routes of the module run against the same instance, the
+# way an api client does (the router serves the api entry with the
+# PATH_INFO of its routes): the status of the core api, the
+# authorizations answer, one full CRUD round trip through the
+# rental chain and the refusal matrix of the read-only key. Its
+# failures are this step's failures, and the log scans below read
+# the api requests too.
+if ! "$(dirname "$0")/api-smoke.sh"; then
+	failed=1
+fi
+
 # The server log is scanned at the end. The core itself warns under
 # the built-in server and the forced authentication of this CI
 # (QUERY_STRING and SERVER_ADMIN in main.inc.php, dol_loginmesg in
