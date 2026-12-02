@@ -194,22 +194,22 @@ if (empty($reshook)) {
 	// Actions Create
 	elseif ($action == 'add') {
 
-		$date_payment = @dol_mktime(0, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
+		$date_payment = @dol_mktime(0, 0, 0, GETPOSTINT("paymentmonth"), GETPOSTINT("paymentday"), GETPOSTINT("paymentyear"));
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
 			$action = 'create';
 		} else {
 			$payment = new ImmoPayment($db);
 
-			$payment->fk_rent			= (int) GETPOST("fk_rent");
-			$payment->fk_property		= (int) GETPOST("fk_property");
-			$payment->fk_renter			= (int) GETPOST("fk_renter");
+			$payment->fk_rent			= GETPOSTINT("fk_rent");
+			$payment->fk_property		= GETPOSTINT("fk_property");
+			$payment->fk_renter			= GETPOSTINT("fk_renter");
 			$payment->amount			= GETPOST("amount");
 			$payment->note_public		= GETPOST("note_public");
 			$payment->date_payment		= $date_payment;
-			$payment->fk_receipt		= (int) GETPOST("fk_receipt");
-			$payment->fk_account		= (int) GETPOST("accountid");
-			$payment->fk_mode_reglement = (int) GETPOST("fk_mode_reglement");
+			$payment->fk_receipt		= GETPOSTINT("fk_receipt");
+			$payment->fk_account		= GETPOSTINT("accountid");
+			$payment->fk_mode_reglement = GETPOSTINT("fk_mode_reglement");
 			$payment->num_payment		= GETPOST("num_payment");
 			$payment->fk_owner			= $user->id;
 
@@ -245,7 +245,7 @@ if (empty($reshook)) {
 
 	// Update
 	if ($action == 'maj') {
-		$date_payment = @dol_mktime(0, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
+		$date_payment = @dol_mktime(0, 0, 0, GETPOSTINT("paymentmonth"), GETPOSTINT("paymentday"), GETPOSTINT("paymentyear"));
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
 			$action = 'update';
@@ -265,7 +265,7 @@ if (empty($reshook)) {
 
 	if ($action == 'addall' && empty($button_search_x) && empty($button_createpdf)) {
 		$error=0;
-		$date_payment = dol_mktime(12, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
+		$date_payment = dol_mktime(12, 0, 0, GETPOSTINT("paymentmonth"), GETPOSTINT("paymentday"), GETPOSTINT("paymentyear"));
 
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
@@ -284,17 +284,17 @@ if (empty($reshook)) {
 						if (!empty($reference) && !empty($amount)) {
 							$payment = new ImmoPayment($db);
 
-							$payment->fk_rent			= (int) GETPOST('fk_rent_' . $reference);
-							$payment->fk_property		= (int) GETPOST('fk_property_' . $reference);
-							$payment->fk_renter			= (int) GETPOST('fk_renter_' . $reference);
-							$payment->fk_owner			= (int) GETPOST('fk_owner_' . $reference);
+							$payment->fk_rent			= GETPOSTINT('fk_rent_' . $reference);
+							$payment->fk_property		= GETPOSTINT('fk_property_' . $reference);
+							$payment->fk_renter			= GETPOSTINT('fk_renter_' . $reference);
+							$payment->fk_owner			= GETPOSTINT('fk_owner_' . $reference);
 							$payment->amount			= price2num($amount);
 							$payment->amounts			= array($payment->amount);
 							$payment->note_public		= GETPOST('note_public');
 							$payment->date_payment		= $date_payment;
-							$payment->fk_receipt		= (int) GETPOST('receipt_' . $reference);
-							$payment->fk_account		= (int) GETPOST("accountid");
-							$payment->fk_mode_reglement	= (int) GETPOST("fk_mode_reglement");
+							$payment->fk_receipt		= GETPOSTINT('receipt_' . $reference);
+							$payment->fk_account		= GETPOSTINT("accountid");
+							$payment->fk_mode_reglement	= GETPOSTINT("fk_mode_reglement");
 							$payment->num_payment		= GETPOST("num_payment");
 
 							$result = $payment->create($user);
@@ -323,10 +323,10 @@ if (empty($reshook)) {
 	}
 
 	if ($action == 'update') {
-		$date_payment = dol_mktime(12, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
+		$date_payment = dol_mktime(12, 0, 0, GETPOSTINT("paymentmonth"), GETPOSTINT("paymentday"), GETPOSTINT("paymentyear"));
 
 		$payment = new ImmoPayment($db);
-		$date_echeance = dol_mktime(12, 0, 0, (int) GETPOST("date_echeancemonth"), (int) GETPOST("date_echeanceday"), (int) GETPOST("date_echeanceyear"));
+		$date_echeance = dol_mktime(12, 0, 0, GETPOSTINT("date_echeancemonth"), GETPOSTINT("date_echeanceday"), GETPOSTINT("date_echeanceyear"));
 
 		$result = $payment->fetch($id);
 
@@ -335,14 +335,14 @@ if (empty($reshook)) {
 
 		$payment->ref 		= GETPOST('ref');
 
-		$payment->fk_rent 		= (int) GETPOST("fk_rent");
-		$payment->fk_property 	= (int) GETPOST("fk_property");
-		$payment->fk_renter 	= (int) GETPOST("fk_renter");
-		$payment->fk_soc 		= (int) GETPOST("fk_soc");
-		$payment->fk_owner 		= (int) GETPOST("fk_owner");
+		$payment->fk_rent 		= GETPOSTINT("fk_rent");
+		$payment->fk_property 	= GETPOSTINT("fk_property");
+		$payment->fk_renter 	= GETPOSTINT("fk_renter");
+		$payment->fk_soc 		= GETPOSTINT("fk_soc");
+		$payment->fk_owner 		= GETPOSTINT("fk_owner");
 		$payment->date_echeance = $date_echeance;
 		$payment->note_public 	= GETPOST("note_public");
-		$payment->status 		= (int) GETPOST("status");
+		$payment->status 		= GETPOSTINT("status");
 		$payment->date_payment 	= $date_payment;
 		$payment->fk_mode_reglement = (int) $fk_mode_reglement;
 

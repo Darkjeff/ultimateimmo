@@ -128,7 +128,7 @@ if ($action == 'confirm_valide' && $confirm == 'yes' && $usercancreate)
 
 if ($action == 'addall')
 {
-	$date_payment = @dol_mktime(0, 0, 0, (int) GETPOST("remonth"), (int) GETPOST("reday"), (int) GETPOST("reyear") );
+	$date_payment = @dol_mktime(0, 0, 0, GETPOSTINT("remonth"), GETPOSTINT("reday"), GETPOSTINT("reyear") );
 	if (! $date_payment)
 	{
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("Datepaie"));
@@ -152,15 +152,15 @@ if ($action == 'addall')
 					{
 						$payment = new ImmoPayment($db);
 
-						$payment->fk_rent			= (int) GETPOST('fk_rent'.$reference);
-						$payment->fk_property		= (int) GETPOST('fk_property_'.$reference);
-						$payment->fk_renter			= (int) GETPOST('fk_renter_'.$reference);
+						$payment->fk_rent			= GETPOSTINT('fk_rent'.$reference);
+						$payment->fk_property		= GETPOSTINT('fk_property_'.$reference);
+						$payment->fk_renter			= GETPOSTINT('fk_renter_'.$reference);
 						$payment->amount			= price2num($amount);
 						$payment->note_public		= GETPOST('note_public');
 						$payment->date_payment		= $date_payment;
-						$payment->fk_receipt		= (int) GETPOST('receipt_'.$reference);
-						$payment->fk_bank			= (int) GETPOST("accountid");
-						$payment->fk_mode_reglement	= (int) GETPOST("fk_mode_reglement");
+						$payment->fk_receipt		= GETPOSTINT('receipt_'.$reference);
+						$payment->fk_bank			= GETPOSTINT("accountid");
+						$payment->fk_mode_reglement	= GETPOSTINT("fk_mode_reglement");
 						$payment->num_payment		= GETPOST("num_payment");
 						$payment->fk_owner			= $user->id;
 

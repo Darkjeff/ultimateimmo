@@ -1545,3 +1545,8 @@ Update history:
   defines ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE now, so the
   smoke exercises the page for real instead of its forbidden
   message.
+
+- 2026-12-03: case 59 recorded: the receipt card read the rent
+  VAT rate as an integer ((int) GETPOST, 5.5 becomes 5); the
+  rate goes through price2num() now, and the five pages that
+  read ids and years with (int) GETPOST() use GETPOSTINT().

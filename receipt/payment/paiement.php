@@ -129,7 +129,7 @@ if ($action == 'add_payment') {
 	}
 
 	if (!$error) {
-		$date_payment = dol_mktime(12, 0, 0, (int) GETPOST('remonth'), (int) GETPOST('reday'), (int) GETPOST('reyear') );
+		$date_payment = dol_mktime(12, 0, 0, GETPOSTINT('remonth'), GETPOSTINT('reday'), GETPOSTINT('reyear') );
 		$paymentid = 0;
 
 		// Read possible payments

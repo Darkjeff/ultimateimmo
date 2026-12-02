@@ -859,6 +859,15 @@ Warning/Deprecated/Notice now failures):
       behind its forbidden message; the CI activation script
       defines ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE now.
 
+59. `receipt/immoreceipt_card.php` read the rent VAT rate as
+    `(int) GETPOST("vat_tx")` (5.5 becomes 5): the rate goes
+    through `price2num(GETPOST("vat_tx"))` now, the idiom of
+    the card. The five pages that read ids and years with
+    `(int) GETPOST(...)` use `GETPOSTINT(...)` instead
+    (payment/immopayment_card.php, receipt/immoreceipt_card.php,
+    receipt/payment/card.php, receipt/payment/paiement.php,
+    cost/ventil_cost.php).
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.

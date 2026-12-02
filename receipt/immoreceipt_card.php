@@ -326,37 +326,37 @@ if (empty($reshook)) {
 	if ($action == 'add' && !$cancel) {
 		$error = 0;
 
-		$date_echeance = dol_mktime(12, 0, 0, (int) GETPOST("date_echeancemonth"), (int) GETPOST("date_echeanceday"), (int) GETPOST("date_echeanceyear"));
-		$date_start = dol_mktime(12, 0, 0, (int) GETPOST("date_startmonth"), (int) GETPOST("date_startday"), (int) GETPOST("date_startyear"));
-		$date_end = dol_mktime(12, 0, 0, (int) GETPOST("date_endmonth"), (int) GETPOST("date_endday"), (int) GETPOST("date_endyear"));
+		$date_echeance = dol_mktime(12, 0, 0, GETPOSTINT("date_echeancemonth"), GETPOSTINT("date_echeanceday"), GETPOSTINT("date_echeanceyear"));
+		$date_start = dol_mktime(12, 0, 0, GETPOSTINT("date_startmonth"), GETPOSTINT("date_startday"), GETPOSTINT("date_startyear"));
+		$date_end = dol_mktime(12, 0, 0, GETPOSTINT("date_endmonth"), GETPOSTINT("date_endday"), GETPOSTINT("date_endyear"));
 
 		$object->ref = '(PROV)';
 		$object->label = GETPOST("label");
 		$object->date_start = $date_start;
 		$object->date_end = $date_end;
 		$object->date_echeance = $date_echeance;
-		$object->fk_rent = (int) GETPOST("fk_rent");
-		$object->fk_property = (int) GETPOST("fk_property");
-		$object->fk_renter = (int) GETPOST("fk_renter");
-		$object->fk_owner = (int) GETPOST("fk_owner");
-		$object->fk_soc = (int) GETPOST("fk_soc");
-		$object->fk_owner = (int) GETPOST("fk_owner");
+		$object->fk_rent = GETPOSTINT("fk_rent");
+		$object->fk_property = GETPOSTINT("fk_property");
+		$object->fk_renter = GETPOSTINT("fk_renter");
+		$object->fk_owner = GETPOSTINT("fk_owner");
+		$object->fk_soc = GETPOSTINT("fk_soc");
+		$object->fk_owner = GETPOSTINT("fk_owner");
 		$object->note_public = GETPOST("note_public");
 		$object->note_private = GETPOST("note_private");
 		$object->rentamount = GETPOST("rentamount");
 		$object->chargesamount = GETPOST("chargesamount");
 		$object->partial_payment = GETPOST("partial_payment");
-		$object->fk_payment = (int) GETPOST("fk_payment");
+		$object->fk_payment = GETPOSTINT("fk_payment");
 		$object->paye = GETPOST("paye");
 		$object->vat_amount = GETPOST("vat_amount");
-		$object->vat_tx = (int) GETPOST("vat_tx");
+		$object->vat_tx = price2num(GETPOST("vat_tx"));
 		//$object->fk_statut = GETPOST("fk_statut");
-		$object->fk_user_creat = (int) GETPOST("fk_user_creat");
-		$object->fk_user_modif = (int) GETPOST("fk_user_modif");
-		$object->fk_user_valid = (int) GETPOST("fk_user_valid");
+		$object->fk_user_creat = GETPOSTINT("fk_user_creat");
+		$object->fk_user_modif = GETPOSTINT("fk_user_modif");
+		$object->fk_user_valid = GETPOSTINT("fk_user_valid");
 		$object->model_pdf = GETPOST("modelpdf");
 		$object->last_main_doc = GETPOST("last_main_doc");
-		$object->status = (int) GETPOST("status");
+		$object->status = GETPOSTINT("status");
 
 		if ($date_echeance == '' || $date_start == '' || $date_end == '') {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentitiesnoconv("Date")), null, 'errors');
@@ -473,17 +473,17 @@ if (empty($reshook)) {
 			$receipt->vat_amount = '0';
 		}
 
-		$receipt->fk_rent = (int) GETPOST("fk_rent");
-		$receipt->fk_property = (int) GETPOST("fk_property");
-		$receipt->fk_renter = (int) GETPOST("fk_renter");
-		$receipt->fk_soc = (int) GETPOST("fk_soc");
-		$receipt->fk_owner = (int) GETPOST("fk_owner");
-		$receipt->fk_mode_reglement = (int) GETPOST("fk_mode_reglement");
+		$receipt->fk_rent = GETPOSTINT("fk_rent");
+		$receipt->fk_property = GETPOSTINT("fk_property");
+		$receipt->fk_renter = GETPOSTINT("fk_renter");
+		$receipt->fk_soc = GETPOSTINT("fk_soc");
+		$receipt->fk_owner = GETPOSTINT("fk_owner");
+		$receipt->fk_mode_reglement = GETPOSTINT("fk_mode_reglement");
 		$receipt->mode_code = GETPOST("mode_code");
 		$receipt->mode_payment = GETPOST("mode_payment");
 		$receipt->date_echeance = $date_echeance;
 		$receipt->note_public = GETPOST("note_public");
-		$receipt->status = (int) GETPOST("status");
+		$receipt->status = GETPOSTINT("status");
 		$receipt->date_start = $date_start;
 		$receipt->date_end = $date_end;
 
