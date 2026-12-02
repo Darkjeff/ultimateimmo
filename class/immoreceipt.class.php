@@ -308,7 +308,7 @@ class ImmoReceipt extends CommonObject
 	public $last_main_doc;
 
 	/**
-	 * @var int Status
+	 * @var int|null Status
 	 */
 	public $status;
 	// END MODULEBUILDER PROPERTIES
@@ -1261,7 +1261,7 @@ class ImmoReceipt extends CommonObject
 	 */
 	public function getLibStatut($mode = 0)
 	{
-		return $this->LibStatut($this->status, $mode);
+		return $this->LibStatut((int) $this->status, $mode);
 	}
 
     /**

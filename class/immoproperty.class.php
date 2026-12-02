@@ -260,7 +260,7 @@ class ImmoProperty extends CommonObject
 	public $import_key;
 
 	/**
-	 * @var int Status
+	 * @var int|null Status
 	 */
 	public $status;
 
@@ -748,7 +748,7 @@ class ImmoProperty extends CommonObject
 	 */
 	function getLibStatut($mode=0)
 	{
-		return $this->LibStatut($this->status,$mode);
+		return $this->LibStatut((int) $this->status, $mode);
 	}
 
 	/**
@@ -1058,7 +1058,7 @@ class ImmopropertyLine extends CommonObjectLine
 	 */
 	public $town;
 	/**
-	 * @var string country_id
+	 * @var int country_id
 	 */
 	public $country_id;
 	/**
@@ -1080,7 +1080,7 @@ class ImmopropertyLine extends CommonObjectLine
 	/**
 	 * @var integer tms
 	 */
-	public $tms = '';
+	public $tms;
 	/**
 	 * @var int|null fk_user_creat
 	 */

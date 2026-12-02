@@ -221,7 +221,7 @@ class ImmoRenter extends CommonObject
 	public $import_key;
 
 	/**
-	 * @var int Status
+	 * @var int|null Status
 	 */
 	public $status;
 
@@ -1092,7 +1092,7 @@ class ImmoRenter extends CommonObject
 	 */
 	function getLibStatut($mode = 0)
 	{
-		return $this->LibStatut($this->status, $mode);
+		return $this->LibStatut((int) $this->status, $mode);
 	}
 
 	/**

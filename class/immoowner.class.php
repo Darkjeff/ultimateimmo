@@ -225,7 +225,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
     public $import_key;
 
     /**
-     * @var int Status
+     * @var int|null Status
      */
     public $status;
 
@@ -690,7 +690,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      */
     function getLibStatut($mode = 0)
     {
-        return $this->LibStatut($this->status, $mode);
+        return $this->LibStatut((int) $this->status, $mode);
     }
 
     /**
