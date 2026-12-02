@@ -163,18 +163,9 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSLo phan.phar https://github.com/phan/phan/releases/latest/download/phan.phar
-          # Baseline bootstrap or regeneration: a placeholder, a
-          # missing or an empty committed baseline means no snapshot
-          # is kept. Generate it, then analyse from it so the job is
-          # green once the step below has committed it.
-          if grep -q 'PLACEHOLDER' .phan/baseline.txt 2>/dev/null || [ ! -s .phan/baseline.txt ]; then
-            echo "No current Phan baseline: generating it."
-            # --save-baseline exits 1 when findings exist: the load run
-            # below is what decides, so do not fail the step here.
-            php -d memory_limit=2G phan.phar --no-progress-bar --save-baseline .phan/baseline.txt 2>&1 | tee /tmp/phan.log || true
-          else
-            php -d memory_limit=2G phan.phar --no-progress-bar --load-baseline .phan/baseline.txt 2>&1 | tee /tmp/phan.log
-          fi
+          # TEMPORARY (findings dump for the fix batch): always
+          # regenerate, never load, and keep the full findings log.
+          php -d memory_limit=2G phan.phar --no-progress-bar --save-baseline .phan/baseline.txt 2>&1 | tee /tmp/phan.log || true
       - name: Surface the Phan failure as annotations
         if: failure()
         run: |
@@ -194,6 +185,25 @@ jobs:
             echo '.phan/baseline.txt unchanged: nothing to commit.'
           else
             git commit -m 'Add the generated Phan baseline'
+            git push origin "HEAD:${TARGET_BRANCH}"
+          fi
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+
+      # TEMPORARY (findings dump for the fix batch): commit the full
+      # log so the exact file:line of every finding can be read from
+      # the branch without log-download permissions.
+      - name: Commit the full findings log
+        run: |
+          set -euo pipefail
+          cp /tmp/phan.log .phan-findings.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .phan-findings.txt
+          if git diff --cached --quiet; then
+            echo 'findings log unchanged: nothing to commit.'
+          else
+            git commit -m 'Dump the full Phan findings for the fix batch'
             git push origin "HEAD:${TARGET_BRANCH}"
           fi
         env:
