@@ -89,7 +89,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
     public $page_hauteur;
 
 	/**
-     * @var array format
+     * @var array{0: float, 1: float} format
      */
     public $format;
 
@@ -118,6 +118,16 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	 * @var Societe
 	 */
     public $emetteur;	// Objet societe qui emet
+    /**
+     * @var array Border style of the frames drawn around the tables
+     */
+    public $border_style = array();
+
+    /**
+     * @var int Show product-service code
+     */
+    public $option_codeproduitservice = 0;
+
 
 	/**
 	 *	Constructor
@@ -284,7 +294,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			$property = new ImmoProperty($this->db);
 			$result = $property->fetch($object->fk_property);
 
-			$paiement = new Immopayment($this->db);
+			$paiement = new ImmoPayment($this->db);
 			$result = $paiement->fetch_by_loyer((int) $object->id);
 
 			if (! empty($object->id))
