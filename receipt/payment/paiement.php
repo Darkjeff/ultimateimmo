@@ -41,18 +41,18 @@ require_once DOL_DOCUMENT_ROOT . '/societe/class/societe.class.php';
 // Load translation files required by the page
 $langs->loadLangs(array('companies', 'bills', 'banks'));
 
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref		= GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $confirm	= GETPOST('confirm', 'alpha');
 
-$accountid	= GETPOST('accountid', 'int');
+$accountid	= GETPOSTINT('accountid');
 $paymentnum	= GETPOST('num_paiement', 'alpha');
-$socid      = GETPOST('socid', 'int');
+$socid      = GETPOSTINT('socid');
 
 $sortfield	= GETPOST('sortfield', 'alpha');
 $sortorder	= GETPOST('sortorder', 'alpha');
-$page		= GETPOST('page', 'int');
+$page		= GETPOSTINT('page');
 
 $amounts = array();
 $amountsresttopay = array();
@@ -164,9 +164,9 @@ if ($action == 'add_payment') {
 			$payment->fk_owner     = $receipt->fk_owner;
 			$payment->date_payment = $date_payment;
 			$payment->amounts      = $amounts;   // Tableau de montant
-			$payment->fk_mode_reglement  = (int) GETPOST('fk_mode_reglement', 'int');
-			$payment->fk_bank  = (int) GETPOST('fk_bank', 'int');
-			$payment->num_payment  = GETPOST('num_payment', 'int');
+			$payment->fk_mode_reglement  = GETPOSTINT('fk_mode_reglement');
+			$payment->fk_bank  = GETPOSTINT('fk_bank');
+			$payment->num_payment  = GETPOST('num_payment');
 			$payment->note_public  = GETPOST('note_public', 'string');
 
 			if (!$error) {

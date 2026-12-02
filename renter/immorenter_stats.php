@@ -38,11 +38,11 @@ dol_include_once('/ultimateimmo/lib/immorenter.lib.php');
 //$WIDTH = DolGraph::getDefaultGraphSizeForStats('width', 500);
 //$HEIGHT = DolGraph::getDefaultGraphSizeForStats('height', 200);
 
-$userid = GETPOST('userid', 'int');
+$userid = GETPOSTINT('userid');
 if ($userid < 0) $userid = 0;
-$socid = GETPOST('socid', 'int');
+$socid = GETPOSTINT('socid');
 if ($socid < 0) $socid = 0;
-$id = GETPOST('id', 'int');
+$id = GETPOSTINT('id');
 
 // Security check - Protection if external user
 //if ($user->societe_id > 0) access_forbidden();

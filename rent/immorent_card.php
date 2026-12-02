@@ -40,12 +40,12 @@ dol_include_once('/ultimateimmo/lib/immorent.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other"));
 
 // Get parameters
-$id = (GETPOST('socid', 'int') ? GETPOST('socid', 'int') : GETPOST('id', 'int'));
+$id = (GETPOSTINT('socid') ? GETPOSTINT('socid') : GETPOSTINT('id'));
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $confirm    = GETPOST('confirm', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
-$lineid    = GETPOST('lineid', 'int');
+$lineid    = GETPOSTINT('lineid');
 $accountid = GETPOST("accountid") > 0 ? GETPOST("accountid", "int") : 0;
 $contextpage = GETPOST('contextpage', 'aZ') ? GETPOST('contextpage', 'aZ') : 'myobjectcard'; // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
@@ -206,8 +206,8 @@ if (empty($reshook)) {
 
 	if ($action=='confirm_revalindice' && $confirm=='yes') {
 		dol_include_once('/ultimateimmo/class/immoindice.class.php');
-		$indice1=GETPOST('indice1','int');
-		$indice2=GETPOST('indice2','int');
+		$indice1=GETPOSTINT('indice1');
+		$indice2=GETPOSTINT('indice2');
 		$indice_array=array();
 		$indice = new ImmoIndice($db);
 		$indice1Val=1;
@@ -330,10 +330,10 @@ if (($id || $ref) && $action == 'edit') {
 		/*if ($val['label'] == 'BankAccount') {
 			$accountstatic = new Account($db);
 			$result = $accountstatic->fetch($object->fk_account);
-			print $form->select_comptes(GETPOSTISSET('accountid', 'int') ? GETPOST('accountid', 'int') : $accountstatic->fk_account, "accountid", 0, '', 1);  // Show open bank account list
+			print $form->select_comptes(GETPOSTISSET('accountid', 'int') ? GETPOSTINT('accountid') : $accountstatic->fk_account, "accountid", 0, '', 1);  // Show open bank account list
 		} else {*/
 		if (in_array($val['type'], array('int', 'integer'
-		))) $value = GETPOSTISSET($key) ? GETPOST($key, 'int') : $object->$key;
+		))) $value = GETPOSTISSET($key) ? GETPOSTINT($key) : $object->$key;
 		elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOSTISSET($key) ? GETPOST($key, 'none') : $object->$key;
 		else $value = GETPOSTISSET($key) ? GETPOST($key, 'alpha') : $object->$key;
 		//var_dump($val.' '.$key.' '.$value);
@@ -594,7 +594,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		// Show object lines
 		$result = $object->getLinesArray();
 
-		print '	<form name="addproduct" id="addproduct" action="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . (($action != 'editline') ? '#addline' : '#line_' . GETPOST('lineid', 'int')) . '" method="POST">
+		print '	<form name="addproduct" id="addproduct" action="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . (($action != 'editline') ? '#addline' : '#line_' . GETPOSTINT('lineid')) . '" method="POST">
     	<input type="hidden" name="token" value="' . newToken() . '">
     	<input type="hidden" name="action" value="' . (($action != 'editline') ? 'addline' : 'updateline') . '">
     	<input type="hidden" name="mode" value="">
@@ -611,7 +611,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		if (!empty($object->lines)) {
-			$object->printObjectLines($action, $mysoc, null, GETPOST('lineid', 'int'), 1);
+			$object->printObjectLines($action, $mysoc, null, GETPOSTINT('lineid'), 1);
 		}
 
 		// Form to add new line

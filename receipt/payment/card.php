@@ -41,7 +41,7 @@ require_once DOL_DOCUMENT_ROOT.'/societe/class/societe.class.php';
 $langs->loadLangs(array("bills","banks","companies"));
 
 // Security check
-$id=GETPOST('rowid')?GETPOST('rowid', 'int'):GETPOST('id', 'int');
+$id=GETPOST('rowid')?GETPOSTINT('rowid'):GETPOSTINT('id');
 $action=GETPOST('action', 'aZ09');
 $confirm=GETPOST('confirm');
 if ($user->socid > 0) $socid = $user->socid;
@@ -208,7 +208,7 @@ if ($action == 'delete')
  */
 if ($action == 'valide')
 {
-	$recid = GETPOST('recid', 'int');
+	$recid = GETPOSTINT('recid');
 	print $form->formconfirm('card.php?id='.$object->id.'&amp;receipt='.$recid, $langs->trans("ValidatePayment"), $langs->trans("ConfirmValidatePayment"), 'confirm_valide', '', 0, 2);
 }
 
@@ -309,7 +309,7 @@ if ($action == 'createall')
 
 	// Payment mode
 	print '<td align="center">';
-	print $form->select_types_paiements(GETPOST('fk_mode_reglement','int')?GETPOST('fk_mode_reglement','int'):$payment->fk_mode_reglement, "fk_mode_reglement");
+	print $form->select_types_paiements(GETPOSTINT('fk_mode_reglement')?GETPOSTINT('fk_mode_reglement'):$payment->fk_mode_reglement, "fk_mode_reglement");
 	print '</td>';
 
 	// AccountToCredit
@@ -491,7 +491,7 @@ if (GETPOST('action', 'aZ09') == '')
 	{
 		if (! $disable_delete)
 		{
-			print '<a class="butActionDelete" href="card.php?id='.GETPOST('id', 'int').'&amp;action=delete">'.$langs->trans('Delete').'</a>';
+			print '<a class="butActionDelete" href="card.php?id='.GETPOSTINT('id').'&amp;action=delete">'.$langs->trans('Delete').'</a>';
 		}
 		else
 		{

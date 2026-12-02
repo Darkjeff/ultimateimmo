@@ -37,12 +37,12 @@ dol_include_once('/ultimateimmo/class/immoproperty.class.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo"));
 
 $action=GETPOST('action', 'alpha');
-$id = GETPOST('id','int')?GETPOST('id','int'):GETPOST('rowid','int');
+$id = GETPOSTINT('id')?GETPOSTINT('id'):GETPOSTINT('rowid');
 
 
 // Securite acces client
 if (! $user->rights->ultimateimmo->read) accessforbidden();
-$socid=GETPOST('socid','int');
+$socid=GETPOSTINT('socid');
 if (isset($user->socid) && $user->socid > 0)
 {
 	$action = '';

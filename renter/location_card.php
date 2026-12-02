@@ -40,11 +40,11 @@ dol_include_once('/ultimateimmo/lib/immorenter.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","other"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
-$lineid    = GETPOST('lineid', 'int');
+$lineid    = GETPOSTINT('lineid');
 $backtopage = GETPOST('backtopage', 'alpha');
 
 // Initialize technical objects
@@ -159,7 +159,7 @@ if (($id || $ref) && $action == 'edit')
 		if ($val['label'] == 'BirthCountry')
 		{
 			// We set country_id, country_code and country for the selected country
-			$object->country_id=GETPOST('country_id','int')?GETPOST('country_id','int'):$object->country_id;
+			$object->country_id=GETPOSTINT('country_id')?GETPOSTINT('country_id'):$object->country_id;
 			if ($object->country_id)
 			{
 				$tmparray=$object->getCountry($object->country_id,'all');
@@ -171,7 +171,7 @@ if (($id || $ref) && $action == 'edit')
 		}
 		else
 		{
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key)?GETPOST($key, 'int'):$object->$key;
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key)?GETPOSTINT($key):$object->$key;
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOSTISSET($key)?GETPOST($key,'none'):$object->$key;
 			else $value = GETPOSTISSET($key)?GETPOST($key, 'alpha'):$object->$key;
 		//var_dump($val.' '.$key.' '.$value);

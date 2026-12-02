@@ -37,7 +37,7 @@ require_once DOL_DOCUMENT_ROOT . "/core/lib/date.lib.php";
 dol_include_once('/ultimateimmo/class/immoowner.class.php');
 dol_include_once('/ultimateimmo/class/immobuilding.class.php');
 
-$search_owner=GETPOST('search_owner','int');
+$search_owner=GETPOSTINT('search_owner');
 if ($search_owner==-1) $search_owner='';
 
 // Load traductions files requiredby by page
@@ -49,7 +49,7 @@ if (GETPOST('button_removefilter_x', 'alpha') || GETPOST('button_removefilter.x'
 
 
 // Filter
-$year = GETPOST('year', 'int');
+$year = GETPOSTINT('year');
 if ($year == 0) {
 	$year_current = (int) date('Y');
 	$year_start = $year_current;

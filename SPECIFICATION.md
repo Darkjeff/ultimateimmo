@@ -1279,3 +1279,9 @@ Update history:
   payment, property and receipt pages: same rule, the
   int-checked GETPOST reads become GETPOSTINT() calls and the
   redundant (int) casts in front of those reads are gone.
+
+- 2026-12-02: GETPOSTINT sweep, part four, the renter and
+  rent pages and the receipt payment and result pages: same
+  rule, the int-checked GETPOST reads become GETPOSTINT() calls
+  and the redundant (int) casts in front of those reads are
+  gone.

@@ -40,8 +40,8 @@ $ref = GETPOST('ref', 'alpha');
 $mesg = '';
 
 $limit = 500;
-$from_date = dol_mktime(0, 0, 0, (int) GETPOST('frmdtmonth', 'int'), (int) GETPOST('frmdtday', 'int'), (int) GETPOST('frmdtyear', 'int'));
-$to_date = dol_mktime(23, 59, 59, (int) GETPOST('todtmonth', 'int'), (int) GETPOST('todtday', 'int'), (int) GETPOST('todtyear', 'int'));
+$from_date = dol_mktime(0, 0, 0, GETPOSTINT('frmdtmonth'), GETPOSTINT('frmdtday'), GETPOSTINT('frmdtyear'));
+$to_date = dol_mktime(23, 59, 59, GETPOSTINT('todtmonth'), GETPOSTINT('todtday'), GETPOSTINT('todtyear'));
 
 
 // Purge search criteria
