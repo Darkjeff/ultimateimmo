@@ -588,7 +588,7 @@ class ImmoReceipt extends CommonObject
 			if ($rent->vat == 'Oui') {
 				$receipt->vat_amount = price2num((float) $rent->totalamount * 0.2);
 			} else {
-				$receipt->vat_amount = 0;
+				$receipt->vat_amount = '0';
 			}
 
 			$receipt->status = 0;

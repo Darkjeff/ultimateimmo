@@ -1314,3 +1314,7 @@ Update history:
   dead total_amount assignment the create() recomputation
   already overwrote; the generation error of every rent is
   collected in $this->errors and shown by the card.
+
+- 2026-12-02: the no-vat branch of ImmoReceipt::createAll()
+  assigns the '0' string the vat_amount property declares, the
+  int literal made phpstan fail the extraction commit.
