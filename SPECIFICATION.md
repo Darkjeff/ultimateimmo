@@ -748,3 +748,9 @@ Update history:
   the extrafields probe. The file bootstraps itself the way
   htdocs/api/index.php does, so the cases run on both matrix
   versions.
+- 2026-12-02: the User class directory of the phan context (previous
+  entry) also lets phan read the five module skeletons of scripts/:
+  User::fetch('') passes a string where the core method declares an
+  int, and User::getrights() is deprecated in favour of loadRights().
+  The skeletons now load the admin the way the current core scripts
+  do: fetch(0, 'admin') then loadRights().
