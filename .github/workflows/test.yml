@@ -203,21 +203,30 @@ jobs:
             echo "No PHPUnit test file yet; the page smoke below is the instance check of today."
           else
             failed=""; passed=0
+            : > phpunit.log
             for file in "${files[@]}"; do
               name=$(basename "${file}")
-              echo "==== ${name}"
-              if php phpunit.phar --no-configuration --testdox "${file}"; then
+              echo "==== ${name}" | tee -a phpunit.log
+              if php phpunit.phar --no-configuration --testdox "${file}" 2>&1 | tee -a phpunit.log; then
                 passed=$((passed + 1))
               else
                 failed="${failed} ${name}"
               fi
             done
-            echo "${passed} test file(s) passed"
+            echo "${passed} test file(s) passed" | tee -a phpunit.log
             if [ -n "${failed}" ]; then
-              echo "Failed test files:${failed}"
+              echo "Failed test files:${failed}" | tee -a phpunit.log
               exit 1
             fi
           fi
+      - name: Surface the PHPUnit failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s phpunit.log ]; then exit 0; fi
+          grep -aE '✘|⚠|Failed asserting|PHP (Fatal|Parse|Warning|Deprecated|Notice)|Uncaught|Error:|Exception' phpunit.log | head -40 > /tmp/phpunit-lines.log || true
+          if [ ! -s /tmp/phpunit-lines.log ]; then tail -30 phpunit.log > /tmp/phpunit-lines.log; fi
+          cut -c1-400 /tmp/phpunit-lines.log | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
 
       # Every usual rental management operation runs at least once
       # against the real instance: owner, property, building, renter,

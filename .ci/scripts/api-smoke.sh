@@ -43,9 +43,12 @@ api() {
 	fi
 	code=$(curl -sS -o "${file}" -w '%{http_code}' "$@")
 	if [ "${code}" != "${want}" ]; then
-		echo "ERROR: ${what} answered ${code}, expected ${want}"
-		head -c 300 "${file}" 2>/dev/null || true
-		echo
+		# The first bytes of the answer ride on the ERROR line itself:
+		# the page smoke surfaces only the ERROR lines of this log as
+		# annotations, so a restler error body printed on its own line
+		# would never reach the annotation list.
+		body=$(head -c 280 "${file}" 2>/dev/null | tr -d '\r' | tr -s ' \n' ' ')
+		echo "ERROR: ${what} answered ${code}, expected ${want} :: ${body}"
 		failed=1
 		return 1
 	fi

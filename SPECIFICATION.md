@@ -754,3 +754,19 @@ Update history:
   int, and User::getrights() is deprecated in favour of loadRights().
   The skeletons now load the admin the way the current core scripts
   do: fetch(0, 'admin') then loadRights().
+- 2026-12-02: the rights layer answers the raw value of loadRights,
+  an integer 1 or 0 on every released Dolibarr, so
+  checkRouteRight() fed ints where both test layers compare
+  strictly (PHPUnit assertTrue, assertFalse and assertSame) and
+  the smoke expects the JSON booleans of the authorizations
+  answer. hasFamilyRight() casts to bool now: it is the single
+  source under the route map, the route wrappers and both test
+  layers. The dispatcher constructor also carried a @url GET /
+  annotation no core api class uses; restler would expose the
+  constructor as the GET ultimateimmo/ route, so it is gone. The
+  api smoke prints the first bytes of a wrong answer inside its
+  ERROR line (the page smoke surfaces only the ERROR lines as
+  annotations, a body printed on its own line never reached them),
+  and test.yml logs the phpunit output and surfaces its failures
+  the same way: the phpunit step had no annotation surfacing, its
+  failures were blind.

@@ -113,8 +113,6 @@ class Ultimateimmo extends DolibarrApi
 
 	/**
 	 * Constructor
-	 *
-	 * @url     GET /
 	 */
 	public function __construct()
 	{
@@ -167,6 +165,12 @@ class Ultimateimmo extends DolibarrApi
 	/**
 	 * Tell whether the acting user holds a mode of a right family.
 	 *
+	 * User::hasRight answers the raw rights value of loadRights, an
+	 * integer 1 or 0 on every released Dolibarr, so the answer is cast
+	 * here: the map stays the single source of truth of the api
+	 * permissions and every caller (route wrapper, authorizations
+	 * answer, PHPUnit case) can compare it to a bool.
+	 *
 	 * @param string $family Family, '' for the module level right
 	 * @param string $mode   'read', 'write' or 'delete'
 	 * @return bool True when the user holds the right
@@ -181,9 +185,9 @@ class Ultimateimmo extends DolibarrApi
 			return false;
 		}
 		if ($family === '') {
-			return $user->hasRight('ultimateimmo', $mode);
+			return (bool) $user->hasRight('ultimateimmo', $mode);
 		}
-		return $user->hasRight('ultimateimmo', $family, $mode);
+		return (bool) $user->hasRight('ultimateimmo', $family, $mode);
 	}
 
 	/**
