@@ -18,7 +18,11 @@
 # them to the branch with the workflow token; a commit made by that
 # token never triggers another workflow run, so there is no loop. From
 # then on the committed baselines decide and shrink as findings are
-# lifted (TODO.md, batch resolution).
+# lifted (TODO.md, batch resolution). The same placeholder reset is
+# the regeneration dance: after a batch of fixes, resetting
+# phpstan-baseline.neon and .phan/baseline.txt to their placeholders
+# makes the next run snapshot the current findings and commit the
+# shrunken baselines (the procedure is documented in SPECIFICATION.md).
 #
 # Provenance: adapted from mdeweerd/dolibarr_module_bankimport
 # (.github/workflows/analyse.yml) with the clean-analysis handling of
@@ -159,12 +163,12 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSLo phan.phar https://github.com/phan/phan/releases/latest/download/phan.phar
-          # Baseline bootstrap: a missing or empty committed baseline
-          # means no snapshot exists yet. Generate it, then analyse
-          # from it so the job is green once the step below has
-          # committed it.
-          if [ ! -s .phan/baseline.txt ]; then
-            echo "No Phan baseline yet: generating it."
+          # Baseline bootstrap or regeneration: a placeholder, a
+          # missing or an empty committed baseline means no snapshot
+          # is kept. Generate it, then analyse from it so the job is
+          # green once the step below has committed it.
+          if grep -q 'PLACEHOLDER' .phan/baseline.txt 2>/dev/null || [ ! -s .phan/baseline.txt ]; then
+            echo "No current Phan baseline: generating it."
             # --save-baseline exits 1 when findings exist: the load run
             # below is what decides, so do not fail the step here.
             php -d memory_limit=2G phan.phar --no-progress-bar --save-baseline .phan/baseline.txt 2>&1 | tee /tmp/phan.log || true

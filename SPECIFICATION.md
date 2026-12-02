@@ -79,7 +79,13 @@ removed: no page may include it directly anymore. CLI scripts
   a baseline case that matches a real defect is recorded in
   TODO.md, fixed, and its exceptions removed from the baseline in
   the same commit. The baseline never grows without a written
-  reason in TODO.md.
+  reason in TODO.md. Regeneration after a batch of fixes: reset
+  both baseline files to their `PLACEHOLDER` text and push; the
+  next `analyse.yml` run regenerates each baseline from the current
+  findings and commits it with the workflow token, which never
+  triggers another run. A green branch guarantees the regenerated
+  baselines can only shrink: the analysis fails on any finding
+  the old baselines did not already cover.
 - `test.yml`: Dolibarr 20.0.4 / 24.0.4 matrix (MariaDB 11.4, demo
   instance retagged by `install/step5.php`, `conf.php` with forced
   authentication), then in order:
