@@ -1,6 +1,7 @@
 <?php
 /*
  * Copyright (C) 2019-2020 Fabien Fernandes Alves   <fabien@code42.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -150,7 +151,7 @@ class UltimateImmoModeleBoxes
 
         $cachetime = 900;   // 900 : 15mn
         $cachedir = DOL_DATA_ROOT.'/boxes/temp';
-        $fileid = get_class($this).'id-'.$this->box_id.'-e'.$conf->entity.'-u'.$user->id.'-s'.$user->societe_id.'.cache';
+        $fileid = get_class($this).'id-'.$this->box_id.'-e'.$conf->entity.'-u'.$user->id.'-s'.$user->socid.'.cache';
         $filename = '/box-'.$fileid;
         $refresh = dol_cache_refresh($cachedir, $filename, $cachetime);
         $out = '';

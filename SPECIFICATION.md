@@ -783,3 +783,15 @@ Update history:
   immocost_type, immoowner, immopayment) carry the same fetch('')
   and getrights() calls and are fixed the same way as the first
   five.
+- 2026-12-02: the phan batch behind the scripts is the modulebuilder
+  protection block: the User class carries socid, not societe_id, so
+  every live `$user->societe_id` of the pages answered null and the
+  external-user guard never fired. The 22 live sites read
+  $user->socid now (the commented template lines stay as they are),
+  and the boxes cache file name does too; the boxes class also gets
+  the copyright header of every file we touch. The api smoke takes
+  a window of the server log around each failed request: an empty
+  answer with a 500 is a PHP fatal, the fatal lives in the server
+  log, and the final log scan of the page smoke only reads the
+  lines carrying a module path, so a fatal raised in a core or
+  restler file never reached the annotations.

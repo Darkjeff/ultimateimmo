@@ -28,6 +28,11 @@ port="${SMOKE_PORT:-8080}"
 base="http://127.0.0.1:${port}"
 adminkey='ci-ultimateimmo-admin-key'
 readonlykey='ci-ultimateimmo-readonly-key'
+# The log of the built-in server the page smoke started, the same
+# default it uses: the api requests run against that server, so the
+# window of this log taken around a failed request holds the PHP
+# fatal an empty 500 answer hides.
+serverlog="${SMOKE_LOG:-php-server.log}"
 tmp=$(mktemp -d)
 trap 'rm -rf "${tmp}"' EXIT
 failed=0
@@ -36,10 +41,14 @@ failed=0
 # The url is the last argument, and every argument after the key is
 # passed to curl untouched, so query strings stay one word.
 api() {
-	local file="$1" what="$2" want="$3" key="$4" code
+	local file="$1" what="$2" want="$3" key="$4" code logpos
 	shift 4
 	if [ -n "${key}" ]; then
 		set -- -H "DOLAPIKEY: ${key}" "$@"
+	fi
+	logpos=0
+	if [ -f "${serverlog}" ]; then
+		logpos=$(wc -c < "${serverlog}")
 	fi
 	code=$(curl -sS -o "${file}" -w '%{http_code}' "$@")
 	if [ "${code}" != "${want}" ]; then
@@ -49,6 +58,16 @@ api() {
 		# would never reach the annotation list.
 		body=$(head -c 280 "${file}" 2>/dev/null | tr -d '\r' | tr -s ' \n' ' ')
 		echo "ERROR: ${what} answered ${code}, expected ${want} :: ${body}"
+		# An empty answer with a 500 is a PHP fatal, and the fatal
+		# lives in the server log, whose final scan of the page smoke
+		# only reads the lines carrying a module path. The window of
+		# the log written since the request carries the fatal whatever
+		# file raised it.
+		if [ -f "${serverlog}" ]; then
+			tail -c +"$((logpos + 1))" "${serverlog}" | grep -aiE 'PHP (Fatal|Parse|Warning|Deprecated|Notice)|Uncaught' | head -4 | cut -c1-320 | while IFS= read -r line; do
+				echo "ERROR: server log of ${what}: ${line}"
+			done
+		fi
 		failed=1
 		return 1
 	fi

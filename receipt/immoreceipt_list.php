@@ -128,7 +128,7 @@ $permissiontodelete = $user->rights->ultimateimmo->delete;
 // Security check
 if (empty($conf->ultimateimmo->enabled)) accessforbidden('Module not enabled');
 $socid = 0;
-if ($user->societe_id > 0)    // Protection if external user
+if ($user->socid > 0)    // Protection if external user
 {
 	accessforbidden();
 }

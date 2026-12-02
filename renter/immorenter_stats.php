@@ -46,7 +46,7 @@ $id = GETPOST('id', 'int');
 
 // Security check - Protection if external user
 //if ($user->societe_id > 0) access_forbidden();
-if ($user->societe_id > 0) $socid = $user->societe_id;
+if ($user->socid > 0) $socid = $user->socid;
 $result = restrictedArea($user, 'ultimateimmo', $id);
 
 $year = date("Y");
