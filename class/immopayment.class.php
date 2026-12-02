@@ -127,7 +127,7 @@ class ImmoPayment extends CommonObject
 	 */
 	public $fk_receipt;
 	/**
-	 * @var int Owner ID
+	 * @var int|null Owner ID
 	 */
 	public $fk_owner;
 	/**
@@ -427,14 +427,14 @@ class ImmoPayment extends CommonObject
 		}
 
 		// Clean parameters
-		if (isset($this->fk_receipt)) 		$this->fk_receipt = (int) trim($this->fk_receipt);
-		if (isset($this->amount))			$this->amount = trim($this->amount);
-		if (isset($this->fk_mode_reglement)) $this->fk_mode_reglement = (int) trim($this->fk_mode_reglement);
-		if (isset($this->num_payment))      $this->num_payment = trim($this->num_payment);
-		if (isset($this->note_public))		$this->note_public = trim($this->note_public);
-		if (isset($this->fk_account))			$this->fk_account = (int) trim($this->fk_account);
-		if (isset($this->fk_user_creat))	$this->fk_user_creat = (int) trim($this->fk_user_creat);
-		if (isset($this->fk_user_modif))	$this->fk_user_modif = (int) trim($this->fk_user_modif);
+		$this->fk_receipt = (int) trim((string) $this->fk_receipt);
+		$this->amount = trim((string) $this->amount);
+		$this->fk_mode_reglement = (int) trim((string) $this->fk_mode_reglement);
+		$this->num_payment = trim((string) $this->num_payment);
+		if (isset($this->note_public)) $this->note_public = trim((string) $this->note_public);
+		if (isset($this->fk_account)) $this->fk_account = (int) trim((string) $this->fk_account);
+		if (isset($this->fk_user_creat)) $this->fk_user_creat = (int) trim((string) $this->fk_user_creat);
+		if (isset($this->fk_user_modif)) $this->fk_user_modif = (int) trim((string) $this->fk_user_modif);
 
 		$totalamount = 0;
 		foreach ($this->amounts as $key => $value)  // How payment is dispatch
@@ -1306,7 +1306,7 @@ class ImmoPayment extends CommonObject
 		 */
 		public $note_public;
 		/**
-		 * @var int date_payment
+		 * @var int|string date_payment
 		 */
 		public $date_payment = '';
 		/**

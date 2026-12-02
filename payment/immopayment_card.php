@@ -1079,7 +1079,7 @@ if ($action == 'update') {
 	print '<tr><td>' . $langs->trans("RefLoyer") . '</td><td>' . $receipt->name . '</td></tr>';
 
 	print '<tr><td>' . $langs->trans("Amount") . '</td>';
-	print '<td><input name="amount" size="30" value="' . round($payment->amount, 2) . '"</td></tr>';
+	print '<td><input name="amount" size="30" value="' . round((float) $payment->amount, 2) . '"</td></tr>';
 
 	print '<tr><td>' . $langs->trans("Comment") . '</td>';
 	print '<td><input name="comment" size="10" value="' . $payment->comment . '"</td></tr>';
