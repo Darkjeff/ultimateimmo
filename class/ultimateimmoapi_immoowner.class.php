@@ -75,7 +75,7 @@ class UltimateimmoApiImmoowner extends DolibarrApi
 		}
 
 		$result = $this->immoowner->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoOwner not found');
 		}
 
@@ -249,7 +249,7 @@ class UltimateimmoApiImmoowner extends DolibarrApi
 		}
 
 		$result = $this->immoowner->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoOwner not found');
 		}
 
@@ -307,7 +307,7 @@ class UltimateimmoApiImmoowner extends DolibarrApi
 		}
 
 		$result = $this->immoowner->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoOwner not found');
 		}
 

@@ -75,7 +75,7 @@ class UltimateimmoApiImmorentertype extends DolibarrApi
 		}
 
 		$result = $this->immorentertype->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoRenter_Type not found');
 		}
 
@@ -249,7 +249,7 @@ class UltimateimmoApiImmorentertype extends DolibarrApi
 		}
 
 		$result = $this->immorentertype->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoRenter_Type not found');
 		}
 
@@ -307,7 +307,7 @@ class UltimateimmoApiImmorentertype extends DolibarrApi
 		}
 
 		$result = $this->immorentertype->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoRenter_Type not found');
 		}
 

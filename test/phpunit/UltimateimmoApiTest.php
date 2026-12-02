@@ -59,6 +59,7 @@ require_once DOL_DOCUMENT_ROOT . '/api/class/api_access.class.php';
 require_once DOL_DOCUMENT_ROOT . '/core/lib/functions2.lib.php';
 dol_include_once('/ultimateimmo/class/api_ultimateimmo.class.php');
 dol_include_once('/ultimateimmo/class/ultimateimmoapi_immocompteur.class.php');
+dol_include_once('/ultimateimmo/class/ultimateimmoapi_immorenter.class.php');
 
 /**
  * PHPUnit cases of the ultimateimmo API backend.
@@ -194,6 +195,25 @@ final class UltimateimmoApiTest extends TestCase
 			$this->assertTrue($refused, 'Dolibarr ' . DOL_VERSION . ' must refuse the db property in an api payload');
 		} else {
 			$this->assertFalse($refused, 'Dolibarr ' . DOL_VERSION . ' has no forbidden property list in _checkValForAPI yet');
+		}
+	}
+
+	/**
+	 * A get of an id no row carries answers the 404 of the routes: the
+	 * module fetch methods report a missing row as a negative value
+	 * (the truthiness check of the template let that value through as
+	 * a 200 with an empty object).
+	 */
+	public function testGetOfAMissingIdAnswers404()
+	{
+		Ultimateimmo::setActingUser($this->loadCiUser(1));
+
+		$api = new UltimateimmoApiImmorenter($this->db);
+		try {
+			$api->get(999999999);
+			$this->fail('The get of a missing id must answer 404');
+		} catch (RestException $e) {
+			$this->assertSame(404, $e->getCode());
 		}
 	}
 

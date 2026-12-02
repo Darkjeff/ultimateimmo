@@ -171,6 +171,7 @@ expect "the renter ref on the read" "$(jsonv "${tmp}/renterget.json" 'd["ref"]')
 api "${tmp}/renterput.json" "PUT the new immorenter" 200 "${adminkey}" \
 	-H 'Content-Type: application/json' \
 	--data '{"lastname":"Cismoke-Renamed"}' \
+	-X PUT \
 	"${apibase}/ultimateimmo/immorenters/${renterid}" || true
 expect "the renamed renter lastname" "$(jsonv "${tmp}/renterput.json" 'd["lastname"]')" "Cismoke-Renamed"
 
@@ -184,6 +185,7 @@ expectid "POST immorents" "${rentid}"
 api "${tmp}/rentput.json" "PUT the new immorent" 200 "${adminkey}" \
 	-H 'Content-Type: application/json' \
 	--data '{"rentamount":800}' \
+	-X PUT \
 	"${apibase}/ultimateimmo/immorents/${rentid}" || true
 expect "the updated rent amount" "$(jsonv "${tmp}/rentput.json" 'float(d["rentamount"]) == 800')" "True"
 

@@ -817,3 +817,15 @@ Update history:
   receipt/payment/card.php kept the last live `$user->societe_id`
   of the module and reads $user->socid like the rest. The api smoke
   log window also carries the stack frames of a fatal now.
+- 2026-12-02: the api round trip kept two failures. The PUT calls of
+  the smoke send no method: curl answers POST for a body, so restler
+  saw POST immorenters/{id}, a route no class declares, and the 404
+  at the route stage was the mistake of the smoke, not of the routes;
+  both calls carry -X PUT now. The missing ids answered 200 with an
+  empty object instead: the module fetch methods report a row that
+  does not exist as -1 (fetchCommon treats the missing row of its
+  query as an error), and the truthiness check of the template read
+  the negative value as a success, so the get, put and delete of the
+  17 helpers compare the fetch answer against 0 now and throw the
+  404 their docblocks announce, and a PHPUnit case guards the get of
+  a missing id.

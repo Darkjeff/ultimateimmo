@@ -75,7 +75,7 @@ class UltimateimmoApiImmopropertytype extends DolibarrApi
 		}
 
 		$result = $this->immopropertytype->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoProperty_Type not found');
 		}
 

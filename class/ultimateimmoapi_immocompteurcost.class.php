@@ -75,7 +75,7 @@ class UltimateimmoApiImmocompteurcost extends DolibarrApi
 		}
 
 		$result = $this->immocompteurcost->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoCompteur_Cost not found');
 		}
 
@@ -249,7 +249,7 @@ class UltimateimmoApiImmocompteurcost extends DolibarrApi
 		}
 
 		$result = $this->immocompteurcost->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoCompteur_Cost not found');
 		}
 
@@ -307,7 +307,7 @@ class UltimateimmoApiImmocompteurcost extends DolibarrApi
 		}
 
 		$result = $this->immocompteurcost->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoCompteur_Cost not found');
 		}
 

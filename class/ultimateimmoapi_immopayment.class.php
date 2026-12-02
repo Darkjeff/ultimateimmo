@@ -75,7 +75,7 @@ class UltimateimmoApiImmopayment extends DolibarrApi
 		}
 
 		$result = $this->immopayment->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoPayment not found');
 		}
 
@@ -249,7 +249,7 @@ class UltimateimmoApiImmopayment extends DolibarrApi
 		}
 
 		$result = $this->immopayment->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoPayment not found');
 		}
 
@@ -307,7 +307,7 @@ class UltimateimmoApiImmopayment extends DolibarrApi
 		}
 
 		$result = $this->immopayment->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoPayment not found');
 		}
 

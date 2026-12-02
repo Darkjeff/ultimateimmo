@@ -75,7 +75,7 @@ class UltimateimmoApiImmocompteurtype extends DolibarrApi
 		}
 
 		$result = $this->immocompteurtype->fetch($id);
-		if (!$result) {
+		if ($result <= 0) {
 			throw new RestException(404, 'ImmoCompteur_Type not found');
 		}
 
