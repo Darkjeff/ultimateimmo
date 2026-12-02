@@ -394,12 +394,12 @@ compteur_workflow() {
 	if [ -f "${dolibarr_log}" ]; then
 		logstart=$(wc -l < "${dolibarr_log}")
 	fi
-	// The jquery calendar posts a text input named date_relever next to
-	// its hidden day/month/year inputs, and core gates every field on
-	// GETPOSTISSET(fieldname): the POST must carry the text input too, or
-	// the add loop skips the date and the insert answers
-	// ErrorFieldRequired ImmoCompteurDateStatement. The raw value itself
-	// is ignored for date fields, core rebuilds it from the parts.
+	# The jquery calendar posts a text input named date_relever next to
+	# its hidden day/month/year inputs, and core gates every field on
+	# GETPOSTISSET(fieldname): the POST must carry the text input too, or
+	# the add loop skips the date and the insert answers
+	# ErrorFieldRequired ImmoCompteurDateStatement. The raw value itself
+	# is ignored for date fields, core rebuilds it from the parts.
 	if ! dict_request "${file}" 'the compteur card on the add' "${page}" -b "${jar}" -c "${jar}" \
 		--data-urlencode "token=${token}" --data-urlencode 'action=add' \
 		--data-urlencode "backtopage=${page}?id=__ID__" \
