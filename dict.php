@@ -152,9 +152,9 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 
 	// Si verif ok et action add, on ajoute la ligne
 	if ($ok && GETPOST('actionadd')) {
+		$newid = 0;
 		if ($tabrowid[$id]) {
 			// Recupere id libre pour insertion
-			$newid = 0;
 			$sql = "SELECT max(" . $tabrowid[$id] . ") newid from " . $tabname[$id];
 			$result = $db->query($sql);
 			if ($result) {

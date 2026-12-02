@@ -781,7 +781,14 @@ Warning/Deprecated/Notice now failures):
     - dict.php could run its activate and disable query on an
       undefined $sql, read $obj->entity after the fetch loop
       moved past its object, and built $elementList and
-      $sourceList without initialization.
+      $sourceList without initialization; its $newid was
+      initialized only inside the `$tabrowid[$id]` branch and
+      read under the same condition, the last
+      PhanPossiblyUndeclaredGlobalVariable occurrence the
+      regenerated snapshot still carried once the unused
+      $localtax_typeList global was dropped: the init is
+      hoisted above the branch now (follow-up commits
+      ea302527, 8dddc346 and this one).
     - payment/immopayment_card.php read $confirm,
       $date_echeance and $morehtmlleft undefined on the update,
       validate and banner paths.

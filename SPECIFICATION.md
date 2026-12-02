@@ -1523,3 +1523,12 @@ Update history:
   PhanUndeclaredVariable family are empty), and the case 57
   review verified no reported variable is ever set by a
   caller, so no @phan-var-force hint applies anywhere.
+
+- 2026-12-03: the phan job of the baseline-removal commit
+  fails on the second occurrence the dict.php suppression
+  still covered: dict.php initializes $newid only inside
+  the `$tabrowid[$id]` branch and the INSERT reads it under
+  the same condition, so phan cannot prove the read covered.
+  The init is hoisted above the branch (case 57), and both
+  commits land as the fix pair of the dict.php suppression
+  removal.
