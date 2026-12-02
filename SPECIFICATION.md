@@ -1374,3 +1374,14 @@ Update history:
   the getCountry/getCivilityLabel family of ImmoOwner,
   ImmoProperty and ImmoRenter takes DoliDB|null and
   Translate|null with a string searchlabel.
+- 2026-12-02: the five PDF modules pass the types the core
+  expects: the docblocks of _tableau/_pagehead/_pagefoot
+  say TCPDF, printRect receives a float y and a $pdf typed
+  as the TCPDF family, the remainder-to-pay price() of
+  pdf_quittance carries its decimals on $rounding (the 2
+  landed on the $form formatting flag before), and
+  pdf_build_address receives the Societe mirrored from the
+  ImmoOwner by the new ultimateimmo_owner_to_societe()
+  helper of lib/ultimateimmo.lib.php (the two quittance
+  modules include the library now); phpstan scans the
+  Project, TCPDF and TCPDI symbols of the core.

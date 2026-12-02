@@ -60,6 +60,9 @@ parameters:
 		- dolibarr/htdocs/product/class
 		- dolibarr/htdocs/societe/class
 		- dolibarr/htdocs/accountancy/class
+		- dolibarr/htdocs/projet/class
+		- dolibarr/htdocs/includes/tecnickcom/tcpdf
+		- dolibarr/htdocs/includes/tcpdi
 	excludePaths:
 		analyse:
 			- dolibarr

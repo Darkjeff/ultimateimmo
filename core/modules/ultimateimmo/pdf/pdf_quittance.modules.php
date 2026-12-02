@@ -30,6 +30,7 @@ dol_include_once('/ultimateimmo/class/immoproperty.class.php');
 dol_include_once('/ultimateimmo/class/immorent.class.php');
 dol_include_once('/ultimateimmo/class/immoowner.class.php');
 dol_include_once('/ultimateimmo/class/immopayment.class.php');
+dol_include_once('/ultimateimmo/lib/ultimateimmo.lib.php');
 require_once (DOL_DOCUMENT_ROOT.'/core/lib/company.lib.php');
 require_once (DOL_DOCUMENT_ROOT.'/core/lib/pdf.lib.php');
 require_once (DOL_DOCUMENT_ROOT.'/core/lib/date.lib.php');
@@ -420,7 +421,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 						$resteapayer = $object->total_amount - $totalpaye;
 
 						$text .= "<tr><td align=\"left\">" . $langs->trans("RemainderToPay") . " :</td>";
-						$text .= "<td align=\"right\">" . price($resteapayer, 2) . " " . $langs->trans("Currency" . $conf->currency) . "</td></tr>";
+						$text .= "<td align=\"right\">" . price($resteapayer, 0, '', 0, 2) . " " . $langs->trans("Currency" . $conf->currency) . "</td></tr>";
 					}
 
 					$this->db->free($resql);
@@ -640,7 +641,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	/**
 	 *  Show top header of page.
 	 *
-	 *  @param	PDF			$pdf     		Object PDF
+	 *  @param	TCPDF	$pdf     		Object PDF
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
@@ -767,7 +768,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 				$owner->country_code=$tmparray['code'];
 				$owner->country=$tmparray['label'];
 			}
-			$carac_emetteur = pdf_build_address($outputlangs, $owner, $object->thirdparty, '', 0, 'source', $object);
+			$carac_emetteur = pdf_build_address($outputlangs, ultimateimmo_owner_to_societe($this->db, $owner), $object->thirdparty, '', 0, 'source', $object);
 
 			// Show sender
 			$posy=!empty($conf->global->MAIN_PDF_USE_ISO_LOCATION) ? 40 : 42;
@@ -853,7 +854,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	/**
 	 *   	Show footer of page. Need this->emetteur object
      *
-	 *   	@param	PDF			$pdf     			PDF
+	 *   	@param	TCPDF	$pdf     			PDF
 	 * 		@param	Object		$object				Object to show
 	 *      @param	Translate	$outputlangs		Object lang for output
 	 *      @param	int			$hidefreetext		1=Hide free text

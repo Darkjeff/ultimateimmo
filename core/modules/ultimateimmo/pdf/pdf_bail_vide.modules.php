@@ -1546,7 +1546,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	/**
 	 *   Show table for lines
 	 *
-	 *   @param		PDF			$pdf     		Object PDF
+	 *   @param		TCPDF	$pdf     		Object PDF
 	 *   @param		string		$tab_top		Top position of table
 	 *   @param		float		$tab_height		Height of table (rectangle)
 	 *   @param		int			$nexY			Y
@@ -1583,13 +1583,13 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			}
 		}
 		// Output Rect
-		$this->printRect($pdf, $this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height+1, 0, 0);	// Rect prend une longueur en 3eme param et 4eme param
+		$this->printRect($pdf, $this->marge_gauche, (float) $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height+1, 0, 0);	// Rect prend une longueur en 3eme param et 4eme param
 	}
 
 	/**
 	 *  Show top header of page.
 	 *
-	 *  @param	PDF			$pdf     		Object PDF
+	 *  @param	TCPDF	$pdf     		Object PDF
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
@@ -1702,7 +1702,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 				$owner->country_code=$tmparray['code'];
 				$owner->country=$tmparray['label'];
 			}*/
-			$carac_emetteur = pdf_build_address($outputlangs, $owner, $object->thirdparty, '', 0, 'source', $object);
+			$carac_emetteur = pdf_build_address($outputlangs, ultimateimmo_owner_to_societe($this->db, $owner), $object->thirdparty, '', 0, 'source', $object);
 
 			// HABITATION PRINCIPALE
 			$pdf->rect($this->marge_gauche, $posy, 4, 4);
@@ -1859,7 +1859,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	/**
 	 *   	Show footer of page. Need this->emetteur object
 	 *
-	 *   	@param	PDF			$pdf     			PDF
+	 *   	@param	TCPDF	$pdf     			PDF
 	 * 		@param	Object		$object				Object to show
 	 *      @param	Translate	$outputlangs		Object lang for output
 	 *      @param	int			$hidefreetext		1=Hide free text
