@@ -13,7 +13,7 @@
 - [x] First run: the phpstan and phan baselines land on the branch
       (bot commits); the instance builds, the module activates, 109
       of 111 pages pass the smoke.
-- [ ] lint: restrict the formatting hooks to the CI files (the root
+- [x] lint: restrict the formatting hooks to the CI files (the root
       files inherited from the module -- `ci.sh`, `.gitlab-ci.yml`,
       `README.md`, `.gitattributes`, `modulebuilder.txt`,
       `phpdoc.dist.xml` -- carry trailing spaces or miss a final
@@ -799,12 +799,12 @@ implementation steps, each one its own commit:
       constants and a service user in the activation, then the
       initialize / tools/list / tools/call / 401 asserts of the
       specification; 20.0.4 job: the MCP block is skipped.
-- [ ] Phase 2 workflow routes (after the CRUD is green):
+- [x] Phase 2 workflow routes (after the CRUD is green):
       `immoreceipts/{id}/validate` (`ImmoReceipt::validate()`),
       `immoreceipts/generate` (createall loop extracted from the
       receipt card into the class first),
       `immopayments/{id}/addtobank` (`addPaymentToBank()`).
-- [ ] Static analysis: the new files enter phpstan level 10 and
+- [x] Static analysis: the new files enter phpstan level 10 and
       phan with no baseline addition.
 
 Note: the renter type card checks no permission at all today (an
