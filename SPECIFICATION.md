@@ -1398,3 +1398,10 @@ Update history:
   two mailing selectors call the core addTargetsToDatabase
   instead of the parent add_to_target that never wrote a
   recipient line (case 55).
+- 2026-12-02: the manual dispatch of analyse.yml gains a
+  mode input: guard (the default, identical to the push
+  behaviour), regenerate (forces the snapshot of the
+  current findings into new committed baselines, the
+  placeholder dance without editing files) and findings
+  (an advisory Phan report run without the baseline,
+  published as an artifact, never failing the job).
