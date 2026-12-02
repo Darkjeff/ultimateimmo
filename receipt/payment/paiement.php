@@ -294,7 +294,7 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		}
 
 		print '<tr><td>' . $langs->trans("AlreadyPaid") . '</td><td colspan="2">' . price($sumpaid, 0, $outputlangs, 1, -1, -1, $conf->currency) . '</td></tr>';
-		print '<tr><td class="tdtop">' . $langs->trans("RemainderToPay") . '</td><td colspan="2">' . price($receipt->total_amount - $sumpaid, 0, $outputlangs, 1, -1, -1, $conf->currency) . '</td></tr>';
+		print '<tr><td class="tdtop">' . $langs->trans("RemainderToPay") . '</td><td colspan="2">' . price((float) $receipt->total_amount - $sumpaid, 0, $outputlangs, 1, -1, -1, $conf->currency) . '</td></tr>';
 
 		print '<tr class="liste_titre">';
 		print "<td colspan=\"3\">" . $langs->trans("Payment") . '</td>';
@@ -392,13 +392,13 @@ if (GETPOST('action', 'aZ09') == 'create') {
 
 			print '<td class="right">' . price($sumpaid) . "</td>";
 
-			print '<td class="right">' . price($objp->total_amount - $sumpaid) . "</td>";
+			print '<td class="right">' . price((float) $objp->total_amount - $sumpaid) . "</td>";
 
 			print '<td class="center">';
 			if ($sumpaid < $objp->total_amount) {
 				$namef = "amount_" . $objp->id;
 				if (!empty($conf->use_javascript_ajax)) {
-					print img_picto("Auto fill", 'rightarrow', "class='AutoFillAmout' data-rowname='".$namef."' data-value='".($objp->total_amount - $sumpaid)."'");
+					print img_picto("Auto fill", 'rightarrow', "class='AutoFillAmout' data-rowname='".$namef."' data-value='".((float) $objp->total_amount - $sumpaid)."'");
 				}
 				print '<input type="text" size="8" name="' . $namef . '" required="required">';
 			} else {

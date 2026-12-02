@@ -228,7 +228,7 @@ if (empty($reshook)) {
 				$indice2Val=(float)$indice->amount;
 			}
 		}
-		$object->rentamount = price2num(($object->rentamount * $indice1Val) / $indice2Val);
+		$object->rentamount = price2num(((float) $object->rentamount * $indice1Val) / $indice2Val);
 		$object->date_last_regul=dol_now();
 		$resultUpd = $object->update($user);
 		if ($resultUpd<0) {
@@ -455,7 +455,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		$result = $company->fetch($object->fk_soc);
 	}
 	$morehtmlref .= '<br>' . $langs->trans('ThirdParty') . ' : ' . $company->getNomUrl(1, 'renter');*/
-	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $staticImmorenter->fk_soc > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/rent/immorent_list.php', 1) . '?socid=' . $staticImmorenter->fk_soc . '&search_fk_soc=' . urlencode($staticImmorenter->fk_soc) . '">' . $langs->trans("OtherRents") . '</a>)';
+	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $staticImmorenter->fk_soc > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/rent/immorent_list.php', 1) . '?socid=' . $staticImmorenter->fk_soc . '&search_fk_soc=' . urlencode((string) $staticImmorenter->fk_soc) . '">' . $langs->trans("OtherRents") . '</a>)';
 	$morehtmlref .= '</div>';
 
 	dol_banner_tab($object, 'ref', $linkback, 1, 'ref', 'ref', $morehtmlref);

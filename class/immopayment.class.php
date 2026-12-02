@@ -465,8 +465,8 @@ class ImmoPayment extends CommonObject
 			$sql .= " VALUES ('(PROV)', 1, 0, " . $this->fk_receipt . ", '" . $this->db->idate($now) . "',";
 			$sql .= " '" . $this->db->idate($this->date_payment) . "',";
 			$sql .= " " . $totalamount . ",";
-			$sql .= " " . $this->fk_mode_reglement . ",'" . $this->db->escape($this->fk_property) . "','" .
-				$this->db->escape($this->fk_renter) . "','" . $this->db->escape($this->fk_rent) . "',  '" .
+			$sql .= " " . $this->fk_mode_reglement . ",'" . $this->db->escape((string) $this->fk_property) . "','" .
+				$this->db->escape((string) $this->fk_renter) . "','" . $this->db->escape((string) $this->fk_rent) . "',  '" .
 				$this->db->escape($this->num_payment) . "', '" . $this->db->escape($this->note_public) . "', " . $user->id . ",";
 			$sql .= " 0,";
 			$sql .= isset($this->fk_owner)?(int)$this->fk_owner:'null';

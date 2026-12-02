@@ -1145,3 +1145,15 @@ Update history:
   pdf_ultimate_pagefoot and the _pagefoot wrappers of the
   three calling pdf models type the footer height float
   (the callers ignore the value, no site passes it on).
+
+- 2026-12-02: the typed properties tripped phan, which the
+  workflow surfaces only twelve log lines at a time so the
+  same patterns were fixed everywhere at once: the fk_soc
+  feeds of the OtherRents link urlencode are (string) casts
+  in the rent card, agenda and note pages, the string price
+  fields enter their arithmetic as (float) casts (the rent
+  index regulation, the receipt remainder rows of the
+  payment page, the estimated counter cost of the receipt
+  card), and the fk_property, fk_renter and fk_rent feeds of
+  the immopayment INSERT escape are (string) casts like the
+  interface signature wants.

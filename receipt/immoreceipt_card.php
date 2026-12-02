@@ -1054,7 +1054,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 			}
 			$estimatedCost =0;
 			if (!empty($cptCost->amount)) {
-				$estimatedCost = $diffCpt*$cptCost->amount;
+				$estimatedCost = $diffCpt * (float) $cptCost->amount;
 			}
 
 
