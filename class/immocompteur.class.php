@@ -44,13 +44,13 @@ class ImmoCompteur extends CommonObject
 	public $table_element = 'ultimateimmo_immocompteur';
 
 	/**
-	 * @var int  Does this object support multicompany module ?
+	 * @var int<0,1>|string|null  Does this object support multicompany module ?
 	 * 0=No test on entity, 1=Test with field entity, 'field@table'=Test with link by field@table
 	 */
 	public $ismultientitymanaged = 0;
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 
@@ -112,13 +112,34 @@ class ImmoCompteur extends CommonObject
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>'1', 'position'=>1000, 'notnull'=>-1, 'visible'=>-2,),
 		'model_pdf' => array('type'=>'varchar(255)', 'label'=>'Model pdf', 'enabled'=>'1', 'position'=>1010, 'notnull'=>-1, 'visible'=>0,),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
+	/**
+	 * @var int Counter type ID
+	 */
 	public $compteur_type_id;
+	/**
+	 * @var string Label
+	 */
 	public $label;
+	/**
+	 * @var int|string Reading date
+	 */
 	public $date_relever;
+	/**
+	 * @var float Quantity
+	 */
 	public $qty;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_immoproperty;
+	/**
+	 * @var string Description
+	 */
 	public $description;
 	public $note_public;
 	public $note_private;
@@ -225,7 +246,7 @@ class ImmoCompteur extends CommonObject
 		$result = $this->createCommon($user, $notrigger);
 		if ($result>0) {
 			$this->fetch($this->id);
-			$this->ref = $this->id;
+			$this->ref = (string) $this->id;
 			$result=$this->update($user);
 			// The core add include substitutes the return value into
 			// the backtopage of the create form: it must be the rowid of
@@ -1064,7 +1085,7 @@ class ImmoCompteurLine
 	// We should have a field rowid, fk_immocompteur and position
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 

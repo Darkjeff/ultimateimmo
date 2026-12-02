@@ -44,12 +44,12 @@ class ImmoCost_Detail extends CommonObject
 	public $table_element = 'ultimateimmo_immocost_detail';
 
 	/**
-	 * @var int  Does immocost_detail support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immocost_detail support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 
 	/**
-	 * @var int  Does immocost_detail support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immocost_detail support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 
@@ -90,11 +90,29 @@ class ImmoCost_Detail extends CommonObject
 		'fk_immocost' => array('type'=>'integer:ImmoCost:ultimateimmo/class/immocost.class.php', 'label'=>'ImmoCost', 'enabled'=>1, 'visible'=>1, 'position'=>50, 'notnull'=>-1, 'index'=>1, 'help'=>"LinkToImmocost",),
 		'fk_cost_type' => array('type'=>'integer:ImmoCost_Type:ultimateimmo/class/immocost_type.class.php', 'label'=>'ImmoCostType', 'enabled'=>1, 'visible'=>1, 'position'=>55, 'notnull'=>-1, 'index'=>1, 'help'=>"LinkToImmocostType",),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
+	/**
+	 * @var string Label
+	 */
 	public $label;
+	/**
+	 * @var string Amount
+	 */
 	public $amount;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
+	/**
+	 * @var int Cost ID
+	 */
 	public $fk_immocost;
+	/**
+	 * @var int Cost type ID
+	 */
 	public $fk_cost_type;
 	// END MODULEBUILDER PROPERTIES
 

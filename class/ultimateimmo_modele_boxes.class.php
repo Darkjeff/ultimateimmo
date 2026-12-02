@@ -22,34 +22,79 @@
  */
 class UltimateImmoModeleBoxes
 {
+    /**
+     * @var DoliDB Database handler
+     */
     public $db;
 
+    /**
+     * @var string Error message
+     */
     public $error = '';
 
+    /**
+     * @var int Maximum lines
+     */
     public $max = 5;
 
+    /**
+     * @var bool|int Condition to have widget enabled
+     */
     public $enabled=1;
 
+    /**
+     * @var bool|int Condition to have widget visible (in most cases, permissions)
+     */
     public $hidden=0;
 
+    /**
+     * @var int Box definition database ID
+     */
     public $rowid;
 
+    /**
+     * @var int ID
+     */
     public $id;
 
+    /**
+     * @var int Position
+     */
     public $position;
 
+    /**
+     * @var string Display order
+     */
     public $box_order;
 
+    /**
+     * @var int User ID
+     */
     public $fk_user;
 
+    /**
+     * @var string Source file
+     */
     public $sourcefile;
 
+    /**
+     * @var string Class name
+     */
     public $class;
 
+    /**
+     * @var string ID
+     */
     public $box_id;
 
+    /**
+     * @var string Alphanumeric ID
+     */
     public $boxcode;
 
+    /**
+     * @var string Note
+     */
     public $note;
 
     /**

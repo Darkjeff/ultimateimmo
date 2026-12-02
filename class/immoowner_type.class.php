@@ -43,11 +43,11 @@ class ImmoOwner_Type extends CommonObject
 	 */
 	public $table_element = 'ultimateimmo_immoowner_type';
 	/**
-	 * @var int  Does immorenter_type support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immorenter_type support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immorenter_type support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immorenter_type support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -92,9 +92,15 @@ class ImmoOwner_Type extends CommonObject
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>1, 'visible'=>-2, 'position'=>1000, 'notnull'=>-1,),
 		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>1, 'position'=>1000, 'notnull'=>1, 'index'=>1, 'arrayofkeyval'=>array('0'=>'Draft', '1'=>'Active', '-1'=>'Cancel')),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
 	public $entity;
+	/**
+	 * @var string Label
+	 */
 	public $label;
 	public $note_public;
 	public $note_private;

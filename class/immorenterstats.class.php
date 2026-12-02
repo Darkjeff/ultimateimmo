@@ -40,7 +40,13 @@ class RenterStats extends Stats
 	 */
     public $table_element;
 
+    /**
+     * @var int Thirdparty ID
+     */
     public $socid;
+    /**
+     * @var int User ID
+     */
     public $userid;
 
     public $from;

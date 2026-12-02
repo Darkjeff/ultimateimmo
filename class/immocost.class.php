@@ -50,11 +50,11 @@ class ImmoCost extends CommonObject
 	 */
 	public $lines = array();
 	/**
-	 * @var int  Does immocost support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immocost support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immocost support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immocost support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -141,26 +141,62 @@ class ImmoCost extends CommonObject
 								 'position'      => 1000, 'notnull' => 1, 'index' => 1,
 								 'arrayofkeyval' => array('0' => 'ImmoCostStatusDisabled', '1' => 'ImmoCostStatusActive', '-2' => 'Cancel')),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
 	public $entity;
+	/**
+	 * @var string Label
+	 */
 	public $label;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
+	/**
+	 * @var int Cost type ID
+	 */
 	public $fk_cost_type;
 	public $note_public;
 	public $note_private;
+	/**
+	 * @var string Amount
+	 */
 	public $amount;
+	/**
+	 * @var string Amount HT
+	 */
 	public $amount_ht;
+	/**
+	 * @var string Amount VAT
+	 */
 	public $amount_vat;
+	/**
+	 * @var int|string Start date
+	 */
 	public $date_start;
+	/**
+	 * @var int|string End date
+	 */
 	public $date_end;
 	public $date_creation;
 	public $tms;
 	public $fk_user_creat;
 	public $fk_user_modif;
 	public $import_key;
+	/**
+	 * @var int Dispatch
+	 */
 	public $dispatch;
 	public $status;
 	// END MODULEBUILDER PROPERTIES

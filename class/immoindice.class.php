@@ -49,13 +49,13 @@ class ImmoIndice extends CommonObject
 	public $table_element = 'ultimateimmo_immoindice';
 
 	/**
-	 * @var int  Does this object support multicompany module ?
+	 * @var int<0,1>|string|null  Does this object support multicompany module ?
 	 * 0=No test on entity, 1=Test with field entity, 'field@table'=Test with link by field@table
 	 */
 	public $ismultientitymanaged = 0;
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 
@@ -110,11 +110,29 @@ class ImmoIndice extends CommonObject
 		'amount' => array('type'=>'price', 'label'=>'Indice', 'enabled'=>'1', 'position'=>40, 'notnull'=>0, 'visible'=>1, 'default'=>'null', 'isameasure'=>1, 'help'=>"", 'validate'=>'1',),
 		'active' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>'1', 'default'=>1, 'position'=>1000, 'notnull'=>1, 'visible'=>1, 'index'=>1, 'arrayofkeyval'=>array('0'=>'Brouillon', '1'=>'Valid&eacute;'), 'validate'=>'1',),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
+	/**
+	 * @var int|string Start date
+	 */
 	public $date_start;
+	/**
+	 * @var int|string End date
+	 */
 	public $date_end;
+	/**
+	 * @var string Index type
+	 */
 	public $type_indice;
+	/**
+	 * @var string Amount
+	 */
 	public $amount;
+	/**
+	 * @var int Active
+	 */
 	public $active;
 	// END MODULEBUILDER PROPERTIES
 
@@ -1054,7 +1072,7 @@ class ImmoIndiceLine extends CommonObjectLine
 	// We should have a field rowid, fk_immoindice and position
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 

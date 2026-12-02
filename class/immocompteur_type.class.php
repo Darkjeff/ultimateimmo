@@ -43,11 +43,11 @@ class ImmoCompteur_Type extends CommonObject
 	public $table_element = 'c_ultimateimmo_immocompteur_type';
 
 	/**
-	 * @var int  Does immocost_type support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immocost_type support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immocost_type support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immocost_type support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 	/**
@@ -86,10 +86,19 @@ class ImmoCompteur_Type extends CommonObject
 		'active' =>array('type'=>'integer', 'label'=>'Active', 'enabled'=>1, 'visible'=>-1, 'notnull'=>1, 'position'=>30),
 
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
 	public $entity;
+	/**
+	 * @var string Label
+	 */
 	public $label;
+	/**
+	 * @var int Active
+	 */
 	public $active;
 
 	// END MODULEBUILDER PROPERTIES

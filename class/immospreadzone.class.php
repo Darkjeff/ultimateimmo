@@ -49,13 +49,13 @@ class ImmoSpreadZone extends CommonObject
 	public $table_element = 'ultimateimmo_immospreadzone';
 
 	/**
-	 * @var int  Does this object support multicompany module ?
+	 * @var int<0,1>|string|null  Does this object support multicompany module ?
 	 * 0=No test on entity, 1=Test with field entity, 'field@table'=Test with link by field@table
 	 */
 	public $ismultientitymanaged = 0;
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 
@@ -115,9 +115,21 @@ class ImmoSpreadZone extends CommonObject
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>'1', 'position'=>1000, 'notnull'=>-1, 'visible'=>-2,),
 		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>'1', 'position'=>1000, 'notnull'=>1, 'visible'=>0, 'default'=>'1', 'index'=>1, 'arrayofkeyval'=>array('0'=>'Brouillon', '1'=>'Valid&eacute;', '9'=>'Annul&eacute;'), 'validate'=>'1',),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
+	/**
+	 * @var int Parent property ID
+	 */
 	public $fk_property_parent;
+	/**
+	 * @var int Child property ID
+	 */
 	public $fk_property_child;
+	/**
+	 * @var string Percent application
+	 */
 	public $percent_application;
 	public $date_creation;
 	public $tms;
@@ -1064,7 +1076,7 @@ class ImmoSpreadZoneLine extends CommonObjectLine
 	// We should have a field rowid, fk_immospreadzone and position
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 

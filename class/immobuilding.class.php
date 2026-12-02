@@ -49,13 +49,13 @@ class ImmoBuilding extends CommonObject
 	public $table_element = 'ultimateimmo_building';
 
 	/**
-	 * @var int  Does this object support multicompany module ?
+	 * @var int<0,1>|string|null  Does this object support multicompany module ?
 	 * 0=No test on entity, 1=Test with field entity, 'field@table'=Test with link by field@table
 	 */
 	public $ismultientitymanaged = 0;
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 
@@ -110,8 +110,17 @@ class ImmoBuilding extends CommonObject
 		'date_creation' => array('type'=>'datetime', 'label'=>'DateCreation', 'enabled'=>1, 'visible'=>-2, 'position'=>500, 'notnull'=>1,),
 		'fk_user_creat' => array('type'=>'integer:User:user/class/user.class.php', 'label'=>'UserAuthor', 'enabled'=>1, 'visible'=>-2, 'position'=>510, 'notnull'=>1,),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
+	/**
+	 * @var string Label
+	 */
 	public $label;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
 	public $date_creation;
 	public $fk_user_creat;
@@ -968,7 +977,7 @@ class ImmoBuildingLine extends CommonObjectLine
 	// We should have a field rowid, fk_immobuilding and position
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 

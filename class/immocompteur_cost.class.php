@@ -49,13 +49,13 @@ class ImmoCompteur_Cost extends CommonObject
 	public $table_element = 'ultimateimmo_immocompteur_cost';
 
 	/**
-	 * @var int  Does this object support multicompany module ?
+	 * @var int<0,1>|string|null  Does this object support multicompany module ?
 	 * 0=No test on entity, 1=Test with field entity, 'field@table'=Test with link by field@table
 	 */
 	public $ismultientitymanaged = 0;
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 
@@ -112,9 +112,21 @@ class ImmoCompteur_Cost extends CommonObject
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>'1', 'position'=>1000, 'notnull'=>-1, 'visible'=>-2,),
 		'status' => array('type'=>'smallint', 'label'=>'Status', 'enabled'=>'1', 'position'=>1000, 'notnull'=>1, 'visible'=>1, 'default'=>'1', 'index'=>1, 'arrayofkeyval'=>array('0'=>'Brouillon', '1'=>'Valid&eacute;', '9'=>'Annul&eacute;'),),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
+	/**
+	 * @var int Counter type ID
+	 */
 	public $fk_immocompteur_type;
+	/**
+	 * @var int Cost year
+	 */
 	public $cost_year;
+	/**
+	 * @var string Amount
+	 */
 	public $amount;
 	public $date_creation;
 	public $tms;
@@ -1059,7 +1071,7 @@ class ImmoCompteur_CostLine extends CommonObjectLine
 	// We should have a field rowid, fk_immocompteur_cost and position
 
 	/**
-	 * @var int  Does object support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
 
