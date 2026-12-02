@@ -902,6 +902,48 @@ class Ultimateimmo extends DolibarrApi
 	}
 
 	/**
+	 * Validate a immoreceipt object
+	 *
+	 * @param int $id ImmoReceipt ID
+	 * @return array Success block
+	 * @phpstan-return array<string,array{code:int,message:string}>
+	 *
+	 * @throws RestException 403 Not allowed
+	 * @throws RestException 404 Not found
+	 * @throws RestException 409 Nothing to do
+	 * @throws RestException 500 System error
+	 *
+	 * @url POST immoreceipts/{id}/validate
+	 */
+	public function validateImmoreceipt($id)
+	{
+		return $this->immoreceiptapi()->validate((int) $id);
+	}
+
+	/**
+	 * Generate the receipts of a set of rents, the API counterpart of
+	 * the addall screen of the receipt card
+	 *
+	 * @param array $request_data Request data: rentids (an array of
+	 *                            rent ids), date_echeance, date_start
+	 *                            and date_end (unix timestamps) and an
+	 *                            optional label
+	 * @phpstan-param ?array<string,mixed> $request_data
+	 * @return array Success block with the ids of the created receipts
+	 * @phpstan-return array<string,mixed>
+	 *
+	 * @throws RestException 400 Mandatory field missing
+	 * @throws RestException 403 Not allowed
+	 * @throws RestException 500 System error
+	 *
+	 * @url POST immoreceipts/generate
+	 */
+	public function generateImmoreceipts($request_data = null)
+	{
+		return $this->immoreceiptapi()->generate($request_data);
+	}
+
+	/**
 	 * The implementation helper of the immopayments routes.
 	 *
 	 * @return UltimateimmoApiImmopayment The helper
@@ -1004,6 +1046,30 @@ class Ultimateimmo extends DolibarrApi
 	public function deleteImmopayment($id)
 	{
 		return $this->immopaymentapi()->delete($id);
+	}
+
+	/**
+	 * Link a immopayment object to a bank account
+	 *
+	 * @param int   $id           ImmoPayment ID
+	 * @param array $request_data Request data: accountid (the id of the
+	 *                            bank account), an optional label and the
+	 *                            optional emetteur_nom and emetteur_banque
+	 * @phpstan-param ?array<string,mixed> $request_data
+	 * @return array Success block
+	 * @phpstan-return array<string,array{code:int,message:string}>
+	 *
+	 * @throws RestException 400 Mandatory field missing
+	 * @throws RestException 403 Not allowed
+	 * @throws RestException 404 Not found
+	 * @throws RestException 409 Nothing to do
+	 * @throws RestException 500 System error
+	 *
+	 * @url POST immopayments/{id}/addtobank
+	 */
+	public function addtobankImmopayment($id, $request_data = null)
+	{
+		return $this->immopaymentapi()->addtobank((int) $id, $request_data);
 	}
 
 	/**

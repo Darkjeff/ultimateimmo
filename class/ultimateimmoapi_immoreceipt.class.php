@@ -332,6 +332,108 @@ class UltimateimmoApiImmoreceipt extends DolibarrApi
 	}
 
 	/**
+	 * Validate a immoreceipt (ImmoReceipt::validate())
+	 *
+	 * @param int $id ImmoReceipt ID
+	 * @return array Success block
+	 * @phpstan-return array<string,array{code:int,message:string}>
+	 *
+	 * @throws RestException 403 Not allowed
+	 * @throws RestException 404 Not found
+	 * @throws RestException 409 Nothing to do
+	 * @throws RestException 500 System error
+	 */
+	public function validate($id)
+	{
+		if (!Ultimateimmo::checkRouteRight('immoreceipts', 'write')) {
+			throw new RestException(403);
+		}
+		if (!DolibarrApi::_checkAccessToResource('immoreceipt', $id, 'ultimateimmo_immoreceipt')) {
+			throw new RestException(403, 'Access to instance id=' . $id . ' of object not allowed for login ' . Ultimateimmo::getActingUser()->login);
+		}
+
+		$result = $this->immoreceipt->fetch($id);
+		if ($result <= 0) {
+			throw new RestException(404, 'ImmoReceipt not found');
+		}
+
+		// validate() answers 1 on success, 0 when the receipt is
+		// already validated and a negative value on error.
+		$result = $this->immoreceipt->validate(Ultimateimmo::getActingUser());
+		if ($result == 0) {
+			throw new RestException(409, 'ImmoReceipt id=' . $id . ' is already validated');
+		} elseif ($result < 0) {
+			throw new RestException(500, 'Error when validating ImmoReceipt: ' . $this->immoreceipt->error);
+		}
+
+		return array(
+			'success' => array(
+				'code' => 200,
+				'message' => 'ImmoReceipt validated (ref=' . $this->immoreceipt->newref . ')'
+			)
+		);
+	}
+
+	/**
+	 * Generate the receipts of a set of rents, the API counterpart of
+	 * the addall screen of the receipt card (ImmoReceipt::createAll())
+	 *
+	 * @param array $request_data Request data: rentids (an array of
+	 *                            rent ids), date_echeance, date_start
+	 *                            and date_end (unix timestamps) and an
+	 *                            optional label
+	 * @phpstan-param ?array<string,mixed> $request_data
+	 * @return array Success block with the ids of the created receipts
+	 * @phpstan-return array<string,mixed>
+	 *
+	 * @throws RestException 400 Mandatory field missing
+	 * @throws RestException 403 Not allowed
+	 * @throws RestException 500 System error
+	 */
+	public function generate($request_data = null)
+	{
+		if (!Ultimateimmo::checkRouteRight('immoreceipts', 'write')) {
+			throw new RestException(403);
+		}
+
+		if (!is_array($request_data) || !isset($request_data['rentids'])) {
+			throw new RestException(400, 'rentids field missing (an array of rent ids)');
+		}
+		$rentids = $request_data['rentids'];
+		if (!is_array($rentids) || count($rentids) == 0) {
+			throw new RestException(400, 'rentids field must be an array of rent ids');
+		}
+		foreach (array('date_echeance', 'date_start', 'date_end') as $datefield) {
+			if (!isset($request_data[$datefield])) {
+				throw new RestException(400, $datefield . ' field missing (a unix timestamp)');
+			}
+		}
+
+		$generator = new ImmoReceipt($this->db);
+		$ids = $generator->createAll(
+			Ultimateimmo::getActingUser(),
+			array_map('intval', $rentids),
+			isset($request_data['label']) ? sanitizeVal((string) $request_data['label'], 'alphanohtml') : '',
+			(int) $request_data['date_echeance'],
+			(int) $request_data['date_start'],
+			(int) $request_data['date_end']
+		);
+
+		if (empty($ids)) {
+			$errors = implode(' / ', $generator->errors);
+			throw new RestException(500, 'Error when generating the receipts: ' . ($errors !== '' ? $errors : $generator->error));
+		}
+
+		return array(
+			'success' => array(
+				'code' => 200,
+				'message' => count($ids) . ' receipt(s) generated'
+			),
+			'ids' => $ids
+		);
+	}
+
+	/**
 	 * Validate fields before creating or updating object
 	 *
 	 * @param array $data Array of data to validate

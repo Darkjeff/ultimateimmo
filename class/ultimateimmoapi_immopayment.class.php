@@ -332,6 +332,70 @@ class UltimateimmoApiImmopayment extends DolibarrApi
 	}
 
 	/**
+	 * Link a immopayment to a bank account (ImmoPayment::addPaymentToBank())
+	 *
+	 * @param int   $id           ImmoPayment ID
+	 * @param array $request_data Request data: accountid (the id of the
+	 *                            bank account), an optional label and the
+	 *                            optional emetteur_nom and emetteur_banque
+	 * @phpstan-param ?array<string,mixed> $request_data
+	 * @return array Success block
+	 * @phpstan-return array<string,array{code:int,message:string}>
+	 *
+	 * @throws RestException 400 Mandatory field missing
+	 * @throws RestException 403 Not allowed
+	 * @throws RestException 404 Not found
+	 * @throws RestException 409 Nothing to do
+	 * @throws RestException 500 System error
+	 */
+	public function addtobank($id, $request_data = null)
+	{
+		if (!Ultimateimmo::checkRouteRight('immopayments', 'write')) {
+			throw new RestException(403);
+		}
+		if (!DolibarrApi::_checkAccessToResource('immopayment', $id, 'ultimateimmo_immopayment')) {
+			throw new RestException(403, 'Access to instance id=' . $id . ' of object not allowed for login ' . Ultimateimmo::getActingUser()->login);
+		}
+
+		$result = $this->immopayment->fetch($id);
+		if ($result <= 0) {
+			throw new RestException(404, 'ImmoPayment not found');
+		}
+
+		if (!is_array($request_data) || !isset($request_data['accountid'])) {
+			throw new RestException(400, 'accountid field missing (the id of the bank account)');
+		}
+		$accountid = (int) $request_data['accountid'];
+		if ($accountid <= 0) {
+			throw new RestException(400, 'accountid field must be the id of a bank account');
+		}
+
+		// A payment already linked to a bank line keeps it: the route
+		// refuses to write the same payment into an account twice.
+		if (!empty($this->immopayment->fk_account)) {
+			throw new RestException(409, 'ImmoPayment id=' . $id . ' is already linked to a bank line');
+		}
+
+		$label = isset($request_data['label']) ? sanitizeVal((string) $request_data['label'], 'alphanohtml') : (string) $this->immopayment->ref;
+		$emetteur_nom = isset($request_data['emetteur_nom']) ? sanitizeVal((string) $request_data['emetteur_nom'], 'alphanohtml') : '';
+		$emetteur_banque = isset($request_data['emetteur_banque']) ? sanitizeVal((string) $request_data['emetteur_banque'], 'alphanohtml') : '';
+
+		// addPaymentToBank() answers 1 on success and -1 on error; with
+		// the banque module off it stays silent and answers 1.
+		$result = $this->immopayment->addPaymentToBank(Ultimateimmo::getActingUser(), 'immopayment', $label, $accountid, $emetteur_nom, $emetteur_banque);
+		if ($result <= 0) {
+			throw new RestException(500, 'Error when adding ImmoPayment id=' . $id . ' to the bank account: ' . $this->immopayment->error);
+		}
+
+		return array(
+			'success' => array(
+				'code' => 200,
+				'message' => 'ImmoPayment added to bank account id=' . $accountid
+			)
+		);
+	}
+
+	/**
 	 * Validate fields before creating or updating object
 	 *
 	 * @param array $data Array of data to validate

@@ -1318,3 +1318,15 @@ Update history:
 - 2026-12-02: the no-vat branch of ImmoReceipt::createAll()
   assigns the '0' string the vat_amount property declares, the
   int literal made phpstan fail the extraction commit.
+
+- 2026-12-02: the three phase 2 workflow routes landed:
+  POST immoreceipts/{id}/validate answers 409 on an already
+  validated receipt, POST immoreceipts/generate carries the
+  rentids, the three period dates and the optional label and
+  answers the ids of the created receipts, and POST
+  immopayments/{id}/addtobank carries the bank account id and
+  the optional label and emetteur fields and answers 409 on a
+  payment already linked to a bank line; every route goes
+  through checkRouteRight and _checkAccessToResource like the
+  CRUD routes and enters the two analysers with no baseline
+  addition.
