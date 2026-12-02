@@ -321,16 +321,19 @@ else
 
 	# The MCP protocol hides the message of a refused tool behind a
 	# generic Internal server error: the real message lives in the
-	# [MCP] and [McpHandler] ERR lines of dolibarr.log. Print those
-	# lines on failure, the annotation then names the refusal.
+	# ERR lines of dolibarr.log, and the DEBUG lines around it carry
+	# the SQL of the failing request. Print those lines on failure,
+	# unconditionally, the annotation then names the refusal.
 	if [ "${failed}" -ne 0 ]; then
 		mcplog="${DOLIBARR_DOCUMENTS_ROOT:-}/dolibarr.log"
+		echo "ERROR: mcp diagnostics: dolibarr.log at ${mcplog}"
 		if [ -f "${mcplog}" ]; then
-			mcploglines=$(grep -aiE 'McpHandler|\[MCP' "${mcplog}" | tail -12 | cut -c1-300)
-			if [ -n "${mcploglines}" ]; then
-				echo "ERROR: the [MCP] and [McpHandler] lines of dolibarr.log of the failed requests:"
-				printf '%s\n' "${mcploglines}"
-			fi
+			echo "ERROR: mcp diagnostics: $(wc -l < "${mcplog}") lines, the ERR lines:"
+			grep -aE ' ERR ' "${mcplog}" | tail -15 | cut -c1-300
+			echo "ERROR: mcp diagnostics: the last lines of the log:"
+			tail -25 "${mcplog}" | cut -c1-300
+		else
+			echo "ERROR: mcp diagnostics: dolibarr.log does not exist"
 		fi
 	fi
 fi
