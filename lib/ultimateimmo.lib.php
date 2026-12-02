@@ -192,7 +192,7 @@ function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany
 	// Line 3 of company infos
 	// Juridical status
 	if ($fromcompany->forme_juridique_code) {
-		$line3 .= ($line3 ? " - " : "") . $outputlangs->convToOutputCharset(getFormeJuridiqueLabel($fromcompany->forme_juridique_code));
+		$line3 .= ($line3 ? " - " : "") . $outputlangs->convToOutputCharset(getFormeJuridiqueLabel((string) $fromcompany->forme_juridique_code));
 	}
 	// Capital
 	if ($fromcompany->capital) {
@@ -349,4 +349,28 @@ function llxHeaderUltimateImmoPublic($title = '', $addJsSign = false, $addQuagga
 <meta name="viewport" content="width=device-width, initial-scale=1"/>';
 	top_htmlhead($head, $title, 0, 0, $moreJs, $moreCss);
 	print '<body>';
+}
+
+/**
+ * Return a Societe mirroring the ImmoOwner contact fields, so an owner
+ * can be passed to the core pdf_build_address() which expects a
+ * Societe as source company. No database read is done: only the
+ * address fields printed by the 'source' mode are mirrored.
+ *
+ * @param DoliDB		$db		Database handler
+ * @param ImmoOwner	$owner	Owner object
+ * @return Societe			Societe carrying the owner address fields
+ */
+function ultimateimmo_owner_to_societe($db, $owner)
+{
+	dol_include_once('/societe/class/societe.class.php');
+
+	$societe = new Societe($db);
+	$societe->address = $owner->address;
+	$societe->zip = $owner->zip;
+	$societe->town = $owner->town;
+	$societe->phone = $owner->phone;
+	$societe->email = $owner->email;
+
+	return $societe;
 }

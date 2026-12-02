@@ -193,7 +193,7 @@ $head[$h][1] = $langs->trans("Card");
 $hselected = $h;
 $h++;
 
-print dol_get_fiche_head($head, $hselected, $langs->trans("CustomerReceiptPayment"), -1, 'payment');
+print dol_get_fiche_head($head, (string) $hselected, $langs->trans("CustomerReceiptPayment"), -1, 'payment');
 
 /*
  * Confirm deleting of the payment

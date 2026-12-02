@@ -78,7 +78,7 @@ print load_fiche_titre($title, $mesg);
 dol_mkdir($dir);
 
 $morefilter = '';
-$stats = new RenterStats($db, $socid, $mode, ($userid > 0 ? $userid : 0), $morefilter);
+$stats = new RenterStats($db, $socid, (int) ($userid > 0 ? $userid : 0));
 
 // Build graphic number of object
 // $data = array(array('Lib',val1,val2,val3),...)

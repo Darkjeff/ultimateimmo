@@ -37,7 +37,7 @@ abstract class ModelePDFUltimateimmo extends CommonDocGenerator
 	 * Return list of active generation modules
 	 *
 	 * @param DoliDB $db handler
-	 * @param string $maxfilenamelength length of value to show
+	 * @param int $maxfilenamelength length of value to show
 	 * @return array<int|string, mixed> of templates
 	 */
 	static function liste_modeles($db, $maxfilenamelength = 0)
@@ -92,7 +92,7 @@ function ultimateimmo_pdf_create($db, $id, $message, $typeModele, $outputlangs, 
 			return - 1;
 		}
 	} else {
-		dol_print_error ( '', $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
+		dol_print_error(null, $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
 		return - 1;
 	}
 }
@@ -330,7 +330,7 @@ function quittance_pdf_create($db, $id, $message, $typeModele, $outputlangs, $fi
 			return - 1;
 		}
 	} else {
-		dol_print_error ( '', $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
+		dol_print_error(null, $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
 		return - 1;
 	}
 }
@@ -373,7 +373,7 @@ function bail_vide_pdf_create($db, $year, $typeModele, $outputlangs, $filedir, $
 			return - 1;
 		}
 	} else {
-		dol_print_error ( '', $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
+		dol_print_error(null, $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
 		return - 1;
 	}
 }

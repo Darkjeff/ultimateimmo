@@ -916,7 +916,7 @@ if ($action == 'createall') {
 
 	// AccountToCredit
 	print '<td class="left">';
-	$form->select_comptes(GETPOSTISSET('accountid', 'int') ? GETPOSTINT('accountid') : $payment->fk_bank, "accountid", 0, '', 1);  // Show open bank account list
+	$form->select_comptes(GETPOSTISSET('accountid') ? GETPOSTINT('accountid') : $payment->fk_bank, "accountid", 0, '', 1);  // Show open bank account list
 	print '</td>';
 	//var_dump($payment->fk_bank);exit;
 	// num_payment

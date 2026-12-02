@@ -162,7 +162,7 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 
 		// ----- Your code end here -----
 
-		return parent::add_to_target($mailing_id, $cibles);
+		return parent::addTargetsToDatabase($mailing_id, $cibles);
 	}
 
 
@@ -194,7 +194,7 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 	 *	@param	string	$option		Options
 	 *	@return	int					Nb of recipients or -1 if KO
 	 */
-	function getNbOfRecipients($filter=1,$option='')
+	function getNbOfRecipients($filter='',$option='')
 	{
 		$a=parent::getNbOfRecipients("select count(distinct(email)) as nb from ".MAIN_DB_PREFIX."myobject as p where email IS NOT NULL AND email != ''");
 

@@ -167,7 +167,7 @@ if ($action == 'add_payment') {
 			$payment->fk_mode_reglement  = GETPOSTINT('fk_mode_reglement');
 			$payment->fk_bank  = GETPOSTINT('fk_bank');
 			$payment->num_payment  = GETPOST('num_payment');
-			$payment->note_public  = GETPOST('note_public', 'string');
+			$payment->note_public  = GETPOST('note_public', 'restricthtml');
 
 			if (!$error) {
 				$paymentid = $payment->create($user);

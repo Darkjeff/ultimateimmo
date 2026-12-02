@@ -77,7 +77,8 @@ core 24.0.4):
 5. `renter/immorenter_stats.php:97`:
    `new RenterStats($db, $socid, $mode, $userid, $morefilter)` while
    the constructor is `($db, $socid, $userid)` -> `$mode` lands in
-   `$userid`, wrong statistics.
+   `$userid`, wrong statistics. Fixed: the call is now
+   `new RenterStats($db, $socid, (int) ($userid > 0 ? $userid : 0))`.
 6. `ajax/publiccounter.php`: `$renterId` used but undefined when the
    user has no socpeople link, and the error tests `if ($resql < 0)`
    never trigger (core `query()` returns false on error, not a
@@ -713,6 +714,24 @@ Warning/Deprecated/Notice now failures):
     declare as extrafields-managed exactly what the module
     creates, nothing. The REST API of the backlog builds its list
     join on this flag.
+
+55. The two mailing target modules never added their recipients:
+    `mailinglist_immobilier_immorenter.modules.php` and
+    `mailinglist_immobilier_myobject.modules.php` closed their
+    `add_to_target()` with
+    `parent::add_to_target($mailing_id, $cibles)`, but the core
+    `MailingTargets` class ships `addTargetsToDatabase($mailing_id,
+    $cibles)` for that job on both covered versions; the parent
+    `add_to_target()` does not exist in 20.0.4 (fatal error) and
+    the 24.0.4 compatibility stub answers -1 ("not implemented")
+    without writing a single line, so no emailing built from the
+    module selectors ever reached its targets. Both files call
+    `parent::addTargetsToDatabase()` now. The same batch fixes
+    the remainder-to-pay `price()` call of
+    `pdf/pdf_quittance.modules.php`: the author wanted two
+    decimals but passed the 2 as `$form` (the HTML formatting
+    flag), so the amount printed with the default rounding; the
+    call is `price($resteapayer, 0, '', 0, 2)` now.
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

@@ -170,10 +170,10 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
     /**
      * 	Return next reference not yet used as a reference
      *
-     *  @param  object	$object	Object object
+     *  @param  CommonObject $object Object we need next value for
      *  @return string      		Next not used reference
      */
-    function ultimateimmo_get_num($object = '')
+    function ultimateimmo_get_num(CommonObject $object)
     {
         return $this->getNextValue($object);
     }

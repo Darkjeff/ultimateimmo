@@ -665,7 +665,7 @@ if ($action == 'createall') {
 	print '<input type="hidden" name="sortfield" value="' . $sortfield . '">';
 	print '<input type="hidden" name="sortorder" value="' . $sortorder . '">';
 
-	print dol_get_fiche_head(null);
+	print dol_get_fiche_head(array());
 
 	print '<table class="border centpercent">';
 

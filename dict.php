@@ -553,7 +553,7 @@ if ($id) {
 
 		// There is several pages
 		if ($num > $listlimit || $page) {
-			print_fleche_navigation($page, $_SERVER["PHP_SELF"], $paramwithsearch, ($num > $listlimit), '<li class="pagination"><span>' . $langs->trans("Page") . ' ' . ($page + 1) . '</span></li>');
+			print_fleche_navigation($page, $_SERVER["PHP_SELF"], $paramwithsearch, ((int) ($num > $listlimit)), '<li class="pagination"><span>' . $langs->trans("Page") . ' ' . ($page + 1) . '</span></li>');
 			print '<div class="clearboth"></div>';
 		}
 
@@ -850,12 +850,12 @@ $db->close();
  *    Show fields in insert/edit mode
  *
  * @param array<int|string, mixed> $fieldlist Array of fields
- * @param Object $obj If we show a particular record, obj is filled with record fields
+ * @param object|null $obj If we show a particular record, obj is filled with record fields
  * @param string $tabname Name of SQL table
  * @param string $context 'add'=Output field for the "add form", 'edit'=Output field for the "edit form", 'hide'=Output field for the "add form" but we dont want it to be rendered
  * @return string                        '' or value of entity into table
  */
-function fieldList($fieldlist, $obj = '', $tabname = '', $context = '')
+function fieldList($fieldlist, $obj = null, $tabname = '', $context = '')
 {
 	global $conf, $langs, $db, $mysoc;
 	global $form;

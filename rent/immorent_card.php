@@ -215,7 +215,7 @@ if (empty($reshook)) {
 		if (!empty($indice1) && $indice1!==-1) {
 			$resultFetch = $indice->fetch($indice1);
 			if ($resultFetch<0) {
-				setEventMessages($indice->errors,$indice->error,'errors');
+				setEventMessages($indice->error,$indice->errors,'errors');
 			} else {
 				$indice1Val=(float)$indice->amount;
 			}
@@ -223,7 +223,7 @@ if (empty($reshook)) {
 		if (!empty($indice2) && $indice2!==-1) {
 			$resultFetch = $indice->fetch($indice2);
 			if ($resultFetch<0) {
-				setEventMessages($indice->errors,$indice->error,'errors');
+				setEventMessages($indice->error,$indice->errors,'errors');
 			} else {
 				$indice2Val=(float)$indice->amount;
 			}
@@ -232,7 +232,7 @@ if (empty($reshook)) {
 		$object->date_last_regul=dol_now();
 		$resultUpd = $object->update($user);
 		if ($resultUpd<0) {
-			setEventMessages($object->errors,$object->error,'errors');
+			setEventMessages($object->error,$object->errors,'errors');
 		}else {
 			$object->fetch($object->id);
 		}
@@ -390,7 +390,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		$indice = new ImmoIndice($db);
 		$indiceFetch = $indice->fetchAll('','type_indice',0,0,array('t.active'=>1));
 		if (!is_array($indiceFetch) && $indiceFetch<0) {
-			setEventMessages($indice->errors,$indice->error,'errors');
+			setEventMessages($indice->error,$indice->errors,'errors');
 		}elseif (!empty($indiceFetch)) {
 			foreach($indiceFetch as $id=>$data) {
 				$indice_array[$data->id]=dol_print_date($data->date_start).' - '.dol_print_date($data->date_end). ' '. $data->type_indice."=".$data->amount;

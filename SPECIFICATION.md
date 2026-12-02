@@ -1385,3 +1385,16 @@ Update history:
   helper of lib/ultimateimmo.lib.php (the two quittance
   modules include the library now); phpstan scans the
   Project, TCPDF and TCPDI symbols of the core.
+- 2026-12-02: the pages, the numbering modules and the
+  scripts pass the types the core expects: urlencode and
+  print_fleche_navigation casts, dol_get_fiche_head with an
+  array and a string active tab, GETPOSTISSET with its
+  single argument, GETPOST note_public with restricthtml,
+  the setEventMessages arguments in order, the RenterStats
+  constructor with its three arguments at last (case 5),
+  liste_modeles documents an int maxfilenamelength,
+  ultimateimmo_get_num takes a CommonObject,
+  dol_print_error(null, ...) in the ten scripts, and the
+  two mailing selectors call the core addTargetsToDatabase
+  instead of the parent add_to_target that never wrote a
+  recipient line (case 55).
