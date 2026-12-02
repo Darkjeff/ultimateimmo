@@ -737,3 +737,14 @@ Update history:
   And the module update() signatures declare `bool $notrigger`
   while the helpers passed 0: they pass false now, which matches
   the declared type and behaves the same at runtime.
+- 2026-12-02: PHPUnit cases of the api backend
+  (test/phpunit/UltimateimmoApiTest.php, the workflow runs every
+  test/phpunit file with one process per file): the
+  `checkRouteRight()` matrix against both CI users, the
+  mandatory-field `_validate` guard of the immocompteurs helper,
+  the `_checkValForAPI` sanitizing and protected-property refusal
+  (asserted from 24 on only: verified against the released
+  api.class.php of 20.0.4 to 23.0.4, which pass the value), and
+  the extrafields probe. The file bootstraps itself the way
+  htdocs/api/index.php does, so the cases run on both matrix
+  versions.

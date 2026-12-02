@@ -1,0 +1,201 @@
+<?php
+/* Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+/**
+ * \file    test/phpunit/UltimateimmoApiTest.php
+ * \brief   PHPUnit cases of the module API backend: the route permission
+ *          matrix of Ultimateimmo::checkRouteRight() against the two users
+ *          the CI instance carries (the admin holding every module right,
+ *          and the read-only api user built by
+ *          .ci/scripts/activate-module.php), and the payload guards of one
+ *          api helper class. The file bootstraps itself the way
+ *          htdocs/api/index.php does, against the htdocs of the instance
+ *          (DOLIBARR_HTDOCS, see .github/workflows/test.yml), so the cases
+ *          run on both Dolibarr versions of the test matrix.
+ */
+
+use PHPUnit\Framework\TestCase;
+use Luracast\Restler\RestException;
+
+if (PHP_SAPI !== 'cli') {
+	echo "Error: this test must be run from the command line.\n";
+	exit(1);
+}
+
+$htdocs = getenv('DOLIBARR_HTDOCS');
+if (!$htdocs || !file_exists($htdocs . '/master.inc.php')) {
+	fwrite(STDERR, 'DOLIBARR_HTDOCS does not point at an htdocs directory (got "' . $htdocs . '")' . "\n");
+	exit(2);
+}
+
+require_once $htdocs . '/master.inc.php';
+
+// The api runtime of htdocs/api/index.php, so the api classes and the
+// RestException they throw behave exactly as under the REST API.
+require_once DOL_DOCUMENT_ROOT . '/includes/restler/framework/Luracast/Restler/AutoLoader.php';
+spl_autoload_register(Luracast\Restler\AutoLoader::instance());
+require_once DOL_DOCUMENT_ROOT . '/api/class/api.class.php';
+require_once DOL_DOCUMENT_ROOT . '/api/class/api_access.class.php';
+require_once DOL_DOCUMENT_ROOT . '/core/lib/functions2.lib.php';
+dol_include_once('/ultimateimmo/class/api_ultimateimmo.class.php');
+dol_include_once('/ultimateimmo/class/ultimateimmoapi_immocompteur.class.php');
+
+/**
+ * PHPUnit cases of the ultimateimmo API backend.
+ */
+final class UltimateimmoApiTest extends TestCase
+{
+	/**
+	 * @var DoliDB $db Database handler of the CI instance
+	 */
+	private $db;
+
+	protected function setUp(): void
+	{
+		global $db;
+		$this->db = $db;
+	}
+
+	/**
+	 * Load a CI user and its rights.
+	 *
+	 * @param int    $id    User id, 0 to load by login
+	 * @param string $login Login when the id is 0
+	 * @return User The loaded user with its rights
+	 */
+	private function loadCiUser($id, $login = '')
+	{
+		$user = new User($this->db);
+		$this->assertGreaterThan(0, $user->fetch($id, $login), 'Cannot load the CI user (id ' . $id . ', login "' . $login . '")');
+		$user->loadRights();
+		return $user;
+	}
+
+	/**
+	 * The admin of the CI instance holds every module right (see
+	 * activate-module.php), so every route of the map answers read, and
+	 * the crud routes answer write and delete as well. The routes
+	 * without crud stay refused even for the admin: the map is the
+	 * single source of truth of the route permissions.
+	 */
+	public function testAdminHoldsEveryRouteOfTheMap()
+	{
+		Ultimateimmo::setActingUser($this->loadCiUser(1));
+
+		$checked = 0;
+		foreach (Ultimateimmo::$routes as $route => $routedef) {
+			$this->assertTrue(Ultimateimmo::checkRouteRight($route, 'read'), 'read of route ' . $route);
+			if (!empty($routedef['crud'])) {
+				$this->assertTrue(Ultimateimmo::checkRouteRight($route, 'write'), 'write of route ' . $route);
+				$this->assertTrue(Ultimateimmo::checkRouteRight($route, 'delete'), 'delete of route ' . $route);
+			} else {
+				$this->assertFalse(Ultimateimmo::checkRouteRight($route, 'write'), 'write of the read-only route ' . $route);
+				$this->assertFalse(Ultimateimmo::checkRouteRight($route, 'delete'), 'delete of the read-only route ' . $route);
+			}
+			$checked++;
+		}
+		$this->assertSame(18, $checked, 'The routes map must stay complete');
+
+		// An unknown route or mode answers false, never a crash.
+		$this->assertFalse(Ultimateimmo::checkRouteRight('immoowners', 'unknown'), 'An unknown mode must answer false');
+		$this->assertFalse(Ultimateimmo::checkRouteRight('nosuchroute', 'read'), 'An unknown route must answer false');
+	}
+
+	/**
+	 * The read-only api user of the CI instance holds the module level
+	 * read right only, so exactly the routes of the family '' answer
+	 * read, and no route answers write or delete.
+	 */
+	public function testReadOnlyUserHoldsOnlyTheModuleLevelReadRight()
+	{
+		Ultimateimmo::setActingUser($this->loadCiUser(0, 'ultimateimmoapi'));
+
+		foreach (Ultimateimmo::$routes as $route => $routedef) {
+			$this->assertSame($routedef['family'] === '', Ultimateimmo::checkRouteRight($route, 'read'), 'read of route ' . $route);
+			$this->assertFalse(Ultimateimmo::checkRouteRight($route, 'write'), 'write of route ' . $route);
+			$this->assertFalse(Ultimateimmo::checkRouteRight($route, 'delete'), 'delete of route ' . $route);
+		}
+	}
+
+	/**
+	 * The validate guard of the immocompteurs helper refuses a payload
+	 * without its mandatory fields and answers the mandatory part of a
+	 * complete payload.
+	 */
+	public function testValidateRefusesAPayloadWithoutItsMandatoryFields()
+	{
+		$api = new UltimateimmoApiImmocompteur($this->db);
+		$validate = new ReflectionMethod('UltimateimmoApiImmocompteur', '_validateImmocompteur');
+		$validate->setAccessible(true);
+
+		try {
+			$validate->invoke($api, array('compteur_type_id' => 1, 'date_relever' => '2026-12-02'));
+			$this->fail('A payload without the mandatory ref must be refused');
+		} catch (RestException $e) {
+			$this->assertSame(400, $e->getCode());
+			$this->assertStringContainsString('ref', $e->getMessage());
+		}
+
+		$validated = $validate->invoke($api, array('ref' => 'UITESTAPI', 'compteur_type_id' => 1, 'date_relever' => '2026-12-02'));
+		$keys = array_keys($validated);
+		$expected = array('ref', 'compteur_type_id', 'date_relever');
+		sort($keys);
+		sort($expected);
+		$this->assertSame($expected, $keys, 'The validated payload carries the mandatory fields only');
+	}
+
+	/**
+	 * The value guard of the api classes sanitizes a normal field, and
+	 * Dolibarr 24 also refuses the protected properties of an object
+	 * in an api payload. The refusal asserts only from 24 on: verified
+	 * against the released api.class.php of 20.0.4 to 23.0.4, which
+	 * pass the value, while 24.0.4 throws the 400.
+	 */
+	public function testCheckValForAPISanitizesValuesAndGuardsProtectedProperties()
+	{
+		$api = new UltimateimmoApiImmocompteur($this->db);
+		$checkval = new ReflectionMethod('UltimateimmoApiImmocompteur', '_checkValForAPI');
+		$checkval->setAccessible(true);
+
+		// A normal field is sanitized on every Dolibarr version.
+		$this->assertSame('UITESTAPI', $checkval->invoke($api, 'ref', 'UITESTAPI', $api->immocompteur));
+
+		$refused = false;
+		try {
+			$checkval->invoke($api, 'db', 'x', $api->immocompteur);
+		} catch (RestException $e) {
+			$this->assertSame(400, $e->getCode());
+			$refused = true;
+		}
+		if (version_compare(DOL_VERSION, '24.0.0', '>=')) {
+			$this->assertTrue($refused, 'Dolibarr ' . DOL_VERSION . ' must refuse the db property in an api payload');
+		} else {
+			$this->assertFalse($refused, 'Dolibarr ' . DOL_VERSION . ' has no forbidden property list in _checkValForAPI yet');
+		}
+	}
+
+	/**
+	 * The extrafields probe answers true exactly on the Dolibarr
+	 * versions providing DolibarrApi::_checkValExtrafieldsForAPI:
+	 * verified against the released api.class.php of 20.0.4 to 23.0.4
+	 * (no such method) and 24.0.4 (method present).
+	 */
+	public function testExtrafieldsProbeFollowsTheDolibarrVersion()
+	{
+		$api = new UltimateimmoApiImmocompteur($this->db);
+		$this->assertSame(version_compare(DOL_VERSION, '24.0.0', '>='), Ultimateimmo::hasExtrafieldsApiCheck($api), 'The probe must answer true exactly on the versions carrying the method');
+	}
+}

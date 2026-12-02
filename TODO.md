@@ -778,10 +778,20 @@ implementation steps, each one its own commit:
       serves the module pages, because the relative
       `../main.inc.php` include of the api entry must resolve
       wherever the server was started from.
-- [ ] PHPUnit (test/phpunit): the rights map helper and its
-      derived route matrix, and the `_validate` /
-      `_checkValForAPI` behavior of one api class (mandatory
-      fields, refused keys).
+- [x] PHPUnit (test/phpunit/UltimateimmoApiTest.php): the route
+      matrix of `checkRouteRight()` against both CI users (the
+      admin holds every route, the read-only api user exactly the
+      family '' reads, writes and deletes refused everywhere,
+      crud-less routes refused even for the admin); `_validate`
+      refuses a payload without its mandatory fields and answers
+      the mandatory part of a complete one; `_checkValForAPI`
+      sanitizes a normal field and refuses the protected
+      properties from 24 on only (verified against the released
+      api.class.php of 20.0.4 to 23.0.4, which pass the value);
+      the extrafields probe answers true exactly on the versions
+      carrying the method. The file bootstraps itself the way
+      htdocs/api/index.php does (restler autoloader, api.class
+      and api_access), so the cases run on both matrix versions.
 - [ ] MCP: `aimcp` in the descriptor hooks, `addMcpTools` in
       `actions_ultimateimmo.class.php`,
       `class/ultimateimmomcptools.class.php` guarded on the core
