@@ -118,14 +118,13 @@ if ($result)
 
 $now=dol_now();
 
-// current rule: uptodate = the end date is in future whatever is type
-// old rule: uptodate = if type does not need payment, that end date is null, if type need payment that end date is in future)
+// current rule: uptodate = the owner is validated. The immoowner
+// table carries no subscription end date at all, the datefin
+// column of the old member-module style query never existed here.
 $sql = "SELECT count(*) as somme , d.fk_owner_type";
-$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d, ".MAIN_DB_PREFIX."ultimateimmo_immoowner_type as t";
+$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d";
 $sql.= " WHERE d.entity IN (".getEntity('immoowner').")";
-//$sql.= " AND d.statut = 1 AND ((t.subscription = 0 AND d.datefin IS NULL) OR d.datefin >= '".$db->idate($now)."')";
-$sql.= " AND d.status = 1 AND d.datefin >= '".$db->idate($now)."'";
-$sql.= " AND t.rowid = d.fk_owner_type";
+$sql.= " AND d.status = 1";
 $sql.= " GROUP BY d.fk_owner_type";
 
 dol_syslog("index.php::select nb of uptodate owners by type", LOG_DEBUG);
@@ -211,13 +210,16 @@ $Number=array();
 $tot=0;
 $numb=0;
 
-$sql = "SELECT c.notice, c.date_start as datestart";
-$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d, ".MAIN_DB_PREFIX."ultimateimmo_immoproperty as c";
-$sql.= " WHERE d.entity IN (".getEntity('immoowner').")";
-$sql.= " AND d.rowid = c.fk_soc";
+// List of rent by year: the amounts of the receipts of the years,
+// the receipts table is the one that carries a date and an amount
+// (the old member-module style query read columns that never
+// existed here and the entity filter of the receipts applies).
+$sql = "SELECT c.total_amount as notice, c.date_start as datestart";
+$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoreceipt as c";
+$sql.= " WHERE c.entity IN (".getEntity('immoreceipt').")";
 if(isset($date_select) && $date_select != '')
 {
-    $sql .= " AND c.datestart LIKE '".$date_select."%'";
+    $sql .= " AND c.date_start LIKE '".$date_select."%'";
 }
 $result = $db->query($sql);
 if ($result)

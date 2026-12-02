@@ -94,14 +94,14 @@ print '</td></tr>';
 
 $sql = "(SELECT l.date_start as date , l.total_amount as debit, 0 as credit , l.label as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
-$sql .= " WHERE  l.fk_renter =" . $id;
+$sql .= " WHERE  l.fk_renter =" . (int) $id;
 if (!empty($to_date) && !empty($from_date)) {
 	$sql .= " AND l.date_start BETWEEN '" . $db->idate($from_date) . "' AND '" . $db->idate($to_date) . "'";
 }
 $sql .= ")";
 $sql .= " UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
-$sql .= " WHERE p.fk_renter =" . $id;
+$sql .= " WHERE p.fk_renter =" . (int) $id;
 if (!empty($to_date) && !empty($from_date)) {
 	$sql .= " AND p.date_payment BETWEEN '".$db->idate($from_date)."' AND '".$db->idate($to_date)."'";
 }
@@ -124,14 +124,14 @@ if ($result) {
 
 	$sql2 = "SELECT SUM(l.total_amount) as debit, 0 as credit ";
 	$sql2 .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
-	$sql2 .= " WHERE l.fk_renter =" . $id;
+	$sql2 .= " WHERE l.fk_renter =" . (int) $id;
 	if (!empty($to_date) && !empty($from_date)) {
 		$sql2 .= " AND l.date_start BETWEEN '" . $db->idate($from_date) . "' AND '" . $db->idate($to_date) . "'";
 	}
 
 	$sql3 = "SELECT 0 as debit , sum(p.amount) as credit";
 	$sql3 .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
-	$sql3 .= " WHERE p.fk_renter =" . $id;
+	$sql3 .= " WHERE p.fk_renter =" . (int) $id;
 	if (!empty($to_date) && !empty($from_date)) {
 		$sql3 .= " AND p.date_payment BETWEEN '".$db->idate($from_date)."' AND '".$db->idate($to_date)."'";
 	}

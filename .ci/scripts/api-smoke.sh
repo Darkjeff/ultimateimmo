@@ -331,6 +331,8 @@ else
 		# interesting lines out of them.
 		mcplog="${DOLIBARR_DOCUMENTS_ROOT:-}/dolibarr.log"
 		if [ -f "${mcplog}" ]; then
+			mcpdiag=$(grep -ai 'Internal error' "${mcplog}" | tail -3 | cut -c1-180 | tr '\n' '|' | tr -s ' ')
+			echo "ERROR: mcp diagnostics, the [MCP] Internal error lines of dolibarr.log: ${mcpdiag}"
 			mcpdiag=$(grep -aiE 'McpHandler|\[MCP' "${mcplog}" | tail -8 | cut -c1-160 | tr '\n' '|' | tr -s ' ')
 			echo "ERROR: mcp diagnostics, the [MCP] and [McpHandler] lines of dolibarr.log: ${mcpdiag}"
 			mcpdiag=$(tail -12 "${mcplog}" | cut -c1-160 | tr '\n' '|' | tr -s ' ')

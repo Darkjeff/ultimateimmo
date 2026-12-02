@@ -228,7 +228,7 @@ $fk_mode_reglement = '';
 $sql = "SELECT p.rowid, p.date_payment as dp, p.fk_mode_reglement, c.code as type_code, c.libelle as mode_reglement_label";
 $sql .= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immopayment as p";
 $sql .= " LEFT JOIN " . MAIN_DB_PREFIX . "c_paiement as c ON p.fk_mode_reglement = c.id";
-$sql .= " WHERE p.rowid = ".$id;
+$sql .= " WHERE p.rowid = ".(int) $id;
 $sql .= " AND p.entity IN (" . getEntity($object->element).")";
 $sql .= ' ORDER BY dp';
 $resql = $db->query($sql);
@@ -406,7 +406,7 @@ $sql = 'SELECT d.rowid as recid, d.paye, d.total_amount as d_amount, pd.amount, 
 $sql.= ' FROM '.MAIN_DB_PREFIX.'ultimateimmo_immopayment as pd,'.MAIN_DB_PREFIX.'ultimateimmo_immoreceipt as d';
 $sql.= ' WHERE pd.fk_receipt = d.rowid';
 $sql.= ' AND d.entity = '.$conf->entity;
-$sql.= ' AND pd.rowid = '.$id;
+$sql.= ' AND pd.rowid = '.(int) $id;
 
 dol_syslog("dol_buildpath('/ultimateimmo/receipt/payment/card.php',1)", LOG_DEBUG);
 $resql=$db->query($sql);
