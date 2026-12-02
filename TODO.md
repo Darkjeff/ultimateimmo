@@ -679,6 +679,59 @@ Known limitations (not covered by the above fixes):
 - `payment/immopayment_card.php` `add` vs `addall` (case 12): only
   `addall` records a payment.
 
+
+## API and MCP interface (backlog, specification in SPECIFICATION.md)
+
+Recorded 2026-12-02; implementation gated on the green matrix. The
+endpoint table, the rights mapping and the MCP registration
+contract live in SPECIFICATION.md; the items below are the
+implementation steps, each one its own commit:
+
+- [ ] Activation: enable the api module in the CI instances and
+      seed the API keys (an admin key and a read-only module key;
+      the read-only user holds the module level read right only).
+- [ ] Rewrite `class/api_ultimateimmo.class.php`: drop the dead
+      stub routes, keep the `UltimateimmoApi` class name, add
+      `GET ultimateimmo/authorizations` and the shared rights map
+      helper (single source of truth of the route permissions).
+- [ ] The fifteen CRUD api classes of the endpoint table, each
+      with get / index / post / put / delete on the
+      modulebuilder template (card rights of the table,
+      sqlfilters, `_checkValForAPI`, `array_options`,
+      `_cleanObjectDatas`).
+- [ ] The two read-only type routes (immopropertytypes,
+      immocompteurtypes), dict family read.
+- [ ] api smoke (`.ci/scripts/api-smoke.sh`, called by
+      `smoke-pages.sh` after the page smoke): `status`, the
+      authorizations answer of the admin key, one full CRUD round
+      trip per rights family (immorenters, immorents,
+      immoreceipts at minimum), the 403 matrix with the read-only
+      key, 404 on a missing id, no PHP error in the answers nor in
+      the server log tail.
+- [ ] PHPUnit (test/phpunit): the rights map helper and its
+      derived route matrix, and the `_validate` /
+      `_checkValForAPI` behavior of one api class (mandatory
+      fields, refused keys).
+- [ ] MCP: `aimcp` in the descriptor hooks, `addMcpTools` in
+      `actions_ultimateimmo.class.php`,
+      `class/ultimateimmomcptools.class.php` guarded on the core
+      `McpTool` class; 24.0.4 job: `ai` module on, the three
+      constants and a service user in the activation, then the
+      initialize / tools/list / tools/call / 401 asserts of the
+      specification; 20.0.4 job: the MCP block is skipped.
+- [ ] Phase 2 workflow routes (after the CRUD is green):
+      `immoreceipts/{id}/validate` (`ImmoReceipt::validate()`),
+      `immoreceipts/generate` (createall loop extracted from the
+      receipt card into the class first),
+      `immopayments/{id}/addtobank` (`addPaymentToBank()`).
+- [ ] Static analysis: the new files enter phpstan level 10 and
+      phan with no baseline addition.
+
+Note: the renter type card checks no permission at all today (an
+upstream defect; the API requires the module level rights and is
+stricter than the page); the page fix travels as an upstream PR
+item when the API lands.
+
 ## PR to propose upstream (Darkjeff/ultimateimmo)
 
 To prepare when the `mdeweerd` branch is green; implement nothing

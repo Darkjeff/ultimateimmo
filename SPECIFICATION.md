@@ -166,6 +166,225 @@ granted to nobody on installations that activated the module
 earlier). The CI stays
 fork-specific until the matrix is green end to end.
 
+
+## REST API interface (specification recorded 2026-12-02, implementation pending)
+
+The module endpoints are served by the Dolibarr REST API on both
+covered versions. The registration is automatic and needs no
+descriptor entry: `htdocs/api/index.php` scans the
+`class/api_*.class.php` files of every enabled module and registers
+the class each file declares (identical loader in 20.0.4 and
+24.0.4, class name built from the file suffix, `<Name>Api`
+accepted). The acting user is `DolibarrApiAccess::$user`, loaded by
+the framework from the API key of the request (`DOLAPIKEY` header,
+`api_key` parameter or basic authentication) with `loadRights()`
+already run, so every endpoint checks that user with `hasRight()`
+and never a web session.
+
+Every api class follows the modulebuilder template contract
+(`htdocs/modulebuilder/template/class/api_mymodule.class.php`):
+`get` fetches and answers `_cleanObjectDatas($object)`; `index`
+answers a filtered list (sortfield, sortorder, limit, page,
+sqlfilters forged through `DolibarrApi::_forge_criteria_callback`,
+properties); `post` writes every field through `_checkValForAPI`,
+the extrafields through `array_options`, calls `create()` and
+answers the new id; `put` fetches, rewrites through
+`_checkValForAPI`, calls `update()` and answers the cleaned
+object; `delete` calls `delete()` and answers the success block.
+A refusal is a `RestException` (403 permission, 404 not found, 500
+with the module error), never a PHP fatal.
+
+`class/api_ultimateimmo.class.php` is rewritten for this: the file
+at the fork base is a dead stub (it checks an `immorenter` right
+family the descriptor never declares, `_validate()` reads the
+undefined `ImmoRenterApi::$FIELDS`, and its list SQL joins
+`fk_stcomm` and `societe_commerciaux` columns that do not exist on
+`llx_ultimateimmo_immorenter`), so none of its routes ever
+answered.
+
+Endpoint list (paths relative to `/api/index.php/`; the permission
+is the right the corresponding card page checks today, so the API
+never allows what the user interface refuses; module level means
+the `ultimateimmo` read / write / delete rights):
+
+- `api_ultimateimmo.class.php` (`UltimateimmoApi`):
+  `GET ultimateimmo/authorizations`, the authorizations answer
+  below.
+- `api_immoowner.class.php` (`ImmoownerApi`), route `immoowners`:
+  the five CRUD methods, module level.
+- `api_immoproperty.class.php` (`ImmopropertyApi`), route
+  `immoproperties`: the five CRUD methods, `property` family.
+- `api_immobuilding.class.php` (`ImmobuildingApi`), route
+  `immobuildings`: the five CRUD methods, `immobuilding` family.
+- `api_immorenter.class.php` (`ImmorenterApi`), route
+  `immorenters`: the five CRUD methods, module level.
+- `api_immorent.class.php` (`ImmorentApi`), route `immorents`:
+  the five CRUD methods, `rent` family.
+- `api_immoreceipt.class.php` (`ImmoreceiptApi`), route
+  `immoreceipts`: the five CRUD methods, module level, plus the
+  phase 2 workflow routes below.
+- `api_immopayment.class.php` (`ImmopaymentApi`), route
+  `immopayments`: the five CRUD methods, module level, plus
+  phase 2.
+- `api_immocost.class.php` (`ImmocostApi`), route `immocosts`:
+  the five CRUD methods, module level.
+- `api_immocostdetail.class.php` (`ImmocostdetailApi`), route
+  `immocostdetails`: the five CRUD methods, module level.
+- `api_immocosttype.class.php` (`ImmocosttypeApi`), route
+  `immocosttypes`: the five CRUD methods, module level.
+- `api_immocompteur.class.php` (`ImmocompteurApi`), route
+  `immocompteurs`: the five CRUD methods, `immocompteur` family.
+- `api_immocompteurcost.class.php` (`ImmocompteurcostApi`), route
+  `immocompteurcosts`: the five CRUD methods, `immocompteur`
+  family.
+- `api_immoindice.class.php` (`ImmoindiceApi`), route
+  `immoindices`: the five CRUD methods, `immoindice` family.
+- `api_immoownertype.class.php` (`ImmoownertypeApi`), route
+  `immoownertypes`: the five CRUD methods, module level (what the
+  owner type card checks).
+- `api_immorentertype.class.php` (`ImmorentertypeApi`), route
+  `immorentertypes`: the five CRUD methods, module level. The
+  renter type card checks no permission at all (an upstream
+  defect, see the backlog); the API is stricter than the page
+  today.
+
+Read-only reference types (dictionary tables written through the
+dictionary page, whose delete link is guarded by `$user->admin`;
+the writes stay on that page):
+
+- `api_immopropertytype.class.php` (`ImmopropertytypeApi`), route
+  `immopropertytypes`: `GET /` and `GET {id}` only, `dict` family
+  read (table `c_ultimateimmo_immoproperty_type`).
+- `api_immocompteurtype.class.php` (`ImmocompteurtypeApi`), route
+  `immocompteurtypes`: `GET /` and `GET {id}` only, `dict` family
+  read (dictionary table of the compteur types).
+
+Phase 2, once the CRUD is green:
+
+- `POST immoreceipts/{id}/validate`: wraps `ImmoReceipt::validate()`,
+  module level write.
+- `POST immopayments/{id}/addtobank`: wraps
+  `ImmoPayment::addPaymentToBank()` with the bank account id,
+  module level write.
+- `POST immoreceipts/generate`: the receipt generation of the card
+  once its createall loop is extracted from the card into the
+  class; module level write.
+
+Document upload and download stay on the core `api_documents`
+class, which knows no ultimateimmo `modulepart`; adding one is a
+phase 2 candidate.
+
+The authorizations endpoint, `GET ultimateimmo/authorizations`,
+answers for the user of the API key the complete authorization
+picture of the module:
+
+- `user`: id, login, admin flag and socid of the acting user;
+- `rights`: every permission row of the module in `llx_rights_def`
+  (the module level read / write / delete and the read / write /
+  delete of each family renter, rent, owner, property, receipt,
+  payment, cost, cost_type, immocompteur, dict, immobuilding,
+  immoindice, immocost), each evaluated with `hasRight()`: module
+  level rows as `hasRight('ultimateimmo', 'read')` and family
+  rows as `hasRight('ultimateimmo', 'renter', 'read')`;
+- `routes`: one entry per route of the endpoint list above with
+  the methods the user may call, derived from the same rights map
+  the api classes check (one source of truth).
+
+Answer shape:
+
+```json
+{
+  "user": { "id": 1, "login": "admin", "admin": true, "socid": 0 },
+  "module": "ultimateimmo",
+  "rights": {
+    "ultimateimmo": { "read": true, "write": true, "delete": true },
+    "owner": { "read": true, "write": true, "delete": true }
+  },
+  "routes": [
+    { "route": "immoowners", "GET": true, "POST": true, "PUT": true, "DELETE": true },
+    { "route": "immopropertytypes", "GET": true, "POST": false, "PUT": false, "DELETE": false }
+  ]
+}
+```
+
+Access requires the module level read right; anything else answers
+403. No core equivalent exists (`GET status` returns the Dolibarr
+version and environment only), so this route is genuinely new.
+
+CI of the implementation (backlog in TODO.md): the activation
+enables the api module and seeds the API keys (an admin key and a
+read-only module key); the api smoke calls `status`, the
+authorizations route, one create/get/put/delete round trip per
+rights family on `immorenters`, `immorents` and `immoreceipts` at
+minimum, asserts 403 for the read-only key on POST and DELETE, 404
+on a missing id, and that no answer and no server log line carries
+a PHP error. The api smoke runs on both versions, the MCP block on
+24.0.4 only.
+
+
+## Integrated MCP server (specification recorded 2026-12-02, implementation pending)
+
+Dolibarr ships an experimental MCP server in the core `ai` module
+since 24.0.4 (`htdocs/ai/server/mcp_server.php`, JSON-RPC 2.0 over
+the protocol revision of 2025-11-25). The server answers only when
+the `ai` module is enabled and `AI_MCP_ENABLED` is set,
+authenticates against `AI_MCP_API_KEY` (X-API-Key or Authorization
+Bearer header, `api_key` in the query string as a documented last
+resort), runs every request as the service user `AI_MCP_USER_ID`
+with the rights of that user only, writes every `tools/call` to
+`llx_ai_request_log`, and shows the client only the tools of the
+`AI_MCP_SERVER_ALLOWED_TOOLS` allow-list (empty value: everything,
+`NONE`: nothing). On 20.0.4 the `ai` module has no server, so the
+module registration below stays inert there and the CI asserts it
+on 24.0.4 only.
+
+Module registration, verified in the 24.0.4 handler
+(`htdocs/ai/class/mcp.class.php`): the tool handler initializes the
+hook context `aimcp` and executes `addMcpTools`; every entry of the
+hook result array must be an array of `McpTool` instances
+(`htdocs/ai/class/mcptool.class.php`: abstract `getDefinitions()`
+and `execute()`, optional `getCategories()` and `isSystem()`). The
+module therefore:
+
+- declares `aimcp` in the hooks data of `module_parts` of the
+  descriptor, so the hook loader picks
+  `class/actions_ultimateimmo.class.php` up for the context;
+- answers in `ActionsUltimateimmo::addMcpTools` with
+  `$this->results = array(array(new UltimateimmoMcpTools($db,
+  $user, $conf)))`;
+- ships `class/ultimateimmomcptools.class.php`, loaded only when
+  the core `McpTool` class exists (Dolibarr 24.0 and newer).
+
+The tools call the module api classes in process (the same code as
+the REST routes, no HTTP self-call) and apply the rights of the
+endpoint table to the service user:
+
+- `ultimateimmo_authorizations`: the authorizations answer of the
+  previous section, computed for the service user;
+- for each of the fifteen CRUD objects, `<object>` being the route
+  name of the endpoint list (immoowners, immoproperties,
+  immobuildings, immorenters, immorents, immoreceipts,
+  immopayments, immocosts, immocostdetails, immocosttypes,
+  immocompteurs, immocompteurcosts, immoindices, immoownertypes,
+  immorentertypes): `ultimateimmo_<object>_search` (list, read
+  right), `ultimateimmo_<object>_get` (one record, read right),
+  `ultimateimmo_<object>_save` (create without id, update with id,
+  write right) and `ultimateimmo_<object>_delete` (delete right).
+
+Every tool name carries the `ultimateimmo_` prefix because the
+handler skips a registration on a name conflict, and every tool
+refuses the operation when the service user lacks the matching
+right, the same way the REST route does.
+
+CI of the implementation: the 24.0.4 job enables the `ai` module
+and sets `AI_MCP_ENABLED`, `AI_MCP_API_KEY` and `AI_MCP_USER_ID` in
+the activation step, then the smoke calls `mcp_server.php` with
+the X-API-Key header: `initialize`, `tools/list` must contain
+`ultimateimmo_authorizations` and the tools of at least one object
+family, `tools/call` on `ultimateimmo_authorizations` must answer
+the route matrix of the service user, and a request without the
+key must answer 401.
+
 ## Upstream state and pickup policy
 
 Fork base: `main` of Darkjeff/ultimateimmo, commit `10d8f6c83a8`
@@ -361,3 +580,10 @@ Update history:
   record 1; both return $this->id now, and the compteur workflow
   of the smoke prints the page text when a marker is missing.
 
+- 2026-12-02: REST API and MCP interface specification recorded
+  (the endpoint table per object with the card-derived rights
+  mapping, the `ultimateimmo/authorizations` route for the current
+  API user, the registration contract of the integrated MCP
+  server of the 24.0.4 `ai` module through the `aimcp` hook, and
+  the implementation backlog in TODO.md; nothing implemented yet,
+  the backlog is gated on the green matrix).
