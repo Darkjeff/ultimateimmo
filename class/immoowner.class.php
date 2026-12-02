@@ -101,7 +101,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
     // BEGIN MODULEBUILDER PROPERTIES
 
     /**
-     * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+     * @var array<string, mixed>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
      */
     public $fields = array(
         'rowid' => array('type' => 'integer', 'label' => 'TechnicalID', 'enabled' => 1, 'visible' => -2, 'noteditable' => 1, 'notnull' => 1, 'index' => 1, 'position' => 1, 'comment' => 'Id'),
@@ -199,25 +199,10 @@ class ImmoOwner extends CommonObjectUltimateImmo
     // END MODULEBUILDER PROPERTIES
     // If this object has a subtable with lines
 
-    /**
-     * @var int    Name of subtable line
-     */
     //public $table_element_line = 'immoownerdet';
-    /**
-     * @var int    Field with ID of parent key if this field has a parent
-     */
     //public $fk_element = 'fk_immoowner';
-    /**
-     * @var int    Name of subtable class that manage subtable lines
-     */
     //public $class_element_line = 'ImmoOwnerline';
-    /**
-     * @var array  Array of child tables (child tables to delete before deleting a record)
-     */
     //protected $childtables = array('immoownerdet');
-    /**
-     * @var ImmoOwnerLine[]     Array of subtable lines
-     */
     //public $lines = array();
 
     /**
@@ -503,9 +488,9 @@ class ImmoOwner extends CommonObjectUltimateImmo
      * @param  string      $sortfield    Sort field
      * @param  int         $limit        limit
      * @param  int         $offset       Offset
-     * @param  array       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
+     * @param  array<string, mixed>       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
      * @param  string      $filtermode   Filter mode (AND or OR)
-     * @return array|int                 int <0 if KO, array of pages if OK
+     * @return array<int|string, mixed>|int                 int <0 if KO, array of pages if OK
      */
     public function fetchAll($sortorder = '', $sortfield = '', $limit = 0, $offset = 0, array $filter = array(), $filtermode = 'AND')
     {

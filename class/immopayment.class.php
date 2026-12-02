@@ -84,7 +84,7 @@ class ImmoPayment extends CommonObject
 
 	// BEGIN MODULEBUILDER PROPERTIES
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string, mixed>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields = array(
 		'rowid' => array('type' => 'integer', 'label' => 'TechnicalID', 'enabled' => 1, 'visible' => -1, 'position' => 1, 'notnull' => 1, 'index' => 1, 'comment' => "Id",),
@@ -147,25 +147,10 @@ class ImmoPayment extends CommonObject
 
 	// If this object has a subtable with lines
 
-	/**
-	 * @var int    Name of subtable line
-	 */
 	//public $table_element_line = 'immopaymentdet';
-	/**
-	 * @var int    Field with ID of parent key if this field has a parent
-	 */
 	//public $fk_element = 'fk_immopayment';
-	/**
-	 * @var int    Name of subtable class that manage subtable lines
-	 */
 	//public $class_element_line = 'ImmoPaymentline';
-	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
-	 */
 	//protected $childtables=array('immopaymentdet');
-	/**
-	 * @var ImmoPaymentLine[]     Array of subtable lines
-	 */
 	//public $lines = array();
 
 	/**
@@ -675,7 +660,7 @@ class ImmoPayment extends CommonObject
 	 * @param string $sortfield Sort field
 	 * @param int    $limit     offset limit
 	 * @param int    $offset    offset limit
-	 * @param array  $filter    filter array
+	 * @param array<string, mixed>  $filter    filter array
 	 * @param string $filtermode filter mode (AND or OR)
 	 *
 	 * @return int Return <0 if KO, >0 if OK

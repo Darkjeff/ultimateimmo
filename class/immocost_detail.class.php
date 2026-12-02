@@ -80,7 +80,7 @@ class ImmoCost_Detail extends CommonObject
 
 	// BEGIN MODULEBUILDER PROPERTIES
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string, mixed>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields=array(
 		'rowid' => array('type'=>'integer', 'label'=>'TechnicalID', 'enabled'=>1, 'visible'=>-1, 'position'=>1, 'notnull'=>1, 'index'=>1, 'comment'=>"Id",),
@@ -102,29 +102,14 @@ class ImmoCost_Detail extends CommonObject
 
 	// If this object has a subtable with lines
 
-	/**
-	 * @var int    Name of subtable line
-	 */
 	//public $table_element_line = 'immocost_detaildet';
 
-	/**
-	 * @var int    Field with ID of parent key if this field has a parent
-	 */
 	//public $fk_element = 'fk_immocost_detail';
 
-	/**
-	 * @var int    Name of subtable class that manage subtable lines
-	 */
 	//public $class_element_line = 'ImmoCost_Detailline';
 
-	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
-	 */
 	//protected $childtables=array('immocost_detaildet');
 
-	/**
-	 * @var ImmoCost_DetailLine[]     Array of subtable lines
-	 */
 	//public $lines = array();
 
 
@@ -280,9 +265,9 @@ class ImmoCost_Detail extends CommonObject
 	 * @param  string      $sortfield    Sort field
 	 * @param  int         $limit        limit
 	 * @param  int         $offset       Offset
-	 * @param  array       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
+	 * @param  array<string, mixed>       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
 	 * @param  string      $filtermode   Filter mode (AND or OR)
-	 * @return array|int                 int <0 if KO, array of pages if OK
+	 * @return array<int|string, mixed>|int                 int <0 if KO, array of pages if OK
 	 */
 	public function fetchAll($sortorder='', $sortfield='', $limit=0, $offset=0, array $filter=array(), $filtermode='AND')
 	{

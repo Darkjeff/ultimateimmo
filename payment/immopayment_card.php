@@ -387,7 +387,7 @@ $arrayofselected = is_array($toselect) ? $toselect : array();
 
 // Part to create
 if ($action == 'create') {
-	$receipt = new Immoreceipt($db);
+	$receipt = new ImmoReceipt($db);
 	$result = $receipt->fetch($id);
 
 	$total = $receipt->total_amount;
