@@ -77,7 +77,7 @@ class UltimateImmoModeleBoxes
      * Load a box line from its rowid
      *
      * @param int       $rowid      Row id to load
-     * @return int < 0 if KO, > 0 if OK
+     * @return int Return < 0 if KO, > 0 if OK
      */
     public function fetch($rowid)
     {

@@ -260,7 +260,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      *
      * @param  User $user      User that creates
      * @param  bool $notrigger false=launch triggers after, true=disable triggers
-     * @return int             <0 if KO, Id of created object if OK
+     * @return int             Return <0 if KO, Id of created object if OK
      */
     public function create(User $user, $notrigger = false)
     {
@@ -331,6 +331,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      * Function to load data into current object this
      *
      * @param   stdClass    $obj    Contain data of object from database
+      * @return void
      */
     protected function set_vars_by_db(&$obj)
     {
@@ -367,7 +368,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      * @param	int    $id				Id object
      * @param	string $ref				Ref
      * @param	string	$morewhere		More SQL filters (' AND ...')
-     * @return 	int         			<0 if KO, 0 if not found, >0 if OK
+     * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
      */
     public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
     {
@@ -447,7 +448,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      *
      * @param int    $id   Id object
      * @param string $ref  Ref
-     * @return int         <0 if KO, 0 if not found, >0 if OK
+     * @return int         Return <0 if KO, 0 if not found, >0 if OK
      */
     public function fetch($id, $ref = null)
     {
@@ -460,7 +461,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
     /**
      * Load object lines in memory from the database
      *
-     * @return int         <0 if KO, 0 if not found, >0 if OK
+     * @return int         Return <0 if KO, 0 if not found, >0 if OK
      */
     public function fetchLines()
     {
@@ -476,7 +477,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      *
      * @param  User $user      User that modifies
      * @param  bool $notrigger false=launch triggers after, true=disable triggers
-     * @return int             <0 if KO, >0 if OK
+     * @return int             Return <0 if KO, >0 if OK
      */
     public function update(User $user, $notrigger = false)
     {
@@ -488,7 +489,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      *
      * @param User $user       User that deletes
      * @param bool $notrigger  false=launch triggers after, true=disable triggers
-     * @return int             <0 if KO, >0 if OK
+     * @return int             Return <0 if KO, >0 if OK
      */
     public function delete(User $user, $notrigger = false)
     {

@@ -322,10 +322,10 @@ function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany
 }
 
 /**
- * @param $title string Title
- * @param $addJsSign bool add Js Lib For Sign Doc
- * @param $addQuagga bool add Js and CSS Lib For Scanner Bar Code
- * @return void
+ * @param   string  $title      Title
+ * @param   bool    $addJsSign  Add Js Lib For Sign Doc
+ * @param   bool    $addQuagga  Add Js and CSS Lib For Scanner Bar Code
+ * @return  void
  */
 function llxHeaderUltimateImmoPublic($title = '', $addJsSign = false, $addQuagga = false)
 {

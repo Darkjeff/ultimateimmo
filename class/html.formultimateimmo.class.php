@@ -128,6 +128,10 @@ class FormUltimateimmo extends Form
 	 *  @param  string	$selected   	Juridique code preselected
 	 * 	@param	string	$htmlname		Name of HTML select combo field
 	 *  @param  string  $morecss        Add more css on SELECT element
+	 *  @param  string  $usecodeaskey   '0'=id as key (default), '1'=code as key
+	 *  @param  int     $showempty      1=add an empty value line, 0=no empty line
+	 *  @param  int     $disablefavorites 1=Do not show the favorite entries
+	 *  @param  int     $addspecialentries 1=Add the special entries
 	 *  @return	string					String with HTML select
 	 */
 	public function select_juridique($selected = '', $htmlname = 'juridique_id', $morecss = 'maxwidth100', $usecodeaskey = '', $showempty = 1, $disablefavorites = 0, $addspecialentries = 0)
@@ -169,7 +173,7 @@ class FormUltimateimmo extends Form
 				}
 
 				if (empty($disablefavorites)) array_multisort($favorite, SORT_DESC, $label, SORT_ASC, $juridiqueArray);
-				else $juridiqueArray = dol_sort_array($juridiqueArray, 'label');
+				else $juridiqueArray = dol_sort_array($juridiqueArray, 'label'); // @phpstan-ignore function.unresolvableReturnType (core dol_sort_array generic template does not resolve here)
 
 				if ($showempty)
 				{
@@ -316,6 +320,13 @@ class FormUltimateimmo extends Form
 		}
 	}
 
+	/**
+	 * Show a HTML select of the years with costs to adjust
+	 *
+	 * @param   string  $selected   Value preselected
+	 * @param   string  $htmlname    Name of the HTML select field
+	 * @return  void
+	 */
 	public function selectYearImmoCost($selected = '', $htmlname = 'selectyearcost')
 	{
 		global $conf, $langs;
@@ -341,6 +352,13 @@ class FormUltimateimmo extends Form
 		}
 	}
 
+	/**
+	 * Show a HTML select of the years with meter readings (compteurs)
+	 *
+	 * @param   string  $selected   Value preselected
+	 * @param   string  $htmlname    Name of the HTML select field
+	 * @return  string              String with HTML select
+	 */
 	public function selectYearCompteur($selected = '', $htmlname = 'year')
 	{
 		dol_include_once('/ultimateimmo/class/immocompteur.class.php');

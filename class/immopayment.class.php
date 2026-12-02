@@ -208,7 +208,7 @@ class ImmoPayment extends CommonObject
 	 * @param  int		  	   $closepaidreceipts   	1=Also close payed receipts to paid, 0=Do nothing more
 	 * @param  Societe   	   $thirdparty           Thirdparty
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	/*public function createCommon(User $user, $closepaidreceipts = 0, $thirdparty = null, $notrigger = false)
 	{
@@ -339,7 +339,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param  User $user      User that creates
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	/*public function create(User $user, $closepaidreceipts = 0, $thirdparty = null, $notrigger = false)
 	{
@@ -352,7 +352,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 *  @param      User		$user			User making payment
 	 *  @param      bool 		$notrigger 		false=launch triggers after, true=disable triggers
-	 *  @return     int     					<0 if KO, id of payment if OK
+	 *  @return     int     					Return <0 if KO, id of payment if OK
 	 */
 	public function create($user, $notrigger = false)
 	{
@@ -460,7 +460,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param  User $user      User that creates
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	/*public function create(User $user, $notrigger = false)
 	{
@@ -531,6 +531,7 @@ class ImmoPayment extends CommonObject
 	 * Function to load data into current object this
 	 *
 	 * @param   stdClass    $obj    Contain data of object from database
+	  * @return void
 	 */
 	private function set_vars_by_db(&$obj)
 	{
@@ -574,7 +575,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param int    $id   Id object
 	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
@@ -658,7 +659,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param int    $id   Id object
 	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -677,7 +678,7 @@ class ImmoPayment extends CommonObject
 	 * @param array  $filter    filter array
 	 * @param string $filtermode filter mode (AND or OR)
 	 *
-	 * @return int <0 if KO, >0 if OK
+	 * @return int Return <0 if KO, >0 if OK
 	 */
 	public function fetchAll($sortorder = '', $sortfield = '', $limit = 0, $offset = 0, array $filter = array(), $filtermode = 'AND')
 	{
@@ -758,7 +759,7 @@ class ImmoPayment extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	/*public function fetchLines()
 	{
@@ -774,7 +775,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param  User $user      User that modifies
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
 	public function update(User $user, $notrigger = false)
 	{
@@ -786,7 +787,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param User $user       User that deletes
 	 * @param bool $notrigger  false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
 	public function delete(User $user, $notrigger = false)
 	{
@@ -963,7 +964,7 @@ class ImmoPayment extends CommonObject
      *      @param  int		$accountid          Id of bank account to do link with
      *      @param  string	$emetteur_nom       Name of transmitter
      *      @param  string	$emetteur_banque    Name of bank
-     *      @return int                 		<0 if KO, >0 if OK
+     *      @return int                 		Return <0 if KO, >0 if OK
      */
 	public function addPaymentToBank($user, $mode, $label, $accountid, $emetteur_nom, $emetteur_banque)
 	{
@@ -1102,6 +1103,12 @@ class ImmoPayment extends CommonObject
 		$this->initAsSpecimenCommon();
 	}
 
+	/**
+	 * Load the payment of a renter from the database
+	 *
+	 * @param   int     $id     Id of the receipt of the renter (llxfk_receipt)
+	 * @return  int             1 if loaded, 0 if not found, -1 on error
+	 */
 	public function fetch_by_loyer($id)
 	{
 		$sql = "SELECT ip.rowid as reference, ip.fk_rent, ip.fk_property,";
@@ -1134,7 +1141,7 @@ class ImmoPayment extends CommonObject
 				$this->nomloyer = $obj->nomloyer;
 				$this->fk_owner = $obj->fk_owner;
 
-				1;
+				return 1;
 			} else {
 				return 0;
 			}
@@ -1207,7 +1214,7 @@ class ImmoPayment extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 
 	class ImmoPaymentLine

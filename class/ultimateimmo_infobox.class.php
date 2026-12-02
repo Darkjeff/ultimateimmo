@@ -1,6 +1,7 @@
 <?php
 /*
  * Copyright (C) 2019-2020 Fabien Fernandes Alves   <fabien@code42.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -168,7 +169,7 @@ class UltimateImmoInfoBox
      * @param string    $zone           Name of area (0 for Homepage, ...)
      * @param string    $boxorder       List of boxes with correct order 'A:123,456,...-B:789,321...'
      * @param int       $userid         Id of user
-     * @return int <0 if KO, 0=Nothing done, > 0 if OK
+     * @return int Return <0 if KO, 0=Nothing done, > 0 if OK
      */
     public function saveboxorder($db, $zone, $boxorder, $userid = 0)
     {

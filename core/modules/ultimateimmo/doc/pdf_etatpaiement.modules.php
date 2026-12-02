@@ -66,7 +66,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
     public $type;
 
 	/**
-     * @var array() Minimum version of PHP required by module.
+     * @var array Minimum version of PHP required by module.
 	 * e.g.: PHP ≥ 5.4 = array(5, 4)
      */
 	public $phpmin = array(5, 4);
@@ -166,11 +166,12 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	}
 
 	/**
-	 * \brief Fonction generant le document sur le disque
-	 * \param agf Objet document a generer (ou id si ancienne methode)
-	 * outputlangs Lang object for output language
-	 * file Name of file to generate
-	 * \return int 1=ok, 0=ko
+	 * Function generating the document on the disk
+	 *
+	 * @param   object      $object      Object to generate the document for
+	 * @param   Translate   $outputlangs Lang object for output language
+	 * @param   string      $file        Name of the file to generate
+	 * @return  int                       1 if OK, 0 if KO
 	 */
 	function write_file($object, $outputlangs, $file='')
 	{

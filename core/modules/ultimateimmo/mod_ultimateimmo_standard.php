@@ -161,7 +161,6 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
     /**
      * 	Return next reference not yet used as a reference
      *
-     *  @param	Societe	$objsoc     Object third party
      *  @param  object	$object	Object object
      *  @return string      		Next not used reference
      */

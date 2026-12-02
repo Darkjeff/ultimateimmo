@@ -54,11 +54,15 @@ abstract class ModelePDFUltimateimmo extends CommonDocGenerator
 }
 
 /**
- * \brief Crée un document PDF
- * \param db objet base de donnee
- * \param modele modele à utiliser
- * \param		outputlangs		objet lang a utiliser pour traduction
- * \return int <0 if KO, >0 if OK
+ * Create a PDF document
+ *
+ * @param   DoliDB      $db         Database handler
+ * @param   int         $id         Id of the object
+ * @param   string      $message    Message to display on document
+ * @param   string      $typeModele Model to use
+ * @param   Translate   $outputlangs Output lang object to use for translation
+ * @param   string      $file       File name
+ * @return  int                     Return <0 if KO, >0 if OK
  */
 function ultimateimmo_pdf_create($db, $id, $message, $typeModele, $outputlangs, $file) {
 	global $conf, $langs;
@@ -151,7 +155,6 @@ abstract class ModeleNumRefUltimateimmo
 	/**
 	 *  Renvoi prochaine valeur attribuee
 	 *
-	 *	@param	Societe		$objsoc		Object third party
 	 *	@param	Receipt		$object		Object receipt
 	 *	@return	string					Valeur
 	 */
@@ -282,11 +285,15 @@ function ultimateimmo_create($db, $object, $modele, $outputlangs, $hidedetails=0
 }*/
 
 /**
- * \brief Crée un document PDF
- * \param db objet base de donnees
- * \param modele modele à utiliser
- * \param		outputlangs		objet lang a utiliser pour traduction
- * \return int <0 if KO, >0 if OK
+ * Create a quittance (receipt) PDF document
+ *
+ * @param   DoliDB      $db         Database handler
+ * @param   int         $id         Id of the receipt
+ * @param   string      $message    Message to display on document
+ * @param   string      $typeModele Model to use
+ * @param   Translate   $outputlangs Output lang object to use for translation
+ * @param   string      $file       File name
+ * @return  int                     Return <0 if KO, >0 if OK
  */
 function quittance_pdf_create($db, $id, $message, $typeModele, $outputlangs, $file)
 {
@@ -322,11 +329,15 @@ function quittance_pdf_create($db, $id, $message, $typeModele, $outputlangs, $fi
 }
 
 /**
- * \brief Crée un document PDF
- * \param db objet base de donnees
- * \param modele modele à utiliser
- * \param		outputlangs		objet lang a utiliser pour traduction
- * \return int <0 if KO, >0 if OK
+ * Create an empty lease (bail vide) PDF document
+ *
+ * @param   DoliDB      $db         Database handler
+ * @param   int         $year       Year of the lease
+ * @param   string      $typeModele Model to use
+ * @param   Translate   $outputlangs Output lang object to use for translation
+ * @param   string      $filedir    Directory of the file
+ * @param   string      $filename   File name
+ * @return  int                     Return <0 if KO, >0 if OK
  */
 function bail_vide_pdf_create($db, $year, $typeModele, $outputlangs, $filedir, $filename) {
 	global $conf, $langs;

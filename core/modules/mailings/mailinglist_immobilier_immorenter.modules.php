@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2005-2012 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2019 Philippe GRAND 		<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This file is an example to follow to add your own email selector inside
  * the Dolibarr email tool.
@@ -95,7 +96,7 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	 *
 	 *  @param	int		$mailing_id    	Id of emailing
 	 *  @param	array	$filtersarray   Requete sql de selection des destinataires
-	 *  @return int           			<0 if error, number of emails added if ok
+	 *  @return int           			Return <0 if error, number of emails added if ok
 	 */
 	function add_to_target($mailing_id,$filtersarray=array())
 	{

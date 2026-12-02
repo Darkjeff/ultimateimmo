@@ -343,7 +343,7 @@ class ImmoReceipt extends CommonObject
 	 *
 	 * @param  User $user      User that creates
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	public function createCommon(User $user, $notrigger = false)
 	{
@@ -488,7 +488,7 @@ class ImmoReceipt extends CommonObject
 	 *
 	 * @param  User $user      User that creates
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	public function create(User $user, $notrigger = false)
 	{
@@ -613,6 +613,7 @@ class ImmoReceipt extends CommonObject
 	 * Function to load data into current object this
 	 *
 	 * @param   stdClass    $obj    Contain data of object from database
+	  * @return void
 	 */
 	private function set_vars_by_db(&$obj)
 	{
@@ -646,7 +647,7 @@ class ImmoReceipt extends CommonObject
 	 * @param	int    $id				Id object
 	 * @param	string $ref				Ref
 	 * @param	string	$morewhere		More SQL filters (' AND ...')
-	 * @return 	int         			<0 if KO, 0 if not found, >0 if OK
+	 * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
@@ -719,7 +720,7 @@ class ImmoReceipt extends CommonObject
 	 *
 	 * @param int    $id   Id object
 	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -731,7 +732,7 @@ class ImmoReceipt extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	/*public function fetchLines()
 	{
@@ -821,9 +822,11 @@ class ImmoReceipt extends CommonObject
 	}
 
 	/**
+	 * Load all receipts of a property from the database into $this->lines
 	 *
-	 * @param unknown $id
-	 * @param array $filter
+	 * @param   int     $id         Id of the property (llxfk_property)
+	 * @param   array   $filter     Optional filter array (insidedaterenter date)
+	 * @return  int                 Number of rows loaded, -1 on error
 	 */
 	public function fetchByLocalId($id, $filter=array())
 	{
@@ -899,7 +902,7 @@ class ImmoReceipt extends CommonObject
 	 *
 	 * @param  User $user      User that modifies
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
 	public function update(User $user, $notrigger = false)
 	{
@@ -912,7 +915,7 @@ class ImmoReceipt extends CommonObject
 	 *
 	 * @param User $user       User that deletes
 	 * @param bool $notrigger  false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
 	public function delete(User $user, $notrigger = false)
 	{
@@ -986,7 +989,7 @@ class ImmoReceipt extends CommonObject
 	 *
 	 *	@param		User	$user     		User making status change
 	 *  @param		int		$notrigger		1=Does not execute triggers, 0= execute triggers
-	 *	@return  	int						<=0 if OK, 0=Nothing done, >0 if KO
+	 *	@return  	int						Return <=0 if OK, 0=Nothing done, >0 if KO
 	 */
 	public function validate($user, $notrigger = 0)
 	{
@@ -1415,7 +1418,6 @@ class ImmoReceipt extends CommonObject
 
 	/**
 	 * 	Return amount of payments already done
-	 *  @param 		int 	$multicurrency 	Return multicurrency_amount instead of amount
 	 *	@return		int						Amount of payment already done, <0 if KO
 	 */
 	function getSommePaiement()

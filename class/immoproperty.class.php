@@ -284,7 +284,7 @@ class ImmoProperty extends CommonObject
 	 *
 	 * @param  User $user      User that creates
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	public function create(User $user, $notrigger = false)
 	{
@@ -416,6 +416,7 @@ class ImmoProperty extends CommonObject
 	 * Function to load data into current object this
 	 *
 	 * @param   stdClass    $obj    Contain data of object from database
+	  * @return void
 	 */
 	private function set_vars_by_db(&$obj)
 	{
@@ -460,7 +461,7 @@ class ImmoProperty extends CommonObject
 	 * @param	int     $id				Id object
 	 * @param	string  $ref			Ref
 	 * @param	string	$morewhere		More SQL filters (' AND ...')
-	 * @return 	int         			<0 if KO, 0 if not found, >0 if OK
+	 * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
@@ -532,7 +533,7 @@ class ImmoProperty extends CommonObject
 	 *
 	 * @param int    $id   Id object
 	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -541,6 +542,12 @@ class ImmoProperty extends CommonObject
 		return $result;
 	}
 
+	/**
+	 * Load all active properties of the building from the database into $this->lines
+	 *
+	 * @param   int     $activ      Status to filter on (1 = active)
+	 * @return  int                 Number of rows loaded, -1 on error
+	 */
 	function fetchAllByBuilding($activ = 1)
 	{
 		global $user;
@@ -583,7 +590,7 @@ class ImmoProperty extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchLines()
 	{
@@ -599,7 +606,7 @@ class ImmoProperty extends CommonObject
 	 *
 	 * @param  User $user      User that modifies
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
 	public function update(User $user, $notrigger = false)
 	{
@@ -611,7 +618,7 @@ class ImmoProperty extends CommonObject
 	 *
 	 * @param User $user       User that deletes
 	 * @param bool $notrigger  false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
 	public function delete(User $user, $notrigger = false)
 	{

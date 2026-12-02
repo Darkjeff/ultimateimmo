@@ -67,6 +67,12 @@ class ActionsUltimateimmo
 
     /**
      * Precise information on classes of ultimate immo
+     *
+     * @param   array       $parameters    Hook metadatas (context, elementType, elementProperties)
+     * @param   object      $object        The object to process
+     * @param   string      $action        Current action (if set). Generally create or edit or null
+     * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook
+     * @return  int|null                    1 if the element properties are set, null otherwise
      */
     function getElementProperties($parameters, &$object, &$action, $hookmanager)
     {
@@ -268,11 +274,11 @@ class ActionsUltimateimmo
     /**
      * Overloading the doActions function : replacing the parent's function with the one below
      *
-     * @param   array()         $parameters     Hook metadatas (context, etc...)
+     * @param   array          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-     * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+     * @return  int                             Return < 0 on error, 0 on success, 1 to replace standard code
      */
     public function doActions($parameters, &$object, &$action, $hookmanager)
     {
@@ -299,11 +305,11 @@ class ActionsUltimateimmo
     /**
      * Overloading the doActions function : replacing the parent's function with the one below
      *
-     * @param   array()         $parameters     Hook metadatas (context, etc...)
+     * @param   array          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-     * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+     * @return  int                             Return < 0 on error, 0 on success, 1 to replace standard code
      */
     public function doMassActions($parameters, &$object, &$action, $hookmanager)
     {
@@ -331,11 +337,11 @@ class ActionsUltimateimmo
     /**
      * Overloading the addMoreMassActions function : replacing the parent's function with the one below
      *
-     * @param   array()         $parameters     Hook metadatas (context, etc...)
+     * @param   array          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-     * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+     * @return  int                             Return < 0 on error, 0 on success, 1 to replace standard code
      */
     public function addMoreMassActions($parameters, &$object, &$action, $hookmanager)
     {
@@ -362,7 +368,7 @@ class ActionsUltimateimmo
      * @param	array	$parameters		Array of parameters
      * @param   Object	$object		   	Object output on PDF
      * @param   string	$action     	'add', 'update', 'view'
-     * @return  int 		        	<0 if KO,
+     * @return  int 		        	Return <0 if KO,
      *                          		=0 if OK but we want to process standard actions too,
      *  	                            >0 if OK and we want to replace standard actions.
      */
@@ -390,7 +396,7 @@ class ActionsUltimateimmo
      * @param	array	$parameters		Array of parameters
      * @param   Object	$pdfhandler   	PDF builder handler
      * @param   string	$action     	'add', 'update', 'view'
-     * @return  int 		        	<0 if KO,
+     * @return  int 		        	Return <0 if KO,
      *                          		=0 if OK but we want to process standard actions too,
      *  	                            >0 if OK and we want to replace standard actions.
      */
@@ -413,6 +419,15 @@ class ActionsUltimateimmo
     }
     /* Add here any other hooked methods... */
 
+    /**
+     * Add the module entry to the landing page list
+     *
+     * @param   array       $parameters    Hook metadatas (context, etc...)
+     * @param   object      $object        The object to process
+     * @param   string      $action        Current action (if set). Generally create or edit or null
+     * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook
+     * @return  int|null                    1 to add the module landing page, null otherwise
+     */
     function addToLandingPageList($parameters, &$object, &$action, $hookmanager)
     {
         if ($object->rights->ultimateimmo->read) {
@@ -423,10 +438,13 @@ class ActionsUltimateimmo
     }
 
     /**
-     * Do something
+     * Add the module entries to the global search box
      *
-     * @param   int				$param				0=True url, 1=Url formated with colors
-     * @return	string								Url string
+     * @param   array       $parameters    Hook metadatas (context, etc...)
+     * @param   object      $object        The object to process
+     * @param   string      $action        Current action (if set). Generally create or edit or null
+     * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook
+     * @return  void
      */
     function addSearchEntry($parameters, $object, $action, $hookmanager)
     {
