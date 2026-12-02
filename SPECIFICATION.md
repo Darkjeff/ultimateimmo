@@ -214,7 +214,8 @@ properties; the extrafields LEFT JOIN follows
 `isextrafieldmanaged`, which case 54 aligns with the tables the
 module really creates); `post` writes every field through
 `_checkValForAPI`, the extrafields through `array_options` (the
-per-key `_checkValExtrafieldsForAPI` of 24.0.4 when it exists,
+per-key `_checkValExtrafieldsForAPI` of 24.0.4 when the
+`Ultimateimmo::hasExtrafieldsApiCheck()` probe answers true,
 the extrafields branch of `_checkValForAPI` of 20.0.4 otherwise),
 calls `create()` and answers the new id; `put` fetches, rewrites
 through `_checkValForAPI`, calls `update()` and answers the cleaned
@@ -713,3 +714,10 @@ Update history:
   target, where the method exists. The probe goes through a
   variable now, which keeps the 20 branch alive at runtime and
   gives the analysis nothing to fold.
+- 2026-12-02: the variable probe folds as well: phpstan follows
+  the literal string assignment and still reports
+  function.alreadyNarrowedType on every helper. The probe moves
+  to `Ultimateimmo::hasExtrafieldsApiCheck($api)`, whose object
+  typed parameter gives the analysis nothing to fold, and the 15
+  api helper classes call it instead of the in-class
+  method_exists().

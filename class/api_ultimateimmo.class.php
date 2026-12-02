@@ -148,6 +148,23 @@ class Ultimateimmo extends DolibarrApi
 	}
 
 	/**
+	 * Dolibarr 24 provides DolibarrApi::_checkValExtrafieldsForAPI while
+	 * Dolibarr 20 does not. The probe goes through this object typed
+	 * helper: the static analysis runs against the Dolibarr 24
+	 * sources, where the method exists, and folds a direct
+	 * method_exists($this, ...) probe on an api helper class into a
+	 * constant true, which would drop the Dolibarr 20 branch of the
+	 * callers. Through an untyped parameter the analysis cannot fold.
+	 *
+	 * @param object $api Api helper instance carrying the extrafields payload
+	 * @return bool True when the running Dolibarr provides the check
+	 */
+	public static function hasExtrafieldsApiCheck($api)
+	{
+		return method_exists($api, '_checkValExtrafieldsForAPI');
+	}
+
+	/**
 	 * Tell whether the acting user holds a mode of a right family.
 	 *
 	 * @param string $family Family, '' for the module level right

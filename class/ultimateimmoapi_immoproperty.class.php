@@ -195,11 +195,6 @@ class UltimateimmoApiImmoproperty extends DolibarrApi
 		// Check mandatory fields
 		$result = $this->_validateImmoproperty($request_data);
 
-		// The extrafields check probe of Dolibarr 24 goes through a
-		// variable: the static analysis runs against 24.0.4, where the
-		// method exists, and must not fold the 20 branch away.
-		$extrafieldscheck = '_checkValExtrafieldsForAPI';
-
 		foreach ($request_data as $field => $value) {
 			if ($field === 'caller') {
 				// Add a mention of caller so on trigger called after action, we can filter to avoid a loop if we try to sync back again with the caller
@@ -213,7 +208,7 @@ class UltimateimmoApiImmoproperty extends DolibarrApi
 				// Dolibarr 20 sanitizes every value the same way through the
 				// extrafields branch of _checkValForAPI.
 				foreach ($value as $index => $val) {
-					if (method_exists($this, $extrafieldscheck)) {
+					if (Ultimateimmo::hasExtrafieldsApiCheck($this)) {
 						$this->immoproperty->array_options[$index] = $this->_checkValExtrafieldsForAPI((string) $index, $val, $this->immoproperty);
 					} else {
 						$this->immoproperty->array_options[$index] = $this->_checkValForAPI((string) $index, $val, $this->immoproperty);
@@ -258,11 +253,6 @@ class UltimateimmoApiImmoproperty extends DolibarrApi
 			throw new RestException(404, 'ImmoProperty not found');
 		}
 
-		// The extrafields check probe of Dolibarr 24 goes through a
-		// variable: the static analysis runs against 24.0.4, where the
-		// method exists, and must not fold the 20 branch away.
-		$extrafieldscheck = '_checkValExtrafieldsForAPI';
-
 		foreach ($request_data as $field => $value) {
 			if ($field == 'id') {
 				continue;
@@ -276,7 +266,7 @@ class UltimateimmoApiImmoproperty extends DolibarrApi
 			if ($field == 'array_options' && is_array($value)) {
 				$this->immoproperty->fetch_optionals();
 				foreach ($value as $index => $val) {
-					if (method_exists($this, $extrafieldscheck)) {
+					if (Ultimateimmo::hasExtrafieldsApiCheck($this)) {
 						$this->immoproperty->array_options[$index] = $this->_checkValExtrafieldsForAPI((string) $index, $val, $this->immoproperty);
 					} else {
 						$this->immoproperty->array_options[$index] = $this->_checkValForAPI((string) $index, $val, $this->immoproperty);
