@@ -193,7 +193,7 @@ if (empty($reshook)) {
 	// Actions Create
 	elseif ($action == 'add') {
 
-		$date_payment = @dol_mktime(0, 0, 0, GETPOST("paymentmonth"), GETPOST("paymentday"), GETPOST("paymentyear"));
+		$date_payment = @dol_mktime(0, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
 			$action = 'create';
@@ -244,7 +244,7 @@ if (empty($reshook)) {
 
 	// Update
 	if ($action == 'maj') {
-		$date_payment = @dol_mktime(0, 0, 0, GETPOST("paymentmonth"), GETPOST("paymentday"), GETPOST("paymentyear"));
+		$date_payment = @dol_mktime(0, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
 			$action = 'update';
@@ -264,7 +264,7 @@ if (empty($reshook)) {
 
 	if ($action == 'addall' && empty($button_search_x) && empty($button_createpdf)) {
 		$error=0;
-		$date_payment = dol_mktime(12, 0, 0, GETPOST("paymentmonth"), GETPOST("paymentday"), GETPOST("paymentyear"));
+		$date_payment = dol_mktime(12, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
 
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
@@ -322,7 +322,7 @@ if (empty($reshook)) {
 	}
 
 	if ($action == 'update') {
-		$date_payment = dol_mktime(12, 0, 0, GETPOST("paymentmonth"), GETPOST("paymentday"), GETPOST("paymentyear"));
+		$date_payment = dol_mktime(12, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
 
 		$payment = new ImmoPayment($db);
 		$result = $payment->fetch($id);

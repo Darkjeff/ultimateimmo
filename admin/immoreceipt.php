@@ -182,7 +182,7 @@ $linkback = '<a href="' . DOL_URL_ROOT . '/admin/modules.php?restore_lastsearch_
 print load_fiche_titre($langs->trans($page_name), $linkback, 'title_setup');
 
 // Configuration header
-$head = UltimateimmoAdminPrepareHead();
+$head = ultimateimmoAdminPrepareHead();
 
 print dol_get_fiche_head($head, 'quittance', $langs->trans("ModuleUltimateimmoName"), -1, "building@ultimateimmo");
 

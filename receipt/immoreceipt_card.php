@@ -175,7 +175,7 @@ if (empty($reshook)) {
 		$receipt = new ImmoReceipt($db);
 		$receipt->fetch($id);
 		$result = $receipt->set_paid($user);
-		Header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
+		header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
 	}
 
 	/**
@@ -248,7 +248,7 @@ if (empty($reshook)) {
 		//$result = generateDocument( 'quittance', $outputlangs,0,0,0,null);
 
 		if ($result > 0) {
-			Header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
+			header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
 			exit();
 		} else {
 			setEventMessages($langs->trans("ErrorFieldRequired"), null, 'errors');
@@ -267,7 +267,7 @@ if (empty($reshook)) {
 		$result = ultimateimmo_pdf_create($db, $id, '', 'chargeloc', $outputlangs, $file);
 
 		if ($result > 0) {
-			Header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
+			header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
 			exit();
 		} else {
 			setEventMessages($langs->trans("ErrorFieldRequired"), null, 'errors');
@@ -298,7 +298,7 @@ if (empty($reshook)) {
 	// Action clone object
 	if ($action == 'confirm_clone' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontoadd) {
 		$objectutil = dol_clone($object, 1);   // To avoid to denaturate loaded object when setting some properties for clone. We use native clone to keep this->db valid.
-		$objectutil->date = dol_mktime(12, 0, 0, GETPOST('newdatemonth', 'int'), GETPOST('newdateday', 'int'), GETPOST('newdateyear', 'int'));
+		$objectutil->date = dol_mktime(12, 0, 0, (int) GETPOST('newdatemonth', 'int'), (int) GETPOST('newdateday', 'int'), (int) GETPOST('newdateyear', 'int'));
 		$objectutil->socid = $socid;
 
 		$result = $objectutil->createFromClone($user, $id);
@@ -318,9 +318,9 @@ if (empty($reshook)) {
 	if ($action == 'add' && !$cancel) {
 		$error = 0;
 
-		$date_echeance = dol_mktime(12, 0, 0, GETPOST("date_echeancemonth"), GETPOST("date_echeanceday"), GETPOST("date_echeanceyear"));
-		$date_start = dol_mktime(12, 0, 0, GETPOST("date_startmonth"), GETPOST("date_startday"), GETPOST("date_startyear"));
-		$date_end = dol_mktime(12, 0, 0, GETPOST("date_endmonth"), GETPOST("date_endday"), GETPOST("date_endyear"));
+		$date_echeance = dol_mktime(12, 0, 0, (int) GETPOST("date_echeancemonth"), (int) GETPOST("date_echeanceday"), (int) GETPOST("date_echeanceyear"));
+		$date_start = dol_mktime(12, 0, 0, (int) GETPOST("date_startmonth"), (int) GETPOST("date_startday"), (int) GETPOST("date_startyear"));
+		$date_end = dol_mktime(12, 0, 0, (int) GETPOST("date_endmonth"), (int) GETPOST("date_endday"), (int) GETPOST("date_endyear"));
 
 		$object->ref = '(PROV)';
 		$object->label = GETPOST("label");
@@ -381,25 +381,25 @@ if (empty($reshook)) {
 
 	if ($action == 'addall' && $_SERVER['REQUEST_METHOD'] == 'POST' && $permissiontoadd) {
 		$error = 0;
-		$date_echeance = dol_mktime(12, 0, 0, GETPOST('echmonth', 'int'), GETPOST('echday', 'int'), GETPOST('echyear', 'int'));
+		$date_echeance = dol_mktime(12, 0, 0, (int) GETPOST('echmonth', 'int'), (int) GETPOST('echday', 'int'), (int) GETPOST('echyear', 'int'));
 
-		$dateperiod = dol_mktime(12, 0, 0, GETPOST('periodmonth', 'int'), GETPOST('periodday', 'int'), GETPOST('periodyear', 'int'));
+		$dateperiod = dol_mktime(12, 0, 0, (int) GETPOST('periodmonth', 'int'), (int) GETPOST('periodday', 'int'), (int) GETPOST('periodyear', 'int'));
 
-		$dateperiodend = dol_mktime(12, 0, 0, GETPOST('periodendmonth', 'int'), GETPOST('periodendday', 'int'), GETPOST('periodendyear', 'int'));
+		$dateperiodend = dol_mktime(12, 0, 0, (int) GETPOST('periodendmonth', 'int'), (int) GETPOST('periodendday', 'int'), (int) GETPOST('periodendyear', 'int'));
 
 		if (empty($date_echeance)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("DateDue")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"]);
+			header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} elseif (empty($dateperiod)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("Periode_du")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"]);
+			header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} elseif (empty($dateperiodend)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("Periode_au")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"]);
+			header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} else {
@@ -459,7 +459,7 @@ if (empty($reshook)) {
 
 		if (empty($error)) {
 			setEventMessages($langs->trans("ReceiptPaymentsAdded"), null, 'mesgs');
-			Header("Location: " . dol_buildpath('/ultimateimmo/receipt/immoreceipt_list.php', 1));
+			header("Location: " . dol_buildpath('/ultimateimmo/receipt/immoreceipt_list.php', 1));
 			exit();
 		}
 	}
@@ -469,9 +469,9 @@ if (empty($reshook)) {
 	 */
 
 	if ($action == 'update') {
-		$date_echeance = dol_mktime(12, 0, 0, GETPOST("date_echeancemonth", 'int'), GETPOST("date_echeanceday", 'int'), GETPOST("date_echeanceyear", 'int'));
-		$date_start = dol_mktime(12, 0, 0, GETPOST("date_startmonth", 'int'), GETPOST("date_startday", 'int'), GETPOST("date_startyear", 'int'));
-		$date_end = dol_mktime(12, 0, 0, GETPOST("date_endmonth", 'int'), GETPOST("date_endday", 'int'), GETPOST("date_endyear", 'int'));
+		$date_echeance = dol_mktime(12, 0, 0, (int) GETPOST("date_echeancemonth", 'int'), (int) GETPOST("date_echeanceday", 'int'), (int) GETPOST("date_echeanceyear", 'int'));
+		$date_start = dol_mktime(12, 0, 0, (int) GETPOST("date_startmonth", 'int'), (int) GETPOST("date_startday", 'int'), (int) GETPOST("date_startyear", 'int'));
+		$date_end = dol_mktime(12, 0, 0, (int) GETPOST("date_endmonth", 'int'), (int) GETPOST("date_endday", 'int'), (int) GETPOST("date_endyear", 'int'));
 
 		$receipt = new ImmoReceipt($db);
 		$result = $receipt->fetch($id);
@@ -1528,12 +1528,3 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 	// Presend form
 	$modelmail = 'immoreceipt';
 	$defaulttopic = 'InformationMessage';
-	$diroutput = $conf->ultimateimmo->dir_output . '/receipt';
-	$trackid = 'immo' . $object->id;
-
-	include DOL_DOCUMENT_ROOT . '/core/tpl/card_presend.tpl.php';
-}
-
-// End of page
-llxFooter();
-$db->close();

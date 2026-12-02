@@ -46,8 +46,8 @@ $search['compteur_type_id'] = GETPOST('search_compteur_type_id', 'int');
 $mesg = '';
 
 $limit = 500;
-$from_date = dol_mktime(0, 0, 0, GETPOST('frmdtmonth', 'int'), GETPOST('frmdtday', 'int'), GETPOST('frmdtyear', 'int'));
-$to_date = dol_mktime(23, 59, 59, GETPOST('todtmonth', 'int'), GETPOST('todtday', 'int'), GETPOST('todtyear', 'int'));
+$from_date = dol_mktime(0, 0, 0, (int) GETPOST('frmdtmonth', 'int'), (int) GETPOST('frmdtday', 'int'), (int) GETPOST('frmdtyear', 'int'));
+$to_date = dol_mktime(23, 59, 59, (int) GETPOST('todtmonth', 'int'), (int) GETPOST('todtday', 'int'), (int) GETPOST('todtyear', 'int'));
 
 /*
  * Bilan Compteur Property
@@ -57,7 +57,7 @@ $object->fetch($id, $ref);
 $compteurstatic = new ImmoCompteur($db);
 $properties = new ImmoProperty($db);
 
-llxheader ( '', $langs->trans("Property").' | '.$langs->trans("Bilan"), '' );
+llxHeader ( '', $langs->trans("Property").' | '.$langs->trans("Bilan"), '' );
 
 $object->fetch_thirdparty();
 

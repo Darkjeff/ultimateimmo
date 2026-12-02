@@ -128,7 +128,7 @@ if ($action == 'confirm_valide' && $confirm == 'yes' && $usercancreate)
 
 if ($action == 'addall')
 {
-	$date_payment = @dol_mktime(0, 0, 0, GETPOST("remonth"), GETPOST("reday"), GETPOST("reyear"));
+	$date_payment = @dol_mktime(0, 0, 0, (int) GETPOST("remonth"), (int) GETPOST("reday"), (int) GETPOST("reyear") );
 	if (! $date_payment)
 	{
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("Datepaie"));

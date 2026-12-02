@@ -129,7 +129,7 @@ if ($action == 'add_payment') {
 	}
 
 	if (!$error) {
-		$date_payment = dol_mktime(12, 0, 0, GETPOST('remonth'), GETPOST('reday'), GETPOST('reyear'));
+		$date_payment = dol_mktime(12, 0, 0, (int) GETPOST('remonth'), (int) GETPOST('reday'), (int) GETPOST('reyear') );
 		$paymentid = 0;
 
 		// Read possible payments
@@ -301,7 +301,7 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		print '</tr>';
 
 		print '<tr><td><span class="fieldrequired">' . $langs->trans('Date') . '</span></td><td>';
-		$date_payment = dol_mktime(12, 0, 0, $_POST['remonth'], $_POST['reday'], $_POST['reyear']);
+		$date_payment = dol_mktime(12, 0, 0, (int) $_POST['remonth'], (int) $_POST['reday'], (int) $_POST['reyear'] );
 		$datepayment = empty($conf->global->MAIN_AUTOFILL_DATE) ? (empty($_POST["remonth"]) ? -1 : $date_payment) : 0;
 		print $form->selectDate($datepayment, '', '', '', '', "add_payment", 1, 1);
 		print '</td></tr>';

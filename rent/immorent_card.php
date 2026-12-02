@@ -111,7 +111,7 @@ if (empty($reshook)) {
 		$result = bail_vide_pdf_create($db, $id, '', 'bail_vide', $outputlangs, $file);
 
 		if ($result > 0) {
-			Header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
+			header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
 			exit();
 		} else {
 			setEventMessages($langs->trans("ErrorFieldRequired"), null, 'errors');

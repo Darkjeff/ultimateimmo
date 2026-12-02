@@ -186,7 +186,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 				// For column name 'sortorder', we use the field name 'position'
 				$sql .= "'" . (int)$db->escape($_POST['position']) . "'";
 			} elseif ($listfieldvalue[$i] == 'date_start' || $listfieldvalue[$i] == 'date_end') {
-				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, GETPOST($listfieldvalue[$i]."_addmonth", 'int'), GETPOST($listfieldvalue[$i]."_addday", 'int'), GETPOST($listfieldvalue[$i]."_addyear", 'int'))) . "'";
+				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, (int) GETPOST($listfieldvalue[$i]."_addmonth", 'int'), (int) GETPOST($listfieldvalue[$i]."_addday", 'int'), (int) GETPOST($listfieldvalue[$i]."_addyear", 'int'))) . "'";
 			} elseif ($_POST[$listfieldvalue[$i]] == '' && !($listfieldvalue[$i] == 'code' && $id == 10)) {
 				$sql .= "null";  // For vat, we want/accept code = ''
 			} else {
@@ -241,7 +241,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 			{
 				$sql .= "'" . (int)$db->escape($_POST['position']) . "'";
 			} elseif ($listfieldvalue[$i] == 'date_start' || $listfieldvalue[$i] == 'date_end') {
-				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, GETPOST($listfieldvalue[$i]."_editmonth", 'int'), GETPOST($listfieldvalue[$i]."_editday", 'int'), GETPOST($listfieldvalue[$i]."_edityear", 'int'))) . "'";
+				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, (int) GETPOST($listfieldvalue[$i]."_editmonth", 'int'), (int) GETPOST($listfieldvalue[$i]."_editday", 'int'), (int) GETPOST($listfieldvalue[$i]."_edityear", 'int'))) . "'";
 			} elseif ($_POST[$listfieldvalue[$i]] == '' && !($listfieldvalue[$i] == 'code' && $id == 10)) {
 				$sql .= "null";  // For vat, we want/accept code = ''
 			} else {

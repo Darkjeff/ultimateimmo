@@ -48,7 +48,7 @@ $limit = $conf->liste_limit;
 *
 */
 
-llxheader ( '', $langs->trans ( "Bilan" ), '' );
+llxHeader ( '', $langs->trans ( "Bilan" ), '' );
 
 $contrat = new ImmoRent ( $db );
 $result = ($id > 0) ? $contrat->fetch ( $id ) : -1;

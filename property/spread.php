@@ -118,7 +118,7 @@ if ($result < 0) {
 }
 
 $page_name = $langs->trans("Property") . '|' . $langs->trans("Equipement");
-llxheader('', $langs->trans($page_name), '');
+llxHeader('', $langs->trans($page_name), '');
 
 // Configuration header
 $head = immopropertyPrepareHead($object);

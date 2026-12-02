@@ -124,7 +124,7 @@ if (empty($reshook)) {
 				$objectUpd = new ImmoCost($db);
 				$objectUpd->fetch($newid);
 				$key = 'date_start';
-				$objectUpd->date_start = dol_mktime(12, 0, 0, GETPOST($key . 'month', 'int'), GETPOST($key . 'day', 'int'), GETPOST($key . 'year', 'int'));    // for date without hour, we use gmt
+				$objectUpd->date_start = dol_mktime(12, 0, 0, (int) GETPOST($key . 'month', 'int'), (int) GETPOST($key . 'day', 'int'), (int) GETPOST($key . 'year', 'int'));    // for date without hour, we use gmt
 				//$key='date_end';
 				//$objectUpd->date_end=dol_mktime(12, 0, 0, GETPOST($key.'month', 'int'), GETPOST($key.'day', 'int'), GETPOST($key.'year', 'int'));	// for date without hour, we use gmt
 				$objectUpd->date_end = $objectUpd->date_start;

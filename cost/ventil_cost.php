@@ -108,7 +108,7 @@ if ($action == 'ventil') {
 	if (empty($error)) {
 		$db->commit();
 		setEventMessages($langs->transnoentities("ReceiptPaymentsAdded"), null, 'mesgs');
-		Header("Location: " . dol_buildpath('/ultimateimmo/cost/immocost_card.php', 1) . "?id=" . $id);
+		header("Location: " . dol_buildpath('/ultimateimmo/cost/immocost_card.php', 1) . "?id=" . $id);
 	} else {
 		$db->rollback();
 	}
@@ -123,7 +123,7 @@ $form = new Form($db);
 $loyer = new Immoreceipt($db);
 
 $help_url = '';
-llxheader('', $langs->trans("newventilcharge"), $help_url);
+llxHeader('', $langs->trans("newventilcharge"), $help_url);
 
 $charge = new ImmoCost ($db);
 $result = $charge->fetch($id);

@@ -40,8 +40,8 @@ $ref = GETPOST('ref', 'alpha');
 $mesg = '';
 
 $limit = 500;
-$from_date = dol_mktime(0, 0, 0, GETPOST('frmdtmonth', 'int'), GETPOST('frmdtday', 'int'), GETPOST('frmdtyear', 'int'));
-$to_date = dol_mktime(23, 59, 59, GETPOST('todtmonth', 'int'), GETPOST('todtday', 'int'), GETPOST('todtyear', 'int'));
+$from_date = dol_mktime(0, 0, 0, (int) GETPOST('frmdtmonth', 'int'), (int) GETPOST('frmdtday', 'int'), (int) GETPOST('frmdtyear', 'int'));
+$to_date = dol_mktime(23, 59, 59, (int) GETPOST('todtmonth', 'int'), (int) GETPOST('todtday', 'int'), (int) GETPOST('todtyear', 'int'));
 
 
 // Purge search criteria
@@ -59,7 +59,7 @@ $form = new Form($db);
 $object = new ImmoRenter($db);
 $object->fetch($id, $ref);
 
-llxheader ( '', $langs->trans("Renter").' | '.$langs->trans("Bilan"), '' );
+llxHeader ( '', $langs->trans("Renter").' | '.$langs->trans("Bilan"), '' );
 
 $object->fetch_thirdparty();
 

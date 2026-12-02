@@ -86,8 +86,8 @@ $search = array();
 foreach ($object->fields as $key => $val) {
 	$search[$key] = GETPOST('search_' . $key, 'alpha') ?: '';
 	if (preg_match('/^(date|timestamp|datetime)/', $val['type'])) {
-		$search[$key . '_dtstart'] = dol_mktime(0, 0, 0, GETPOST('search_' . $key . '_dtstartmonth', 'int'), GETPOST('search_' . $key . '_dtstartday', 'int'), GETPOST('search_' . $key . '_dtstartyear', 'int'));
-		$search[$key . '_dtend'] = dol_mktime(23, 59, 59, GETPOST('search_' . $key . '_dtendmonth', 'int'), GETPOST('search_' . $key . '_dtendday', 'int'), GETPOST('search_' . $key . '_dtendyear', 'int'));
+		$search[$key . '_dtstart'] = dol_mktime(0, 0, 0, (int) GETPOST('search_' . $key . '_dtstartmonth', 'int'), (int) GETPOST('search_' . $key . '_dtstartday', 'int'), (int) GETPOST('search_' . $key . '_dtstartyear', 'int'));
+		$search[$key . '_dtend'] = dol_mktime(23, 59, 59, (int) GETPOST('search_' . $key . '_dtendmonth', 'int'), (int) GETPOST('search_' . $key . '_dtendday', 'int'), (int) GETPOST('search_' . $key . '_dtendyear', 'int'));
 	}
 }
 

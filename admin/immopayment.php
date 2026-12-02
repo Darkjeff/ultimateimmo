@@ -100,7 +100,7 @@ $linkback = '<a href="'.($backtopage?$backtopage:DOL_URL_ROOT.'/admin/modules.ph
 print load_fiche_titre($langs->trans($page_name), $linkback, 'title_setup');
 
 // Configuration header
-$head = UltimateimmoAdminPrepareHead();
+$head = ultimateimmoAdminPrepareHead();
 
 print dol_get_fiche_head($head, 'payment', $langs->trans("ModuleUltimateimmoName"), -1, "building@ultimateimmo");
 
