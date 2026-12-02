@@ -124,7 +124,7 @@ class Ultimateimmo extends DolibarrApi
 	 * Set the user the routes act for when they are called in process
 	 * instead of through the REST API.
 	 *
-	 * @param User $user Acting user
+	 * @param User|null $user Acting user, null to fall back to the API user
 	 * @return void
 	 */
 	public static function setActingUser($user)
@@ -135,7 +135,7 @@ class Ultimateimmo extends DolibarrApi
 	/**
 	 * The user whose rights a route check applies to.
 	 *
-	 * @return User
+	 * @return User|null The user the rights apply to, null when none
 	 */
 	public static function getActingUser()
 	{

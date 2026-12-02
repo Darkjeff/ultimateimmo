@@ -795,3 +795,25 @@ Update history:
   log, and the final log scan of the page smoke only reads the
   lines carrying a module path, so a fatal raised in a core or
   restler file never reached the annotations.
+- 2026-12-02: the server log window named the api 500: restler
+  builds a model of every class named by a @param or @return of the
+  public and protected methods of a registered api class, and
+  Routes::getTypeAndModel instantiates the class with no constructor
+  argument as soon as one of its public properties has no doc
+  comment. The dispatcher carried `@param User $user` and
+  `@return User` on the public static acting user accessors, so
+  registering Ultimateimmo built a model of the core User and died
+  on `new User()`, an uncaught ArgumentCountError that leaves the
+  answer body empty; every module request registers the class before
+  the authentication, which is why even the call without a key
+  answered 500 while the anonymous core status route worked.
+  CommentParser turns a union type into an array and Scope::resolve
+  ignores non strings, so both annotations read `User|null` now.
+  renter/location_card.php held the live pair `if ($user->socid >
+  0) access_forbidden();` and `if ($user->socid > 0) $socid =
+  $user->socid;`: the forbid stops the call and leaves the scoping
+  dead, so the page follows the protection of the other cards
+  (commented forbid, live scoping, restrictedArea).
+  receipt/payment/card.php kept the last live `$user->societe_id`
+  of the module and reads $user->socid like the rest. The api smoke
+  log window also carries the stack frames of a fatal now.

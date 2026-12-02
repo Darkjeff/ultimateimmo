@@ -64,7 +64,7 @@ api() {
 		# the log written since the request carries the fatal whatever
 		# file raised it.
 		if [ -f "${serverlog}" ]; then
-			tail -c +"$((logpos + 1))" "${serverlog}" | grep -aiE 'PHP (Fatal|Parse|Warning|Deprecated|Notice)|Uncaught' | head -4 | cut -c1-320 | while IFS= read -r line; do
+			tail -c +"$((logpos + 1))" "${serverlog}" | grep -aiE 'PHP (Fatal|Parse|Warning|Deprecated|Notice)|Uncaught|Stack trace|^#[0-9]|thrown in' | head -10 | cut -c1-320 | while IFS= read -r line; do
 				echo "ERROR: server log of ${what}: ${line}"
 			done
 		fi

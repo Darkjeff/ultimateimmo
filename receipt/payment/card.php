@@ -44,7 +44,7 @@ $langs->loadLangs(array("bills","banks","companies"));
 $id=GETPOST('rowid')?GETPOST('rowid', 'int'):GETPOST('id', 'int');
 $action=GETPOST('action', 'aZ09');
 $confirm=GETPOST('confirm');
-if ($user->societe_id) $socid=$user->societe_id;
+if ($user->socid > 0) $socid = $user->socid;
 // TODO Add rule to restrict access payment
 //$result = restrictedArea($user, 'facture', $id,'');
 
