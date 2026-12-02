@@ -422,62 +422,6 @@ class ImmoOwner_Type extends CommonObject
 		return $rentertypes;
 	}
 	
-	/**
-	 * 	Return array of Renter objects for renter type this->id (or all if this->id not defined)
-	 *
-	 * 	@param	string	$excludefilter		Filter to exclude
-	 *  @param	int		$mode				0=Return array of renter instance
-	 *  									1=Return array of renter instance without extra data
-	 *  									2=Return array of renters id only
-	 * 	@return	mixed						Array of renters or -1 on error
-	 */
-	function listRentersForRenterType($excludefilter='', $mode=0)
-	{
-		global $conf, $user;
-
-		$ret=array();
-
-		$sql = "SELECT a.rowid";
-		$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as a";
-		$sql.= " WHERE a.entity IN (".getEntity('immoowner').")";
-		$sql.= " AND a.fk_immorenter_type = ".$this->id;
-		if (! empty($excludefilter)) $sql.=' AND ('.$excludefilter.')';
-
-		dol_syslog(get_class($this)."::listUsersForGroup", LOG_DEBUG);
-		$resql = $this->db->query($sql);
-		if ($resql)
-		{
-			while ($obj = $this->db->fetch_object($resql))
-			{
-				if (! array_key_exists($obj->rowid, $ret))
-				{
-					if ($mode < 2)
-					{
-						$ownerstatic=new ImmoOwner($this->db);
-						if ($mode == 1) {
-							$ownerstatic->fetch($obj->rowid,'','','',false, false);
-						} else {
-							$ownerstatic->fetch($obj->rowid);
-						}
-						$ret[$obj->rowid]=$ownerstatic;
-					}
-					else $ret[$obj->rowid]=$obj->rowid;
-				}
-			}
-
-			$this->db->free($resql);
-
-			$this->renters=$ret;
-
-			return $ret;
-		}
-		else
-		{
-			$this->error=$this->db->lasterror();
-			return -1;
-		}
-	}
-
 
 
 	/**

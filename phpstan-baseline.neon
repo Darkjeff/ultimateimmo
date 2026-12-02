@@ -367,22 +367,10 @@ parameters:
 			path: core/modules/modUltimateimmo.class.php
 
 		-
-			message: '#^Constant DOL_VERSION not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
 			message: '#^Method pdf_bail_vide\:\:_tableau\(\) is unused\.$#'
 			identifier: method.unused
 			count: 1
 			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Constant DOL_VERSION not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
 
 		-
 			message: '#^Method pdf_etatpaiement\:\:_tableau\(\) is unused\.$#'
@@ -391,40 +379,17 @@ parameters:
 			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
 
 		-
-			message: '#^Constant DOL_VERSION not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
 			message: '#^Method pdf_quittance\:\:_pagefoot\(\) is unused\.$#'
 			identifier: method.unused
 			count: 1
 			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
 
-		-
-			message: '#^Constant DOL_VERSION not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Constant DOL_VERSION not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
 
 		-
 			message: '#^Method pdf_bail_vide\:\:_tableau\(\) is unused\.$#'
 			identifier: method.unused
 			count: 1
 			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Constant DOL_VERSION not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
 
 		-
 			message: '#^Method pdf_quittance\:\:_pagefoot\(\) is unused\.$#'
@@ -535,12 +500,6 @@ parameters:
 			path: cost_type/immocost_type_list.php
 
 		-
-			message: '#^Constant DOL_VERSION not found\.$#'
-			identifier: constant.notFound
-			count: 1
-			path: dashboard.php
-
-		-
 			message: '#^Offset ''url_add'' on array\{name\: string, color\: ''\#C19875'', icon\: ''fa\-money\-bill\-alt'', url\: mixed, right\: mixed, lines\: list\<array\{title\: mixed, value\: mixed, url\: non\-falsy\-string\}\>\} in empty\(\) does not exist\.$#'
 			identifier: empty.offset
 			count: 1
@@ -551,12 +510,6 @@ parameters:
 			identifier: booleanAnd.rightAlwaysTrue
 			count: 2
 			path: dashboard.php
-
-		-
-			message: '#^Constant DOL_VERSION not found\.$#'
-			identifier: constant.notFound
-			count: 2
-			path: dict.php
 
 		-
 			message: '#^Left side of && is always false\.$#'

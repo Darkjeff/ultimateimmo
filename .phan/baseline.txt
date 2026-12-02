@@ -21,12 +21,10 @@ return [
     // PhanUndeclaredClassProperty : 15+ occurrences
     // PhanTypeInvalidLeftOperandOfNumericOp : 10+ occurrences
     // PhanUndeclaredTypeParameter : 10+ occurrences
-    // PhanUndeclaredConstant : 9 occurrences
     // PhanDeprecatedFunctionInternal : 6 occurrences
     // PhanDeprecatedFunction : 5 occurrences
-    // PhanParamTooMany : 5 occurrences
+    // PhanParamTooMany : 3 occurrences
     // PhanRedefineClass : 4 occurrences
-    // PhanUndeclaredMethod : 2 occurrences
     // PhanEmptyForeach : 1 occurrence
 
     'file_suppressions' => [
@@ -62,7 +60,6 @@ return [
         'class/immocompteur.class.php' => [
             'PhanTypeMismatchArgumentNullable' => ['\\ImmoCompteur::validate'],
             'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoCompteur::createFromClone'],
-            'PhanUndeclaredMethod' => ['\\ImmoCompteur::getLinesArray'],
             'PhanUndeclaredProperty' => ['\\ImmoCompteur::createFromClone', '\\ImmoCompteur::generateDocument']
         ],
         'class/immocompteur_cost.class.php' => [
@@ -98,11 +95,9 @@ return [
             'PhanDeprecatedFunctionInternal' => ['\\ImmoOwner::set_vars_by_db'],
             'PhanTypeMismatchArgument' => ['\\ImmoOwner::getCivilityLabel', '\\ImmoOwner::getCountry'],
             'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoOwner::createFromClone'],
-            'PhanUndeclaredMethod' => ['\\ImmoOwner::getLinesArray'],
             'PhanUndeclaredProperty' => ['\\ImmoOwner::createFromClone', '\\ImmoOwner::getPropertyLabel']
         ],
         'class/immoowner_type.class.php' => [
-            'PhanParamTooMany' => ['\\ImmoOwner_Type::listRentersForRenterType'],
             'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoOwner_Type::createFromClone'],
             'PhanUndeclaredProperty' => ['\\ImmoOwner_Type::createFromClone']
         ],
@@ -144,7 +139,6 @@ return [
             'PhanUndeclaredProperty' => ['\\ImmoRenter::createFromClone', '\\ImmoRenter::updateCommon']
         ],
         'class/immorenter_type.class.php' => [
-            'PhanParamTooMany' => ['\\ImmoRenter_Type::listRentersForRenterType'],
             'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoRenter_Type::createFromClone'],
             'PhanUndeclaredProperty' => ['\\ImmoRenter_Type::createFromClone']
         ],
@@ -219,36 +213,28 @@ return [
             'PhanRedefineClass' => ['core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php'],
             'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_bail_vide::_tableau'],
             'PhanUndeclaredClassMethod' => ['\\pdf_bail_vide::_pagehead', '\\pdf_bail_vide::_tableau', '\\pdf_bail_vide::write_file'],
-            'PhanUndeclaredConstant' => ['\\pdf_bail_vide::write_file'],
             'PhanUndeclaredTypeParameter' => ['\\pdf_bail_vide::_pagefoot', '\\pdf_bail_vide::_pagehead', '\\pdf_bail_vide::_tableau']
         ],
         'core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php' => [
             'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_etatpaiement::_tableau'],
             'PhanUndeclaredClassMethod' => ['\\pdf_etatpaiement::_pagehead', '\\pdf_etatpaiement::_tableau', '\\pdf_etatpaiement::write_file'],
-            'PhanUndeclaredConstant' => ['\\pdf_etatpaiement::write_file'],
             'PhanUndeclaredTypeParameter' => ['\\pdf_etatpaiement::_pagefoot', '\\pdf_etatpaiement::_pagehead', '\\pdf_etatpaiement::_tableau']
         ],
         'core/modules/ultimateimmo/doc/pdf_quittance.modules.php' => [
             'PhanRedefineClass' => ['core/modules/ultimateimmo/doc/pdf_quittance.modules.php'],
             'PhanUndeclaredClassMethod' => ['\\pdf_quittance::_pagehead', '\\pdf_quittance::write_file'],
-            'PhanUndeclaredConstant' => ['\\pdf_quittance::write_file'],
             'PhanUndeclaredProperty' => ['\\pdf_quittance::write_file'],
             'PhanUndeclaredTypeParameter' => ['\\pdf_quittance::_pagefoot', '\\pdf_quittance::_pagehead']
-        ],
-        'core/modules/ultimateimmo/modules_ultimateimmo.php' => [
-            'PhanUndeclaredConstant' => ['\\ModeleNumRefUltimateimmo::getVersion']
         ],
         'core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php' => [
             'PhanRedefineClass' => ['core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php'],
             'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_bail_vide,1::_tableau'],
             'PhanUndeclaredClassMethod' => ['\\pdf_bail_vide,1::_pagehead', '\\pdf_bail_vide,1::_tableau', '\\pdf_bail_vide,1::write_file'],
-            'PhanUndeclaredConstant' => ['\\pdf_bail_vide,1::write_file'],
             'PhanUndeclaredTypeParameter' => ['\\pdf_bail_vide,1::_pagefoot', '\\pdf_bail_vide,1::_pagehead', '\\pdf_bail_vide,1::_tableau']
         ],
         'core/modules/ultimateimmo/pdf/pdf_quittance.modules.php' => [
             'PhanRedefineClass' => ['core/modules/ultimateimmo/pdf/pdf_quittance.modules.php'],
             'PhanUndeclaredClassMethod' => ['\\pdf_quittance,1::_pagehead', '\\pdf_quittance,1::write_file'],
-            'PhanUndeclaredConstant' => ['\\pdf_quittance,1::write_file'],
             'PhanUndeclaredProperty' => ['\\pdf_quittance,1::write_file'],
             'PhanUndeclaredTypeParameter' => ['\\pdf_quittance,1::_pagefoot', '\\pdf_quittance,1::_pagehead']
         ],
@@ -288,11 +274,7 @@ return [
             'PhanUndeclaredProperty' => ['cost_type/immocost_type_list.php']
         ],
         'dashboard.php' => [
-            'PhanUndeclaredConstant' => ['\\UltimateImmoGetBoxesArea'],
             'PhanUndeclaredProperty' => ['\\UltimateImmoGetBoxesArea']
-        ],
-        'dict.php' => [
-            'PhanUndeclaredConstant' => ['dict.php']
         ],
         'indice/immoindice_list.php' => [
             'PhanTypeMismatchArgument' => ['indice/immoindice_list.php'],

@@ -1563,3 +1563,18 @@ Update history:
   the ImmoIndice dictionary (dict.php?id=8) feeds the annual
   rent revision of the receipt card, which divides the current
   index by the reference one.
+
+- 2026-12-03: first phan batch beyond the undefined-variable
+  families. DOL_VERSION, the constant of the core version the
+  CI analyses against, is declared in the analyser runtime
+  file, which empties the nine PhanUndeclaredConstant
+  suppressions and the eight "Constant DOL_VERSION not found"
+  phpstan baseline entries; ImmoCompteurLine and ImmoOwnerLine
+  extend CommonObjectLine like the core modulebuilder template,
+  which empties the two PhanUndeclaredMethod suppressions (the
+  owner line also gets its DoliDB constructor and its
+  fk_immoowner filter, fk_myobject was a template leftover);
+  the two dead listRentersForRenterType() copies leave with
+  their PhanParamTooMany suppressions (no caller anywhere, the
+  owner one even queried fk_immorenter_type on the owner
+  table).

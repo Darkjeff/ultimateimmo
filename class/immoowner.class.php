@@ -785,8 +785,8 @@ class ImmoOwner extends CommonObjectUltimateImmo
     {
         $this->lines = array();
 
-        $objectline = new ImmoOwnerLine();
-        $result     = $objectline->fetchAll('ASC', 'position', 0, 0, array('customsql' => 'fk_myobject = ' . $this->id));
+        $objectline = new ImmoOwnerLine($this->db);
+        $result     = $objectline->fetchAll('ASC', 'position', 0, 0, array('customsql' => 'fk_immoowner = ' . $this->id));
 
         if (is_numeric($result)) {
             $this->error  = $this->error;
@@ -1052,19 +1052,40 @@ class ImmoOwner extends CommonObjectUltimateImmo
 /**
  * Class ImmoOwnerLine. You can also remove this and generate a CRUD class for lines objects.
  */
-class ImmoOwnerLine
+class ImmoOwnerLine extends CommonObjectLine
 {
+	// To complete with content of an object ImmoOwnerLine
+	// We should have a field rowid, fk_immoowner and position
 
-    /**
-     * @var int ID
-     */
-    public $id;
-    /**
-     * @var mixed Sample line property 1
-     */
-    public $prop1;
-    /**
-     * @var mixed Sample line property 2
-     */
-    public $prop2;
+	/**
+	 * To overload
+	 * @see CommonObjectLine
+	 */
+	public $parent_element = '';		// Example: '' or 'immoowner'
+
+	/**
+	 * To overload
+	 * @see CommonObjectLine
+	 */
+	public $fk_parent_attribute = '';	// Example: '' or 'fk_immoowner'
+
+	/**
+	 * @var int<0,1>  Does object support extrafields ? 0=No, 1=Yes
+	 */
+	public $isextrafieldmanaged = 0;
+
+	/**
+	 * @var DoliDB Database handler
+	 */
+	public $db;
+
+	/**
+	 * Constructor
+	 *
+	 * @param DoliDb $db Database handler
+	 */
+	public function __construct(DoliDB $db)
+	{
+		$this->db = $db;
+	}
 }

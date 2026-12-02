@@ -45,6 +45,12 @@ if (!defined('DOL_MAIN_URL_ROOT')) {
 if (!defined('MAIN_DB_PREFIX')) {
 	define('MAIN_DB_PREFIX', 'llx_');
 }
+// Version of the Dolibarr core the CI analyses the module against (see
+// DOLIBARR_REF in .github/workflows/analyse.yml); master.inc.php
+// defines it only when an entry script runs.
+if (!defined('DOL_VERSION')) {
+	define('DOL_VERSION', '24.0.4');
+}
 // Signatures copied from htdocs/main.inc.php of the Dolibarr 24.0 branch.
 if (!defined('ROWS_3')) {
 	define('ROWS_3', 3);

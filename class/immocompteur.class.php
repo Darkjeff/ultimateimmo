@@ -1079,7 +1079,7 @@ class ImmoCompteur extends CommonObject
 /**
  * Class ImmoCompteurLine. You can also remove this and generate a CRUD class for lines objects.
  */
-class ImmoCompteurLine
+class ImmoCompteurLine extends CommonObjectLine
 {
 	// To complete with content of an object ImmoCompteurLine
 	// We should have a field rowid, fk_immocompteur and position
