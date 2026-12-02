@@ -63,7 +63,7 @@ class box_immorenter extends ModeleBoxes
 	public $db;
 
 	/**
-	 * @var mixed More parameters
+	 * @var string More parameters
 	 */
 	public $param;
 

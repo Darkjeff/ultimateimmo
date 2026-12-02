@@ -76,9 +76,9 @@ if ($action == 'ventil') {
 
 		// main info loyer
 		$ChargeDet->amount = GETPOST('amount_' . $localid);
-		$ChargeDet->fk_cost_type = GETPOST('typecharge');
-		$ChargeDet->fk_immocost = $id;
-		$ChargeDet->fk_property = $localid;
+		$ChargeDet->fk_cost_type = (int) GETPOST('typecharge');
+		$ChargeDet->fk_immocost = (int) $id;
+		$ChargeDet->fk_property = (int) $localid;
 
 		$result = $ChargeDet->create($user);
 

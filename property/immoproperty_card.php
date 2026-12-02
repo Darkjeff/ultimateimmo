@@ -142,7 +142,7 @@ if (empty($reshook))
 		$error = 0;
 
 		$result = $object->fetch($id);
-		$object->fk_property = $id;
+		$object->fk_property = (int) $id;
 		$result = $object->update($user);
 		if ($result<0) {
 			setEventMessages($object->error,$object->errors,'errors');

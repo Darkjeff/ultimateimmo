@@ -160,29 +160,11 @@ class modUltimateimmo extends DolibarrModules
 		// Example: $this->const=array(0=>array('ULTIMATEIMMO_MYNEWCONST1','chaine','myvalue','This is a constant to add',1),
 		//							   1=>array('ULTIMATEIMMO_MYNEWCONST2','chaine','myvalue','This is another constant to add',0, 'current', 1)
 		// );
-		$this->const = array();
-		$r = 0;
-
-		$this->const[$r][0] = "ULTIMATEIMMO_ADDON_PDF";
-		$this->const[$r][1] = "chaine";
-		$this->const[$r][2] = "quittance";
-		$this->const[$r][3] = 'Name of the ultimateimmo generation manager in PDF format';
-		$this->const[$r][4] = 0;
-		$r++;
-
-		$this->const[$r][0] = "ULTIMATEIMMO_ADDON_NUMBER";
-		$this->const[$r][1] = "chaine";
-		$this->const[$r][2] = "mod_ultimateimmo_standard";
-		$this->const[$r][3] = 'Name for numbering manager for ultimateimmo';
-		$this->const[$r][4] = 0;
-		$r++;
-
-		$this->const[$r][0] = "ULTIMATEIMMO_ADDON_PDF_ODT_PATH";
-		$this->const[$r][1] = "chaine";
-		$this->const[$r][2] = "DOL_DATA_ROOT/doctemplates/ultimateimmo";
-		$this->const[$r][3] = "";
-		$this->const[$r][4] = 0;
-		$r++;
+		$this->const = array(
+			0 => array("ULTIMATEIMMO_ADDON_PDF", "chaine", "quittance", "Name of the ultimateimmo generation manager in PDF format", 0),
+			1 => array("ULTIMATEIMMO_ADDON_NUMBER", "chaine", "mod_ultimateimmo_standard", "Name for numbering manager for ultimateimmo", 0),
+			2 => array("ULTIMATEIMMO_ADDON_PDF_ODT_PATH", "chaine", "DOL_DATA_ROOT/doctemplates/ultimateimmo", "", 0),
+		);
 
 		if (!isset($conf->ultimateimmo) || !isset($conf->ultimateimmo->enabled)) {
 			$conf->ultimateimmo = new stdClass();
@@ -268,14 +250,24 @@ class modUltimateimmo extends DolibarrModules
 				"rowid", "rowid", "rowid", "rowid", "rowid", "rowid", "rowid", "rowid"
 			),
 			'tabcond' => array(
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+			),
+			'tabhelp' => array(
+				array(),
+				array(),
+				array(),
+				array(),
+				array(),
+				array(),
+				array(),
+				array(),
 			)
 		);
 

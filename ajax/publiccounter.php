@@ -114,8 +114,8 @@ if ($action == 'validCounterInput') {
 	$counter = new ImmoCompteur($db);
 	$counter->compteur_type_id=1;
 	$counter->date_relever=dol_now();
-	$counter->fk_immoproperty=$immoProperty;
-	$counter->qty=$counterValue;
+	$counter->fk_immoproperty=(int) $immoProperty;
+	$counter->qty=(float) $counterValue;
 
 
 

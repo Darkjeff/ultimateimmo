@@ -34,11 +34,15 @@ dol_include_once('/ultimateimmo/core/modules/ultimateimmo/modules_ultimateimmo.p
 class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 {
 	/**
-     * Dolibarr version of the loaded document
-     * @public string
-     */
+	 * Dolibarr version of the loaded document
+	 *
+	 * @var string
+	 */
 	public $version = 'dolibarr';	// 'development', 'experimental', 'dolibarr'
 
+	/**
+	 * @var string Prefix for ultimateimmo references
+	 */
 	public $prefix = 'IM';
 
 	/**

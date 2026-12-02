@@ -23,12 +23,23 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	public $name='mailinglist_ultimateimmo_immorenter';
 	// CHANGE THIS: Put here a description of your selector module
 	public $desc='Contacts of renters';
-	// CHANGE THIS: Set to 1 if selector is available for admin users only
-	public $require_admin=0;              
+	/**
+	 * @var int Set this to 1 if selector is available for admin users only
+	 */
+	public $require_admin=0;
 	// Module mailing actif si modules require_module actifs
 
-	public $enabled=0;
+	/**
+	 * @var string Condition to enable module
+	 */
+	public $enabled = 'isModEnabled("ultimateimmo")';
+	/**
+	 * @var string[] List of modules this mailing selector depends on
+	 */
 	public $require_module=array("societe");
+	/**
+	 * @var string String with name of icon for the selector (filename without .png)
+	 */
 	public $picto='ultimateimmo@ultimateimmo';
 	public $db;
 
@@ -40,13 +51,7 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
      */
 	function __construct($db)
 	{
-		global $conf;
-
 		$this->db=$db;
-		if (is_array($conf->modules))
-		{
-			$this->enabled=in_array('ultimateimmo',$conf->modules)?1:0;
-		}
 	}
 
 

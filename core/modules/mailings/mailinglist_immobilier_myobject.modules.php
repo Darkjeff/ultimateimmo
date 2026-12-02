@@ -19,16 +19,27 @@ dol_include_once("/ultimateimmo/class/myobject.class.php");
 class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 {
 	// CHANGE THIS: Put here a name not already used
-	var $name='mailinglist_ultimateimmo_myobject';
+	public $name='mailinglist_ultimateimmo_myobject';
 	// CHANGE THIS: Put here a description of your selector module
-	var $desc='My object emailing target selector';
-	// CHANGE THIS: Set to 1 if selector is available for admin users only
-	var $require_admin=0;
+	public $desc='My object emailing target selector';
+	/**
+	 * @var int Set this to 1 if selector is available for admin users only
+	 */
+	public $require_admin=0;
 
-	var $enabled=0;
-	var $require_module=array();
-	var $picto='ultimateimmo@ultimateimmo';
-	var $db;
+	/**
+	 * @var string Condition to enable module
+	 */
+	public $enabled = 'isModEnabled("ultimateimmo")';
+	/**
+	 * @var string[] List of modules this mailing selector depends on
+	 */
+	public $require_module=array();
+	/**
+	 * @var string String with name of icon for the selector (filename without .png)
+	 */
+	public $picto='ultimateimmo@ultimateimmo';
+	public $db;
 
 
 	/**
@@ -38,13 +49,7 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
      */
 	function __construct($db)
 	{
-		global $conf;
-
 		$this->db=$db;
-		if (is_array($conf->modules))
-		{
-			$this->enabled=in_array('ultimateimmo',$conf->modules)?1:0;
-		}
 	}
 
 
