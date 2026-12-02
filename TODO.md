@@ -622,6 +622,36 @@ Warning/Deprecated/Notice now failures):
     answered 404; the token is 0 now, and fk_owner keeps its
     button because owner/immoowner_card.php exists.
 
+50. The preadcharges card answers the cost-repartition menu
+    entry (cost/immopreadcharges_card.php): the page drafts a
+    year selection whose submit posts action=add, but the card
+    holds no add handler (every action include is commented
+    out) and the repartition screen its French comment announces
+    - the common costs of a year spread over the renters - is
+    implemented nowhere in the module; upstream carries the
+    identical stub. Both the submit and the followed card URL
+    answered an empty center (the report of this case: the
+    "Liste" button posts and the browser lands on a page whose
+    center is blank). The card now picks its year form when the
+    URL carries no action, id or ref - the receipt-card pattern
+    of case 48 - and the submit answers with what the page
+    announces and the module has: a redirect to the cost list
+    (cost/immocost_list.php, a page the smoke already loads)
+    filtered on the selected year through its date_start range
+    GET parameters (search_date_start_dtstartday/month/year and
+    the dtend triple, read by the list the same way its filter
+    form posts them), or the year form again when nothing usable
+    was posted (cancel or no year). $backurlforlist now points
+    at cost/immocost_list.php; it used to build module-root
+    immocost_list.php, which does not exist. The same commit
+    fixes the first run of the compteur workflow of case 49:
+    its add POST carried no backtopage, so the core add include
+    fell back to the list, which renders the added statement
+    without any id link; the POST now carries the backtopage of
+    the create form and lands on the card view. The smoke
+    requires the bare preadcharges card to answer its year form
+    and the submit without a year to come back to it.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
@@ -721,6 +751,13 @@ of the CI:
     ErrorFieldRequired, and the plus buttons of the compteur_type_id
     and property_type_id selectors linked to card pages the module
     has never shipped.
+
+17. The preadcharges stub of case 50: the year form of
+    cost/immopreadcharges_card.php posts action=add with no
+    handler behind it, and the repartition screen the page
+    announces does not exist; the submit lands on an empty
+    center for every user, and does on upstream main as well
+    (the identical stub).
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

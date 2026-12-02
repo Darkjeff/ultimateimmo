@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 49), fed by the
+Census and details in TODO.md (cases 1 to 50), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -339,4 +339,17 @@ Update history:
   whole card workflow (type row from the dict tab, create-form
   selector, add, read, update, delete) from the state the module
   ships.
+
+- 2026-12-02: case 50 recorded: the preadcharges card (the
+  cost-repartition menu entry) answered an empty center on its
+  "Liste" submit and on a bare URL - the page drafts a year
+  selection with no add handler behind it, and the repartition
+  screen it announces is implemented nowhere (upstream carries
+  the identical stub); the card now defaults to its year form
+  and the submit redirects to the cost list filtered on the
+  selected year, or back to the form when nothing was posted.
+  The same commit fixes the compteur smoke add: the POST now
+  carries the backtopage of the create form, so the core
+  redirect lands on the card view instead of the id-less list
+  row.
 

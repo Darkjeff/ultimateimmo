@@ -289,6 +289,39 @@ if ! dict_request "${tmp}/menu-payment.html" "the payment card of the Add-all-pa
 	failed=1
 fi
 
+# The preadcharges card is the target of the cost-repartition
+# menu entry. The page drafts a year selection whose repartition
+# screen has never been implemented (upstream carries the same
+# stub), and the "List" submit used to land on an empty center:
+# the card must answer its year form on the bare GET, and the
+# submit without a year must come back to that form. A year the
+# CI instance cannot offer (no adjust cost type is configured,
+# the selector stays empty) stays out of the walk: the smoke
+# reads the states a user of the shipped module runs.
+preadjar="${tmp}/preadcharges-cookies"
+if ! dict_request "${tmp}/preadcharges.html" "the preadcharges card on the bare GET" "/custom/ultimateimmo/cost/immopreadcharges_card.php" \
+	-b "${preadjar}" -c "${preadjar}" \
+	|| ! grep -qF 'name="action" value="add"' "${tmp}/preadcharges.html"; then
+	echo "ERROR: the preadcharges card answers no year form on the bare GET"
+	failed=1
+fi
+token=$(grep -o 'name="token" value="[^"]*"' "${tmp}/preadcharges.html" | head -1 | sed -e 's/.*value="//' -e 's/"$//')
+if [ -z "${token}" ]; then
+	echo "ERROR: the preadcharges year form carries no token to submit with"
+	failed=1
+fi
+if [ -n "${token}" ]; then
+	if ! dict_request "${tmp}/preadcharges.html" "the preadcharges card on the List submit without a year" "/custom/ultimateimmo/cost/immopreadcharges_card.php" \
+		-b "${preadjar}" -c "${preadjar}" \
+		--data-urlencode "token=${token}" --data-urlencode 'action=add'; then
+		:
+	fi
+	if ! grep -qF 'name="action" value="add"' "${tmp}/preadcharges.html"; then
+		echo "ERROR: the preadcharges List submit does not come back to the year form"
+		failed=1
+	fi
+fi
+
 # The compteur card completes the dict workflows with the one
 # write path they do not cover: the card create. The ref of
 # ImmoCompteur carries notnull without a default and visible 2,
@@ -350,8 +383,14 @@ compteur_workflow() {
 		return
 	fi
 
+	# The create form posts a backtopage holding the __ID__
+	# placeholder: on success the core add include substitutes the
+	# new id and redirects to the card view, whose Modify button
+	# carries the id the next step reads. Without it the core falls
+	# back to the list, which renders the statement with no id link.
 	if ! dict_request "${file}" 'the compteur card on the add' "${page}" -b "${jar}" -c "${jar}" \
 		--data-urlencode "token=${token}" --data-urlencode 'action=add' \
+		--data-urlencode "backtopage=${page}?id=__ID__" \
 		--data-urlencode "compteur_type_id=${rowid}" \
 		--data-urlencode 'date_releverday=15' --data-urlencode 'date_relevermonth=6' --data-urlencode 'date_releveryear=2026' \
 		--data-urlencode 'qty=1.25'; then

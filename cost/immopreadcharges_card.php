@@ -88,8 +88,12 @@ foreach ($object->fields as $key => $val) {
 	}
 }
 
+// The cost-repartition menu entry opens this page with no action
+// parameter, and the "List" submit falls back here too: a bare
+// action=view with no id renders an empty center, so the page
+// picks its year-selection form when nothing else was asked.
 if (empty($action) && empty($id) && empty($ref)) {
-	$action = 'view';
+	$action = 'create';
 }
 
 // Load object
@@ -136,7 +140,7 @@ if ($reshook < 0) {
 if (empty($reshook)) {
 	$error = 0;
 
-	$backurlforlist = dol_buildpath('/ultimateimmo/immocost_list.php', 1);
+	$backurlforlist = dol_buildpath('/ultimateimmo/cost/immocost_list.php', 1);
 
 	if (empty($backtopage) || ($cancel && empty($id))) {
 		if (empty($backtopage) || ($cancel && strpos($backtopage, '__ID__'))) {
@@ -146,6 +150,26 @@ if (empty($reshook)) {
 				$backtopage = dol_buildpath('/ultimateimmo/immocost_card.php', 1).'?id='.((!empty($id) && $id > 0) ? $id : '__ID__');
 			}
 		}
+	}
+
+	// The "List" submit of the year form posts action=add with the
+	// selected year. The repartition screen this page was drafted for
+	// has never been implemented (upstream carries the same stub), so
+	// with no handler the POST landed on an empty center. Answer with
+	// the list of the common costs of the selected year, the screen
+	// the page announces, and fall back to the year form when nothing
+	// usable was posted (cancel or no year).
+	if ($action == 'add') {
+		$selectedyear = (int) GETPOST('selectyearcost', 'int');
+		if (!$cancel && $selectedyear > 0) {
+			$urltogo = dol_buildpath('/ultimateimmo/cost/immocost_list.php', 1)
+				.'?search_date_start_dtstartday=1&search_date_start_dtstartmonth=1&search_date_start_dtstartyear='.$selectedyear
+				.'&search_date_start_dtendday=31&search_date_start_dtendmonth=12&search_date_start_dtendyear='.$selectedyear;
+			header('Location: '.$urltogo);
+			exit;
+		}
+		// No year to work with: stay on the year-selection form.
+		$action = 'create';
 	}
 
 	$triggermodname = 'MYMODULE_MYOBJECT_MODIFY'; // Name of trigger action code to execute when we modify record
