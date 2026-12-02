@@ -43,8 +43,8 @@ dol_include_once('/ultimateimmo/class/immorenter.class.php');
 
 
 $action = GETPOST('action', 'aZ09');
-$immoProperty = GETPOST('immoProperty','int');
-$counterValue = GETPOST('counterValue','int');
+$immoProperty = GETPOSTINT('immoProperty');
+$counterValue = GETPOSTFLOAT('counterValue');
 
 $langs->load('ultimateimmo@ultimateimmo');
 
@@ -115,7 +115,7 @@ if ($action == 'validCounterInput') {
 	$counter->compteur_type_id=1;
 	$counter->date_relever=dol_now();
 	$counter->fk_immoproperty=(int) $immoProperty;
-	$counter->qty=(float) $counterValue;
+	$counter->qty = $counterValue;
 
 
 

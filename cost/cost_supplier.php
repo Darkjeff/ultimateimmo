@@ -38,7 +38,7 @@ $res = dol_include_once ( "/ultimateimmo/core/modules/ultimateimmo/modules_ultim
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","other","bills"));
 
 // Filter
-$year = GETPOST('year', 'int');
+$year = GETPOSTINT('year');
 if (empty($year)) {
 	$year_current = (int) date("Y");
 	$year_start = $year_current;

@@ -35,11 +35,11 @@ dol_include_once('/ultimateimmo/lib/immocost_type.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","other"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
-$lineid    = GETPOST('lineid', 'int');
+$lineid    = GETPOSTINT('lineid');
 $contextpage= GETPOST('contextpage','aZ')?GETPOST('contextpage','aZ'):'immocost_typecard';   // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
 

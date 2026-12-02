@@ -462,11 +462,10 @@ class ImmoPayment extends CommonObject
 			$sql = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immopayment (ref, status, fk_payment, fk_receipt, date_creation, date_payment, amount,";
 			$sql .= " fk_mode_reglement, fk_property, fk_renter, fk_rent, num_payment, note_public, fk_user_creat, fk_account, ";
 			$sql .= "fk_owner)";
-			$sql .= " VALUES ('(PROV)', 1, 0, " . $this->fk_receipt . ", '" . $this->db->idate($now) . "',";
+			$sql .= " VALUES ('(PROV)', 1, 0, " . (int) $this->fk_receipt . ", '" . $this->db->idate($now) . "',";
 			$sql .= " '" . $this->db->idate($this->date_payment) . "',";
 			$sql .= " " . $totalamount . ",";
-			$sql .= " " . $this->fk_mode_reglement . ",'" . $this->db->escape((string) $this->fk_property) . "','" .
-				$this->db->escape((string) $this->fk_renter) . "','" . $this->db->escape((string) $this->fk_rent) . "',  '" .
+			$sql .= " " . (int) $this->fk_mode_reglement . "," . (int) $this->fk_property . "," . (int) $this->fk_renter . "," . (int) $this->fk_rent . ",  '" .
 				$this->db->escape($this->num_payment) . "', '" . $this->db->escape($this->note_public) . "', " . $user->id . ",";
 			$sql .= " 0,";
 			$sql .= isset($this->fk_owner)?(int)$this->fk_owner:'null';

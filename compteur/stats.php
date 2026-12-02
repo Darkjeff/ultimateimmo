@@ -43,13 +43,13 @@ $form = new Form($db);
 $optioncss  = GETPOST('optioncss', 'aZ'); // Option for the css output (always '' except when 'print')
 
 $search=array();
-if (GETPOSTISSET('search_fk_immoproperty') && GETPOST('search_fk_immoproperty', 'int') != -1) {
-	$search['fk_immoproperty'] = GETPOST('search_fk_immoproperty', 'int');
+if (GETPOSTISSET('search_fk_immoproperty') && GETPOSTINT('search_fk_immoproperty') != -1) {
+	$search['fk_immoproperty'] = GETPOSTINT('search_fk_immoproperty');
 } else {
 	$search['fk_immoproperty']=0;
 }
-if (GETPOSTISSET('search_compteur_type_id') && GETPOST('search_compteur_type_id', 'int') != -1) {
-	$search['compteur_type_id'] = GETPOST('search_compteur_type_id', 'int');
+if (GETPOSTISSET('search_compteur_type_id') && GETPOSTINT('search_compteur_type_id') != -1) {
+	$search['compteur_type_id'] = GETPOSTINT('search_compteur_type_id');
 } else {
 	$search['compteur_type_id']=0;
 }

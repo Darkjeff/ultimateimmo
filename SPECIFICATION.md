@@ -1249,3 +1249,22 @@ Update history:
   both bail_vide copies and doc etatpaiement) free their result set
   only when the query returned one, the write_file fall-through
   used to call free() on the null initialiser.
+
+- 2026-12-02: GETPOSTINT sweep, part one, the ajax, building,
+  compteur, compteurcost and cost pages, the shared class and
+  ImmoPayment: the int-checked GETPOST reads become GETPOSTINT()
+  calls (the core wrapper applies the same is_numeric gate then
+  casts to int, and both CI cores 20.0.4 and 24.0.4 define it);
+  the redundant (int) casts in front of those reads are gone; the
+  pagination lines take the core 24 idiom
+  GETPOSTISSET('pageplusone') ? (GETPOSTINT('pageplusone') - 1)
+  : GETPOSTINT('page'); the three decimal inputs keep their
+  value through GETPOSTFLOAT() instead (total_charge on the
+  receipt regularisation, amount on the cost card, counterValue
+  in the public counter ajax, whose qty assignment loses its
+  (float) cast); the payment creation page reads num_payment
+  with the default check like its sibling pages, the int gate
+  used to blank non-numeric cheque numbers; ImmoPayment::create()
+  feeds its fk_receipt, fk_mode_reglement, fk_property, fk_renter
+  and fk_rent columns as (int) casts instead of db->escape()d
+  strings.

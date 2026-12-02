@@ -54,7 +54,7 @@ dol_include_once('/ultimateimmo/lib/ultimateimmo_immobuilding.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "companies"));
 
 // Get parameters
-$id = GETPOST('id', 'int');
+$id = GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action = GETPOST('action', 'aZ09');
 $cancel     = GETPOST('cancel', 'aZ09');

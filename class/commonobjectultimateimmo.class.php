@@ -46,7 +46,7 @@ class CommonObjectUltimateImmo extends CommonObject
 	{
 		global $form;
 		if ($val['label']=='Civility') {
-			$this->civility_id	= GETPOST("civility_id", 'int') ? GETPOST('civility_id', 'int') : $this->civility_id;
+			$this->civility_id	= GETPOSTINT("civility_id") ? GETPOSTINT('civility_id') : $this->civility_id;
 
 			if ($this->civility_id) {
 				$tmparray = array();
@@ -56,9 +56,9 @@ class CommonObjectUltimateImmo extends CommonObject
 			}
 
 			// civility
-			print $this->select_civility(GETPOSTISSET("civility_id") != '' ? GETPOST("civility_id", 'int') : $this->civility_id, 'civility_id');
+			print $this->select_civility(GETPOSTISSET("civility_id") != '' ? GETPOSTINT("civility_id") : $this->civility_id, 'civility_id');
 		} elseif ($val['label']=='Country') {
-			$this->country_id = GETPOST('country_id', 'int') ? GETPOST('country_id', 'int') : $this->country_id;
+			$this->country_id = GETPOSTINT('country_id') ? GETPOSTINT('country_id') : $this->country_id;
 			if ($this->country_id) {
 				$tmparray = $this->getCountry($this->country_id, 'all');
 				$this->country_code = $tmparray['code'];

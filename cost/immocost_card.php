@@ -35,13 +35,13 @@ dol_include_once('/ultimateimmo/lib/immocost.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other"));
 
 // Get parameters
-$id = GETPOST('id', 'int');
+$id = GETPOSTINT('id');
 $ref = GETPOST('ref', 'alpha');
 $action = GETPOST('action', 'alpha');
 $confirm = GETPOST('confirm', 'alpha');
 $massaction = GETPOST('massaction', 'alpha');
 $cancel = GETPOST('cancel', 'aZ09');
-$lineid = GETPOST('lineid', 'int');
+$lineid = GETPOSTINT('lineid');
 $backtopage = GETPOST('backtopage', 'alpha');
 
 // Initialize technical objects
@@ -110,7 +110,7 @@ if (empty($reshook)) {
 			setEventMessages($langs->trans("NoCloneOptionsSpecified"), null, 'errors');
 		} else {
 			$objectutil = dol_clone($object, 1); // To avoid to denaturate loaded object when setting some properties for clone or if createFromClone modifies the object. We use native clone to keep this->db valid.
-			//$objectutil->date = dol_mktime(12, 0, 0, GETPOST('newdatemonth', 'int'), GETPOST('newdateday', 'int'), GETPOST('newdateyear', 'int'));
+			//$objectutil->date = dol_mktime(12, 0, 0, GETPOSTINT('newdatemonth'), GETPOSTINT('newdateday'), GETPOSTINT('newdateyear'));
 			// ...
 			$result = $objectutil->createFromClone($user, (($object->id > 0) ? $object->id : $id));
 			if (is_object($result) || $result > 0) {
@@ -124,13 +124,13 @@ if (empty($reshook)) {
 				$objectUpd = new ImmoCost($db);
 				$objectUpd->fetch($newid);
 				$key = 'date_start';
-				$objectUpd->date_start = dol_mktime(12, 0, 0, (int) GETPOST($key . 'month', 'int'), (int) GETPOST($key . 'day', 'int'), (int) GETPOST($key . 'year', 'int'));    // for date without hour, we use gmt
+				$objectUpd->date_start = dol_mktime(12, 0, 0, GETPOSTINT($key . 'month'), GETPOSTINT($key . 'day'), GETPOSTINT($key . 'year'));    // for date without hour, we use gmt
 				//$key='date_end';
-				//$objectUpd->date_end=dol_mktime(12, 0, 0, GETPOST($key.'month', 'int'), GETPOST($key.'day', 'int'), GETPOST($key.'year', 'int'));	// for date without hour, we use gmt
+				//$objectUpd->date_end=dol_mktime(12, 0, 0, GETPOSTINT($key.'month'), GETPOSTINT($key.'day'), GETPOSTINT($key.'year'));	// for date without hour, we use gmt
 				$objectUpd->date_end = $objectUpd->date_start;
 				$objectUpd->label = GETPOST('label', 'alpha');
 				$objectUpd->ref = GETPOST('label', 'alpha');
-				$objectUpd->amount = price2num(GETPOST('amount', 'int'));
+				$objectUpd->amount = GETPOSTFLOAT('amount');
 				$result = $objectUpd->update($user);
 				if ($result < 0) {
 					setEventMessages($objectUpd->error, $objectUpd->errors, 'errors');

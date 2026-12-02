@@ -30,10 +30,10 @@ dol_include_once('ultimateimmo/class/ultimateimmo_infobox.class.php');
 
 
 
- $boxid=GETPOST('boxid', 'int');
+ $boxid=GETPOSTINT('boxid');
  $boxorder=GETPOST('boxorder');
- $zone=GETPOST('zone', 'int');
- $userid=GETPOST('userid', 'int');
+ $zone=GETPOSTINT('zone');
+ $userid=GETPOSTINT('userid');
 
 
  /*
