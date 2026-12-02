@@ -1550,3 +1550,16 @@ Update history:
   VAT rate as an integer ((int) GETPOST, 5.5 becomes 5); the
   rate goes through price2num() now, and the five pages that
   read ids and years with (int) GETPOST() use GETPOSTINT().
+
+- 2026-12-03: the activation of a French company fills the two
+  empty dictionaries the rent workflow needs: the eleven
+  mandatory real estate diagnostics (DPE, amiante, plomb,
+  termites, electricity, gas, ERP, Carrez, sanitation,
+  airport noise, pool) of c_ultimateimmo_diagnostic, and the
+  quarterly IRL of INSEE (2022 Q1 to 2025 Q4, base 100 fourth
+  quarter 1998, Informations rapides of 2026-01-15) of
+  ultimateimmo_immoindice. Each table is filled only when it
+  is still empty, and nothing is inserted for another country;
+  the ImmoIndice dictionary (dict.php?id=8) feeds the annual
+  rent revision of the receipt card, which divides the current
+  index by the reference one.

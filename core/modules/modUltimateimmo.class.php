@@ -1241,7 +1241,7 @@ class modUltimateimmo extends DolibarrModules
 	 */
 	public function init($options = '')
 	{
-		global $langs, $conf;
+		global $conf, $langs, $mysoc;
 		$this->_load_tables('/ultimateimmo/sql/');
 
 		// Create extrafields
@@ -1259,6 +1259,65 @@ class modUltimateimmo extends DolibarrModules
 					(0, 'STATUS_DRAFT', '" . $langs->trans("Draft") . "', 1),
 					(1, 'STATUS_VALIDATED', '" . $langs->trans("Validate") . "', 1);"
 		);
+
+		// The diagnostics and rent-index dictionaries ship empty
+		// upstream. A company that declares France receives, on
+		// activation, the mandatory French real estate diagnostics
+		// and the quarterly IRL reference values (INSEE, base 100
+		// fourth quarter 1998) the annual rent revision divides;
+		// the rows come from the INSEE Informations rapides of
+		// 2026-01-15. Each table is filled only when it is still
+		// empty, so a reactivation never duplicates nor overwrites
+		// what the users recorded themselves, and nothing is
+		// inserted for another country (the dictionaries of the
+		// dict.php tabs stay the source of truth for every other
+		// case).
+		if (is_object($mysoc) && $mysoc->country_code == 'FR') {
+			$resql = $this->db->query("SELECT COUNT(*) AS nb FROM " . MAIN_DB_PREFIX . "c_ultimateimmo_diagnostic");
+			$nbdict = ($resql ? (int) $this->db->fetch_object($resql)->nb : 0);
+			if ($resql) {
+				$this->db->free($resql);
+			}
+			if ($nbdict == 0) {
+				$sql[] = "INSERT INTO " . MAIN_DB_PREFIX . "c_ultimateimmo_diagnostic (code, entity, label, active) VALUES
+					('DPE', " . (int) $conf->entity . ", 'Diagnostic de performance énergétique', 1),
+					('AMIANTE', " . (int) $conf->entity . ", 'Amiante : dossier amiante des parties privatives (DAPP)', 1),
+					('PLOMB', " . (int) $conf->entity . ", 'Plomb : constat de risque d''exposition au plomb (CREP)', 1),
+					('TERMITES', " . (int) $conf->entity . ", 'Termites : état parasitaire', 1),
+					('ELEC', " . (int) $conf->entity . ", 'État de l''installation intérieure d''électricité', 1),
+					('GAZ', " . (int) $conf->entity . ", 'État de l''installation intérieure de gaz', 1),
+					('ERP', " . (int) $conf->entity . ", 'État des risques naturels, miniers et technologiques', 1),
+					('CARREZ', " . (int) $conf->entity . ", 'Mesurage de superficie (loi Carrez)', 1),
+					('ASSAIN', " . (int) $conf->entity . ", 'Assainissement non collectif (SPANC)', 1),
+					('BRUIT', " . (int) $conf->entity . ", 'Nuisances sonores (aérodrome)', 1),
+					('PISCINE', " . (int) $conf->entity . ", 'Sécurité des piscines', 1);";
+			}
+
+			$resql = $this->db->query("SELECT COUNT(*) AS nb FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoindice");
+			$nbindice = ($resql ? (int) $this->db->fetch_object($resql)->nb : 0);
+			if ($resql) {
+				$this->db->free($resql);
+			}
+			if ($nbindice == 0) {
+				$sql[] = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immoindice (date_start, date_end, type_indice, amount, active) VALUES
+					('2022-01-01', '2022-03-31', 'IRL INSEE', 133.93, 1),
+					('2022-04-01', '2022-06-30', 'IRL INSEE', 135.84, 1),
+					('2022-07-01', '2022-09-30', 'IRL INSEE', 136.27, 1),
+					('2022-10-01', '2022-12-31', 'IRL INSEE', 137.26, 1),
+					('2023-01-01', '2023-03-31', 'IRL INSEE', 138.61, 1),
+					('2023-04-01', '2023-06-30', 'IRL INSEE', 140.59, 1),
+					('2023-07-01', '2023-09-30', 'IRL INSEE', 141.03, 1),
+					('2023-10-01', '2023-12-31', 'IRL INSEE', 142.06, 1),
+					('2024-01-01', '2024-03-31', 'IRL INSEE', 143.46, 1),
+					('2024-04-01', '2024-06-30', 'IRL INSEE', 145.17, 1),
+					('2024-07-01', '2024-09-30', 'IRL INSEE', 144.51, 1),
+					('2024-10-01', '2024-12-31', 'IRL INSEE', 144.64, 1),
+					('2025-01-01', '2025-03-31', 'IRL INSEE', 145.47, 1),
+					('2025-04-01', '2025-06-30', 'IRL INSEE', 146.68, 1),
+					('2025-07-01', '2025-09-30', 'IRL INSEE', 145.77, 1),
+					('2025-10-01', '2025-12-31', 'IRL INSEE', 145.78, 1);";
+			}
+		}
 
 		// Document templates
 		$moduledir = 'ultimateimmo';
