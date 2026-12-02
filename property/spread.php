@@ -196,7 +196,7 @@ if (!empty($object->lines)) {
 
 	print '</table>';
 
-	print $form->buttonsSaveCancel("Save");
+	print $html->buttonsSaveCancel("Save");
 	print '</form>';
 }
 

@@ -56,6 +56,7 @@ $object = new ImmoProperty($db);
 $object->fetch($id, $ref);
 $compteurstatic = new ImmoCompteur($db);
 $properties = new ImmoProperty($db);
+$form = new Form($db);
 
 llxHeader ( '', $langs->trans("Property").' | '.$langs->trans("Bilan"), '' );
 

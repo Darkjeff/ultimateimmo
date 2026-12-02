@@ -797,6 +797,25 @@ Warning/Deprecated/Notice now failures):
       property_exists($this, 'socid') although ImmoReceipt
       declares fk_soc only: the copy never ran, the guard
       compares the fk_soc both objects declare now.
+    - the receipt card read $receipt->paye in its view buttons
+      while $receipt only exists in the edit branch: the answer
+      is null, and null == 0 rendered the RegulCharge, DoPayment
+      and ClassifyPaid buttons as if every receipt was unpaid;
+      the view reads $object->paye now.
+    - property/diagnostic.php and property/spread.php call
+      $form->editfieldkey(), $form->editfieldval() and
+      $form->buttonsSaveCancel() while the pages create $html
+      (copy-paste): the inline edit of the owner ref and the
+      save row of the spread answered fatal errors on an
+      undefined $form; both call $html now, and
+      property/immoproperty_compteur.php creates the Form its
+      filter row reads.
+    - cost_renter.php printed the stale total of the section
+      above in every row of the differential table: the row
+      total is computed per building now; cost/stats.php reads
+      its $total Average on a failed query instead of an
+      undefined variable; admin/gmaps.php hoists its $mesg init
+      out of the save branch the footer never enters.
     The other reports are genuine page-local reads
     (GETPOST-initialized ids, upload_dir before the id test,
     sortfield of location_card): fixed with the core idioms; no

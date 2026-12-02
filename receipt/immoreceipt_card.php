@@ -1405,7 +1405,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 
 		if (empty($reshook)) {
 			//Regul charge
-			if ($receipt->paye == 0 && $permissiontoadd) {
+			if ($object->paye == 0 && $permissiontoadd) {
 				print '<a class="butAction" href="' . $_SERVER["PHP_SELF"] . '?id=' . $id . '&action=regulcharge">' . $langs->trans('RegulCharge') . '</a>' . "\n";
 			}
 
@@ -1432,7 +1432,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 			print '<div class="inline-block divButAction"><a class="butAction" href="' . $_SERVER['PHP_SELF'] . '?action=builddoc&id=' . $id . '">' . $langs->trans('Quittance') . '</a></div>';
 
 			// Create payment
-			if ($receipt->paye == 0 && $permissiontoadd) {
+			if ($object->paye == 0 && $permissiontoadd) {
 				if ($remaintopay == 0) {
 					print '<div class="inline-block divButAction"><span class="butActionRefused" title="' . $langs->trans("DisabledBecauseRemainderToPayIsZero") . '">' . $langs->trans('DoPayment') . '</span></div>';
 				} else {
@@ -1441,7 +1441,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 			}
 
 			// Classify 'paid'
-			if ($receipt->paye == 0 && round($remaintopay) <= 0) {
+			if ($object->paye == 0 && round($remaintopay) <= 0) {
 				print '<div class="inline-block divButAction">';
 			print '<form method="post" action="' . $_SERVER['PHP_SELF'] . '?id=' . $id . '">';
 			print '<input type="hidden" name="token" value="' . newToken() . '">';

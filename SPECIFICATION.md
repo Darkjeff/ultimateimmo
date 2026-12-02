@@ -1490,3 +1490,15 @@ Update history:
   so the next analyse run snapshots the current findings of the
   lifted undefined-variable families and commits the shrunken
   state (the documented regeneration dance).
+
+- 2026-12-02: the last undefined-variable reports lift real
+  defects: the receipt card view buttons read $receipt->paye
+  (null == 0: every receipt looked unpaid) where the fetched
+  $object carries the flag; diagnostic.php and spread.php call
+  the $form they never create instead of the $html they do
+  (inline owner edit and save row were fatal);
+  immoproperty_compteur.php creates the Form its filter row
+  reads; cost_renter.php computes the row total of the
+  differential table instead of printing the stale total of the
+  section above; stats.php and gmaps.php init the $total and
+  $mesg their failed-query and footer paths read (case 57).

@@ -216,6 +216,8 @@ if (!empty($search_owner)) {
 	$sql .= ' AND ip.fk_owner='.(int)$search_owner;
 }
 
+// The Average row below reads $total even when the query fails.
+$total = 0;
 $resql = $db->query($sql);
 if ($resql) {
 	$i = 0;

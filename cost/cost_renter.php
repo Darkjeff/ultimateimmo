@@ -267,9 +267,11 @@ print '<td align="right"><b>'.$langs->trans("Total").'</b></td></tr>';
 foreach( $value_array as $key=>$val )
 {
 	print '<tr class="oddeven"><td>' . $key. '</td>';
+	$total = 0;
 	foreach( $months_list as $month_num => $month_name )
 	{
 		print '<td align="right">' . $val [$month_num] . '</td>';
+		$total += $val [$month_num];
 	}
 	print '<td align="right"><b>' . $total . '</b></td>';
 	print '</tr>';
