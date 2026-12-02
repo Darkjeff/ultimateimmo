@@ -1,11 +1,3073 @@
-# PLACEHOLDER: no baseline snapshot.
-# The next analyse.yml run replaces this file with the generated
-# PHPStan baseline of the current findings (see
-# .github/workflows/analyse.yml); from then on only NEW findings fail
-# the job, and the shrinking of this file is the progress bar of the
-# batch resolution (TODO.md). Resetting this file to this placeholder
-# (and .phan/baseline.txt to its own placeholder) is the documented
-# regeneration dance of a batch of fixes: the run snapshots the
-# current findings and commits the shrunken baselines.
 parameters:
-	ignoreErrors: []
+	ignoreErrors:
+		-
+			message: '#^Variable \$mesg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/gmaps.php
+
+		-
+			message: '#^Variable \$error might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: admin/immoreceipt.php
+
+		-
+			message: '#^Variable \$filelist might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/immoreceipt.php
+
+		-
+			message: '#^Variable \$error might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/public.php
+
+		-
+			message: '#^Variable \$renterId might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: ajax/publiccounter.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: building/immobuilding_agenda.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: building/immobuilding_card.php
+
+		-
+			message: '#^Variable \$soc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: building/immobuilding_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: building/immobuilding_card.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: building/immobuilding_document.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 3
+			path: class/actions_ultimateimmo.class.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 3
+			path: class/actions_ultimateimmo.class.php
+
+		-
+			message: '#^Undefined variable\: \$disabled$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/actions_ultimateimmo.class.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 14
+			path: class/actions_ultimateimmo.class.php
+
+		-
+			message: '#^Method CommonObjectUltimateImmo\:\:showInputField\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/commonobjectultimateimmo.class.php
+
+		-
+			message: '#^Method CommonObjectUltimateImmo\:\:showOutputField\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 3
+			path: class/commonobjectultimateimmo.class.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$dbtouse \(int\) of method FormUltimateimmo\:\:getJuridique\(\) is incompatible with type DoliDB\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$outputlangs \(string\) of method FormUltimateimmo\:\:getJuridique\(\) is incompatible with type Translate\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Default value of the parameter \#6 \$searchlabel \(string\) of method FormUltimateimmo\:\:getJuridique\(\) is incompatible with type int\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Method FormUltimateimmo\:\:getLabelBuiltDate\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Undefined variable\: \$filter$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Undefined variable\: \$htmloption$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Undefined variable\: \$maxlength$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Undefined variable\: \$rowid$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Variable \$filter in empty\(\) is never defined\.$#'
+			identifier: empty.variable
+			count: 1
+			path: class/html.formultimateimmo.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''date_creation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''date_modification'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''label'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''ref'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''status'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Right side of \|\| is always true\.$#'
+			identifier: booleanOr.rightAlwaysTrue
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Parameter \#3 \$notrigger of method CommonObject\:\:deleteLineCommon\(\) expects int, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoCompteur_Cost and ''date_creation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoCompteur_Cost and ''date_modification'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoCompteur_Cost and ''ref'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoCompteur_Cost and ''status'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Parameter \#3 \$notrigger of method CommonObject\:\:deleteLineCommon\(\) expects int, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Method ImmoCompteur_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immocompteur_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocompteur_type.class.php
+
+		-
+			message: '#^Method ImmoCost\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immocost.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost.class.php
+
+		-
+			message: '#^Property ImmoCost\:\:\$fk_element \(int\) does not accept default value of type string\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: class/immocost.class.php
+
+		-
+			message: '#^Method ImmoCost_Detail\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 6
+			path: class/immocost_detail.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost_detail.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost_detail.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost_detail.class.php
+
+		-
+			message: '#^Parameter \#4 \$pictoisfullpath of function img_picto expects int\<0, 1\>, false given\.$#'
+			identifier: argument.type
+			count: 10
+			path: class/immocost_detail.class.php
+
+		-
+			message: '#^Method ImmoCost_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immocost_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immocost_type.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoIndice and ''date_creation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoIndice and ''date_modification'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoIndice and ''ref'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoIndice and ''status'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Parameter \#3 \$notrigger of method CommonObject\:\:deleteLineCommon\(\) expects int, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Variable \$url in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''default'' \(''default'', ''default''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Class ImmoOwnerLine does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$dbtouse \(int\) of method ImmoOwner\:\:getCivilityLabel\(\) is incompatible with type DoliDB\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$dbtouse \(int\) of method ImmoOwner\:\:getCountry\(\) is incompatible with type DoliDB\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$outputlangs \(string\) of method ImmoOwner\:\:getCivilityLabel\(\) is incompatible with type Translate\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$outputlangs \(string\) of method ImmoOwner\:\:getCountry\(\) is incompatible with type Translate\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Default value of the parameter \#6 \$searchlabel \(string\) of method ImmoOwner\:\:getCivilityLabel\(\) is incompatible with type int\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Default value of the parameter \#6 \$searchlabel \(string\) of method ImmoOwner\:\:getCountry\(\) is incompatible with type int\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Property ImmoOwner\:\:\$fk_element \(int\) does not accept default value of type string\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Method ImmoOwner_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immoowner_type.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immoowner_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger \(bool\) of method ImmoOwner_Type\:\:createCommon\(\) should be compatible with parameter \$notrigger \(int\<0, 1\>\) of method CommonObject\:\:createCommon\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: class/immoowner_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoowner_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoowner_type.class.php
+
+		-
+			message: '#^Undefined variable\: \$val$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/immoowner_type.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immopayment.class.php
+
+		-
+			message: '#^Loose comparison using \=\= between class\-string\<\$this\(ImmoPayment\)\> and ''Fournisseur'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 2
+			path: class/immopayment.class.php
+
+		-
+			message: '#^Method ImmoPayment\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immopayment.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immopayment.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immopayment.class.php
+
+		-
+			message: '#^Variable \$amount might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/immopayment.class.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''default'' \(''default'', ''default''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$dbtouse \(int\) of method ImmoProperty\:\:getCountry\(\) is incompatible with type DoliDB\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$outputlangs \(string\) of method ImmoProperty\:\:getCountry\(\) is incompatible with type Translate\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^Default value of the parameter \#6 \$searchlabel \(string\) of method ImmoProperty\:\:getCountry\(\) is incompatible with type int\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^Method ImmoProperty_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immoproperty_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoproperty_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoproperty_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoproperty_type.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Method ImmoReceipt\:\:getNextNumRef\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 2
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger \(bool\) of method ImmoReceipt\:\:createCommon\(\) should be compatible with parameter \$notrigger \(int\<0, 1\>\) of method CommonObject\:\:createCommon\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Undefined variable\: \$socid$#'
+			identifier: variable.undefined
+			count: 2
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Variable \$result might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Variable \$socid in empty\(\) is never defined\.$#'
+			identifier: empty.variable
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immorent.class.php
+
+		-
+			message: '#^Method ImmoRent\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immorent.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immorent.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immorent.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immorent.class.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''default'' \(''default'', ''default''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$dbtouse \(int\) of method ImmoRenter\:\:getCivilityLabel\(\) is incompatible with type DoliDB\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$dbtouse \(int\) of method ImmoRenter\:\:getCountry\(\) is incompatible with type DoliDB\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$outputlangs \(string\) of method ImmoRenter\:\:getCivilityLabel\(\) is incompatible with type Translate\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$outputlangs \(string\) of method ImmoRenter\:\:getCountry\(\) is incompatible with type Translate\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Default value of the parameter \#6 \$searchlabel \(string\) of method ImmoRenter\:\:getCivilityLabel\(\) is incompatible with type int\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Default value of the parameter \#6 \$searchlabel \(string\) of method ImmoRenter\:\:getCountry\(\) is incompatible with type int\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Method ImmoRenter\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 3
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger \(bool\) of method ImmoRenter\:\:createCommon\(\) should be compatible with parameter \$notrigger \(int\<0, 1\>\) of method CommonObject\:\:createCommon\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger \(bool\) of method ImmoRenter\:\:updateCommon\(\) should be compatible with parameter \$notrigger \(int\<0, 1\>\) of method CommonObject\:\:updateCommon\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Method ImmoRenter_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: class/immorenter_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immorenter_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immorenter_type.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immorenter_type.class.php
+
+		-
+			message: '#^Undefined variable\: \$langs$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/immorenter_type.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''date_creation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''date_modification'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''ref'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''status'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:deleteCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Parameter \#3 \$notrigger of method CommonObject\:\:deleteLineCommon\(\) expects int, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Variable \$url in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Call to function is_object\(\) with object will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/ultimateimmo_modele_boxes.class.php
+
+		-
+			message: '#^Constructor of class UltimateImmoModeleBoxes has an unused parameter \$param\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: class/ultimateimmo_modele_boxes.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/ultimateimmo_modele_boxes.class.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: compteur/immocompteur_card.php
+
+		-
+			message: '#^Variable \$soc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: compteur/immocompteur_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: compteur/immocompteur_card.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: compteur/immocompteur_document.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: compteur/immocompteur_list.php
+
+		-
+			message: '#^Variable \$moreforfilter in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: compteur/stats_by_year.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: compteurcost/immocompteur_cost_card.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: compteurcost/immocompteur_cost_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: compteurcost/immocompteur_cost_list.php
+
+		-
+			message: '#^Method box_immorenter\:\:showBox\(\) with return type void returns string but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: core/boxes/box_immorenter.php
+
+		-
+			message: '#^Return type \(void\) of method box_immorenter\:\:showBox\(\) should be compatible with return type \(string\) of method ModeleBoxes\:\:showBox\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: core/boxes/box_immorenter.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$filter \(int\) of method mailing_mailinglist_ultimateimmo_immorenter\:\:getNbOfRecipients\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
+
+		-
+			message: '#^Method MailingTargets\:\:add_to_target\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
+
+		-
+			message: '#^Undefined variable\: \$langs$#'
+			identifier: variable.undefined
+			count: 2
+			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$filter \(int\) of method mailing_mailinglist_ultimateimmo_myobject\:\:getNbOfRecipients\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
+
+		-
+			message: '#^Method MailingTargets\:\:add_to_target\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''ImmoCompteur'' and ''ImmoCompteur'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: core/modules/modUltimateimmo.class.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: core/modules/modUltimateimmo.class.php
+
+		-
+			message: '#^Constant DOL_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Method pdf_bail_vide\:\:_pagehead\(\) with return type void returns \(float\|int\) but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Method pdf_bail_vide\:\:_tableau\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Method pdf_bail_vide\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 3
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_pagehead expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_ultimate_pagefoot expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_watermark expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_writeLinkedObjects expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of method CommonDocGenerator\:\:printRect\(\) expects TCPDF\|TCPDI, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of method pdf_bail_vide\:\:_pagehead\(\) expects PDF, TCPDF\|TCPDI given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#2 \$sourcecompany of function pdf_build_address expects Societe, ImmoOwner given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#3 \$y of method CommonDocGenerator\:\:printRect\(\) expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$carac_client$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$code$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$parameters$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$roundradius$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$widthrecbox$#'
+			identifier: variable.undefined
+			count: 2
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Variable \$i might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Variable \$j might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Variable \$resql might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Constant DOL_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Method pdf_etatpaiement\:\:_pagehead\(\) with return type void returns mixed but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Method pdf_etatpaiement\:\:_tableau\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Method pdf_etatpaiement\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 3
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_pagehead expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_ultimate_pagefoot expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of method CommonDocGenerator\:\:printRect\(\) expects TCPDF\|TCPDI, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of method pdf_etatpaiement\:\:_pagehead\(\) expects PDF, TCPDF\|TCPDI given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Parameter \#3 \$y of method CommonDocGenerator\:\:printRect\(\) expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Result of method pdf_etatpaiement\:\:_pagehead\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Undefined variable\: \$parameters$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Undefined variable\: \$roundradius$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Variable \$resql might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Constant DOL_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+		-
+			message: '#^Method pdf_quittance\:\:_pagefoot\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+		-
+			message: '#^Method pdf_quittance\:\:_pagehead\(\) with return type void returns \(float\|int\) but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+		-
+			message: '#^Method pdf_quittance\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 3
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_pagefoot expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#2 \$sourcecompany of function pdf_build_address expects Societe, ImmoOwner given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+		-
+			message: '#^Undefined variable\: \$text$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+		-
+			message: '#^Variable \$totalpaye might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$object \(string\) of method mod_ultimateimmo_standard\:\:ultimateimmo_get_num\(\) is incompatible with type object\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
+
+		-
+			message: '#^Method mod_ultimateimmo_standard\:\:getNextValue\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
+
+		-
+			message: '#^Constant DOL_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: core/modules/ultimateimmo/modules_ultimateimmo.php
+
+		-
+			message: '#^Default value of the parameter \#2 \$maxfilenamelength \(int\) of method ModelePDFUltimateimmo\:\:liste_modeles\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: core/modules/ultimateimmo/modules_ultimateimmo.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: core/modules/ultimateimmo/modules_ultimateimmo.php
+
+		-
+			message: '#^Parameter \#3 \$maxfilenamelength of function getListOfModels expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/modules_ultimateimmo.php
+
+		-
+			message: '#^Undefined variable\: \$file$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/modules_ultimateimmo.php
+
+		-
+			message: '#^Variable \$courrier might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: core/modules/ultimateimmo/modules_ultimateimmo.php
+
+		-
+			message: '#^Variable \$message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/modules_ultimateimmo.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: core/modules/ultimateimmo/modules_ultimateimmo.php
+
+		-
+			message: '#^Constant DOL_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Method pdf_bail_vide\:\:_pagehead\(\) with return type void returns \(float\|int\) but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Method pdf_bail_vide\:\:_tableau\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Method pdf_bail_vide\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 3
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_pagehead expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_ultimate_pagefoot expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_watermark expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_writeLinkedObjects expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of method CommonDocGenerator\:\:printRect\(\) expects TCPDF\|TCPDI, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of method pdf_bail_vide\:\:_pagehead\(\) expects PDF, TCPDF\|TCPDI given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#2 \$sourcecompany of function pdf_build_address expects Societe, ImmoOwner given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Parameter \#3 \$y of method CommonDocGenerator\:\:printRect\(\) expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$carac_client$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$code$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$parameters$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$roundradius$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Undefined variable\: \$widthrecbox$#'
+			identifier: variable.undefined
+			count: 2
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Variable \$i might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Variable \$j might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Variable \$resql might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Constant DOL_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Method pdf_quittance\:\:_pagefoot\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Method pdf_quittance\:\:_pagehead\(\) with return type void returns \(float\|int\) but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Method pdf_quittance\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 3
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_pagefoot expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_pagehead expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_watermark expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of function pdf_writeLinkedObjects expects TCPDF, PDF given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#1 \$pdf of method pdf_quittance\:\:_pagehead\(\) expects PDF, TCPDF\|TCPDI given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#2 \$form of function price expects int\<0, 1\>, 2 given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Parameter \#2 \$sourcecompany of function pdf_build_address expects Societe, ImmoOwner given\.$#'
+			identifier: argument.type
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Undefined variable\: \$carac_client$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Undefined variable\: \$text$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Variable \$resql might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Variable \$totalpaye might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Variable \$total might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost/cost_renter.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: cost/immocost_agenda.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost/immocost_agenda.php
+
+		-
+			message: '#^Loose comparison using \=\= between 1 and 0 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: cost/immocost_card.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: cost/immocost_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost/immocost_card.php
+
+		-
+			message: '#^Variable \$morehtmlref might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost/immocost_document.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost/immocost_document.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 2
+			path: cost/immocost_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: cost/immocost_list.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost/immocost_type_card.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 3
+			path: cost/immocost_type_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: cost/immocost_type_list.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Variable \$permissiontoadd in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Variable \$fields might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: cost/stats.php
+
+		-
+			message: '#^Variable \$form might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: cost/stats.php
+
+		-
+			message: '#^Variable \$total might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost/stats.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: cost/ventil_cost.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: cost_detail/immocost_detail_agenda.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost_detail/immocost_detail_agenda.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost_detail/immocost_detail_card.php
+
+		-
+			message: '#^Variable \$morehtmlref might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost_detail/immocost_detail_document.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost_detail/immocost_detail_document.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 4
+			path: cost_detail/immocost_detail_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: cost_detail/immocost_detail_list.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: cost_type/immocost_type_agenda.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost_type/immocost_type_agenda.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: cost_type/immocost_type_card.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 3
+			path: cost_type/immocost_type_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: cost_type/immocost_type_list.php
+
+		-
+			message: '#^Constant DOL_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: dashboard.php
+
+		-
+			message: '#^Offset ''url_add'' on array\{name\: string, color\: ''\#C19875'', icon\: ''fa\-money\-bill\-alt'', url\: mixed, right\: mixed, lines\: list\<array\{title\: mixed, value\: mixed, url\: non\-falsy\-string\}\>\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: dashboard.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: dashboard.php
+
+		-
+			message: '#^Constant DOL_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: dict.php
+
+		-
+			message: '#^Default value of the parameter \#2 \$obj \(string\) of function fieldList\(\) is incompatible with type object\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 4
+			path: dict.php
+
+		-
+			message: '#^Loose comparison using \!\= between mixed and \*NEVER\* will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Parameter \#4 \$nextpage of function print_fleche_navigation expects int, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Variable \$elementList might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Variable \$param in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Variable \$sql might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: dict.php
+
+		-
+			message: '#^Variable \$withentity might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: dict.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 4
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Variable \$permissiontoadd in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Variable \$soc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^Parameter \#1 \$code of function getFormeJuridiqueLabel expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/ultimateimmo.lib.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 4
+			path: lib/ultimateimmo.lib.php
+
+		-
+			message: '#^Variable \$align might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/ultimateimmo.lib.php
+
+		-
+			message: '#^Instantiated class Project not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: owner/immoowner_agenda.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: owner/immoowner_agenda.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: owner/immoowner_agenda.php
+
+		-
+			message: '#^Variable \$formproject might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_agenda.php
+
+		-
+			message: '#^Variable \$maxlength might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_agenda.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Instantiated class Project not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Property ImmoOwner\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Variable \$maxlength might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Instantiated class Project not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: owner/immoowner_document.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: owner/immoowner_document.php
+
+		-
+			message: '#^Variable \$formproject might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_document.php
+
+		-
+			message: '#^Variable \$maxlength might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_document.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_document.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: owner/immoowner_list.php
+
+		-
+			message: '#^Variable \$align might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: owner/immoowner_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: owner/immoowner_list.php
+
+		-
+			message: '#^Instantiated class Project not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: owner/immoowner_note.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: owner/immoowner_note.php
+
+		-
+			message: '#^Variable \$formproject might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_note.php
+
+		-
+			message: '#^Variable \$maxlength might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner/immoowner_note.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: owner_type/immoowner_type_card.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 3
+			path: owner_type/immoowner_type_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: owner_type/immoowner_type_list.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: payment/immopayment_agenda.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: payment/immopayment_agenda.php
+
+		-
+			message: '#^Function GETPOSTISSET invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$confirm might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$date_echeance might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$diroutputmassaction in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$morehtmlleft might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$newlang in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: payment/immopayment_document.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: payment/immopayment_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: payment/immopayment_list.php
+
+		-
+			message: '#^Variable \$form might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: property/diagnostic.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: property/immoproperty_agenda.php
+
+		-
+			message: '#^Property ImmoProperty\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: property/immoproperty_card.php
+
+		-
+			message: '#^Variable \$address in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: property/immoproperty_card.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: property/immoproperty_card.php
+
+		-
+			message: '#^Variable \$soc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: property/immoproperty_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: property/immoproperty_card.php
+
+		-
+			message: '#^Variable \$form might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: property/immoproperty_compteur.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: property/immoproperty_document.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: property/immoproperty_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: property/immoproperty_list.php
+
+		-
+			message: '#^Variable \$form might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: property/spread.php
+
+		-
+			message: '#^Variable \$renterId might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: public/index.php
+
+		-
+			message: '#^Variable \$resultDataBilan in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/index.php
+
+		-
+			message: '#^Variable \$resultDataCompteur in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/index.php
+
+		-
+			message: '#^Variable \$urldlfile might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/index.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: receipt/immoreceipt_agenda.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: receipt/immoreceipt_agenda.php
+
+		-
+			message: '#^Variable \$permissiontoadd might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: receipt/immoreceipt_agenda.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: receipt/immoreceipt_agenda.php
+
+		-
+			message: '#^Parameter \#1 \$links of function dol_get_fiche_head expects array\<int, array\<int\<0, 5\>, string\>\>, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Property ImmoReceipt\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$balance might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$formquestion might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$hidedesc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$hidedetails might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$hideref might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$newlang in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$outputlangs might not be defined\.$#'
+			identifier: variable.undefined
+			count: 8
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$receipt might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$totalpaye might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: receipt/immoreceipt_document.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: receipt/immoreceipt_document.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: receipt/immoreceipt_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: receipt/immoreceipt_list.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: receipt/immoreceipt_note.php
+
+		-
+			message: '#^Variable \$permissiontoadd might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: receipt/immoreceipt_note.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: receipt/payment/card.php
+
+		-
+			message: '#^Parameter \#2 \$active of function dol_get_fiche_head expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: receipt/payment/card.php
+
+		-
+			message: '#^Variable \$payment might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: receipt/payment/card.php
+
+		-
+			message: '#^Constant ROWS_3 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: receipt/payment/paiement.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: receipt/payment/paiement.php
+
+		-
+			message: '#^Parameter \#2 \$check of function GETPOST expects ''''\|''alpha''\|''alphanohtml''\|''alphawithlgt''\|''array''\|''array\:alpha''\|''array\:alphanohtml''\|''array\:aZ09''\|''array\:int''\|''array\:intcomma''\|''array\:restricthtml''\|''aZ''\|''aZ09''\|''aZ09arobase''\|''aZ09comma''\|''custom''\|''email''\|''int''\|''intcomma''\|''nohtml''\|''none''\|''password''\|''restricthtml''\|''restricthtmlallowcl…''\|''restricthtmlallowif…''\|''restricthtmlallowli…''\|''restricthtmlallowun…''\|''san_alpha''\|''url'', ''string'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: receipt/payment/paiement.php
+
+		-
+			message: '#^Variable \$outputlangs might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: receipt/payment/paiement.php
+
+		-
+			message: '#^Variable \$sumpaid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: receipt/payment/paiement.php
+
+		-
+			message: '#^Instantiated class Project not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: rent/immorent_agenda.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: rent/immorent_agenda.php
+
+		-
+			message: '#^Variable \$formproject might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: rent/immorent_agenda.php
+
+		-
+			message: '#^Variable \$maxlength might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: rent/immorent_agenda.php
+
+		-
+			message: '#^Variable \$permissiontoadd might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: rent/immorent_agenda.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: rent/immorent_agenda.php
+
+		-
+			message: '#^Parameter \#1 \$mesg of function setEventMessages expects string\|null, array\<string\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: rent/immorent_card.php
+
+		-
+			message: '#^Parameter \#2 \$mesgs of function setEventMessages expects array\<string\>\|null, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: rent/immorent_card.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: rent/immorent_card.php
+
+		-
+			message: '#^Variable \$soc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: rent/immorent_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: rent/immorent_card.php
+
+		-
+			message: '#^Variable \$upload_dir in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: rent/immorent_card.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: rent/immorent_document.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: rent/immorent_list.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 2
+			path: rent/immorent_listx.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: rent/immorent_listx.php
+
+		-
+			message: '#^Instantiated class Project not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: rent/immorent_note.php
+
+		-
+			message: '#^Variable \$formproject might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: rent/immorent_note.php
+
+		-
+			message: '#^Variable \$maxlength might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: rent/immorent_note.php
+
+		-
+			message: '#^Variable \$permissiontoadd might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: rent/immorent_note.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: renter/immorenter_agenda.php
+
+		-
+			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: renter/immorenter_agenda.php
+
+		-
+			message: '#^Variable \$socid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: renter/immorenter_agenda.php
+
+		-
+			message: '#^File begins with UTF\-8 BOM character\. This may cause problems when running the code in the web browser\.$#'
+			identifier: whitespace.bom
+			count: 1
+			path: renter/immorenter_bilan.php
+
+		-
+			message: '#^Instantiated class Project not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Property ImmoRenter\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Variable \$maxlength might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Variable \$soc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: renter/immorenter_document.php
+
+		-
+			message: '#^Variable \$upload_dir might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: renter/immorenter_document.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: renter/immorenter_list.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: renter/immorenter_note.php
+
+		-
+			message: '#^Class RenterStats constructor invoked with 5 parameters, 1\-3 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: renter/immorenter_stats.php
+
+		-
+			message: '#^Parameter \#3 \$userid of class RenterStats constructor expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: renter/immorenter_stats.php
+
+		-
+			message: '#^Variable \$legend might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: renter/immorenter_stats.php
+
+		-
+			message: '#^Variable \$mesg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: renter/immorenter_stats.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: renter/location_card.php
+
+		-
+			message: '#^Variable \$param might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: renter/location_card.php
+
+		-
+			message: '#^Variable \$sortfield might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: renter/location_card.php
+
+		-
+			message: '#^Variable \$sortorder might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: renter/location_card.php
+
+		-
+			message: '#^Variable \$text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: renter/location_card.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immocost.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immocost.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immocost_detail.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immocost_detail.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immocost_type.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immocost_type.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immoowner.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immoowner.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immopayment.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immopayment.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immoproperty.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immoproperty.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immoreceipt.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immoreceipt.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immorent.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immorent.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immorenter.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immorenter.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immorenter_type.php
+
+		-
+			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: scripts/immorenter_type.php
+
+		-
+			message: '#^Variable \$SommeA might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: ultimateimmoindex.php
+
+		-
+			message: '#^Variable \$SommeB might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: ultimateimmoindex.php
+
+		-
+			message: '#^Variable \$SommeC might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: ultimateimmoindex.php
+
+		-
+			message: '#^Variable \$SommeD might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: ultimateimmoindex.php
