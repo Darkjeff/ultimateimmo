@@ -1140,3 +1140,8 @@ Update history:
   string|array<mixed> because listRentersForRenterType
   stores its renter cache in the property the varchar
   field tag used to type as a plain string.
+
+- 2026-12-02: the float margins flow through the returns:
+  pdf_ultimate_pagefoot and the _pagefoot wrappers of the
+  three calling pdf models type the footer height float
+  (the callers ignore the value, no site passes it on).

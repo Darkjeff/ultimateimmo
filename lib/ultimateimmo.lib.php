@@ -112,7 +112,7 @@ function ultimateimmoAdminPrepareHead()
  * 	@param	Object		$object			Object shown in PDF
  * 	@param	int			$showdetails	Show company adress details into footer (0=Nothing, 1=Show address, 2=Show managers, 3=Both)
  *  @param	int			$hidefreetext	1=Hide free text, 0=Show free text
- * 	@return	int							Return height of bottom margin including footer text
+ * 	@return	float							Return height of bottom margin including footer text
  */
 function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany, $marge_basse, $marge_gauche, $page_hauteur, $object, $showdetails = 0, $hidefreetext = 0)
 {

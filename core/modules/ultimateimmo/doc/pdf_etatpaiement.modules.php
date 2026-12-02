@@ -505,7 +505,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	 * 		@param	Object		$object				Object to show
 	 *      @param	Translate	$outputlangs		Object lang for output
 	 *      @param	int			$hidefreetext		1=Hide free text
-	 *      @return	int								Return height of bottom margin including footer text
+	 *      @return	float								Return height of bottom margin including footer text
 	 */
 	private function _pagefoot(&$pdf, $object, $outputlangs, $hidefreetext = 0)
 	{
