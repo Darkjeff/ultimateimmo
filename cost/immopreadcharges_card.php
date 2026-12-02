@@ -289,7 +289,7 @@ if ($action == 'create') {
 	print '</td>';
 	print '<td class="valuefieldcreate">';
 
-	print $formImmo->selectYearImmoCost();
+	$formImmo->selectYearImmoCost();
 	print '</td>';
 	print '</tr>';
 
