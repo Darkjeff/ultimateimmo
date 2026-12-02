@@ -440,7 +440,7 @@ compteur_workflow() {
 		# error at DEBUG level: the page only hides them.
 		if [ -f "${dolibarr_log}" ]; then
 			echo "ERROR: dolibarr.log window of the add:"
-			tail -n +"$((logstart + 1))" "${dolibarr_log}" | grep -aiE 'immocompteur|ErrorFieldRequired|DB_ERROR|Mandatory|query fail' | tail -40 | cut -c1-260
+			tail -n +"$((logstart + 1))" "${dolibarr_log}" | grep -aiE 'immocompteur|ErrorFieldRequired|DB_ERROR|Mandatory|query fail' | tail -40 | cut -c1-260 | sed 's/^/ERROR: dolibarr.log window: /'
 		fi
 		failed=1
 		return
@@ -537,7 +537,7 @@ if [ -n "${DOLIBARR_DOCUMENTS_ROOT:-}" ] && [ -f "${dolibarr_log}" ]; then
 	loglines=$(grep -aE ' (ERR|WARN) ' "${dolibarr_log}" | grep -aE 'ultimateimmo' | grep -av 'answered 404 for the tool' || true)
 	if [ -n "${loglines}" ]; then
 		echo "ERROR: dolibarr.log holds an ERR/WARN entry of the module"
-		printf '%s\n' "${loglines}" | head -30 | cut -c1-300
+		printf '%s\n' "${loglines}" | head -30 | cut -c1-300 | sed 's/^/ERROR: dolibarr.log: /'
 		failed=1
 	fi
 fi

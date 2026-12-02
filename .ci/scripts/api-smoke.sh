@@ -329,9 +329,9 @@ else
 		echo "ERROR: mcp diagnostics: dolibarr.log at ${mcplog}"
 		if [ -f "${mcplog}" ]; then
 			echo "ERROR: mcp diagnostics: $(wc -l < "${mcplog}") lines, the ERR lines:"
-			grep -aE ' ERR ' "${mcplog}" | tail -15 | cut -c1-300
+			grep -aE ' ERR ' "${mcplog}" | tail -15 | cut -c1-300 | sed 's/^/ERROR: mcp ERR: /'
 			echo "ERROR: mcp diagnostics: the last lines of the log:"
-			tail -25 "${mcplog}" | cut -c1-300
+			tail -25 "${mcplog}" | cut -c1-300 | sed 's/^/ERROR: mcp log: /'
 		else
 			echo "ERROR: mcp diagnostics: dolibarr.log does not exist"
 		fi
