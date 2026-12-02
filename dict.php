@@ -879,7 +879,7 @@ function fieldList($fieldlist, $obj = null, $tabname = '', $context = '')
 	global $conf, $langs, $db, $mysoc;
 	global $form;
 	global $region_id;
-	global $elementList, $sourceList, $localtax_typeList;
+	global $elementList, $sourceList;
 	global $bc;
 
 	$formadmin = new FormAdmin($db);

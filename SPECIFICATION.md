@@ -1507,3 +1507,9 @@ Update history:
   undefined-variable batch is lifted too, the next analyse run
   snapshots the findings again and commits the final shrunken
   baselines.
+
+- 2026-12-02: the fieldList() helper of dict.php stops declaring
+  the unused $localtax_typeList global of the core coredict
+  copy: the module dictionaries have no localtax field, and
+  the declaration kept the last
+  PhanPossiblyUndeclaredGlobalVariable occurrence alive.
