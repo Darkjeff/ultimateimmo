@@ -62,7 +62,7 @@ if ($boxorder && $zone != '' &&  $userid > 0)
 	// boxorder value is the target order: "A:idboxA1,idboxA2,A-B:idboxB1,idboxB2,B"
 	dol_syslog("AjaxBox boxorder=".$boxorder." zone=".$zone." userid=".$userid, LOG_DEBUG);
 
-	$result=UltimateImmoInfoBox::InfoBox::saveboxorder($db, $zone, $boxorder, $userid);
+	$result=UltimateImmoInfoBox::saveboxorder($db, $zone, $boxorder, $userid);
 	if ($result > 0)
 	{
 		$langs->load("boxes");

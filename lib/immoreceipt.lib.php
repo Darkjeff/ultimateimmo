@@ -1,5 +1,6 @@
 <?php
  /* Copyright (C) 2018-2019 Philippe GRAND 	<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +26,7 @@
  * Prepare array of tabs for ImmoReceipt
  *
  * @param	ImmoReceipt	$object		ImmoReceipt
- * @return 	array					Array of tabs
+ * @return 	array<int|string, mixed>					Array of tabs
  */
 function immoreceiptPrepareHead($object)
 {
