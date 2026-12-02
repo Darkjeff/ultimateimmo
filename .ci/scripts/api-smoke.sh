@@ -18,8 +18,11 @@
 # all; the authorizations answer of the admin key proves the
 # rights map; one full create/get/put/delete round trip walks the
 # rental chain (owner, property type, property, renter, rent,
-# receipt); the read-only key must read the lists and be refused
-# every write. The api keys are the ones .ci/scripts/activate-module
+# receipt); the three phase 2 workflow routes run their own round
+# trip (generate from the rent, validate, payment into a bank account
+# of the core banque module through the CRUD payment route); the
+# read-only key must read the lists and be refused every write. The
+# api keys are the ones .ci/scripts/activate-module
 # .php seeds. On a release carrying the ai module (Dolibarr 24 and
 # newer), the integrated MCP server answers the same registration
 # through the aimcp hook: initialize, tools/list, one tools/call
@@ -221,6 +224,76 @@ api "${tmp}/rent404.json" "GET a missing immorent" 404 "${adminkey}" "${apibase}
 api "${tmp}/r_del.json" "DELETE the immoreceipt" 200 "${adminkey}" -X DELETE "${apibase}/ultimateimmo/immoreceipts/${receiptid}" || true
 expect "the receipt delete success code" "$(jsonv "${tmp}/r_del.json" 'd["success"]["code"]')" "200"
 api "${tmp}/r_del404.json" "GET the deleted immoreceipt" 404 "${adminkey}" "${apibase}/ultimateimmo/immoreceipts/${receiptid}" || true
+
+# The phase 2 workflow routes. The generate route creates the
+# receipts of a set of rents the way the addall screen of the receipt
+# card does, validate moves the generated receipt out of draft and
+# answers 409 on a receipt already validated, and the addtobank route
+# writes a payment into a bank account of the core banque module,
+# activated by the CI setup. The payment mode and the country of the
+# bank account come from the core setup dictionaries, the way a user
+# picks them in the forms, and the payment itself is created through
+# the CRUD route with the amounts map create() reads. The payment is
+# deleted before the receipts, so the deletes of the chain below stay
+# the last ones to run.
+api "${tmp}/paytypes.json" "GET the core payment types" 200 "${adminkey}" "${apibase}/setup/dictionary/payment_types" || true
+paymentmodeid=$(jsonv "${tmp}/paytypes.json" '[r["id"] for r in d if r["code"] == "LIQ"][0] if any(r["code"] == "LIQ" for r in d) else ""')
+expectid "GET the core payment types (the base data must ship the LIQ mode)" "${paymentmodeid}"
+
+api "${tmp}/gen.json" "POST immoreceipts/generate" 200 "${adminkey}" \
+	-H 'Content-Type: application/json' \
+	--data "{\"rentids\":[${rentid}],\"label\":\"CISMAPI generate\",\"date_echeance\":${now},\"date_start\":${now},\"date_end\":${yearlater}}" \
+	"${apibase}/ultimateimmo/immoreceipts/generate" || true
+genid=$(jsonv "${tmp}/gen.json" 'd["ids"][0] if d.get("ids") else ""')
+expectid "POST immoreceipts/generate" "${genid}"
+
+api "${tmp}/genget.json" "GET the generated immoreceipt" 200 "${adminkey}" "${apibase}/ultimateimmo/immoreceipts/${genid}" || true
+expect "the generated receipt fk_rent" "$(jsonv "${tmp}/genget.json" 'int(d["fk_rent"])')" "${rentid}"
+expect "the generated receipt rentamount read back from the rent row" "$(jsonv "${tmp}/genget.json" 'float(d["rentamount"]) == 800')" "True"
+
+api "${tmp}/genval.json" "POST immoreceipts/{id}/validate" 200 "${adminkey}" -X POST "${apibase}/ultimateimmo/immoreceipts/${genid}/validate" || true
+expect "the validate success code" "$(jsonv "${tmp}/genval.json" 'd["success"]["code"]')" "200"
+expect "the validate message carries the new ref" "$(jsonv "${tmp}/genval.json" 'd["success"]["message"].startswith("ImmoReceipt validated (ref=")')" "True"
+
+api "${tmp}/genval409.json" "validate the receipt again" 409 "${adminkey}" -X POST "${apibase}/ultimateimmo/immoreceipts/${genid}/validate" || true
+
+api "${tmp}/payment.json" "POST immopayments" 200 "${adminkey}" \
+	-H 'Content-Type: application/json' \
+	--data "{\"ref\":\"CISMAPI-PAYMENT\",\"fk_payment\":1,\"date_payment\":${now},\"status\":1,\"amount\":850,\"amounts\":{\"${genid}\":850},\"fk_receipt\":${genid},\"fk_rent\":${rentid},\"fk_property\":${propertyid},\"fk_renter\":${renterid},\"fk_mode_reglement\":${paymentmodeid}}" \
+	"${apibase}/ultimateimmo/immopayments" || true
+paymentid=$(jsonv "${tmp}/payment.json" 'd')
+expectid "POST immopayments" "${paymentid}"
+
+api "${tmp}/country.json" "GET the France country id" 200 "${adminkey}" "${apibase}/setup/dictionary/countries/byCode/FR" || true
+countryid=$(jsonv "${tmp}/country.json" 'str(d.get("id", ""))')
+expectid "GET the France country id" "${countryid}"
+
+api "${tmp}/bank.json" "POST bankaccounts" 200 "${adminkey}" \
+	-H 'Content-Type: application/json' \
+	--data "{\"ref\":\"CISMAPI-BANK\",\"label\":\"Ci Smoke Bank Account\",\"type\":1,\"currency_code\":\"EUR\",\"country_id\":${countryid}}" \
+	"${apibase}/bankaccounts" || true
+bankaccountid=$(jsonv "${tmp}/bank.json" 'd')
+expectid "POST bankaccounts" "${bankaccountid}"
+
+api "${tmp}/atb.json" "POST immopayments/{id}/addtobank" 200 "${adminkey}" \
+	-H 'Content-Type: application/json' \
+	--data "{\"accountid\":${bankaccountid},\"label\":\"CISMAPI bank line\"}" \
+	"${apibase}/ultimateimmo/immopayments/${paymentid}/addtobank" || true
+expect "the addtobank success code" "$(jsonv "${tmp}/atb.json" 'd["success"]["code"]')" "200"
+
+api "${tmp}/atb409.json" "add the payment to the bank account again" 409 "${adminkey}" \
+	-H 'Content-Type: application/json' \
+	--data "{\"accountid\":${bankaccountid}}" \
+	"${apibase}/ultimateimmo/immopayments/${paymentid}/addtobank" || true
+
+api "${tmp}/blines.json" "GET the lines of the bank account" 200 "${adminkey}" "${apibase}/bankaccounts/${bankaccountid}/lines" || true
+expect "the bank account holds one line" "$(jsonv "${tmp}/blines.json" 'len(d)')" "1"
+
+api "${tmp}/p_del.json" "DELETE the immopayment" 200 "${adminkey}" -X DELETE "${apibase}/ultimateimmo/immopayments/${paymentid}" || true
+expect "the payment delete success code" "$(jsonv "${tmp}/p_del.json" 'd["success"]["code"]')" "200"
+api "${tmp}/gen_del.json" "DELETE the generated immoreceipt" 200 "${adminkey}" -X DELETE "${apibase}/ultimateimmo/immoreceipts/${genid}" || true
+expect "the generated receipt delete success code" "$(jsonv "${tmp}/gen_del.json" 'd["success"]["code"]')" "200"
+
 api "${tmp}/rent_del.json" "DELETE the immorent" 200 "${adminkey}" -X DELETE "${apibase}/ultimateimmo/immorents/${rentid}" || true
 api "${tmp}/prop_del.json" "DELETE the immoproperty" 200 "${adminkey}" -X DELETE "${apibase}/ultimateimmo/immoproperties/${propertyid}" || true
 api "${tmp}/renter_del.json" "DELETE the immorenter" 200 "${adminkey}" -X DELETE "${apibase}/ultimateimmo/immorenters/${renterid}" || true
@@ -242,6 +315,15 @@ api "${tmp}/ro_post.json" "POST immorenters with the read-only key" 403 "${reado
 	--data '{"ref":"CISMAPI-REFUSED","civility_id":3,"firstname":"No","lastname":"Write","birth":631152000,"status":1}' \
 	"${apibase}/ultimateimmo/immorenters" || true
 api "${tmp}/ro_del.json" "DELETE immorenters with the read-only key" 403 "${readonlykey}" -X DELETE "${apibase}/ultimateimmo/immorenters/999999999" || true
+
+api "${tmp}/ro_gen.json" "POST immoreceipts/generate with the read-only key" 403 "${readonlykey}" \
+	-H 'Content-Type: application/json' \
+	--data '{"rentids":[1],"date_echeance":1,"date_start":1,"date_end":1}' \
+	"${apibase}/ultimateimmo/immoreceipts/generate" || true
+api "${tmp}/ro_atb.json" "POST immopayments/{id}/addtobank with the read-only key" 403 "${readonlykey}" \
+	-H 'Content-Type: application/json' \
+	--data '{"accountid":1}' \
+	"${apibase}/ultimateimmo/immopayments/999999999/addtobank" || true
 
 # The integrated MCP server of the core ai module (Dolibarr 24 and
 # newer), the key .ci/scripts/activate-module.php seeds. A release

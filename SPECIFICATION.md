@@ -1330,3 +1330,13 @@ Update history:
   through checkRouteRight and _checkAccessToResource like the
   CRUD routes and enters the two analysers with no baseline
   addition.
+
+- 2026-12-02: the CI setup activates the core banque module and the
+  api smoke walks the phase 2 round trip: generate answers one id
+  read back on the rent (fk_rent and rentamount), validate answers
+  200 then 409, the payment is created through the CRUD route with
+  the amounts map, the bank account, its country and the LIQ payment
+  mode come from the core setup dictionaries, addtobank answers 200
+  then 409 and the account holds the line, and the read-only key is
+  refused on generate and addtobank; a phpunit guard test refuses
+  every generate payload without its mandatory fields.

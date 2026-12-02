@@ -178,6 +178,36 @@ final class UltimateimmoApiTest extends TestCase
 	}
 
 	/**
+	 * The phase 2 generate route refuses a payload without its
+	 * mandatory fields before it touches the database: the rentids
+	 * array and the three period dates, the unix timestamps the CRUD
+	 * create routes read too.
+	 */
+	public function testGenerateRefusesAPayloadWithoutItsMandatoryFields()
+	{
+		Ultimateimmo::setActingUser($this->loadCiUser(1));
+		$api = new UltimateimmoApiImmoreceipt($this->db);
+
+		$payloads = array(
+			'no payload at all' => null,
+			'no rentids' => array('date_echeance' => 1, 'date_start' => 1, 'date_end' => 1),
+			'an empty rentids' => array('rentids' => array(), 'date_echeance' => 1, 'date_start' => 1, 'date_end' => 1),
+			'a scalar rentids' => array('rentids' => 1, 'date_echeance' => 1, 'date_start' => 1, 'date_end' => 1),
+			'no date_echeance' => array('rentids' => array(1), 'date_start' => 1, 'date_end' => 1),
+			'no date_start' => array('rentids' => array(1), 'date_echeance' => 1, 'date_end' => 1),
+			'no date_end' => array('rentids' => array(1), 'date_echeance' => 1, 'date_start' => 1),
+		);
+		foreach ($payloads as $what => $payload) {
+			try {
+				$api->generate($payload);
+				$this->fail('generate() must refuse a payload with ' . $what);
+			} catch (RestException $e) {
+				$this->assertSame(400, $e->getCode(), 'generate() must answer 400 on ' . $what);
+			}
+		}
+	}
+
+	/**
 	 * The value guard of the api classes sanitizes a normal field, and
 	 * Dolibarr 24 also refuses the protected properties of an object
 	 * in an api payload. The refusal asserts only from 24 on: verified

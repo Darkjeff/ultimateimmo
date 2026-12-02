@@ -150,6 +150,20 @@ if (!empty($resultapi['errors'])) {
 }
 echo 'Module modApi activated (' . (int) $resultapi['nbmodules'] . " module(s))\n";
 
+// The immopayments/{id}/addtobank route writes the payment into a
+// bank account through ImmoPayment::addPaymentToBank(), which the
+// banque module gates: with the module off the method stays a silent
+// no-op that answers 1, so the smoke would prove nothing. The api
+// smoke creates its bank account through the core bankaccounts API,
+// the same activation call the module page makes, and a no-op on an
+// instance that already has the module on.
+$resultbanque = activateModule('modBanque');
+if (!empty($resultbanque['errors'])) {
+	fwrite(STDERR, 'Banque activation failed: ' . implode(' | ', $resultbanque['errors']) . "\n");
+	exit(1);
+}
+echo 'Module modBanque activated (' . (int) $resultbanque['nbmodules'] . " module(s))\n";
+
 // The integrated MCP server of the core ai module (Dolibarr 24 and
 // newer): the api smoke drives it the way an MCP client does, so the
 // release under test ships the module. 20.0.x carries no htdocs/ai at
