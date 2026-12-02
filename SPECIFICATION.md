@@ -424,6 +424,17 @@ handler skips a registration on a name conflict, and every tool
 refuses the operation when the service user lacks the matching
 right, the same way the REST route does.
 
+The answers of the tools are arrays, the return type the core
+handler enforces (`McpHandler::executeTool()` is typed `array`, so a
+scalar or object answer of a tool becomes a TypeError the protocol
+answers as a generic internal error): a create answers the id of
+the new record under the `id` key, a read answers the public fields
+of the record (the shape `_cleanObjectDatas()` leaves, which
+carries no `error` property the protocol layer would read as a
+refusal), a delete answers the success block of the route, and a
+refusal answers an array with an `error` key, which the protocol
+layer turns into the JSON-RPC error of the request.
+
 CI of the implementation: the 24.0.4 job enables the `ai` module
 and sets `AI_MCP_ENABLED`, `AI_MCP_API_KEY` and `AI_MCP_USER_ID` in
 the activation step, then the smoke calls `mcp_server.php` with

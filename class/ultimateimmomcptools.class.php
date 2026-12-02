@@ -157,9 +157,17 @@ class UltimateimmoMcpTools extends McpTool
 	 * it into the JSON-RPC error of the MCP protocol, and never into
 	 * an internal server error.
 	 *
+	 * The answer of every operation is an array, the return type the
+	 * core tool handler enforces (McpHandler::executeTool is typed
+	 * array, a scalar or object answer of a tool becomes a TypeError
+	 * the protocol answers as a generic internal error): a create
+	 * answers the id of the new record under the 'id' key, a read
+	 * answers the public fields of the record, a delete answers the
+	 * success block of the route.
+	 *
 	 * @param string $toolName The name of the tool to execute.
 	 * @param array<string, mixed> $args Associative array of arguments for the tool.
-	 * @return mixed The result of the tool execution.
+	 * @return array<int|string, mixed> The answer of the tool execution.
 	 */
 	public function execute(string $toolName, array $args)
 	{
@@ -201,7 +209,7 @@ class UltimateimmoMcpTools extends McpTool
 					if (empty($args['id'])) {
 						return array('error' => "The tool '" . $toolName . "' needs an 'id'.");
 					}
-					return $helper->get((int) $args['id']);
+					return self::asToolAnswer($helper->get((int) $args['id']));
 				case 'save':
 					if (!Ultimateimmo::checkRouteRight($route, 'write')) {
 						return self::refused($route, 'write');
@@ -212,9 +220,9 @@ class UltimateimmoMcpTools extends McpTool
 					}
 					/** @var array<string, mixed> $data */
 					if (empty($args['id'])) {
-						return $helper->post($data);
+						return self::asToolAnswer($helper->post($data));
 					}
-					return $helper->put((int) $args['id'], $data);
+					return self::asToolAnswer($helper->put((int) $args['id'], $data));
 				case 'delete':
 					if (!Ultimateimmo::checkRouteRight($route, 'delete')) {
 						return self::refused($route, 'delete');
@@ -299,6 +307,32 @@ class UltimateimmoMcpTools extends McpTool
 		/** @var class-string<UltimateimmoApiImmoowner>|class-string<UltimateimmoApiImmoproperty>|class-string<UltimateimmoApiImmobuilding>|class-string<UltimateimmoApiImmorenter>|class-string<UltimateimmoApiImmorent>|class-string<UltimateimmoApiImmoreceipt>|class-string<UltimateimmoApiImmopayment>|class-string<UltimateimmoApiImmocost>|class-string<UltimateimmoApiImmocostdetail>|class-string<UltimateimmoApiImmocosttype>|class-string<UltimateimmoApiImmocompteur>|class-string<UltimateimmoApiImmocompteurcost>|class-string<UltimateimmoApiImmoindice>|class-string<UltimateimmoApiImmoownertype>|class-string<UltimateimmoApiImmorentertype> $class */
 		$class = self::$helpers[$route];
 		return new $class($this->db);
+	}
+
+	/**
+	 * Map the answer of an api helper to the array the tool answers.
+	 *
+	 * The helpers answer the shape of their REST route: an int (the
+	 * id) on a create, the cleaned record object on a read, an array
+	 * on a delete. The core tool handler returns the answer through
+	 * a method typed array, so the scalars and objects become arrays
+	 * here: the id rides under the 'id' key, the record becomes the
+	 * array of its public properties (the shape _cleanObjectDatas
+	 * leaves carries no 'error' property, which the protocol layer
+	 * would read as a refusal).
+	 *
+	 * @param mixed $result The answer of the api helper
+	 * @return array<int|string, mixed> The array answer of the tool
+	 */
+	private static function asToolAnswer($result)
+	{
+		if (is_array($result)) {
+			return $result;
+		}
+		if (is_object($result)) {
+			return get_object_vars($result);
+		}
+		return array('id' => $result);
 	}
 
 	/**

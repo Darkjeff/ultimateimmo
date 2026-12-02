@@ -304,7 +304,7 @@ else
 	mcpexpect "the mcp authorizations allow immoowners POST" "$(jsonv "${tmp}/mcp_auth.json" '[r["POST"] for r in t["routes"] if r["route"] == "immoowners"][0]')" "True" "${tmp}/mcp_auth.json"
 
 	mcp "${tmp}/mcp_owner.json" "mcp tools/call immoowners save" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"ultimateimmo_immoowners_save","arguments":{"data":{"ref":"CISMMCP-OWNER","civility_id":3,"firstname":"Marie","lastname":"Cismcp","email":"cismcp-owner@example.com","address":"1 rue de la Gare","zip":"75001","town":"Paris","phone":"0102030405","status":1}}}}' || true
-	mcpownerid=$(jsonv "${tmp}/mcp_owner.json" 'str(t) if isinstance(t, int) else ""')
+	mcpownerid=$(jsonv "${tmp}/mcp_owner.json" 'str(t["id"]) if isinstance(t, dict) and isinstance(t.get("id"), int) else ""')
 	if ! printf '%s' "${mcpownerid}" | grep -qE '^[1-9][0-9]*$'; then
 		echo "ERROR: mcp tools/call immoowners save returned '${mcpownerid}', expected the id of the new record :: $(head -c 400 "${tmp}/mcp_owner.json" 2>/dev/null | tr -d '\r' | tr -s ' \n' ' ')"
 		failed=1

@@ -305,7 +305,7 @@ final class UltimateimmoApiTest extends TestCase
 		$user = $this->loadCiUser(1);
 		$tools = new UltimateimmoMcpTools($this->db, $user, $conf);
 
-		$ownerid = $tools->execute('ultimateimmo_immoowners_save', array('data' => array(
+		$answer = $tools->execute('ultimateimmo_immoowners_save', array('data' => array(
 			'ref' => 'CISMMCP-TEST-OWNER',
 			'civility_id' => 3,
 			'firstname' => 'Marie',
@@ -317,12 +317,15 @@ final class UltimateimmoApiTest extends TestCase
 			'phone' => '0102030405',
 			'status' => 1,
 		)));
-		$this->assertIsInt($ownerid, 'The save tool must answer the id of the new record');
-		$this->assertGreaterThan(0, $ownerid, 'The save tool must answer a real id');
+		$this->assertIsArray($answer, 'The save tool must answer an array, the type the MCP handler returns');
+		$this->assertArrayHasKey('id', $answer, 'The save tool must answer the id of the new record');
+		$this->assertIsInt($answer['id'], 'The save tool must answer the id of the new record');
+		$this->assertGreaterThan(0, $answer['id'], 'The save tool must answer a real id');
+		$ownerid = $answer['id'];
 
 		$owner = $tools->execute('ultimateimmo_immoowners_get', array('id' => $ownerid));
-		$this->assertIsObject($owner, 'The get tool must answer the record');
-		$this->assertSame('CISMMCP-TEST-OWNER', $owner->ref, 'The get tool must answer the record as the save tool wrote it');
+		$this->assertIsArray($owner, 'The get tool must answer the record fields as an array, the type the MCP handler returns');
+		$this->assertSame('CISMMCP-TEST-OWNER', $owner['ref'], 'The get tool must answer the record as the save tool wrote it');
 
 		$deleted = $tools->execute('ultimateimmo_immoowners_delete', array('id' => $ownerid));
 		$this->assertIsArray($deleted, 'The delete tool must answer the success array of the route');
