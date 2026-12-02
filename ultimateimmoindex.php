@@ -149,6 +149,12 @@ print '<div class="fichecenter"><div class="fichethirdleft">';
  * Statistics
  */
 
+$SommeA=0;
+$SommeB=0;
+$SommeC=0;
+$SommeD=0;
+
+
 if ($conf->use_javascript_ajax)
 {
 	print '<div class="div-table-responsive-no-min">';
@@ -156,10 +162,6 @@ if ($conf->use_javascript_ajax)
     print '<tr class="liste_titre"><th colspan="2">'.$langs->trans("Statistics").'</th></tr>';
     print '<tr><td align="center" colspan="2">';
 
-    $SommeA=0;
-    $SommeB=0;
-    $SommeC=0;
-    $SommeD=0;
     $total=0;
     $dataval=array();
     $datalabels=array();

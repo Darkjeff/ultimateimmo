@@ -628,17 +628,6 @@ class ImmoReceipt extends CommonObject
 		$result = $object->fetchCommon($fromid);
 		if ($result > 0 && !empty($object->table_element_line)) $object->fetchLines();
 
-		$objsoc = new Societe($this->db);
-
-		// Change socid if needed
-		if (!empty($socid) && $socid != $object->socid) {
-			if ($objsoc->fetch($socid) > 0) {
-				$object->socid = $objsoc->id;
-			}
-		} else {
-			$objsoc->fetch($object->socid);
-		}
-
 		// Reset some properties
 		unset($object->id);
 		unset($object->fk_user_creat);

@@ -71,6 +71,7 @@ $form = new Form($db);
 llxHeader();
 
 $title = $langs->trans("Statistics");
+$mesg = '';
 $dir = $conf->ultimateimmo->dir_temp;
 
 print load_fiche_titre($title, $mesg);
@@ -123,6 +124,7 @@ $px2 = new DolGraph();
 $mesg = $px2->isGraphKo();
 if (!$mesg) {
 	$px2->SetData($data);
+	$legend = array();
 	$i = $startyear;
 	while ($i <= $endyear) {
 		$legend[] = $i;

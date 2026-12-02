@@ -55,6 +55,7 @@ $socid 		= GETPOSTINT('socid');
 $accountid	= GETPOSTINT('accountid');
 $fk_mode_reglement	= GETPOST("fk_mode_reglement");
 $receipt_id = GETPOSTINT('receipt');
+$confirm = GETPOST('confirm', 'alpha');
 
 $search_loyer = GETPOST('search_loyer', 'alpha');
 $search_local = GETPOST('search_local', 'alpha');
@@ -325,6 +326,8 @@ if (empty($reshook)) {
 		$date_payment = dol_mktime(12, 0, 0, (int) GETPOST("paymentmonth"), (int) GETPOST("paymentday"), (int) GETPOST("paymentyear"));
 
 		$payment = new ImmoPayment($db);
+		$date_echeance = dol_mktime(12, 0, 0, (int) GETPOST("date_echeancemonth"), (int) GETPOST("date_echeanceday"), (int) GETPOST("date_echeanceyear"));
+
 		$result = $payment->fetch($id);
 
 		$rent = new ImmoRent($db);
@@ -550,19 +553,6 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('DeleteImmoPayment'), $langs->trans('ConfirmDeleteImmoPayment'), 'confirm_delete', '', 0, 1);
 	}
 
-	// Confirmation of action xxxx
-	if ($action == 'xxx') {
-		$formquestion = array();
-		/*
-	        $formquestion = array(
-	            // 'text' => $langs->trans("ConfirmClone"),
-	            // array('type' => 'checkbox', 'name' => 'clone_content', 'label' => $langs->trans("CloneMainAttributes"), 'value' => 1),
-	            // array('type' => 'checkbox', 'name' => 'update_prices', 'label' => $langs->trans("PuttingPricesUpToDate"), 'value' => 1),
-	            // array('type' => 'other',    'name' => 'idwarehouse',   'label' => $langs->trans("SelectWarehouseForStockDecrease"), 'value' => $formproduct->selectWarehouses(GETPOST('idwarehouse')?GETPOST('idwarehouse'):'ifone', 'idwarehouse', '', 1)));
-	    }*/
-		$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('XXX'), $text, 'confirm_xxx', $formquestion, 0, 1, 220);
-	}
-
 	if (!$formconfirm) {
 		$parameters = array('lineid' => '');
 		$reshook = $hookmanager->executeHooks('formConfirm', $parameters, $object, $action); // Note that $action and $object may have been modified by hook
@@ -589,6 +579,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	//$morehtmlleft = '<div class="floatleft inline-block valignmiddle divphotoref"><div class="photoref"><span class="fas fa-money-check-alt infobox-bank_account" style="" title="No photo"></span></div></div>';
 
 
+	$morehtmlleft = '';
 	dol_banner_tab($object, 'ref', $linkback, 1, 'ref', 'ref', $morehtmlref, '', 0, $morehtmlleft);
 
 

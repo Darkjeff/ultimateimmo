@@ -72,6 +72,7 @@ if (preg_match('/del_(.*)/', $action, $reg)) {
 }
 
 if ($actionsave) {
+    $mesg = '';
     $db->begin();
 
     $res = 0;

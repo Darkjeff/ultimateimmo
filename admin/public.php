@@ -52,6 +52,7 @@ if ($action == 'setULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE')
 }
 
 if ($action == 'setvarother') {
+    $error = 0;
     $param_enable_public_interface = GETPOST('ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', 'alpha');
     $res = dolibarr_set_const($db, 'ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', $param_enable_public_interface, 'chaine', 0, '', $conf->entity);
     if (!$res > 0) {

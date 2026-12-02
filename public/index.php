@@ -130,6 +130,7 @@ if (empty($user->id)) {
     $renter = new ImmoRenter($db);
 
     $userLinkid = 0;
+    $renterId = 0;
 
     $sql   = 'SELECT renter.rowid as renterId FROM ' . MAIN_DB_PREFIX . 'socpeople as sp ';
     $sql   .= ' INNER JOIN ' . MAIN_DB_PREFIX . 'user as u ON u.fk_socpeople=sp.rowid';
@@ -175,6 +176,7 @@ if (empty($user->id)) {
                 $objref       = dol_sanitizeFileName($objp->receiptref);
                 $relativepath = $objref . '/' . $objref . '.pdf';
                 $filedir      = $conf->ultimateimmo->dir_output . '/receipt' . '/' . $objref;
+                $urldlfile = '';
                 if (file_exists($filedir . '/' . $objref . '.pdf')) {
                     $urldlfile = dol_buildpath('/document.php', 2) . '?modulepart=ultimateimmo&file=receipt/' . $relativepath;
                 }

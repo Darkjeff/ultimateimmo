@@ -248,6 +248,7 @@ function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany
 
 	// The start of the bottom of this page footer is positioned according to # of lines
 	$freetextheight = 0;
+	$align = '';
 	if ($line)	// Free text
 	{
 		//$line="sample text<br>\nfd<strong>sf</strong>sdf<br>\nghfghg<br>";

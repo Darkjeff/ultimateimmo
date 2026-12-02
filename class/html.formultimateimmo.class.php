@@ -63,9 +63,6 @@ class FormUltimateimmo extends Form
 		$out='';
 
 		$sql = "SELECT t.rowid, t.code, t.label, t.active FROM ".MAIN_DB_PREFIX."c_ultimateimmo_immoproperty_type as t";
-		if (! empty($filter)) {
-			$sql .= ' WHERE ' . $filter;
-		}
 		$sql .= " ORDER BY t.label";
 
 		dol_syslog(get_class($this) . "::select_type_property", LOG_DEBUG);
@@ -145,8 +142,7 @@ class FormUltimateimmo extends Form
 		$favorite=array();
 		$label=array();
 		$atleastonefavorite=0;
-
-		if (! $rowid) return '';
+		$maxlength = 0; // dol_trunc() below needs a length, the core selects use 0
 
 		$sql = "SELECT rowid, code, label FROM ".MAIN_DB_PREFIX."c_ultimateimmo_juridique";
 		$sql.= " WHERE active > 0";

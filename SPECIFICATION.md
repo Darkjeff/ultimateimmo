@@ -1443,3 +1443,16 @@ Update history:
   $receipt of confirm_delete_paiement, its $totalpaye and
   $balance, and the receipt payment pages take their selector
   arguments from GETPOSTINT (case 57).
+
+- 2026-12-02: the second batch covers the module core files:
+  select_juridique() loses its always-taken early return and
+  selects its maxlength like the core selects, the dead
+  $objsoc block of ImmoReceipt::createFromClone, the mass-action
+  stub of the actions class and the empty-filter block of
+  select_type_property go away, the payment card defines
+  $confirm, $date_echeance and $morehtmlleft on the paths that
+  read them, dict.php initializes its lists and its $sql on
+  both activation paths and reads $obj->entity inside its
+  fetch loop, the pdf page foot aligns through an initialized
+  $align, and the public, ajax, admin and index pages init the
+  counters, flags and totals they read (case 57).

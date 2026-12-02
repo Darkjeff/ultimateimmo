@@ -94,6 +94,10 @@ $search_country_id = GETPOSTINT('search_country_id');
 // Initialize technical object to manage hooks of page. Note that conf->hooks_modules contains array of hook context
 $hookmanager->initHooks(array('admin'));
 
+// Define elementList and sourceList (used for dictionary type of contacts)
+$elementList = array();
+$sourceList = array();
+
 //// This page is a generic page to edit dictionaries
 //// Put here declaration of dictionaries properties
 //
@@ -302,11 +306,17 @@ if ($action == $acts[0]) {
 
 	if ($rowid) {
 		$sql = "UPDATE " . $tabname[$id] . " SET active = 1 WHERE " . $rowidcol . "='" . $rowid . "'" . (GETPOSTISSET('entity') ? " AND entity = " . (int)$entity : '');
+	} else {
+		$sql = null;
 	}
 
-	$result = $db->query($sql);
-	if (!$result) {
-		dol_print_error($db);
+	if ($sql !== null) {
+		$result = $db->query($sql);
+		if (!$result) {
+			dol_print_error($db);
+		}
+	} else {
+		dol_print_error(null, "No DB entry or no code");
 	}
 }
 
@@ -320,11 +330,17 @@ if ($action == $acts[1]) {
 
 	if ($rowid) {
 		$sql = "UPDATE " . $tabname[$id] . " SET active = 0 WHERE " . $rowidcol . "='" . $rowid . "'" . (GETPOSTISSET('entity') ? " AND entity = " . (int)$entity : '');
+	} else {
+		$sql = null;
 	}
 
-	$result = $db->query($sql);
-	if (!$result) {
-		dol_print_error($db);
+	if ($sql !== null) {
+		$result = $db->query($sql);
+		if (!$result) {
+			dol_print_error($db);
+		}
+	} else {
+		dol_print_error(null, "No DB entry or no code");
 	}
 }
 
@@ -607,6 +623,7 @@ if ($id) {
 			// Lines with values
 			while ($i < $num) {
 				$obj = $db->fetch_object($resql);
+				$withentity = (isset($obj->entity) ? (int) $obj->entity : null);
 				//print_r($obj);
 				print '<tr class="oddeven row-selectable" id="rowid-' . $obj->rowid . '">';
 				if ($action == 'edit' && ($rowid == (!empty($obj->rowid) ? $obj->rowid : $obj->code))) {
