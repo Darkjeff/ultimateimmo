@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 52), fed by the
+Census and details in TODO.md (cases 1 to 53), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -603,3 +603,12 @@ Update history:
   variable $lineid" and the end-of-run log scan of the smoke
   fails on it; the eleven cards define it now, the way the five
   cards that already did and the modulebuilder template do.
+
+- 2026-12-02: case 53 recorded: the left-menu entries of an
+  installation activated before case 48 are never refreshed by
+  Dolibarr on upgrade, so the old receipt "Generate"
+  (action=createall) and "Validate payments" (action=validaterent)
+  GET entries answer 403 to a hardened user; init() deletes the
+  module menu rows before _init() re-creates them now, so every
+  activation and upgrade rebuilds the menu from the descriptor of
+  the running version.

@@ -677,6 +677,23 @@ Warning/Deprecated/Notice now failures):
     reads; the eleven cards define $lineid the way preadcharges,
     indice, owner, property and receipt already do.
 
+53. The left-menu entries of an existing installation are the rows
+    the descriptor of the version it first activated inserted into
+    llx_menu: Dolibarr re-runs insert_menus() at every activation
+    but never refreshes the old rows (DolibarrModules::insert_menus
+    only creates, and delete_menus() runs on no path an upgrade
+    takes), so an installation upgraded after case 48 keeps the
+    refused entries - the report of this case is the receipt
+    submenu, whose "Generate receipts" and "Validate payments"
+    entries carry action=createall and action=validaterent on a
+    GET and answer 403 under MAIN_SECURITY_CSRF_WITH_TOKEN 3 with
+    the exact refusal text of the core (the descriptor at HEAD
+    carries neither action, and the validaterent screen is a POST
+    button of the receipt list, not a GET target). init() now
+    deletes the module menu rows before _init() re-creates them,
+    so every activation and upgrade rebuilds the menu from the
+    descriptor of the running version.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
@@ -847,6 +864,14 @@ of the CI:
     $lineid in their hook parameters without defining it, which
     answers a PHP warning on every card render that passes
     there.
+
+20. The menu rows of an upgraded installation (case 53): Dolibarr
+    inserts module menus once and never refreshes them on upgrade,
+    so the receipt "Generate" (action=createall) and "Validate
+    payments" (action=validaterent) entries of the upstream
+    descriptor answer 403 to a hardened user forever, even after
+    the descriptor is fixed; the module init must rebuild its menu
+    rows, and the upstream URLs need the case 48 treatment first.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

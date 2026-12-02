@@ -1295,6 +1295,18 @@ class modUltimateimmo extends DolibarrModules
 			}
 		}
 
+		// The menu rows of an installation were inserted by the
+		// descriptor of the version it first activated, and Dolibarr
+		// never refreshes them: insert_menus() only creates, and an
+		// upgrade keeps the entries of the old descriptor, whose GET
+		// actions (createall on the receipt card, validaterent on the
+		// receipt list) the CSRF protection of a hardened user
+		// (MAIN_SECURITY_CSRF_WITH_TOKEN 3) refuses with 403. Deleting
+		// the module menu rows before _init() re-creates them rebuilds
+		// the menu from the descriptor of the running version at every
+		// activation and upgrade.
+		$this->delete_menus();
+
 		$result = $this->_init($sql, $options);
 
 		if ($result) {
