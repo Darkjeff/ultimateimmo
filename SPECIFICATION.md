@@ -1157,3 +1157,8 @@ Update history:
   card), and the fk_property, fk_renter and fk_rent feeds of
   the immopayment INSERT escape are (string) casts like the
   interface signature wants.
+
+- 2026-12-02: the document page of the rent card carries
+  the same OtherRents link as its agenda and note siblings,
+  its fk_soc urlencode feed is a (string) cast too (the
+  phan tail surfaced it one finding after the others).
