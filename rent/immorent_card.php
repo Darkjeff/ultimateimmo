@@ -228,7 +228,7 @@ if (empty($reshook)) {
 				$indice2Val=(float)$indice->amount;
 			}
 		}
-		$object->rentamount = ($object->rentamount * $indice1Val) / $indice2Val;
+		$object->rentamount = price2num(($object->rentamount * $indice1Val) / $indice2Val);
 		$object->date_last_regul=dol_now();
 		$resultUpd = $object->update($user);
 		if ($resultUpd<0) {

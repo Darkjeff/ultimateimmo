@@ -152,15 +152,15 @@ if ($action == 'addall')
 					{
 						$payment = new ImmoPayment($db);
 
-						$payment->fk_rent			= GETPOST('fk_rent'.$reference);
-						$payment->fk_property		= GETPOST('fk_property_'.$reference);
-						$payment->fk_renter			= GETPOST('fk_renter_'.$reference);
+						$payment->fk_rent			= (int) GETPOST('fk_rent'.$reference);
+						$payment->fk_property		= (int) GETPOST('fk_property_'.$reference);
+						$payment->fk_renter			= (int) GETPOST('fk_renter_'.$reference);
 						$payment->amount			= price2num($amount);
 						$payment->note_public		= GETPOST('note_public');
 						$payment->date_payment		= $date_payment;
-						$payment->fk_receipt		= GETPOST('receipt_'.$reference);
-						$payment->fk_bank			= GETPOST("accountid");
-						$payment->fk_mode_reglement	= GETPOST("fk_mode_reglement");
+						$payment->fk_receipt		= (int) GETPOST('receipt_'.$reference);
+						$payment->fk_bank			= (int) GETPOST("accountid");
+						$payment->fk_mode_reglement	= (int) GETPOST("fk_mode_reglement");
 						$payment->num_payment		= GETPOST("num_payment");
 						$payment->fk_owner			= $user->id;
 

@@ -155,7 +155,7 @@ if ($action == 'add_payment') {
 			$result = $receipt->fetch($id);
 
 			$payment->ref          = $receipt->ref;
-			$payment->rowid        = $id;
+			$payment->rowid        = (int) $id;
        		$payment->fk_receipt   = $receipt->rowid;
 			$payment->fk_rent	   = $receipt->fk_rent;
 			$payment->fk_property  = $receipt->fk_property;
@@ -164,8 +164,8 @@ if ($action == 'add_payment') {
 			$payment->fk_owner     = $receipt->fk_owner;
 			$payment->date_payment = $date_payment;
 			$payment->amounts      = $amounts;   // Tableau de montant
-			$payment->fk_mode_reglement  = GETPOST('fk_mode_reglement', 'int');
-			$payment->fk_bank  = GETPOST('fk_bank', 'int');
+			$payment->fk_mode_reglement  = (int) GETPOST('fk_mode_reglement', 'int');
+			$payment->fk_bank  = (int) GETPOST('fk_bank', 'int');
 			$payment->num_payment  = GETPOST('num_payment', 'int');
 			$payment->note_public  = GETPOST('note_public', 'string');
 
