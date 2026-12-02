@@ -130,14 +130,13 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 				if ($old <> $obj->email)
 				{
 					$cibles[$j] = array(
-						'email' => $obj->email,
-						'name' => $obj->lastname,
-						'id' => $obj->id,
-						'firstname' => $obj->firstname,
-						'other' => $obj->plan.';'.$obj->partner,
-						'source_url' => $this->url($obj->id),
-						'source_id' => $obj->id,
-						'source_type' => 'dolicloud'
+						'email' => (string) $obj->email,
+						'lastname' => (string) $obj->lastname,
+						'firstname' => (string) $obj->firstname,
+						'other' => (string) $obj->plan.';'.$obj->partner,
+						'source_url' => $this->url((int) $obj->id),
+						'source_id' => (int) $obj->id,
+						'source_type' => 'ultimateimmo_myobject'
 					);
 					$old = $obj->email;
 					$j++;

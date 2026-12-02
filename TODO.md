@@ -726,7 +726,11 @@ Warning/Deprecated/Notice now failures):
     the 24.0.4 compatibility stub answers -1 ("not implemented")
     without writing a single line, so no emailing built from the
     module selectors ever reached its targets. Both files call
-    `parent::addTargetsToDatabase()` now. The same batch fixes
+    `parent::addTargetsToDatabase()` now, with the cibles shape
+    the core writes into `mailing_cibles` (a `lastname` key
+    instead of the unread `name`, an `other` value, cast
+    strings, and a module `source_type` instead of the
+    `dolicloud` template leftover). The same batch fixes
     the remainder-to-pay `price()` call of
     `pdf/pdf_quittance.modules.php`: the author wanted two
     decimals but passed the 2 as `$form` (the HTML formatting

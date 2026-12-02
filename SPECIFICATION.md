@@ -1409,3 +1409,9 @@ Update history:
   so the next analyse run snapshots the findings of the
   lifted families and commits the shrunken state (the
   documented regeneration dance).
+
+- 2026-12-02: the cibles of the two mailing selectors take
+  the shape the core addTargetsToDatabase writes into
+  mailing_cibles: a lastname key instead of the unread name,
+  an other value, cast strings and a module source_type
+  instead of the dolicloud template leftover (case 55).
