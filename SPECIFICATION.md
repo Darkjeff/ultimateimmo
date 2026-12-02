@@ -1405,3 +1405,7 @@ Update history:
   placeholder dance without editing files) and findings
   (an advisory Phan report run without the baseline,
   published as an artifact, never failing the job).
+- 2026-12-02: both baselines are reset to their placeholders
+  so the next analyse run snapshots the findings of the
+  lifted families and commits the shrunken state (the
+  documented regeneration dance).
