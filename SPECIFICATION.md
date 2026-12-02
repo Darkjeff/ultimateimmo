@@ -1354,3 +1354,12 @@ Update history:
   phpstan baseline entry leaves with it, and the bank lines check
   matches the payment line on its label, because the core
   Account::create() writes the initial Sold line of a new account.
+- 2026-12-02: first half of the class signature sweep: the
+  notrigger parameters of create/update/delete/deleteLine and
+  the createCommon/updateCommon wrappers become int<0,1> in
+  the signatures and the docblocks of the building, compteur
+  type, cost, cost detail, cost type, owner type, property
+  type, rent and renter type classes; the img_picto calls of
+  ImmoCost_Detail pass 0 where the core wants a fullpath
+  int; FormUltimateimmo::getJuridique takes DoliDB|null and
+  Translate|null with a string searchlabel.

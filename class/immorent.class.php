@@ -319,10 +319,10 @@ class ImmoRent extends CommonObject
 	 * Create object into database
 	 *
 	 * @param User $user User that creates
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
 	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
-	public function create(User $user, $notrigger = false)
+	public function create(User $user, $notrigger = 0)
 	{
 		$this->ref='(PROV)';
 		$resultCreate = $this->createCommon($user, $notrigger);
@@ -521,10 +521,10 @@ class ImmoRent extends CommonObject
 	 * Update object into database
 	 *
 	 * @param User $user User that modifies
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
 	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function update(User $user, $notrigger = false)
+	public function update(User $user, $notrigger = 0)
 	{
 		return $this->updateCommon($user, $notrigger);
 	}
@@ -533,10 +533,10 @@ class ImmoRent extends CommonObject
 	 * Delete object in database
 	 *
 	 * @param User $user User that deletes
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
 	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function delete(User $user, $notrigger = false)
+	public function delete(User $user, $notrigger = 0)
 	{
 		return $this->deleteCommon($user, $notrigger);
 	}

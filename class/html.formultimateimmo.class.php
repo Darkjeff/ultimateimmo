@@ -232,13 +232,13 @@ class FormUltimateimmo extends Form
 	 *    										'2'=Return code from id,
 	 *    										'3'=Return id from code,
 	 * 	   										'all'=Return array('id'=>,'code'=>,'label'=>)
-	 *    @param      DoliDB	$dbtouse       	Database handler (using in global way may fail because of conflicts with some autoload features)
-	 *    @param      Translate	$outputlangs	Langs object for output translation
+	 *    @param      DoliDB|null	$dbtouse       	Database handler (using in global way may fail because of conflicts with some autoload features)
+	 *    @param      Translate|null	$outputlangs	Langs object for output translation
 	 *    @param      int		$entconv       	0=Return value without entities and not converted to output charset, 1=Ready for html output
-	 *    @param      int		$searchlabel    Label of Juridique to search (warning: searching on label is not reliable)
+	 *    @param      string		$searchlabel    Label of Juridique to search (warning: searching on label is not reliable)
 	 *    @return     mixed       				Integer with Juridique id or String with Juridique code or translated Juridique name or Array('id','code','label') or 'NotDefined'
 	 */
-	public function getJuridique($searchkey, $withcode = '', $dbtouse = 0, $outputlangs = '', $entconv = 1, $searchlabel = '')
+	public function getJuridique($searchkey, $withcode = '', $dbtouse = null, $outputlangs = null, $entconv = 1, $searchlabel = '')
 	{
 		global $db,$langs;
 
