@@ -1217,3 +1217,22 @@ Update history:
   join the .ci runtime stub with the core values; the analyse
   workflow is back to the committed-baseline procedure, the
   temporary findings-dump step is gone.
+
+- 2026-12-02: phan obvious-fix batch, part three, the card,
+  list and agenda pages: both payment pages drop the
+  setPaymentMethods() calls that treated the int return as the
+  c_paiement row (ImmoPayment::fetch() already fills mode_code
+  and mode_payment from the join, so the display is unchanged);
+  the OtherProperties/OtherReceipts/OtherRents links and the
+  building agenda origin links urlencode their id feeds as
+  strings; the receipt card feeds the rent and charge amounts
+  to the VAT arithmetic as floats; the cost, cost detail and
+  rent lists start the totalarray nbfield counter at 0 like
+  the core lists and the owner type list reads its pos/val
+  totals with a ?? 0 guard; the renter card defaults the
+  contact names to '' where the object fields are nullable; the
+  dictionary page starts $acts and $actl as arrays; the receipt
+  admin page guards the specimen class instantiation on the
+  classname being found and starts the model file list before
+  the scan loop; the renter stats page starts the graph legend
+  array.

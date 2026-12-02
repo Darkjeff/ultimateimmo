@@ -416,6 +416,7 @@ if (!empty($extrafields->attributes[$object->table_element]['computed']) && is_a
 // --------------------------------------------------------------------
 $i = 0;
 $totalarray = array();
+$totalarray['nbfield'] = 0;
 while ($i < ($limit ? min($num, $limit) : $num))
 {
 	$obj = $db->fetch_object($resql);
@@ -468,7 +469,7 @@ while ($i < ($limit ? min($num, $limit) : $num))
 				$staticproperty->fetch($object->fk_property);
 				if ($staticproperty->ref)
 				{
-					$staticproperty->ref = $staticproperty->name;
+					$staticproperty->ref = $staticproperty->name ?? '';
 				}
 				print $staticproperty->ref;
 			}

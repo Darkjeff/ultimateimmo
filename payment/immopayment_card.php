@@ -700,11 +700,8 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		if ($val['label'] == 'TypePayment') {
 
 			if ($object->fk_mode_reglement) {
-
-				$tmparray = $object->setPaymentMethods($object->fk_mode_reglement, 'int');
-				$object->mode_code = $tmparray['code'];
-				$object->mode_payment = $tmparray['libelle'];
-				//var_dump($tmparray);exit;
+				// The payment mode code and label are already loaded by
+				// ImmoPayment::fetch() from the c_paiement join.
 			}
 			// Payment mode
 			print $object->mode_payment;

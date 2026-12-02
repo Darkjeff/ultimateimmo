@@ -168,8 +168,8 @@ if (empty($reshook)) {
 			$contact->socid = $object->fk_soc;
 			$contact->statut = 1;
 			$contact->email = $object->email;
-			$contact->firstname = $object->firstname;
-			$contact->lastname = $object->lastname;
+			$contact->firstname = $object->firstname ?? '';
+			$contact->lastname = $object->lastname ?? '';
 			$contact->birthday = $object->birth;
 			$contact->country_id = $object->country_id;
 			$contact->phone_pro = $object->phone;
@@ -465,7 +465,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	$morehtmlref = '<div class="refidno">';
 	// Thirdparty
 	$morehtmlref .= '<br>' . $langs->trans('ThirdParty') . ' : ' . (is_object($object->thirdparty) ? $object->thirdparty->getNomUrl(1) : '');
-	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $object->thirdparty->id > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/rent/immorent_list.php', 1) . '?socid=' . $object->thirdparty->id . '&search_fk_soc=' . urlencode($object->thirdparty->id) . '">' . $langs->trans("OtherRents") . '</a>)';
+	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $object->thirdparty->id > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/rent/immorent_list.php', 1) . '?socid=' . $object->thirdparty->id . '&search_fk_soc=' . urlencode((string) $object->thirdparty->id) . '">' . $langs->trans("OtherRents") . '</a>)';
 
 	// Project
 	if (!empty($conf->projet->enabled)) {

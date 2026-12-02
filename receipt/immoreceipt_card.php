@@ -478,18 +478,18 @@ if (empty($reshook)) {
 		if ($receipt->vat_tx != 0) {
 			$rentamount = price2num(GETPOST("rentamount"));
 			$chargesamount = price2num(GETPOST("chargesamount"));
-			$receipt->total_amount = price2num(($rentamount + $chargesamount) * 1.2);
+			$receipt->total_amount = price2num(((float) $rentamount + (float) $chargesamount) * 1.2);
 		} else {
 			$rentamount = price2num(GETPOST("rentamount"));
 			$chargesamount = price2num(GETPOST("chargesamount"));
-			$receipt->total_amount = price2num($rentamount + $chargesamount);
+			$receipt->total_amount = price2num((float) $rentamount + (float) $chargesamount);
 		}
 		$receipt->rentamount = GETPOST("rentamount");
 		$receipt->chargesamount = GETPOST("chargesamount");
 		if ($receipt->vat_tx != 0) {
 			$rentamount = price2num(GETPOST("rentamount"));
 			$chargesamount = price2num(GETPOST("chargesamount"));
-			$receipt->vat_amount = price2num(($rentamount + $chargesamount) * 0.2);
+			$receipt->vat_amount = price2num(((float) $rentamount + (float) $chargesamount) * 0.2);
 		} else {
 			$receipt->vat_amount = '0';
 		}
@@ -1097,7 +1097,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	$morehtmlref .= $form->editfieldval("RefCustomer", 'ref_client', $staticImmorenter->ref . ' - ' . $staticImmorenter->getFullName($langs), $object, $permissiontoadd, 'string', '', null, null, '', 1);
 	// Thirdparty
 	$morehtmlref .= '<br>' . $langs->trans('ThirdParty') . ' : ' . $object->thirdparty->getNomUrl(1, 'renter');
-	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $object->thirdparty->id > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/receipt/immoreceipt_list.php', 1) . '?socid=' . $object->thirdparty->id . '&search_fk_soc=' . urlencode($object->thirdparty->id) . '">' . $langs->trans("OtherReceipts") . '</a>)';
+	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $object->thirdparty->id > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/receipt/immoreceipt_list.php', 1) . '?socid=' . $object->thirdparty->id . '&search_fk_soc=' . urlencode((string) $object->thirdparty->id) . '">' . $langs->trans("OtherReceipts") . '</a>)';
 	$morehtmlref .= '</div>';
 
 	$object->totalpaye = $totalpaye;   // To give a chance to dol_banner_tab to use already paid amount to show correct status

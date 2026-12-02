@@ -92,6 +92,7 @@ $px1 = new DolGraph();
 $mesg = $px1->isGraphKo();
 if (!$mesg) {
 	$px1->SetData($data);
+	$legend = array();
 	$i = $startyear;
 	while ($i <= $endyear) {
 		$legend[] = $i;

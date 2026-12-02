@@ -599,11 +599,7 @@ while ($i < ($limit ? min($num, $limit) : $num)) {
 					$staticrent->ref = $staticrent->getNomUrl(0) . ' - ' . $staticproperty->label;
 				}
 			} elseif ($val['label'] == 'TypePayment') {
-				if ($object->fk_mode_reglement) {
-					$tmparray = $object->setPaymentMethods($object->fk_mode_reglement, 'int');
-					$object->mode_code = $tmparray['code'];
-					$object->mode_payment = $tmparray['libelle'];
-				}
+
 				// Payment mode
 				print $form->form_modes_reglement($_SERVER['PHP_SELF'], $object->fk_mode_reglement, 'none');
 			} elseif ($val['label'] == 'BankAccount') {

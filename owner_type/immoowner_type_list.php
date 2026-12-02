@@ -427,7 +427,7 @@ if (isset($extrafields->attributes[$object->table_element]['computed']) && is_ar
 // Loop on record
 // --------------------------------------------------------------------
 $i=0;
-$totalarray = array('nbfield' => 0, 'val' => array());
+$totalarray = array('nbfield' => 0, 'val' => array(), 'pos' => array());
 while ($i < min($num, $limit))
 {
 	$obj = $db->fetch_object($resql);
@@ -493,7 +493,7 @@ if (isset($totalarray['pos']))
 	while ($i < $totalarray['nbfield'])
 	{
 		$i++;
-		if (! empty($totalarray['pos'][$i]))  print '<td align="right">'.price($totalarray['val'][$totalarray['pos'][$i]]).'</td>';
+		if (! empty($totalarray['pos'][$i]))  print '<td align="right">'.price($totalarray['val'][$totalarray['pos'][$i]] ?? 0).'</td>';
 		else
 		{
 			if ($i == 1)

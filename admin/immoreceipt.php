@@ -120,7 +120,7 @@ if ($action == 'updateMask') {
 		}
 	}
 
-	if ($filefound) {
+	if ($filefound && $classname) {
 		require_once $file;
 
 		$module = new $classname($db);
@@ -320,6 +320,7 @@ print "</tr>\n";
 
 clearstatcache();
 
+	$filelist = array();
 foreach ($dirmodels as $reldir) {
 	foreach (array('', '/doc') as $valdir) {
 		$dir = dol_buildpath($reldir . "ultimateimmo/core/modules/ultimateimmo" . $valdir);
