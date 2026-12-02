@@ -309,12 +309,12 @@ if ($action == 'createall')
 
 	// Payment mode
 	print '<td align="center">';
-	print $form->select_types_paiements(GETPOSTINT('fk_mode_reglement')?GETPOSTINT('fk_mode_reglement'):$payment->fk_mode_reglement, "fk_mode_reglement");
+	print $form->select_types_paiements(GETPOSTINT('fk_mode_reglement'), "fk_mode_reglement");
 	print '</td>';
 
 	// AccountToCredit
 	print '<td align="center">';
-	print $form->select_comptes(isset($_POST["accountid"])?$_POST["accountid"]:$payment->accountid, "accountid", 0, '',1);  // Show open bank account list
+	print $form->select_comptes(GETPOSTINT('accountid'), "accountid", 0, '',1);  // Show open bank account list
 	print '</td>';
 
 	// num_payment

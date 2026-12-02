@@ -396,6 +396,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 					$num = $this->db->num_rows($resql);
 					$i = 0;
 					$total = 0;
+						$totalpaye = 0;
 
 					if ($num > 0) {
 						$text .= '<tr>';

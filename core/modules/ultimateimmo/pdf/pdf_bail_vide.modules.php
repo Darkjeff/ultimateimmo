@@ -155,6 +155,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 		$this->marge_droite=isset($conf->global->MAIN_PDF_MARGIN_RIGHT)?$conf->global->MAIN_PDF_MARGIN_RIGHT:10;
 		$this->marge_haute =isset($conf->global->MAIN_PDF_MARGIN_TOP)?$conf->global->MAIN_PDF_MARGIN_TOP:10;
 		$this->marge_basse =isset($conf->global->MAIN_PDF_MARGIN_BOTTOM)?$conf->global->MAIN_PDF_MARGIN_BOTTOM:10;
+		$this->corner_radius = getDolGlobalInt('MAIN_PDF_FRAME_CORNER_RADIUS', 0);
 
 		$this->option_logo = 1;                    // Affiche logo
 		$this->option_tva = 0;                     // Gere option tva FACTURE_TVAOPTION
@@ -1562,7 +1563,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 		$default_font_size = pdf_getPDFFontSize($outputlangs);
 
 		//title line
-		$pdf->RoundedRect($this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height, $roundradius, $round_corner = '0110', 'S', $this->border_style, array());
+		$pdf->RoundedRect($this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height, $this->corner_radius, $round_corner = '0110', 'S', $this->border_style, array());
 
 		foreach ($this->cols as $colKey => $colDef) {
 			if (!$this->getColumnStatus($colKey)) continue;
@@ -1704,6 +1705,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			}*/
 			$carac_emetteur = pdf_build_address($outputlangs, ultimateimmo_owner_to_societe($this->db, $owner), $object->thirdparty, '', 0, 'source', $object);
 
+			$widthrecbox=!empty($conf->global->MAIN_PDF_USE_ISO_LOCATION) ? 92 : 82;
 			// HABITATION PRINCIPALE
 			$pdf->rect($this->marge_gauche, $posy, 4, 4);
 			$pdf->SetXY($this->marge_gauche, $posy);
@@ -1933,6 +1935,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			),
 		);
 
+		$parameters = array();
 		$reshook=$hookmanager->executeHooks('defineColumnField', $parameters, $this);    // Note that $object may have been modified by hook
 		if ($reshook < 0) {
 			setEventMessages($hookmanager->error, $hookmanager->errors, 'errors');

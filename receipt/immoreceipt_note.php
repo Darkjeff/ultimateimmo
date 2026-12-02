@@ -73,6 +73,7 @@ include DOL_DOCUMENT_ROOT.'/core/actions_setnotes.inc.php';	// Must be include, 
  */
 
 $form = new Form($db);
+$permissiontoadd = $user->rights->ultimateimmo->receipt->write; // Used by the inline edit of the customer ref
 
 //$help_url='EN:Customers_Orders|FR:Commandes_Clients|ES:Pedidos de clientes';
 $help_url = '';

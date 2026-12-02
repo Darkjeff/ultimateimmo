@@ -1429,3 +1429,17 @@ Update history:
   branches of showInputField()/showOutputField() return the
   HTML they used to print (case 56); the 22 matching entries
   leave the baseline in the same move.
+
+- 2026-12-02: the undefined-variable batch starts with the PDF
+  layer and the receipt family: defineColumnField() runs its
+  hook on an initialized $parameters array, the two pdf_bail_vide
+  copies give $widthrecbox its value before the first MultiCell
+  of _pagehead, the doc copy of pdf_quittance initializes
+  $totalpaye like the pdf copy, modules_ultimateimmo.php stops
+  feeding undefined $socid, $courrier and $message to the
+  write_file() calls and reports $nomModele instead of the
+  undefined $file on its missing-template error, the receipt
+  card defines its $socid, its PDF block variables, the
+  $receipt of confirm_delete_paiement, its $totalpaye and
+  $balance, and the receipt payment pages take their selector
+  arguments from GETPOSTINT (case 57).

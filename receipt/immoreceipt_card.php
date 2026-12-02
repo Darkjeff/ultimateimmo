@@ -62,6 +62,8 @@ $optioncss = GETPOST('optioncss', 'alpha');
 $backtopage = GETPOST('backtopage', 'alpha');
 $backtopageforcancel = GETPOST('backtopageforcancel', 'alpha');
 $search_fk_soc = GETPOST('search_fk_soc', 'alpha');
+$socid = GETPOSTINT('socid');
+if ($user->socid > 0) $socid = $user->socid;
 
 $limit = GETPOSTINT('limit') ? GETPOSTINT('limit') : $conf->liste_limit;
 $sortfield = GETPOST('sortfield', 'alpha');
@@ -111,6 +113,11 @@ $permissiontodelete = $user->rights->ultimateimmo->delete || ($permissiontoadd &
 $permissionnote = $user->rights->ultimateimmo->write; // Used by the include of actions_setnotes.inc.php
 $permissiondellink = $user->rights->ultimateimmo->write; // Used by the include of actions_dellink.inc.php
 $upload_dir = $conf->ultimateimmo->multidir_output[isset($object->entity) ? $object->entity : 1];
+
+// PDF
+$hidedetails = (GETPOSTINT('hidedetails') ? GETPOSTINT('hidedetails') : (getDolGlobalString('MAIN_GENERATE_DOCUMENTS_HIDE_DETAILS') ? 1 : 0));
+$hidedesc = (GETPOSTINT('hidedesc') ? GETPOSTINT('hidedesc') : (getDolGlobalString('MAIN_GENERATE_DOCUMENTS_HIDE_DESC') ? 1 : 0));
+$hideref = (GETPOSTINT('hideref') ? GETPOSTINT('hideref') : (getDolGlobalString('MAIN_GENERATE_DOCUMENTS_HIDE_REF') ? 1 : 0));
 
 
 /**
@@ -194,6 +201,7 @@ if (empty($reshook)) {
 		}
 	} // Delete payment
 	elseif ($action == 'confirm_delete_paiement' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontodelete) {
+		$receipt = new ImmoReceipt($db);
 		$receipt->fetch($id);
 		if ($receipt->status == ImmoReceipt::STATUS_VALIDATED && $receipt->paye == 0) {
 			$paiement = new ImmoPayment($db);
@@ -829,16 +837,18 @@ if (($id || $ref) && $action == 'edit') {
 
 		if ($val['label'] == 'PartialPayment') {
 			if ($object->getSommePaiement()) {
-				$totalpaye = price($object->getSommePaiement(), 0, $outputlangs, 1, -1, -1, $conf->currency);
+				$totalpaye = price($object->getSommePaiement(), 0, $langs, 1, -1, -1, $conf->currency);
 				print '<input name="partial_payment" class="flat" size="8" value="' . $totalpaye . '">';
 			}
 		} elseif ($val['label'] == 'Balance') {
 			$balance = $object->total_amount - $object->getSommePaiement();
 			if ($balance >= 0) {
-				$balance = price($balance, 0, $outputlangs, 1, -1, -1, $conf->currency);
+				$balance = price($balance, 0, $langs, 1, -1, -1, $conf->currency);
 				print '<input name="balance" class="flat" size="8" value="' . $balance . '">';
 			}
 		} elseif ($val['label'] == 'Paye') {
+			$totalpaye = $object->getSommePaiement();
+			$balance = $object->total_amount - $totalpaye;
 			if ($totalpaye == 0) {
 				$object->paye = $langs->trans('UnPaidReceipt');
 				print '<input name="unpaidreceipt" class="flat" size="25" value="' . $object->paye . '">';
@@ -934,7 +944,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		if (!$error)
-			$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?recid=' . $object->id, $langs->trans('ValidateReceipt'), $text, 'confirm_validate', $formquestion, 0, 1, 220);
+			$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?recid=' . $object->id, $langs->trans('ValidateReceipt'), $text, 'confirm_validate', '', 0, 1, 220);
 	}
 
 	if ($action == 'regulcharge') {
@@ -977,7 +987,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 						array('type' => 'select', 'label' => $langs->trans("CostCpt"), 'name' => 'cost_cpt', 'values' => $cost_cpt),
 					);
 
-					$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('RegulCharge'), $text, 'regulcharge_step2', $formquestion, 0, 1, 250, 650);
+					$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('RegulCharge'), '', 'regulcharge_step2', $formquestion, 0, 1, 250, 650);
 				}
 			}
 		}
@@ -1039,7 +1049,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 				array('type' => 'hidden', 'name' => 'dt_end', 'value' => $dtEnd),
 			);
 
-			$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('RegulCharge'), $text, 'regulcharge_confirm', $formquestion, 0, 1, 250, 650);
+			$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('RegulCharge'), '', 'regulcharge_confirm', $formquestion, 0, 1, 250, 650);
 		}
 	}
 
@@ -1171,15 +1181,17 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 		if ($val['label'] == 'PartialPayment') {
 			if ($object->getSommePaiement()) {
-				$totalpaye = price($object->getSommePaiement(), 0, $outputlangs, 1, -1, -1, $conf->currency);
+				$totalpaye = price($object->getSommePaiement(), 0, $langs, 1, -1, -1, $conf->currency);
 				print $totalpaye;
 			}
 		} elseif ($val['label'] == 'Balance') {
 			$balance = $object->total_amount - $object->getSommePaiement();
 			if ($balance >= 0) {
-				print price($balance, 0, $outputlangs, 1, -1, -1, $conf->currency);
+				print price($balance, 0, $langs, 1, -1, -1, $conf->currency);
 			}
 		} elseif ($val['label'] == 'Paye') {
+			$totalpaye = $object->getSommePaiement();
+			$balance = $object->total_amount - $totalpaye;
 			if ($totalpaye == 0) {
 				print $object->paye = $langs->trans('UnPaidReceipt');
 			} elseif ($balance == 0) {
@@ -1285,7 +1297,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 					print $bankaccountstatic->getNomUrl(1, 'transactions');
 				print '</td>';
 			}
-			print '<td class="right">' . $cursymbolbefore . price($objp->amount, 0, $outputlangs) . ' ' . $cursymbolafter . "</td>\n";
+			print '<td class="right">' . $cursymbolbefore . price($objp->amount, 0, $langs) . ' ' . $cursymbolafter . "</td>\n";
 
 			print '<td class="right">';
 			if ($user->admin) {
@@ -1301,13 +1313,13 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		if ($object->paye == 0) {
-			print '<tr><td colspan="4" class="right">' . $langs->trans("AlreadyPaid") . ' :</td><td class="right"><b>' . $cursymbolbefore . price($totalpaye, 0, $outputlangs) . ' ' . $cursymbolafter . '</b>' . "</td><td>&nbsp;</td></tr>\n";
-			print '<tr><td colspan="4" class="right">' . $langs->trans("AmountExpected") . ' :</td><td class="right">' . $cursymbolbefore . price($object->total_amount, 0, $outputlangs) . ' ' . $cursymbolafter . "</td><td>&nbsp;</td></tr>\n";
+			print '<tr><td colspan="4" class="right">' . $langs->trans("AlreadyPaid") . ' :</td><td class="right"><b>' . $cursymbolbefore . price($totalpaye, 0, $langs) . ' ' . $cursymbolafter . '</b>' . "</td><td>&nbsp;</td></tr>\n";
+			print '<tr><td colspan="4" class="right">' . $langs->trans("AmountExpected") . ' :</td><td class="right">' . $cursymbolbefore . price($object->total_amount, 0, $langs) . ' ' . $cursymbolafter . "</td><td>&nbsp;</td></tr>\n";
 
 			$remaintopay = $object->total_amount - $object->getSommePaiement();
 
 			print '<tr><td colspan="4" class="right">' . $langs->trans("RemainderToPay") . ' :</td>';
-			print '<td class="right"' . ($remaintopay ? ' class="amountremaintopay"' : '') . '>' . $cursymbolbefore . price($remaintopay, 0, $outputlangs) . ' ' . $cursymbolafter . "</td><td>&nbsp;</td></tr>\n";
+			print '<td class="right"' . ($remaintopay ? ' class="amountremaintopay"' : '') . '>' . $cursymbolbefore . price($remaintopay, 0, $langs) . ' ' . $cursymbolafter . "</td><td>&nbsp;</td></tr>\n";
 		}
 		print '</table>';
 		$db->free($resql);

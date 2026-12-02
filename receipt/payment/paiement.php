@@ -280,6 +280,8 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		print '<tr><td>' . $langs->trans("Renter") . "</td><td colspan=\"2\">" . $staticrenter->ref . "</td></tr>\n";
 
 		// Total amount
+		$outputlangs = $langs;
+		$sumpaid = 0;
 		print '<tr><td>' . $langs->trans("Amount") . "</td><td colspan=\"2\">" . price($receipt->total_amount, 0, $outputlangs, 1, -1, -1, $conf->currency) . '</td></tr>';
 
 		$sql = "SELECT sum(p.amount) as total";

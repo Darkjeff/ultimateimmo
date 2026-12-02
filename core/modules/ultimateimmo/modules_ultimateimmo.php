@@ -83,7 +83,7 @@ function ultimateimmo_pdf_create($db, $id, $message, $typeModele, $outputlangs, 
 		// We save charset_output to restore it because write_file can change it if needed for
 		// output format that does not support UTF8.
 		$sav_charset_output = $outputlangs->charset_output;
-		if ($obj->write_file ( $id, $outputlangs, $file, $socid, $courrier ) > 0) {
+		if ($obj->write_file( $id, $outputlangs, $file ) > 0) {
 			$outputlangs->charset_output = $sav_charset_output;
 			return 1;
 		} else {
@@ -321,7 +321,7 @@ function quittance_pdf_create($db, $id, $message, $typeModele, $outputlangs, $fi
 		// We save charset_output to restore it because write_file can change it if needed for
 		// output format that does not support UTF8.
 		$sav_charset_output = $outputlangs->charset_output;
-		if ($obj->write_file ( $id, $outputlangs, $file, $socid, $courrier ) > 0) {
+		if ($obj->write_file( $id, $outputlangs, $file ) > 0) {
 			$outputlangs->charset_output = $sav_charset_output;
 			return 1;
 		} else {
@@ -359,7 +359,6 @@ function bail_vide_pdf_create($db, $year, $typeModele, $outputlangs, $filedir, $
 		$classname = "pdf_" . $typeModele;
 
 		$obj = new $classname ( $db );
-		$obj->message = $message;
 
 		// We save charset_output to restore it because write_file can change it if needed for
 		// output format that does not support UTF8.
@@ -373,7 +372,7 @@ function bail_vide_pdf_create($db, $year, $typeModele, $outputlangs, $filedir, $
 			return - 1;
 		}
 	} else {
-		dol_print_error(null, $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
+		dol_print_error(null, $langs->trans ( "Error" ) . " " . $langs->trans("ErrorFileDoesNotExists", $nomModele) );
 		return - 1;
 	}
 }
