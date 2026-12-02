@@ -908,3 +908,50 @@ Update history:
   process and skips itself on the releases without the McpTool
   class. phpstan and phan scan htdocs/ai for the new class, no
   baseline addition.
+
+- 2026-12-02: the enabled Dolibarr file log (the
+  activate-module.php SYSLOG_HANDLERS fix: 'mod_syslog_file', not
+  'modSyslogFile', a wrong identifier that never wrote a line, so
+  every earlier log scan was silently dead) exposed the page SQL
+  defects of the module: the index page read
+  fk_immoowner_type (the column is fk_owner_type) and carried two
+  member-module leftovers (the subscription end date and the
+  c.notice of a joined immoowner, replaced by the receipts of the
+  years), the bilan pages glued ') UNION (' without a space and
+  concatenated the uncast page id into their SQL, and the payment
+  card did the same twice. All fixed with int casts.
+
+- 2026-12-02: MCP save -32000 root cause recorded: the tools
+  returned the raw answers of the api helpers (an int on a create,
+  the cleaned record object on a read) while the core
+  McpHandler::executeTool() is typed array, so PHP answered a
+  TypeError the protocol layer reports as a generic internal
+  error. The tools answer arrays now (the new id under the 'id'
+  key, the record fields on a read, the success block of the
+  route on a delete; _cleanObjectDatas() leaves no 'error'
+  property the protocol layer would read as a refusal), and the
+  PHPUnit round trip and the api smoke assert the array shapes.
+
+- 2026-12-02: MCP server activation gate added
+  (.ci/scripts/mcp-smoke.sh, a workflow step right after the
+  activation, own built-in server on port 8081): three calls
+  decide whether the integrated MCP server of the core is properly
+  activated, the probe without the key (401, or the 404 skip of a
+  release without the ai module), one initialize (the server
+  identity) and one tools/list (at least one tool, at least one
+  ultimateimmo tool). The gates of mcp_server.php name a broken
+  constant themselves: 503 MCP Server Disabled (module or
+  AI_MCP_ENABLED), 503 Misconfigured (AI_MCP_USER_ID unset), 500
+  (service user missing), 401 (AI_MCP_API_KEY mismatch). The full
+  tool round trip stays in the api smoke; the gate server log
+  rides the job artifact.
+
+- 2026-12-02: analysis baselines regenerated after the fix batch
+  (the procedure is in the CI section). Both baseline files were
+  reset to their placeholders, and the phan step accepts one now,
+  the way the phpstan step always has; the analyse workflow
+  snapshot the current findings and committed them with the
+  workflow token: phpstan-baseline.neon went from 1741 to 1486
+  message entries (10470 to 8940 lines), .phan/baseline.txt from
+  1093 to 829 lines, which is the measure of the stale entries
+  the fix batch lifted.
