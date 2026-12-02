@@ -1285,3 +1285,16 @@ Update history:
   rule, the int-checked GETPOST reads become GETPOSTINT() calls
   and the redundant (int) casts in front of those reads are
   gone.
+
+- 2026-12-02: follow-up of the GETPOSTINT sweep: the dictionary
+  page keeps its entity guard on GETPOSTISSET('entity') because
+  the int read returns 0 when the parameter is absent and the old
+  != '' test let that 0 through into DELETE and UPDATE statements
+  on tables without an entity column; the zone of the box ajax
+  stays a plain GETPOST read like the core box ajax, the zone can
+  carry a page name, and UltimateImmoInfoBox::saveboxorder()
+  takes an int|string zone like the core InfoBox method; the
+  percent_application of a new spread zone and the amount of an
+  updated cost go through price2num() to keep the string typed
+  properties; the limit, id and search_country_id parameters
+  dropped their urlencode() calls, those values are ints now.

@@ -130,7 +130,7 @@ if (empty($reshook)) {
 				$objectUpd->date_end = $objectUpd->date_start;
 				$objectUpd->label = GETPOST('label', 'alpha');
 				$objectUpd->ref = GETPOST('label', 'alpha');
-				$objectUpd->amount = GETPOSTFLOAT('amount');
+				$objectUpd->amount = price2num(GETPOSTFLOAT('amount'));
 				$result = $objectUpd->update($user);
 				if ($result < 0) {
 					setEventMessages($objectUpd->error, $objectUpd->errors, 'errors');

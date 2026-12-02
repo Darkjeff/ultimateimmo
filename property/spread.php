@@ -91,7 +91,7 @@ if ($action=='save') {
 					$spreadDataNew = new ImmoSpreadZone($db);
 					$spreadDataNew->fk_property_parent=$object->id;
 					$spreadDataNew->fk_property_child=$property->id;
-					$spreadDataNew->percent_application=GETPOSTINT('property_' . $property->id);
+					$spreadDataNew->percent_application=price2num(GETPOSTINT('property_' . $property->id));
 					$resultCreate = $spreadDataNew->create($user);
 					if ($result < 0) {
 						setEventMessages($spreadDataNew->error, $spreadDataNew->errors, 'errors');

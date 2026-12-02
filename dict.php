@@ -279,7 +279,7 @@ if ($action == 'confirm_delete' && $confirm == 'yes')       // delete
 		$rowidcol = "rowid";
 	}
 
-	$sql = "DELETE FROM " . $tabname[$id] . " WHERE " . $rowidcol . "='" . $rowid . "'" . ($entity != '' ? " AND entity = " . (int)$entity : '');
+	$sql = "DELETE FROM " . $tabname[$id] . " WHERE " . $rowidcol . "='" . $rowid . "'" . (GETPOSTISSET('entity') ? " AND entity = " . (int)$entity : '');
 
 	dol_syslog("delete", LOG_DEBUG);
 	$result = $db->query($sql);
@@ -301,7 +301,7 @@ if ($action == $acts[0]) {
 	}
 
 	if ($rowid) {
-		$sql = "UPDATE " . $tabname[$id] . " SET active = 1 WHERE " . $rowidcol . "='" . $rowid . "'" . ($entity != '' ? " AND entity = " . (int)$entity : '');
+		$sql = "UPDATE " . $tabname[$id] . " SET active = 1 WHERE " . $rowidcol . "='" . $rowid . "'" . (GETPOSTISSET('entity') ? " AND entity = " . (int)$entity : '');
 	}
 
 	$result = $db->query($sql);
@@ -319,7 +319,7 @@ if ($action == $acts[1]) {
 	}
 
 	if ($rowid) {
-		$sql = "UPDATE " . $tabname[$id] . " SET active = 0 WHERE " . $rowidcol . "='" . $rowid . "'" . ($entity != '' ? " AND entity = " . (int)$entity : '');
+		$sql = "UPDATE " . $tabname[$id] . " SET active = 0 WHERE " . $rowidcol . "='" . $rowid . "'" . (GETPOSTISSET('entity') ? " AND entity = " . (int)$entity : '');
 	}
 
 	$result = $db->query($sql);
@@ -361,14 +361,14 @@ if (empty($id)) {
 print "<br>\n";
 
 
-$param = '&id=' . urlencode($id);
+$param = '&id=' . $id;
 if ($search_country_id > 0) {
-	$param .= '&search_country_id=' . urlencode($search_country_id);
+	$param .= '&search_country_id=' . $search_country_id;
 }
 if ($search_code != '') {
 	$param .= '&search_code=' . urlencode($search_code);
 }
-if ($entity != '') {
+if (GETPOSTISSET('entity')) {
 	$param .= '&entity=' . (int)$entity;
 }
 $paramwithsearch = $param;

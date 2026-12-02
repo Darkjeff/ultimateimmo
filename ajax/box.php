@@ -32,7 +32,7 @@ dol_include_once('ultimateimmo/class/ultimateimmo_infobox.class.php');
 
  $boxid=GETPOSTINT('boxid');
  $boxorder=GETPOST('boxorder');
- $zone=GETPOSTINT('zone');
+ $zone=GETPOST('zone');
  $userid=GETPOSTINT('userid');
 
 
@@ -61,7 +61,7 @@ if ($boxorder && $zone != '' &&  $userid > 0)
 	// boxorder value is the target order: "A:idboxA1,idboxA2,A-B:idboxB1,idboxB2,B"
 	dol_syslog("AjaxBox boxorder=".$boxorder." zone=".$zone." userid=".$userid, LOG_DEBUG);
 
-	$result=UltimateImmoInfoBox::saveboxorder($db, $zone, $boxorder, (int) $userid);
+	$result=UltimateImmoInfoBox::saveboxorder($db, $zone, $boxorder, $userid);
 	if ($result > 0)
 	{
 		$langs->load("boxes");
