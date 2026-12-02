@@ -1532,3 +1532,16 @@ Update history:
   The init is hoisted above the branch (case 57), and both
   commits land as the fix pair of the dict.php suppression
   removal.
+
+- 2026-12-03: case 58 recorded: the public interface answers
+  its page again. The payment-detail total overwrote the debit
+  with the credit sum on a stdClass property that never
+  existed (undefined $credit warning on the page), the
+  $resql < 0 checks never matched the false of a failed
+  query, the renter lookup built SQL from raw request values,
+  the dead login branch included the login template outside
+  the context that defines its variables, and the AJAX
+  counter ignored the interface switch; the CI activation
+  defines ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE now, so the
+  smoke exercises the page for real instead of its forbidden
+  message.

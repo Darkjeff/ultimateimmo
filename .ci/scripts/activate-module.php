@@ -138,6 +138,25 @@ foreach ($csrfconsts as $name => $spec) {
 }
 echo "CSRF protection enabled at MAIN_SECURITY_CSRF_WITH_TOKEN 3\n";
 
+// The public interface page of the module gates its content on
+// ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE, the row the admin Public
+// interface page writes. The smoke needs it on to render
+// public/index.php for real: user 1 holds no renter link, but
+// the empty tenant tables still run the totals code the smoke
+// must judge (the page is in the smoke inventory for that).
+$publicconst = array('ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE' => array('1', 'int'));
+foreach ($publicconst as $name => $spec) {
+	$resql = $db->query(
+		'REPLACE INTO ' . MAIN_DB_PREFIX . 'const (name, entity, value, type, visible, note)'
+		. " VALUES ('" . $db->escape($name) . "', " . (int) $conf->entity . ", '" . $db->escape($spec[0]) . "', '" . $db->escape($spec[1]) . "', 0, '')"
+	);
+	if (!$resql) {
+		fwrite(STDERR, 'Cannot set ' . $name . ': ' . $db->lasterror() . "\n");
+		exit(1);
+	}
+}
+echo "Ultimateimmo public interface enabled\n";
+
 // The api smoke drives the module through the Dolibarr REST API,
 // which htdocs/api/index.php serves only with the api module
 // enabled (MAIN_MODULE_API). The same activation call the module

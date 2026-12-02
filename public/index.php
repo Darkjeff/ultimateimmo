@@ -121,11 +121,13 @@ llxHeaderUltimateImmoPublic();
     });
 </script>
 <?php
-if (empty($user->id)) {
-    dol_include_once('/core/tpl/login.tpl.php');
-} else {
+// The main.inc.php of the bootstrap answers the unauthenticated
+// request with the standard Dolibarr login page itself (it exits
+// before reaching this code), so the page only runs for a logged
+// user: the tenant signs in with the Dolibarr account linked to
+// its contact row.
 
-    dol_include_once('/ultimateimmo/class/immorenter.class.php');
+dol_include_once('/ultimateimmo/class/immorenter.class.php');
     //var_dump($user);
     $renter = new ImmoRenter($db);
 
@@ -136,11 +138,11 @@ if (empty($user->id)) {
     $sql   .= ' INNER JOIN ' . MAIN_DB_PREFIX . 'user as u ON u.fk_socpeople=sp.rowid';
     $sql   .= ' INNER JOIN ' . MAIN_DB_PREFIX . $renter->table_element . ' as renter ON renter.fk_soc=sp.fk_soc';
     $sql   .= ' WHERE sp.fk_soc=' . (int) $user->socid;
-    $sql   .= ' AND u.rowid="' . $user->id . '"';
-    $sql   .= ' AND sp.email="' . $user->email . '"';
-    $sql   .= ' AND sp.rowid="' . $user->contact_id . '"';
+    $sql   .= ' AND u.rowid=' . (int) $user->id;
+    $sql   .= " AND sp.email='" . $db->escape($user->email) . "'";
+    $sql   .= ' AND sp.rowid=' . (int) $user->contact_id;
     $resql = $db->query($sql);
-    if ($resql < 0) {
+    if (!$resql) {
         setEventMessages($db->lasterror, null, 'errors');
     } else {
         $num = $db->num_rows($resql);
@@ -166,7 +168,7 @@ if (empty($user->id)) {
     $datas              = [];
     $resultDataProperty = array();
     $totalBalance       = 0;
-    if ($resql < 0) {
+    if (!$resql) {
         setEventMessages($db->lasterror, null, 'errors');
     } else {
         $num = $db->num_rows($resql);
@@ -213,7 +215,7 @@ if (empty($user->id)) {
         $resultDataCompteur = array();
 
         $resql = $db->query($sql);
-        if ($resql < 0) {
+        if (!$resql) {
             setEventMessages($db->lasterror, null, 'errors');
         } else {
             $num = $db->num_rows($resql);
@@ -262,7 +264,7 @@ if (empty($user->id)) {
     $sqlBilan        .= $db->order('date', 'DESC');
     $resultDataBilan = array();
     $resql           = $db->query($sqlBilan);
-    if ($resql < 0) {
+    if (!$resql) {
         setEventMessages($db->lasterror, null, 'errors');
     } else {
         $num = $db->num_rows($resql);
@@ -282,19 +284,19 @@ if (empty($user->id)) {
     $sql3 .= " WHERE p.fk_renter =" . (int) $renterId;
 
     $result2 = $db->query($sql2);
-    if ($result2 < 0) {
+    if (!$result2) {
         setEventMessages($db->lasterror, null, 'errors');
     }
     $result3 = $db->query($sql3);
-    if ($result3 < 0) {
+    if (!$result3) {
         setEventMessages($db->lasterror, null, 'errors');
     }
-    $objp2                    = $db->fetch_object($result2);
-    $objp3                    = $db->fetch_object($result3);
+    $objp2                    = $result2 ? $db->fetch_object($result2) : null;
+    $objp3                    = $result3 ? $db->fetch_object($result3) : null;
     $newObj                   = new stdClass();
-    $newObj->debit            = $objp2->debit;
-    $newObj->debit            = $objp3->credit;
-    $newObj->balance          = (float) $objp3->credit - (float) $objp2->debit;
+    $newObj->debit            = (float) ($objp2 ? $objp2->debit : 0);
+    $newObj->credit           = (float) ($objp3 ? $objp3->credit : 0);
+    $newObj->balance          = $newObj->credit - $newObj->debit;
     $resultDataBilan['total'] = $newObj;
 
     ?>
@@ -540,7 +542,6 @@ if (empty($user->id)) {
             </div>
     </main>
     <?php
-}
 
 // End of page
 llxFooter();

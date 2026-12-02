@@ -37,6 +37,17 @@ if (!defined('NOREQUIREAJAX')) {
 // Load Dolibarr environment through the bootstrap of the module
 require_once __DIR__.'/../core/bootstrap.php';
 
+// The counter input is part of the public interface: it stays
+// closed the same way public/index.php does when the public
+// interface is disabled.
+if (empty($conf->global->ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE)) {
+    $errors = array();
+    $errors[] = 'Public interface forbidden';
+    print json_encode($errors);
+    header('HTTP/1.1 403 Forbidden');
+    exit();
+}
+
 dol_include_once('/ultimateimmo/class/immocompteur.class.php');
 dol_include_once('/ultimateimmo/class/immorenter.class.php');
 
@@ -62,11 +73,11 @@ $sql = 'SELECT renter.rowid as renterId FROM ' . MAIN_DB_PREFIX . 'socpeople as 
 $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . 'user as u ON u.fk_socpeople=sp.rowid';
 $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . $renter->table_element . ' as renter ON renter.fk_soc=sp.fk_soc';
 $sql .= ' WHERE sp.fk_soc=' . (int)$user->socid;
-$sql .= ' AND u.rowid="' . $user->id . '"';
-$sql .= ' AND sp.email="' . $user->email . '"';
-$sql .= ' AND sp.rowid="' . $user->contact_id . '"';
+$sql .= ' AND u.rowid=' . (int)$user->id;
+$sql .= " AND sp.email='" . $db->escape($user->email) . "'";
+$sql .= ' AND sp.rowid=' . (int)$user->contact_id;
 $resql = $db->query($sql);
-if ($resql < 0) {
+if (!$resql) {
 	$errors[] = $db->lasterror;
 	dol_syslog(' Error=' . var_export($errors, true), LOG_ERR);
 	print json_encode($errors);
@@ -93,7 +104,7 @@ $sql .= " INNER JOIN " . MAIN_DB_PREFIX . "ultimateimmo_immoproperty as prop ON 
 $sql .= " INNER JOIN " . MAIN_DB_PREFIX . "ultimateimmo_immorent as rent ON rent.rowid = rec.fk_rent AND rent.preavis=1";
 $sql .= $db->order('rec.date_echeance', 'DESC');
 $resql = $db->query($sql);
-if ($resql < 0) {
+if (!$resql) {
 	$errors[] = $db->lasterror;
 	dol_syslog(' Error=' . var_export($errors, true), LOG_ERR);
 	print json_encode($errors);

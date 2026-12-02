@@ -829,6 +829,36 @@ Warning/Deprecated/Notice now failures):
     reported variable is ever set by a caller, so no
     @phan-var-force hint applies anywhere in this batch.
 
+58. The public interface (`public/index.php`,
+    `ajax/publiccounter.php`), confirmed live behind the admin
+    switch of `admin/public.php`:
+    - the payment-detail total built one stdClass row where
+      `->debit` received `$objp3->credit` and `->credit` never
+      existed, so the page answered
+      "Undefined property: stdClass::$credit" and the Debit
+      column showed the credit sum while the Credit column
+      stayed empty; both sums now come from their own query
+      row, defaulted to 0.0 when the query returns nothing, and
+      the balance is credit - debit.
+    - every error check read `if ($resql < 0)`, which never
+      triggers since `DoliDB::query()` returns false on error:
+      SQL failures rendered as empty tables (the same defect
+      as case 6); the checks are `!$resql` now, and the renter
+      lookup casts its ids and escapes the email instead of
+      interpolating raw request values.
+    - the `empty($user->id)` branch included the login
+      template directly, outside the login context that
+      defines its variables: the standard Dolibarr entry
+      scripts answer the login page themselves (the dead
+      branch is removed, not repaired).
+    - the AJAX counter answered anyone although it never read
+      ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE: the gate of the
+      public page is added to `ajax/publiccounter.php` too.
+    - the smoke whitelisted `public/index.php` while no CI
+      activation defined the const, so the page "passed"
+      behind its forbidden message; the CI activation script
+      defines ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE now.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
