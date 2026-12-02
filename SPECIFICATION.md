@@ -1213,10 +1213,13 @@ Update history:
   the renter box showBox override types ?array heads and a
   string return like ModeleBoxes; the company address feeds
   pdf_ultimate_pageheadinfo as a string; the compteur head
-  helper phpdoc names ImmoCompteur; DOL_VERSION and ROWS_3
-  join the .ci runtime stub with the core values; the analyse
-  workflow is back to the committed-baseline procedure, the
-  temporary findings-dump step is gone.
+  helper phpdoc names ImmoCompteur; ROWS_3 joins the .ci
+  runtime stub with the core value (DOL_VERSION deliberately
+  does not: resolving it makes phpstan report the Dolibarr-11
+  version guards as always true, so its undeclared-constant
+  findings stay baselined); the analyse workflow is back to
+  the committed-baseline procedure, the temporary
+  findings-dump step is gone.
 
 - 2026-12-02: phan obvious-fix batch, part three, the card,
   list and agenda pages: both payment pages drop the

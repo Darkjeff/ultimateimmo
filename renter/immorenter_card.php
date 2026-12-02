@@ -168,8 +168,8 @@ if (empty($reshook)) {
 			$contact->socid = $object->fk_soc;
 			$contact->statut = 1;
 			$contact->email = $object->email;
-			$contact->firstname = $object->firstname ?? '';
-			$contact->lastname = $object->lastname ?? '';
+			$contact->firstname = (string) $object->firstname;
+			$contact->lastname = (string) $object->lastname;
 			$contact->birthday = $object->birth;
 			$contact->country_id = $object->country_id;
 			$contact->phone_pro = $object->phone;
