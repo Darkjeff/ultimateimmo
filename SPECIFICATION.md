@@ -612,3 +612,11 @@ Update history:
   module menu rows before _init() re-creates them now, so every
   activation and upgrade rebuilds the menu from the descriptor of
   the running version.
+
+- 2026-12-02: API implementation started on the green matrix. The
+  activation now enables the api module and seeds the two keys of
+  the specification on the CI instances: the admin key on the CI
+  user and the key of the read-only integration user
+  (ultimateimmoapi), which receives the default rights of a new
+  user with every ultimateimmo row replaced by the module level
+  read right alone.

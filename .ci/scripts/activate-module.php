@@ -134,6 +134,113 @@ foreach ($csrfconsts as $name => $spec) {
 }
 echo "CSRF protection enabled at MAIN_SECURITY_CSRF_WITH_TOKEN 3\n";
 
+// The api smoke drives the module through the Dolibarr REST API,
+// which htdocs/api/index.php serves only with the api module
+// enabled (MAIN_MODULE_API). The same activation call the module
+// page makes, and a no-op on an instance that already has it on
+// (the demo database of a covered release can ship it enabled).
+$resultapi = activateModule('modApi');
+if (!empty($resultapi['errors'])) {
+	fwrite(STDERR, 'API activation failed: ' . implode(' | ', $resultapi['errors']) . "\n");
+	exit(1);
+}
+echo 'Module modApi activated (' . (int) $resultapi['nbmodules'] . " module(s))\n";
+
+// An API request authenticates with the api key of a Dolibarr user,
+// never with a web session: DolibarrApiAccess loads the user of the
+// key with loadRights(), and every route checks that user. Two keys,
+// written the way the user card writes them: one on the CI user,
+// whose module rights are granted below, and one on a read-only
+// integration user, so the api smoke can prove the routes refuse
+// what that user may not do. A plaintext row is what the key lookup
+// accepts on both covered versions.
+$adminkey = 'ci-ultimateimmo-admin-key';
+$readonlykey = 'ci-ultimateimmo-readonly-key';
+$resql = $db->query(
+	'UPDATE ' . MAIN_DB_PREFIX . "user SET api_key = '" . $db->escape($adminkey) . "' WHERE rowid = " . (int) $user->id
+);
+if (!$resql) {
+	fwrite(STDERR, 'Cannot set the api key of user ' . (int) $user->id . ': ' . $db->lasterror() . "\n");
+	exit(1);
+}
+echo 'Api key of user ' . (int) $user->id . " seeded\n";
+
+// The read-only integration user: created once, found again when
+// the script runs on an already prepared instance.
+$apiuser = new User($db);
+$apiuserfound = $apiuser->fetch(0, 'ultimateimmoapi');
+if ($apiuserfound > 0) {
+	echo "Read-only api user found\n";
+} elseif ($apiuserfound == 0) {
+	$apiuser->login = 'ultimateimmoapi';
+	$apiuser->lastname = 'UltimateImmo';
+	$apiuser->firstname = 'Api';
+	$apiuser->status = 1;
+	$apiuser->entity = (int) $conf->entity;
+	$apiuserid = $apiuser->create($user);
+	if ($apiuserid < 0) {
+		fwrite(STDERR, 'Cannot create the read-only api user: ' . $apiuser->error . "\n");
+		exit(1);
+	}
+	echo 'Read-only api user created with id ' . (int) $apiuserid . "\n";
+} else {
+	fwrite(STDERR, "Cannot look for the read-only api user: " . $apiuser->error . "\n");
+	exit(1);
+}
+$resql = $db->query(
+	'UPDATE ' . MAIN_DB_PREFIX . "user SET api_key = '" . $db->escape($readonlykey) . "' WHERE rowid = " . (int) $apiuser->id
+);
+if (!$resql) {
+	fwrite(STDERR, 'Cannot set the api key of the read-only api user: ' . $db->lasterror() . "\n");
+	exit(1);
+}
+echo 'Api key of the read-only api user seeded' . "\n";
+
+// A user the admin creates receives the rights marked bydefault in
+// rights_def (User::set_default_rights(), the call the user card
+// runs at creation), and the module rows it grants carry every
+// ultimateimmo right - all of them are by default. The read-only
+// profile is therefore built on that base: the module rows go, and
+// the module level read right comes back alone.
+$defaultrights = $apiuser->set_default_rights();
+if ($defaultrights < 0) {
+	fwrite(STDERR, "Cannot grant the default rights to the read-only api user\n");
+	exit(1);
+}
+$resql = $db->query(
+	'DELETE ur FROM ' . MAIN_DB_PREFIX . 'user_rights AS ur'
+	. ' INNER JOIN ' . MAIN_DB_PREFIX . 'rights_def AS rd ON rd.id = ur.fk_id'
+	. " WHERE ur.fk_user = " . (int) $apiuser->id . " AND rd.module = 'ultimateimmo'"
+	. ' AND rd.entity IN (0, ' . (int) $conf->entity . ')'
+);
+if (!$resql) {
+	fwrite(STDERR, 'Cannot remove the module rights of the read-only api user: ' . $db->lasterror() . "\n");
+	exit(1);
+}
+$resql = $db->query(
+	'SELECT id FROM ' . MAIN_DB_PREFIX . 'rights_def'
+	. " WHERE module = 'ultimateimmo' AND perms = 'read' AND (subperms = '' OR subperms IS NULL)"
+	. ' AND entity IN (0, ' . (int) $conf->entity . ')'
+);
+if (!$resql) {
+	fwrite(STDERR, 'Cannot list the module level read right: ' . $db->lasterror() . "\n");
+	exit(1);
+}
+$readrow = $db->fetch_object($resql);
+$db->free($resql);
+if (!$readrow) {
+	fwrite(STDERR, "No module level read right found in rights_def: the read-only api user cannot be built\n");
+	exit(1);
+}
+$resql = $db->query(
+	'INSERT INTO ' . MAIN_DB_PREFIX . 'user_rights (fk_user, fk_id) VALUES (' . (int) $apiuser->id . ', ' . (int) $readrow->id . ')'
+);
+if (!$resql) {
+	fwrite(STDERR, 'Cannot grant the module level read right: ' . $db->lasterror() . "\n");
+	exit(1);
+}
+echo 'Read-only api user holds the module level read right only' . "\n";
+
 // The CI reads the pages as user 1 (conf.php forces the authentication to
 // that user). A Dolibarr admin does not implicitly hold the rights of a
 // module - User::loadRights() adds only the user-module rights to an

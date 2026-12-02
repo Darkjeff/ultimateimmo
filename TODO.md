@@ -715,7 +715,7 @@ endpoint table, the rights mapping and the MCP registration
 contract live in SPECIFICATION.md; the items below are the
 implementation steps, each one its own commit:
 
-- [ ] Activation: enable the api module in the CI instances and
+- [x] Activation: enable the api module in the CI instances and
       seed the API keys (an admin key and a read-only module key;
       the read-only user holds the module level read right only).
 - [ ] Rewrite `class/api_ultimateimmo.class.php`: drop the dead
