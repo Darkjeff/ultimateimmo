@@ -987,3 +987,15 @@ Update history:
   int cast, like the receipt card), and the pdf modules
   and the ventil page cast the ids they pass to the
   typed fetch helpers.
+
+- 2026-12-02: two leftovers of the repaired phpdoc and the
+  first phan run after the baseline work: the five pdf
+  modules declared $phpmin as a bare array, which is not
+  covariant with the array{int, int} of
+  CommonDocGenerator::$phpmin (typed array{int, int} now),
+  and ImmoPayment::fetch_by_loyer kept a free() call after
+  a both-branches-return if/else, an unreachable statement
+  (the free moved inside each branch); the phan step, which
+  needs phpstan and so ran for the first time, flagged the
+  echo of the void selectYearImmoCost helper, now a plain
+  statement like its contract says. All six checks green.
