@@ -37,7 +37,7 @@ dol_include_once('/ultimateimmo/lib/immoowner.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
@@ -56,10 +56,10 @@ $search_agenda_label = GETPOST('search_agenda_label');
 //if ($user->societe_id > 0) $socid = $user->societe_id;
 //$result = restrictedArea($user, 'ultimateimmo', $id);
 
-$limit = GETPOST('limit', 'int') ? GETPOST('limit', 'int') : $conf->liste_limit;
+$limit = GETPOSTINT('limit') ? GETPOSTINT('limit') : $conf->liste_limit;
 $sortfield = GETPOST("sortfield", 'alpha');
 $sortorder = GETPOST("sortorder", 'alpha');
-$page = GETPOST("page", 'int');
+$page = GETPOSTINT("page");
 if (empty($page) || $page == -1) {
 	$page = 0;
 }     // If $page is not defined, or '' or -1
@@ -81,7 +81,7 @@ $extralabels = $extrafields->fetch_name_optionals_label('immoowner');
 include DOL_DOCUMENT_ROOT . '/core/actions_fetchobject.inc.php';  // Must be include, not include_once  // Must be include, not include_once. Include fetch and fetch_thirdparty but not fetch_optionals
 if ($id > 0 || !empty($ref)) $upload_dir = $conf->ultimateimmo->multidir_output[$object->entity > 0 ? $object->entity : $conf->entity] . "/" . $object->id;
 
-$socid = GETPOST('socid', 'int');
+$socid = GETPOSTINT('socid');
 
 
 

@@ -37,17 +37,17 @@ dol_include_once('/ultimateimmo/lib/immoowner.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "companies", "other"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $massaction = GETPOST('massaction', 'alpha');
-$lineid     = GETPOST('lineid', 'int');
+$lineid     = GETPOSTINT('lineid');
 $confirm    = GETPOST('confirm', 'alpha');
 $cancel		= GETPOST('cancel', 'aZ09');
 $contextpage = GETPOST('contextpage', 'aZ') ? GETPOST('contextpage', 'aZ') : 'immoownercard'; // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
 $backtopageforcancel = GETPOST('backtopageforcancel', 'alpha');
-$socid 		= GETPOST('socid', 'int');
+$socid 		= GETPOSTINT('socid');
 
 // Initialize technical objects
 $object = new ImmoOwner($db);
@@ -123,10 +123,10 @@ if (empty($reshook)) {
 	include DOL_DOCUMENT_ROOT.'/core/actions_builddoc.inc.php';
 
 	if ($action == 'set_thirdparty' && $permissiontoadd) {
-		$object->setValueFrom('fk_soc', GETPOST('fk_soc', 'int'), '', '', 'date', '', $user, 'IMMOOWNER_MODIFY');
+		$object->setValueFrom('fk_soc', GETPOSTINT('fk_soc'), '', '', 'date', '', $user, 'IMMOOWNER_MODIFY');
 	}
 	if ($action == 'classin' && $permissiontoadd) {
-		$object->setProject(GETPOST('projectid', 'int'));
+		$object->setProject(GETPOSTINT('projectid'));
 	}
 
 	// Actions to send emails

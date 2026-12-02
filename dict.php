@@ -51,9 +51,9 @@ $langs->load("hrm");
 
 $action = GETPOST('action', 'alpha') ? GETPOST('action', 'alpha') : 'view';
 $confirm = GETPOST('confirm', 'alpha');
-$id = GETPOST('id', 'int');
+$id = GETPOSTINT('id');
 $rowid = GETPOST('rowid', 'alpha');
-$entity = GETPOST('entity', 'int');
+$entity = GETPOSTINT('entity');
 $code = GETPOST('code', 'alpha');
 
 $allowed = $user->rights->ultimateimmo->dict;
@@ -80,7 +80,7 @@ $active = 1;
 
 $sortfield = GETPOST("sortfield", 'alpha');
 $sortorder = GETPOST("sortorder", 'alpha');
-$page = GETPOST("page", 'int');
+$page = GETPOSTINT("page");
 if (empty($page) || $page == -1) {
 	$page = 0;
 }     // If $page is not defined, or '' or -1
@@ -89,7 +89,7 @@ $pageprev = $page - 1;
 $pagenext = $page + 1;
 
 $search_code = GETPOST('search_code', 'alpha');
-$search_country_id = GETPOST('search_country_id', 'int');
+$search_country_id = GETPOSTINT('search_country_id');
 
 // Initialize technical object to manage hooks of page. Note that conf->hooks_modules contains array of hook context
 $hookmanager->initHooks(array('admin'));
@@ -188,7 +188,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 				// For column name 'sortorder', we use the field name 'position'
 				$sql .= "'" . (int)$db->escape($_POST['position']) . "'";
 			} elseif ($listfieldvalue[$i] == 'date_start' || $listfieldvalue[$i] == 'date_end') {
-				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, (int) GETPOST($listfieldvalue[$i]."_addmonth", 'int'), (int) GETPOST($listfieldvalue[$i]."_addday", 'int'), (int) GETPOST($listfieldvalue[$i]."_addyear", 'int'))) . "'";
+				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, GETPOSTINT($listfieldvalue[$i]."_addmonth"), GETPOSTINT($listfieldvalue[$i]."_addday"), GETPOSTINT($listfieldvalue[$i]."_addyear"))) . "'";
 			} elseif ($_POST[$listfieldvalue[$i]] == '' && !($listfieldvalue[$i] == 'code' && $id == 10)) {
 				$sql .= "null";  // For vat, we want/accept code = ''
 			} else {
@@ -243,7 +243,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 			{
 				$sql .= "'" . (int)$db->escape($_POST['position']) . "'";
 			} elseif ($listfieldvalue[$i] == 'date_start' || $listfieldvalue[$i] == 'date_end') {
-				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, (int) GETPOST($listfieldvalue[$i]."_editmonth", 'int'), (int) GETPOST($listfieldvalue[$i]."_editday", 'int'), (int) GETPOST($listfieldvalue[$i]."_edityear", 'int'))) . "'";
+				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, GETPOSTINT($listfieldvalue[$i]."_editmonth"), GETPOSTINT($listfieldvalue[$i]."_editday"), GETPOSTINT($listfieldvalue[$i]."_edityear"))) . "'";
 			} elseif ($_POST[$listfieldvalue[$i]] == '' && !($listfieldvalue[$i] == 'code' && $id == 10)) {
 				$sql .= "null";  // For vat, we want/accept code = ''
 			} else {
@@ -264,11 +264,11 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 			setEventMessages($db->error(), null, 'errors');
 		}
 	}
-	//$_GET["id"]=GETPOST('id', 'int');       // Force affichage dictionnaire en cours d'edition
+	//$_GET["id"]=GETPOSTINT('id');       // Force affichage dictionnaire en cours d'edition
 }
 
 if (GETPOST('actioncancel')) {
-	//$_GET["id"]=GETPOST('id', 'int');       // Force affichage dictionnaire en cours d'edition
+	//$_GET["id"]=GETPOSTINT('id');       // Force affichage dictionnaire en cours d'edition
 }
 
 if ($action == 'confirm_delete' && $confirm == 'yes')       // delete

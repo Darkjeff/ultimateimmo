@@ -1268,3 +1268,9 @@ Update history:
   feeds its fk_receipt, fk_mode_reglement, fk_property, fk_renter
   and fk_rent columns as (int) casts instead of db->escape()d
   strings.
+
+- 2026-12-02: GETPOSTINT sweep, part two, the cost type,
+  cost detail, indice and owner pages and the root index,
+  dashboard and dictionary pages: same rule, the int-checked
+  GETPOST reads become GETPOSTINT() calls and the redundant
+  (int) casts in front of those reads are gone.

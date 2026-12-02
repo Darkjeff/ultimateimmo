@@ -48,7 +48,7 @@ $langs->loadLangs(array("ultimateimmo@ultimateimmo", "bills", "compta"));
 
 // Get parameters
 $mesg = '';
-$id = GETPOST('id', 'int');
+$id = GETPOSTINT('id');
 $action = GETPOST('action');
 
 

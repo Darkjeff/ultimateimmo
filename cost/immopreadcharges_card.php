@@ -59,7 +59,7 @@ dol_include_once('/ultimateimmo/class/html.formultimateimmo.class.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other"));
 
 // Get parameters
-$id = GETPOST('id', 'int');
+$id = GETPOSTINT('id');
 $ref = GETPOST('ref', 'alpha');
 $action = GETPOST('action', 'aZ09');
 $confirm = GETPOST('confirm', 'alpha');
@@ -67,7 +67,7 @@ $cancel = GETPOST('cancel', 'aZ09');
 $contextpage = GETPOST('contextpage', 'aZ') ? GETPOST('contextpage', 'aZ') : 'immocostcard'; // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
 $backtopageforcancel = GETPOST('backtopageforcancel', 'alpha');
-$lineid   = GETPOST('lineid', 'int');
+$lineid   = GETPOSTINT('lineid');
 
 // Initialize technical objects
 $object = new ImmoCost($db);
@@ -161,7 +161,7 @@ if (empty($reshook)) {
 	// the page announces, and fall back to the year form when nothing
 	// usable was posted (cancel or no year).
 	if ($action == 'add') {
-		$selectedyear = (int) GETPOST('selectyearcost', 'int');
+		$selectedyear = GETPOSTINT('selectyearcost');
 		if (!$cancel && $selectedyear > 0) {
 			$urltogo = dol_buildpath('/ultimateimmo/cost/immocost_list.php', 1)
 				.'?search_date_start_dtstartday=1&search_date_start_dtstartmonth=1&search_date_start_dtstartyear='.$selectedyear
@@ -191,10 +191,10 @@ if (empty($reshook)) {
 	//include DOL_DOCUMENT_ROOT.'/core/actions_builddoc.inc.php';
 
 	/*if ($action == 'set_thirdparty' && $permissiontoadd) {
-		$object->setValueFrom('fk_soc', GETPOST('fk_soc', 'int'), '', '', 'date', '', $user, $triggermodname);
+		$object->setValueFrom('fk_soc', GETPOSTINT('fk_soc'), '', '', 'date', '', $user, $triggermodname);
 	}
 	if ($action == 'classin' && $permissiontoadd) {
-		$object->setProject(GETPOST('projectid', 'int'));
+		$object->setProject(GETPOSTINT('projectid'));
 	}*/
 
 	// Actions to send emails

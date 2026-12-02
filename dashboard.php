@@ -115,7 +115,7 @@ if (count($conf->modules) <= (getDolGlobalInt('MAIN_MIN_NB_ENABLED_MODULE_FOR_WA
 if (GETPOST('addbox'))	// Add box (when submit is done from a form when ajax disabled)
 {
     $zone=GETPOST('areacode', 'aZ09');
-    $userid=GETPOST('userid', 'int');
+    $userid=GETPOSTINT('userid');
     $boxorder=GETPOST('boxorder', 'aZ09');
     $boxorder.=GETPOST('boxcombo', 'aZ09');
 
