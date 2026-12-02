@@ -1363,3 +1363,14 @@ Update history:
   ImmoCost_Detail pass 0 where the core wants a fullpath
   int; FormUltimateimmo::getJuridique takes DoliDB|null and
   Translate|null with a string searchlabel.
+- 2026-12-02: second half of the class sweep: the same
+  int<0,1> notrigger alignment for the compteur, compteur
+  cost, indice, property, spreadzone, owner, payment,
+  receipt and renter classes; dol_print_error(null, ...)
+  replaces the '' handler argument in those classes;
+  ImmoOwner builds its line stub without a constructor
+  argument; the ref field arrays lose their dead first
+  'default' key (PHP kept the '(PROV)' one all along);
+  the getCountry/getCivilityLabel family of ImmoOwner,
+  ImmoProperty and ImmoRenter takes DoliDB|null and
+  Translate|null with a string searchlabel.
