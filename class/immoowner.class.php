@@ -373,7 +373,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
     public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
     {
         if (empty($id) && empty($ref))
-            return false;
+            return 0;
 
         global $langs;
 

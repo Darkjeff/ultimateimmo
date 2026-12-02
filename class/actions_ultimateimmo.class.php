@@ -68,11 +68,11 @@ class ActionsUltimateimmo
     /**
      * Precise information on classes of ultimate immo
      *
-     * @param   array       $parameters    Hook metadatas (context, elementType, elementProperties)
+     * @param   array<string, mixed>       $parameters    Hook metadatas (context, elementType, elementProperties)
      * @param   object      $object        The object to process
      * @param   string      $action        Current action (if set). Generally create or edit or null
      * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook
-     * @return  int|null                    1 if the element properties are set, null otherwise
+     * @return  int                         1 if the element properties are set, 0 otherwise
      */
     function getElementProperties($parameters, &$object, &$action, $hookmanager)
     {
@@ -269,12 +269,14 @@ class ActionsUltimateimmo
                     break;
             }
         }
+
+        return 0;
     }
 
     /**
      * Overloading the doActions function : replacing the parent's function with the one below
      *
-     * @param   array          $parameters     Hook metadatas (context, etc...)
+     * @param   array<string, mixed>          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
@@ -305,7 +307,7 @@ class ActionsUltimateimmo
     /**
      * Overloading the doActions function : replacing the parent's function with the one below
      *
-     * @param   array          $parameters     Hook metadatas (context, etc...)
+     * @param   array<string, mixed>          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
@@ -337,7 +339,7 @@ class ActionsUltimateimmo
     /**
      * Overloading the addMoreMassActions function : replacing the parent's function with the one below
      *
-     * @param   array          $parameters     Hook metadatas (context, etc...)
+     * @param   array<string, mixed>          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
@@ -365,7 +367,7 @@ class ActionsUltimateimmo
     /**
      * Execute action
      *
-     * @param	array	$parameters		Array of parameters
+     * @param	array<string, mixed>	$parameters		Array of parameters
      * @param   Object	$object		   	Object output on PDF
      * @param   string	$action     	'add', 'update', 'view'
      * @return  int 		        	Return <0 if KO,
@@ -393,7 +395,7 @@ class ActionsUltimateimmo
     /**
      * Execute action
      *
-     * @param	array	$parameters		Array of parameters
+     * @param	array<string, mixed>	$parameters		Array of parameters
      * @param   Object	$pdfhandler   	PDF builder handler
      * @param   string	$action     	'add', 'update', 'view'
      * @return  int 		        	Return <0 if KO,
@@ -422,11 +424,11 @@ class ActionsUltimateimmo
     /**
      * Add the module entry to the landing page list
      *
-     * @param   array       $parameters    Hook metadatas (context, etc...)
+     * @param   array<string, mixed>       $parameters    Hook metadatas (context, etc...)
      * @param   object      $object        The object to process
      * @param   string      $action        Current action (if set). Generally create or edit or null
      * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook
-     * @return  int|null                    1 to add the module landing page, null otherwise
+     * @return  int                         1 to add the module landing page, 0 otherwise
      */
     function addToLandingPageList($parameters, &$object, &$action, $hookmanager)
     {
@@ -435,12 +437,14 @@ class ActionsUltimateimmo
             $this->results                                                                                                  = $parameters;
             return 1;
         }
+
+        return 0;
     }
 
     /**
      * Add the module entries to the global search box
      *
-     * @param   array       $parameters    Hook metadatas (context, etc...)
+     * @param   array<string, mixed>       $parameters    Hook metadatas (context, etc...)
      * @param   object      $object        The object to process
      * @param   string      $action        Current action (if set). Generally create or edit or null
      * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook

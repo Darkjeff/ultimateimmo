@@ -973,3 +973,17 @@ Update history:
   analysis). Side fixes: fetch_by_loyer returns its success
   1 now instead of a stray statement, and the ten files of
   the batch that lacked the copyright line carry it.
+
+- 2026-12-02: the typed phpdoc exposed real defects the
+  broken tags used to hide, fixed in the same batch: the
+  custom fetchCommon() of ImmoOwner, ImmoPayment,
+  ImmoReceipt and ImmoRent returned false under a declared
+  int (now 0), the hook methods getElementProperties() and
+  addToLandingPageList() fell off the end (now return 0,
+  the core casts hook answers to int so null was 0
+  already), the bail_vide action of the rent card called
+  bail_vide_pdf_create with the arguments in the wrong
+  order (now the ultimateimmo_pdf_create pattern with an
+  int cast, like the receipt card), and the pdf modules
+  and the ventil page cast the ids they pass to the
+  typed fetch helpers.

@@ -108,7 +108,7 @@ if (empty($reshook)) {
 
 		$file = 'bail_vide_' . $id . '.pdf';
 
-		$result = bail_vide_pdf_create($db, $id, '', 'bail_vide', $outputlangs, $file);
+		$result = ultimateimmo_pdf_create($db, (int) $id, '', 'bail_vide', $outputlangs, $file);
 
 		if ($result > 0) {
 			header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);

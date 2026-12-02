@@ -340,7 +340,7 @@ class ImmoRent extends CommonObject
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
-		if (empty($id) && empty($ref)) return false;
+		if (empty($id) && empty($ref)) return 0;
 
 		global $langs;
 

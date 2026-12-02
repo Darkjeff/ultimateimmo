@@ -276,7 +276,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			$result = $property->fetch($object->fk_property);
 
 			$paiement = new Immopayment($this->db);
-			$result = $paiement->fetch_by_loyer($object->id);
+			$result = $paiement->fetch_by_loyer((int) $object->id);
 
 			if (! empty($object->id)) {
 				// New page

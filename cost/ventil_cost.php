@@ -190,7 +190,7 @@ if ($id > 0) {
 		// Calcul amount par appartement
 		foreach ($local->lines as $local_line) {
 			// Trouve les loyer existant sur cee lieu pour cette période
-			$result = $loyer->fetchByLocalId($local_line->id, array(
+			$result = $loyer->fetchByLocalId((int) $local_line->id, array(
 				'insidedateloyer' => $charge->datec
 			));
 			if ($result < 0) {

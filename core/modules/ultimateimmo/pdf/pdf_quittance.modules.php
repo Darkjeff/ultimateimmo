@@ -272,7 +272,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 			$result = $property->fetch($object->fk_property);
 
 			$paiement = new ImmoPayment($this->db);
-			$result = $paiement->fetch_by_loyer($object->rowid);
+			$result = $paiement->fetch_by_loyer((int) $object->rowid);
 
 			if (! empty($object->id))
 			{

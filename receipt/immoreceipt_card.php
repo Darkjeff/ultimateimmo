@@ -243,7 +243,7 @@ if (empty($reshook)) {
 
 		$file = 'quittance_' . $id . '.pdf';
 
-		$result = ultimateimmo_pdf_create($db, $id, '', 'quittance', $outputlangs, $file);
+		$result = ultimateimmo_pdf_create($db, (int) $id, '', 'quittance', $outputlangs, $file);
 
 		//$result = generateDocument( 'quittance', $outputlangs,0,0,0,null);
 
@@ -264,7 +264,7 @@ if (empty($reshook)) {
 
 		$file = 'chargeloc_' . $id . '.pdf';
 
-		$result = ultimateimmo_pdf_create($db, $id, '', 'chargeloc', $outputlangs, $file);
+		$result = ultimateimmo_pdf_create($db, (int) $id, '', 'chargeloc', $outputlangs, $file);
 
 		if ($result > 0) {
 			header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);

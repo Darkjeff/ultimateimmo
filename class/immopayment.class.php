@@ -579,7 +579,7 @@ class ImmoPayment extends CommonObject
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
-		if (empty($id) && empty($ref)) return false;
+		if (empty($id) && empty($ref)) return 0;
 
 		$array = preg_split("/[\s,]+/", $this->get_field_list());
 		$array[0] = 't.rowid';
