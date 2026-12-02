@@ -52,11 +52,11 @@ class ImmoProperty extends CommonObject
 
 	//public $fieldsforcombobox='ref';
 	/**
-	 * @var int  Does immoproperty support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immoproperty support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immoproperty support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immoproperty support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -168,38 +168,83 @@ class ImmoProperty extends CommonObject
      */
 	public $label;
 
+	/**
+	 * @var int Juridique ID
+	 */
 	public $juridique_id;
 
+	/**
+	 * @var int Date built
+	 */
 	public $datebuilt;
 
+	/**
+	 * @var int Target (rent or sale)
+	 */
 	public $target;
 
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
 
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
 
 	public $note_public;
 
 	public $note_private;
 
+	/**
+	 * @var string Address
+	 */
 	public $address;
 
+	/**
+	 * @var string Building
+	 */
 	public $building;
 
+	/**
+	 * @var string Staircase
+	 */
 	public $staircase;
 
+	/**
+	 * @var string Floor number
+	 */
 	public $numfloor;
 
+	/**
+	 * @var string Flat number
+	 */
 	public $numflat;
 
+	/**
+	 * @var string Door number
+	 */
 	public $numdoor;
 
+	/**
+	 * @var string Area
+	 */
 	public $area;
 
+	/**
+	 * @var int Number of rooms
+	 */
 	public $numroom;
 
+	/**
+	 * @var string Zip
+	 */
 	public $zip;
 
+	/**
+	 * @var string Town
+	 */
 	public $town;
 
 	public $country_id;
@@ -293,7 +338,7 @@ class ImmoProperty extends CommonObject
 			return $result;
 		} else {
 			$this->fetch($this->id);
-			$this->ref = $this->id;
+			$this->ref = (string) $this->id;
 			$result = $this->update($user);
 			// The core add include substitutes the return value into
 			// the backtopage of the create form: it must be the rowid of
@@ -566,7 +611,7 @@ class ImmoProperty extends CommonObject
 
 			while ($obj = $this->db->fetch_object($resql)) {
 
-				$line = new ImmopropertyLine();
+				$line = new ImmopropertyLine($this->db);
 
 				$line->id = $obj->rowid;
 				$line->fk_property = $obj->fk_property;
@@ -949,33 +994,109 @@ class ImmoProperty extends CommonObject
 /**
  * Class ImmopropertyLine
  */
-class ImmopropertyLine
+class ImmopropertyLine extends CommonObjectLine
 {
 	/**
 	 * @var int ID
 	 */
 	public $id;
 
+	/**
+	 * @var ?int entity
+	 */
 	public $entity;
+	/**
+	 * @var int property_type_id
+	 */
 	public $property_type_id;
+	/**
+	 * @var int fk_property
+	 */
 	public $fk_property;
+	/**
+	 * @var int fk_owner
+	 */
 	public $fk_owner;
+	/**
+	 * @var string label
+	 */
 	public $label;
+	/**
+	 * @var string address
+	 */
 	public $address;
+	/**
+	 * @var string building
+	 */
 	public $building;
+	/**
+	 * @var string staircase
+	 */
 	public $staircase;
+	/**
+	 * @var string numfloor
+	 */
 	public $numfloor;
+	/**
+	 * @var string numdoor
+	 */
 	public $numdoor;
+	/**
+	 * @var string area
+	 */
 	public $area;
+	/**
+	 * @var int numroom
+	 */
 	public $numroom;
+	/**
+	 * @var string zip
+	 */
 	public $zip;
+	/**
+	 * @var string town
+	 */
 	public $town;
+	/**
+	 * @var string country_id
+	 */
 	public $country_id;
+	/**
+	 * @var int status
+	 */
 	public $status;
+	/**
+	 * @var ?string note_private
+	 */
 	public $note_private;
+	/**
+	 * @var ?string note_public
+	 */
 	public $note_public;
+	/**
+	 * @var int|string datep
+	 */
 	public $datep = '';
+	/**
+	 * @var integer tms
+	 */
 	public $tms = '';
+	/**
+	 * @var int|null fk_user_creat
+	 */
 	public $fk_user_creat;
+	/**
+	 * @var int|null fk_user_modif
+	 */
 	public $fk_user_modif;
+
+	/**
+	 * Constructor
+	 *
+	 * @param DoliDb $db Database handler
+	 */
+	public function __construct(DoliDB $db)
+	{
+		$this->db = $db;
+	}
 }

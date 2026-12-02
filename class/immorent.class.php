@@ -49,11 +49,11 @@ class ImmoRent extends CommonObject
 	 */
 	public $fk_element = 'fk_rent';
 	/**
-	 * @var int  Does immorent support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immorent support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immorent support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immorent support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -161,30 +161,90 @@ class ImmoRent extends CommonObject
 									'position'      => 1000, 'notnull' => 1, 'index' => 1,
 									'arrayofkeyval' => array('0' => 'ImmoRentStatusDisabled', '1' => 'ImmoRentStatusActive')),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
 	public $entity;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
+	/**
+	 * @var int Renter ID
+	 */
 	public $fk_renter;
 	public $fk_account;
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
+	/**
+	 * @var int Location type ID
+	 */
 	public $location_type_id;
+	/**
+	 * @var string Renter name
+	 */
 	public $nomlocataire;
+	/**
+	 * @var int VAT
+	 */
 	public $vat;
 	public $note_public;
 	public $note_private;
+	/**
+	 * @var string Rent amount
+	 */
 	public $rentamount;
+	/**
+	 * @var string Charges amount
+	 */
 	public $chargesamount;
+	/**
+	 * @var string Total amount
+	 */
 	public $totalamount;
+	/**
+	 * @var string Deposit
+	 */
 	public $deposit;
+	/**
+	 * @var string Running amount
+	 */
 	public $encours;
+	/**
+	 * @var string Period
+	 */
 	public $periode;
+	/**
+	 * @var int Notice
+	 */
 	public $preavis;
+	/**
+	 * @var int|string Start date
+	 */
 	public $date_start;
+	/**
+	 * @var int|string End date
+	 */
 	public $date_end;
+	/**
+	 * @var int|string Next rent date
+	 */
 	public $date_next_rent;
+	/**
+	 * @var int|string Last regulation date
+	 */
 	public $date_last_regul;
+	/**
+	 * @var int|string Last charges regulation date
+	 */
 	public $date_last_regul_charge;
 	public $date_creation;
 	public $tms;
@@ -270,7 +330,7 @@ class ImmoRent extends CommonObject
 			return -1;
 		}
 		$this->fetch($this->id);
-		$this->ref=$this->id;
+		$this->ref=(string) $this->id;
 		if (empty($this->preavis)) {
 			$this->preavis=1;
 		}

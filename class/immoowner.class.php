@@ -55,12 +55,12 @@ class ImmoOwner extends CommonObjectUltimateImmo
     public $fk_element = 'fk_owner';
 
     /**
-     * @var int  Does immoowner support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+     * @var int<0,1>|string|null  Does immoowner support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
      */
     public $ismultientitymanaged = 0;
 
     /**
-     * @var int  Does immoowner support extrafields ? 0=No, 1=Yes
+     * @var int<0,1>  Does immoowner support extrafields ? 0=No, 1=Yes
      */
     public $isextrafieldmanaged = 1;
 
@@ -147,27 +147,60 @@ class ImmoOwner extends CommonObjectUltimateImmo
      * @var int Entity
      */
     public $entity;
+    /**
+     * @var int Thirdparty ID
+     */
     public $fk_soc;
+    /**
+     * @var string Company
+     */
     public $societe;
+    /**
+     * @var int Owner type ID
+     */
     public $fk_owner_type;
     public $note_public;
     public $note_private;
     public $civility_id; // In fact we store civility_code
     public $civility_code;
+    /**
+     * @var string Civility
+     */
     public $civility;
     public $firstname;
     public $lastname;
+    /**
+     * @var string Address
+     */
     public $address;
+    /**
+     * @var string Zip
+     */
     public $zip;
+    /**
+     * @var string Town
+     */
     public $town;
     public $country_id;
+    /**
+     * @var string Email
+     */
     public $email;
+    /**
+     * @var int|string Date of birth
+     */
     public $birth;
+    /**
+     * @var string Phone
+     */
     public $phone;
+    /**
+     * @var string Mobile phone
+     */
     public $phone_mobile;
 
     /**
-     * @var integer|string date_creation
+     * @var integer|''|null date_creation
      */
     public $date_creation;
 
@@ -1021,10 +1054,16 @@ class ImmoOwner extends CommonObjectUltimateImmo
 class ImmoOwnerLine
 {
 
-    // @var int ID
+    /**
+     * @var int ID
+     */
     public $id;
-    // @var mixed Sample line property 1
+    /**
+     * @var mixed Sample line property 1
+     */
     public $prop1;
-    // @var mixed Sample line property 2
+    /**
+     * @var mixed Sample line property 2
+     */
     public $prop2;
 }

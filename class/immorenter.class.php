@@ -50,11 +50,11 @@ class ImmoRenter extends CommonObject
 	 */
 	public $fk_element='fk_renter';
 	/**
-	 * @var int  Does immorenter support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immorenter support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immorenter support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immorenter support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -138,12 +138,24 @@ class ImmoRenter extends CommonObject
 	 */
 	public $entity;
 
+	/**
+	 * @var int Rent ID
+	 */
 	public $fk_rent;
 
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
 
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
 
+	/**
+	 * @var string Company
+	 */
 	public $societe;
 
 	public $note_public;
@@ -152,24 +164,39 @@ class ImmoRenter extends CommonObject
 
 	public $civility_id;
 	public $civility_code;
+	/**
+	 * @var string Civility
+	 */
 	public $civility;
 
 	public $firstname;
 
 	public $lastname;
 
+	/**
+	 * @var string Email
+	 */
 	public $email;
 
+	/**
+	 * @var int|string Date of birth
+	 */
 	public $birth;
 
 	public $country_id;
 
+	/**
+	 * @var string Phone
+	 */
 	public $phone;
 
+	/**
+	 * @var string Mobile phone
+	 */
 	public $phone_mobile;
 
 	/**
-     * @var integer|string date_creation
+     * @var integer|''|null date_creation
      */
 	public $date_creation;
 

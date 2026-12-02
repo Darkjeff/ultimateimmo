@@ -47,15 +47,15 @@ class ImmoPayment extends CommonObject
 	 */
 	public $fk_element = 'fk_payment';
 	/**
-	 * @var ImmopaymentLine[] Lines
+	 * @var ImmoPaymentLine[] Lines
 	 */
 	public $lines = array();
 	/**
-	 * @var int  Does immopayment support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immopayment support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immopayment support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immopayment support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -112,24 +112,69 @@ class ImmoPayment extends CommonObject
 		'import_key' => array('type' => 'varchar(14)', 'label' => 'ImportId', 'enabled' => 1, 'visible' => -2, 'position' => 1000, 'notnull' => -1,),
 		'status' => array('type' => 'integer', 'label' => 'Status', 'enabled' => 1, 'visible' => 1, 'position' => 1000, 'notnull' => 1, 'index' => 1, 'arrayofkeyval' => array('0' => 'ImmoPaymentStatusDisabled', '1' => 'ImmoPaymentStatusActive', '-1' => 'Cancel')),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
 	public $entity;
+	/**
+	 * @var int Rent ID
+	 */
 	public $fk_rent;
+	/**
+	 * @var int Receipt ID
+	 */
 	public $fk_receipt;
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
+	/**
+	 * @var int Renter ID
+	 */
 	public $fk_renter;
 	public $note_public;
+	/**
+	 * @var string Total amount of payment
+	 */
 	public $amount;			    // Total amount of payment
+	/**
+	 * @var array<int|string, float|string|null> Array: receipt ID => amount for that receipt
+	 */
 	public $amounts=array();    // Array of amounts
+	/**
+	 * @var int Payment mode ID
+	 */
 	public $fk_mode_reglement;
 	public $fk_account;
+	/**
+	 * @var int Payment ID
+	 */
 	public $fk_payment;
+	/**
+	 * @var string Payment reference
+	 */
 	public $num_payment;
+	/**
+	 * @var string Check transmitter
+	 */
 	public $check_transmitter;
+	/**
+	 * @var string Cheque bank
+	 */
 	public $chequebank;
+	/**
+	 * @var int|string Payment date
+	 */
 	public $date_payment;
 	public $date_creation;
 	public $tms;
@@ -137,12 +182,24 @@ class ImmoPayment extends CommonObject
 	public $fk_user_modif;
 	public $import_key;
 	public $status;
+	/**
+	 * @var string Property name
+	 */
 	public $nomlocal;
+	/**
+	 * @var string Renter name
+	 */
 	public $nomlocataire;
+	/**
+	 * @var string Rent name
+	 */
 	public $nomloyer;
 	// END MODULEBUILDER PROPERTIES
 
 
+	/**
+	 * @var string SQL query used for the mass generation
+	 */
 	public $sqlquerymassgen = '';
 
 	// If this object has a subtable with lines
@@ -370,14 +427,14 @@ class ImmoPayment extends CommonObject
 		}
 
 		// Clean parameters
-		if (isset($this->fk_receipt)) 		$this->fk_receipt = trim($this->fk_receipt);
+		if (isset($this->fk_receipt)) 		$this->fk_receipt = (int) trim($this->fk_receipt);
 		if (isset($this->amount))			$this->amount = trim($this->amount);
-		if (isset($this->fk_mode_reglement)) $this->fk_mode_reglement = trim($this->fk_mode_reglement);
+		if (isset($this->fk_mode_reglement)) $this->fk_mode_reglement = (int) trim($this->fk_mode_reglement);
 		if (isset($this->num_payment))      $this->num_payment = trim($this->num_payment);
 		if (isset($this->note_public))		$this->note_public = trim($this->note_public);
-		if (isset($this->fk_account))			$this->fk_account = trim($this->fk_account);
-		if (isset($this->fk_user_creat))	$this->fk_user_creat = trim($this->fk_user_creat);
-		if (isset($this->fk_user_modif))	$this->fk_user_modif = trim($this->fk_user_modif);
+		if (isset($this->fk_account))			$this->fk_account = (int) trim($this->fk_account);
+		if (isset($this->fk_user_creat))	$this->fk_user_creat = (int) trim($this->fk_user_creat);
+		if (isset($this->fk_user_modif))	$this->fk_user_modif = (int) trim($this->fk_user_modif);
 
 		$totalamount = 0;
 		foreach ($this->amounts as $key => $value)  // How payment is dispatch
@@ -726,7 +783,7 @@ class ImmoPayment extends CommonObject
 			$num = $this->db->num_rows($resql);
 
 			while ($obj = $this->db->fetch_object($resql)) {
-				$line = new ImmoPaymentLine();
+				$line = new ImmoPaymentLine($this->db);
 
 				$line->rowid = $obj->rowid;
 
@@ -1218,7 +1275,7 @@ class ImmoPayment extends CommonObject
 	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 
-	class ImmoPaymentLine
+	class ImmoPaymentLine extends CommonObjectLine
 	{
 		/**
 		 * @var int rowID
@@ -1245,7 +1302,7 @@ class ImmoPayment extends CommonObject
 		 */
 		public $fk_mode_reglement;
 		/**
-		 * @var int note_public
+		 * @var ?string note_public
 		 */
 		public $note_public;
 		/**
@@ -1260,4 +1317,14 @@ class ImmoPayment extends CommonObject
 		 * @var int fk_receipt
 		 */
 		public $fk_receipt;
+
+		/**
+		 * Constructor
+		 *
+		 * @param DoliDb $db Database handler
+		 */
+		public function __construct(DoliDB $db)
+		{
+			$this->db = $db;
+		}
 	}

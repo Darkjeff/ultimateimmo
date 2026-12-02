@@ -54,12 +54,12 @@ class ImmoReceipt extends CommonObject
 	public $lines = array();
 
 	/**
-	 * @var int  Does immoreceipt support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immoreceipt support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 
 	/**
-	 * @var int  Does immoreceipt support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immoreceipt support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 
@@ -178,14 +178,29 @@ class ImmoReceipt extends CommonObject
 	 */
 	public $entity;
 
+	/**
+	 * @var int Rent ID
+	 */
 	public $fk_rent;
 
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
 
+	/**
+	 * @var int Renter ID
+	 */
 	public $fk_renter;
 
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
 
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
 
 	public $note_public;
@@ -208,33 +223,60 @@ class ImmoReceipt extends CommonObject
 	public $date_end;
 
 	/**
-     * @var integer|string date_creation
+     * @var integer|''|null date_creation
      */
 	public $date_creation;
 
 	/**
-     * @var integer|string date_validation
+     * @var integer|''|null date_validation
      */
 	public $date_validation;
 
+	/**
+	 * @var string Label
+	 */
 	public $label;
 
+	/**
+	 * @var string Rent amount
+	 */
 	public $rentamount;
 
+	/**
+	 * @var string Charges amount
+	 */
 	public $chargesamount;
 
+	/**
+	 * @var string Total amount
+	 */
 	public $total_amount;
 
+	/**
+	 * @var string Partial payment
+	 */
 	public $partial_payment;
 
+	/**
+	 * @var string Balance
+	 */
 	public $balance;
 
 	//public $fk_payment;
 
+	/**
+	 * @var int|string Payment status (int in database, string when the card views reuse it to carry the translated status label)
+	 */
 	public $paye;
 
+	/**
+	 * @var string VAT amount
+	 */
 	public $vat_amount;
 
+	/**
+	 * @var int VAT rate
+	 */
 	public $vat_tx;
 
 	public $tms;
@@ -492,7 +534,7 @@ class ImmoReceipt extends CommonObject
 	 */
 	public function create(User $user, $notrigger = false)
 	{
-		$this->total_amount = (float)$this->rentamount + (float)$this->chargesamount;
+		$this->total_amount = price2num((float) $this->rentamount + (float) $this->chargesamount);
 		return $this->createCommon($user, $notrigger);
 	}
 
@@ -860,7 +902,7 @@ class ImmoReceipt extends CommonObject
 
 			while ($obj = $this->db->fetch_object($resql))
 			{
-				$line = new ImmoreceiptLine();
+				$line = new ImmoreceiptLine($this->db);
 
 				$line->id = $obj->reference;
 				$line->ref = $obj->reference;
@@ -906,7 +948,7 @@ class ImmoReceipt extends CommonObject
 	 */
 	public function update(User $user, $notrigger = false)
 	{
-		$this->total_amount = (float)$this->rentamount + (float)$this->chargesamount;
+		$this->total_amount = price2num((float) $this->rentamount + (float) $this->chargesamount);
 		return $this->updateCommon($user, $notrigger);
 	}
 
@@ -1334,7 +1376,7 @@ class ImmoReceipt extends CommonObject
 		$this->date_creation = $now;
 		$this->date_start = $now;
 		$this->date_end = $now + (3600 * 24 * 365);
-		$this->rentamount = 1000;
+		$this->rentamount = '1000';
 		$this->note_public = 'This is a comment';
 
 		// Lines
@@ -1342,21 +1384,21 @@ class ImmoReceipt extends CommonObject
 		$xnbp = 0;
 		while ($xnbp < $nbp) {
 
-			$line = new ImmoreceiptLine();
+			$line = new ImmoreceiptLine($this->db);
 
 			$line->nomlocal = 'nomlocal';
 			$line->label = 'nomrenter';
 			$line->nomlocataire = 'M & Mme Locator';
-			$line->total_amount = 1000;
-			$line->rentamount = 800;
-			$line->chargesamount = 200;
+			$line->total_amount = '1000';
+			$line->rentamount = '800';
+			$line->chargesamount = '200';
 			$line->date_echeance = $this->db->jdate($now);
 			$line->note_public = 'blablabla';
 			$line->date_start = $this->db->jdate($now);
 			$line->date_end = $this->db->jdate($now);
 			$line->encours = 2500;
 			$line->regul = 1500;
-			$line->partial_payment = 500;
+			$line->partial_payment = '500';
 
 			if ($num_rents > 0) {
 				$rentid = mt_rand(1, $num_rents);
@@ -1446,37 +1488,112 @@ class ImmoReceipt extends CommonObject
 /**
  * Class ImmoreceiptLine
  */
-class ImmoreceiptLine
+class ImmoreceiptLine extends CommonObjectLine
 {
 	/**
 	 * @var int ID
 	 */
 	public $id;
 	/**
-	 * @var mixed Sample line property 1
+	 * @var int fk_rent
 	 */
-
 	public $fk_rent;
+	/**
+	 * @var int fk_property
+	 */
 	public $fk_property;
+	/**
+	 * @var string label
+	 */
 	public $label;
+	/**
+	 * @var int fk_renter
+	 */
 	public $fk_renter;
+	/**
+	 * @var string total_amount
+	 */
 	public $total_amount;
+	/**
+	 * @var string rentamount
+	 */
 	public $rentamount;
+	/**
+	 * @var string balance
+	 */
 	public $balance;
+	/**
+	 * @var string partial_payment
+	 */
 	public $partial_payment;
+	/**
+	 * @var int fk_payment
+	 */
 	public $fk_payment;
+	/**
+	 * @var string chargesamount
+	 */
 	public $chargesamount;
+	/**
+	 * @var string vat_amount
+	 */
 	public $vat_amount;
+	/**
+	 * @var int|string date_echeance
+	 */
 	public $date_echeance = '';
+	/**
+	 * @var ?string note_public
+	 */
 	public $note_public;
+	/**
+	 * @var int status
+	 */
 	public $status;
+	/**
+	 * @var int|string date_rent
+	 */
 	public $date_rent = '';
+	/**
+	 * @var int|string date_start
+	 */
 	public $date_start = '';
+	/**
+	 * @var int|string date_end
+	 */
 	public $date_end = '';
+	/**
+	 * @var int fk_owner
+	 */
 	public $fk_owner;
+	/**
+	 * @var int paye
+	 */
 	public $paye;
+	/**
+	 * @var int renter_id
+	 */
 	public $renter_id;
+	/**
+	 * @var string nomlocataire
+	 */
 	public $nomlocataire;
+	/**
+	 * @var string nomlocal
+	 */
 	public $nomlocal;
+	/**
+	 * @var int property_id
+	 */
 	public $property_id;
+
+	/**
+	 * Constructor
+	 *
+	 * @param DoliDb $db Database handler
+	 */
+	public function __construct(DoliDB $db)
+	{
+		$this->db = $db;
+	}
 }
