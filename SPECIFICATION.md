@@ -1513,3 +1513,13 @@ Update history:
   copy: the module dictionaries have no localtax field, and
   the declaration kept the last
   PhanPossiblyUndeclaredGlobalVariable occurrence alive.
+
+- 2026-12-03: the PhanPossiblyUndeclaredGlobalVariable
+  suppression of dict.php leaves the Phan baseline: the
+  localtax_typeList fix of the previous commit lifted the
+  occurrence the regenerated snapshot still carried. No
+  undefined-variable finding remains in either baseline
+  (the phpstan variable.undefined family and the phan
+  PhanUndeclaredVariable family are empty), and the case 57
+  review verified no reported variable is ever set by a
+  caller, so no @phan-var-force hint applies anywhere.

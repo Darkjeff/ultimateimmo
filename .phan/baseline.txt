@@ -28,7 +28,6 @@ return [
     // PhanRedefineClass : 4 occurrences
     // PhanUndeclaredMethod : 2 occurrences
     // PhanEmptyForeach : 1 occurrence
-    // PhanPossiblyUndeclaredGlobalVariable : 1 occurrence
 
     'file_suppressions' => [
         'admin/immopayment.php' => [
@@ -293,7 +292,6 @@ return [
             'PhanUndeclaredProperty' => ['\\UltimateImmoGetBoxesArea']
         ],
         'dict.php' => [
-            'PhanPossiblyUndeclaredGlobalVariable' => ['dict.php'],
             'PhanUndeclaredConstant' => ['dict.php']
         ],
         'indice/immoindice_list.php' => [
