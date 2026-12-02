@@ -75,6 +75,7 @@ $permissiontoadd = $user->rights->ultimateimmo->cost->write; // Used by the incl
 
 
 //if ($id > 0 || ! empty($ref)) $upload_dir = $conf->sellyoursaas->multidir_output[$object->entity] . "/packages/" . dol_sanitizeFileName($object->id);
+$upload_dir = null;
 if ($id > 0 || ! empty($ref)) $upload_dir = $conf->ultimateimmo->multidir_output[$conf->entity] . "/cost/" . dol_sanitizeFileName($object->ref);
 
 /*
@@ -118,6 +119,7 @@ if ($object->id)
 	// ------------------------------------------------------------
 	$linkback = '<a href="' .dol_buildpath('/ultimateimmo/cost/immocost_list.php',1) . '?restore_lastsearch_values=1' . (! empty($socid) ? '&socid=' . $socid : '') . '">' . $langs->trans("BackToList") . '</a>';
 
+	$morehtmlref = '';
 	dol_banner_tab($object, 'ref', $linkback, 1, 'ref', 'ref', $morehtmlref);
 
     print '<div class="fichecenter">';

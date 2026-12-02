@@ -754,6 +754,51 @@ Warning/Deprecated/Notice now failures):
     (function.void and return.missing, 22 baseline entries
     removed in the same commit).
 
+57. The undefined-variable batch (phpstan "might not be defined"
+    and "Undefined variable", phan PhanUndeclaredVariable,
+    PhanPossiblyUndeclaredVariable and friends) hides several
+    real defects beyond page-local initialization:
+    - FormUltimateimmo::select_juridique() opened on
+      `if (! $rowid) return '';`, an early return always taken
+      ($rowid is the parameter), so the juridical-status
+      selector never rendered; no caller in the module (grep
+      verified), the selector was unreachable dead code.
+    - owner/immoowner_list.php built the civility_id column CSS
+      through `$align .=` instead of `$cssforfield` (copy-paste
+      of the pdf footer idiom): the alignment class was lost.
+    - receipt/immoreceipt_card.php confirm_delete_paiement
+      fetched $receipt on an undefined variable: the delete of
+      a payment from a receipt never worked.
+    - modules_ultimateimmo.php passed undefined $socid and
+      $courrier to two write_file() calls, assigned an
+      undefined $message in bail_vide_pdf_create() and reported
+      an undefined $file on the missing-template error instead
+      of $nomModele.
+    - the fifteen card pages carried a dead
+      `if ($action == 'xxx')` formconfirm stub reading $text
+      and $form defined nowhere: the stub is removed, not
+      fixed.
+    - dict.php could run its activate and disable query on an
+      undefined $sql, read $obj->entity after the fetch loop
+      moved past its object, and built $elementList and
+      $sourceList without initialization.
+    - payment/immopayment_card.php read $confirm,
+      $date_echeance and $morehtmlleft undefined on the update,
+      validate and banner paths.
+    - pdf_bail_vide::defineColumnField() passed an undefined
+      $parameters array to executeHooks, the doc copy of
+      pdf_quittance accumulated $totalpaye from an unset
+      variable (the pdf copy initializes it), and both
+      _pagehead copies used $widthrecbox before its first
+      assignment.
+    - ImmoReceipt::createFromClone kept a dead $objsoc block
+      reading a $socid the function never receives.
+    The other reports are genuine page-local reads
+    (GETPOST-initialized ids, upload_dir before the id test,
+    sortfield of location_card): fixed with the core idioms; no
+    reported variable is ever set by a caller, so no
+    @phan-var-force hint applies anywhere in this batch.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.

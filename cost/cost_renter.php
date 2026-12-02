@@ -164,7 +164,7 @@ if ($resql)
 {
 	$i = 0;
 	$num = $db->num_rows ( $resql );
-
+	$total = 0;
 	while ( $i < $num )
 	{
 		$row = $db->fetch_row ( $resql );

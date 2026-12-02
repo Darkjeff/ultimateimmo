@@ -414,7 +414,7 @@ if (empty($reshook)) {
 		} elseif (in_array($val['type'], array('double(24,8)', 'double(6,3)', 'integer', 'real', 'price')) && $val['label'] != 'TechnicalID' && empty($val['arrayofkeyval'])) {
 			$cssforfield .= ($cssforfield ? ' ' : '') . 'right';
 		} elseif ($key == 'civility_id') {
-			$align .= ($align ? ' ' : '') . 'center';
+			$cssforfield .= ($cssforfield ? ' ' : '') . 'center';
 		}
 		if (!empty($arrayfields['t.' . $key]['checked'])) {
 			print '<td class="liste_titre' . ($cssforfield ? ' ' . $cssforfield : '') . '">';

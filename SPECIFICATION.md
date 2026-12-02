@@ -1456,3 +1456,16 @@ Update history:
   fetch loop, the pdf page foot aligns through an initialized
   $align, and the public, ajax, admin and index pages init the
   counters, flags and totals they read (case 57).
+
+- 2026-12-02: the third batch sweeps the remaining pages: the
+  agenda and document pages define the $socid, $permissiontoadd,
+  $upload_dir and $morehtmlref their templates read, the card
+  pages drop the fifteen dead `if ($action == 'xxx')`
+  formconfirm stubs and init $soc, cost/stats.php and
+  cost_renter.php init their totals and Form, owner_list
+  builds the civility column CSS through $cssforfield (case
+  57), location_card gets its sortfield, sortorder and param
+  locals. No @phan-var-force hint is added anywhere: none of
+  the reported variables is ever set by a caller, every fix
+  is a core-idiom initialization or a dead-code removal, and
+  the baselines are left to the regenerate mode of analyse.yml.

@@ -60,6 +60,7 @@ if (GETPOST('button_removefilter_x', 'alpha') || GETPOST('button_removefilter.x'
 
 $dataOwner=array();
 $owner = new ImmoOwner($db);
+$form = new Form($db);
 $resultFetch = $owner->fetchAll('','',0,0,array());
 if (!is_array($resultFetch) && $resultFetch<0) {
 	setEventMessages($owner->error,$owner->errors,'errors');
@@ -135,6 +136,8 @@ if ($type_stats=='cost_type') {
 	$fields = "it.label";
 } elseif ($type_stats=='fourn_type') {
 	$fields = "soc.nom";
+} else {
+	$fields = "it.label";
 }
 $sql = 'SELECT '.$fields.' AS label , ib.label AS nom_immeuble, count(ic.rowid) as nbcost';
 foreach ($months_list as $month_num => $month_name) {
@@ -217,7 +220,7 @@ $resql = $db->query($sql);
 if ($resql) {
 	$i = 0;
 	$num = $db->num_rows($resql);
-
+	$total = 0;
 	while ($i < $num) {
 		$row = $db->fetch_row($resql);
 		$total = 0;
