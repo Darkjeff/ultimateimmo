@@ -321,6 +321,8 @@ class FormUltimateimmo extends Form
 				return $langs->trans("NotDefined");
 			}
 		}
+
+		return '';
 	}
 
 	/**

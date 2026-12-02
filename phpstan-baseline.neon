@@ -103,24 +103,6 @@ parameters:
 			path: class/actions_ultimateimmo.class.php
 
 		-
-			message: '#^Method CommonObjectUltimateImmo\:\:showInputField\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/commonobjectultimateimmo.class.php
-
-		-
-			message: '#^Method CommonObjectUltimateImmo\:\:showOutputField\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 3
-			path: class/commonobjectultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:getLabelBuiltDate\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
 			message: '#^Undefined variable\: \$filter$#'
 			identifier: variable.undefined
 			count: 1
@@ -241,30 +223,6 @@ parameters:
 			path: class/immocompteur_cost.class.php
 
 		-
-			message: '#^Method ImmoCompteur_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^Method ImmoCost\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/immocost.class.php
-
-		-
-			message: '#^Method ImmoCost_Detail\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 6
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Method ImmoCost_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/immocost_type.class.php
-
-		-
 			message: '#^Call to function property_exists\(\) with ImmoIndice and ''date_creation'' will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -319,12 +277,6 @@ parameters:
 			path: class/immoowner.class.php
 
 		-
-			message: '#^Method ImmoOwner_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/immoowner_type.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 1
@@ -343,22 +295,10 @@ parameters:
 			path: class/immopayment.class.php
 
 		-
-			message: '#^Method ImmoPayment\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/immopayment.class.php
-
-		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
 			count: 1
 			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/immoproperty_type.class.php
 
 		-
 			message: '#^If condition is always true\.$#'
@@ -397,21 +337,9 @@ parameters:
 			path: class/immorent.class.php
 
 		-
-			message: '#^Method ImmoRent\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/immorent.class.php
-
-		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
 			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
 			path: class/immorenter.class.php
 
 		-
@@ -419,12 +347,6 @@ parameters:
 			identifier: booleanNot.alwaysTrue
 			count: 3
 			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 2
-			path: class/immorenter_type.class.php
 
 		-
 			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''date_creation'' will always evaluate to true\.$#'
@@ -703,12 +625,6 @@ parameters:
 			path: cost/cost_renter.php
 
 		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: cost/immocost_agenda.php
-
-		-
 			message: '#^Variable \$socid might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -835,12 +751,6 @@ parameters:
 			path: cost/ventil_cost.php
 
 		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: cost_detail/immocost_detail_agenda.php
-
-		-
 			message: '#^Variable \$socid might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -875,12 +785,6 @@ parameters:
 			identifier: empty.variable
 			count: 2
 			path: cost_detail/immocost_detail_list.php
-
-		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: cost_type/immocost_type_agenda.php
 
 		-
 			message: '#^Variable \$socid might not be defined\.$#'
@@ -1075,12 +979,6 @@ parameters:
 			path: lib/ultimateimmo.lib.php
 
 		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: owner/immoowner_agenda.php
-
-		-
 			message: '#^Variable \$formproject might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -1189,12 +1087,6 @@ parameters:
 			path: owner_type/immoowner_type_list.php
 
 		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: payment/immopayment_agenda.php
-
-		-
 			message: '#^Variable \$socid might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -1265,12 +1157,6 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: property/diagnostic.php
-
-		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: property/immoproperty_agenda.php
 
 		-
 			message: '#^Property ImmoProperty\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
@@ -1355,12 +1241,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: public/index.php
-
-		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: receipt/immoreceipt_agenda.php
 
 		-
 			message: '#^Variable \$permissiontoadd might not be defined\.$#'
@@ -1513,12 +1393,6 @@ parameters:
 			path: receipt/payment/paiement.php
 
 		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: rent/immorent_agenda.php
-
-		-
 			message: '#^Variable \$formproject might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -1607,12 +1481,6 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: rent/immorent_note.php
-
-		-
-			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: renter/immorenter_agenda.php
 
 		-
 			message: '#^Variable \$socid might not be defined\.$#'

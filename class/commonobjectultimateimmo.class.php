@@ -56,7 +56,7 @@ class CommonObjectUltimateImmo extends CommonObject
 			}
 
 			// civility
-			print $this->select_civility(GETPOSTISSET("civility_id") != '' ? GETPOSTINT("civility_id") : $this->civility_id, 'civility_id');
+			return $this->select_civility(GETPOSTISSET("civility_id") != '' ? GETPOSTINT("civility_id") : $this->civility_id, 'civility_id');
 		} elseif ($val['label']=='Country') {
 			$this->country_id = GETPOSTINT('country_id') ? GETPOSTINT('country_id') : $this->country_id;
 			if ($this->country_id) {
@@ -65,7 +65,7 @@ class CommonObjectUltimateImmo extends CommonObject
 				$this->country = $tmparray['label'];
 			}
 			// Country
-			print $form->select_country((GETPOST('country_id') != '' ? GETPOST('country_id') : $this->country_id));
+			return $form->select_country((GETPOST('country_id') != '' ? GETPOST('country_id') : $this->country_id));
 		} else {
 			return parent::showInputField($val, $key, $value, $moreparam, $keysuffix, $keyprefix, $morecss, $nonewbutton);
 		}
@@ -93,24 +93,22 @@ class CommonObjectUltimateImmo extends CommonObject
 				$this->civility_code = $tmparray['code'];
 				$this->civility = $tmparray['label'];
 			}
-			print $this->civility;
+			return (string) $this->civility;
 		} elseif ($val['label']=='MenuImmoOwnerType') {
 
 			dol_include_once('/ultimateimmo/class/immoowner_type.class.php');
 
 			$staticownertype = new ImmoOwner_Type($this->db);
 			$staticownertype->fetch($this->fk_owner_type);
-			if ($staticownertype->ref) {
-				print $staticownertype->ref;
-			}
+			return (string) $staticownertype->ref;
 		} elseif ($val['label']=='Country') {
 			if ($this->country_id) {
 				$tmparray = $this->getCountry($this->country_id, 'all');
 				$this->country_code = $tmparray['code'];
 				$this->country = $tmparray['label'];
-				// Country
-				print $this->country;
 			}
+			// Country
+			return (string) $this->country;
 		} else {
 			return parent::showOutputField($val, $key, $value, $moreparam, $keysuffix, $keyprefix, $morecss);
 		}

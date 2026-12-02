@@ -531,6 +531,7 @@ class ImmoCost_Detail extends CommonObject
 			if ($status == 1) return $this->labelstatus[$status].' '.img_picto($this->labelstatus[$status],'statut4', '', 0, 0, 0, '', 'valignmiddle');
 			elseif ($status == 0) return $this->labelstatus[$status].' '.img_picto($this->labelstatus[$status],'statut5', '', 0, 0, 0, '', 'valignmiddle');
 		}
+		return '';
 	}
 
 	/**

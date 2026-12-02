@@ -736,6 +736,23 @@ Warning/Deprecated/Notice now failures):
     decimals but passed the 2 as `$form` (the HTML formatting
     flag), so the amount printed with the default rounding; the
     call is `price($resteapayer, 0, '', 0, 2)` now.
+56. CommonObjectUltimateImmo::showInputField() and showOutputField()
+    documented a string return but their special branches
+    (Civility, Country, MenuImmoOwnerType) printed the HTML
+    directly and fell out of the function with no return
+    statement: every caller that concatenates or stores the
+    answer instead of printing it right away received null
+    (the API and MCP helpers, any future template). The five
+    branches return the string now, with the Civility and
+    Country values cast. The same static-analysis batch adds
+    the missing final `return ''` to the ten `LibStatut()`
+    methods (unknown mode or status answered null instead of
+    an empty label) and to
+    `FormUltimateimmo::getLabelBuiltDate()` on a failed
+    query, and drops the `print` before the nine void
+    `dol_print_object_info()` calls of the agenda pages
+    (function.void and return.missing, 22 baseline entries
+    removed in the same commit).
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

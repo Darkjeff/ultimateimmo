@@ -1420,3 +1420,12 @@ Update history:
   shape leave the phpstan baseline in the same move: the
   regenerated snapshot cannot know about the fix commit
   that follows it.
+
+- 2026-12-02: the function.void and return.missing families
+  leave the phpstan findings: the nine agenda pages call the
+  void dol_print_object_info() without printing it, the ten
+  LibStatut() methods and getLabelBuiltDate() close their
+  unknown paths with a final return, and the special
+  branches of showInputField()/showOutputField() return the
+  HTML they used to print (case 56); the 22 matching entries
+  leave the baseline in the same move.
