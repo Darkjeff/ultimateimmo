@@ -278,6 +278,8 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 
 			$pdf->SetMargins($this->marge_gauche, $this->marge_haute, $this->marge_droite); // Left, Top, Right
 
+			$resql = null;
+
 			if (! empty($object->sqlquerymassgen))
 			{
 				// New page
@@ -361,7 +363,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	 *
 	 *   @param		PDF			$pdf     		Object PDF
 	 *   @param		string		$tab_top		Top position of table
-	 *   @param		string		$tab_height		Height of table (rectangle)
+	 *   @param		float		$tab_height		Height of table (rectangle)
 	 *   @param		int			$nexY			Y
 	 *   @param		Translate	$outputlangs	Langs object
 	 *   @param		int			$hidetop		Hide top bar of array
@@ -408,7 +410,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
-	 *  @return	void
+	 *  @return	float						Return top shift of the page
 	 */
 	private function _pagehead(&$pdf, $object, $showaddress, $outputlangs)
 	{
@@ -495,7 +497,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 		$pdf->SetFont('', '', $default_font_size - 1);
 		$pdf->SetTextColor(0, 0, 0);
 
-		return $pdf->getY();
+		return (float) $pdf->getY();
 	}
 
 	/**
@@ -518,11 +520,11 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	 *  Define Array Column Field
 	 *
 	 *  @param	object			$object    		common object
-	 *  @param	outputlangs		$outputlangs    langs
+	 *  @param	Translate		$outputlangs    langs
      *  @param	int			   $hidedetails		Do not show line details
      *  @param	int			   $hidedesc		Do not show desc
      *  @param	int			   $hideref			Do not show ref
-     *  @return	null
+     *  @return	void
      */
     public function defineColumnField($object, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0)
     {
@@ -575,6 +577,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	        ),
 	    );
 
+	    $parameters = array();
 	    $reshook=$hookmanager->executeHooks('defineColumnField', $parameters, $this);    // Note that $object may have been modified by hook
 	    if ($reshook < 0)
 	    {

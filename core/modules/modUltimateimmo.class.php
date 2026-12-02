@@ -1241,7 +1241,7 @@ class modUltimateimmo extends DolibarrModules
 	 */
 	public function init($options = '')
 	{
-		global $langs;
+		global $langs, $conf;
 		$this->_load_tables('/ultimateimmo/sql/');
 
 		// Create extrafields

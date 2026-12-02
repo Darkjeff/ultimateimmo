@@ -128,7 +128,7 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 	/**
 	 * 	Return next free value
 	 *
-	 *  @param  Object		$object		Object we need next value for
+	 *  @param  CommonObject		$object		Object we need next value for
 	 *  @return string      			Value if KO, <0 if KO
 	 */
 	public function getNextValue($object)
@@ -153,7 +153,7 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 		{
 			dol_syslog("mod_ultimateimmo_standard::getNextValue", LOG_DEBUG);
 			$this->errors[] = $db->lasterror;
-			return -1;
+			return '-1';
 		}
 
 		$date = empty($object->date_creation) ? dol_now() : $object->date_creation;

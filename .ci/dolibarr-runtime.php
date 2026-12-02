@@ -45,6 +45,14 @@ if (!defined('DOL_MAIN_URL_ROOT')) {
 if (!defined('MAIN_DB_PREFIX')) {
 	define('MAIN_DB_PREFIX', 'llx_');
 }
+// Signature copied from htdocs/version.inc.php of the Dolibarr 24.0 branch.
+if (!defined('DOL_VERSION')) {
+	define('DOL_VERSION', '24.0.4');
+}
+// Signatures copied from htdocs/main.inc.php of the Dolibarr 24.0 branch.
+if (!defined('ROWS_3')) {
+	define('ROWS_3', 3);
+}
 
 // Signatures copied from htdocs/main.inc.php of the Dolibarr 24.0 branch.
 if (!function_exists('llxHeader')) {

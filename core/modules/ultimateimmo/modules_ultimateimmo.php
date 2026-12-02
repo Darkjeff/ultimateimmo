@@ -162,7 +162,7 @@ abstract class ModeleNumRefUltimateimmo
 	/**
 	 *  Renvoi prochaine valeur attribuee
 	 *
-	 *	@param	Receipt		$object		Object receipt
+	 *	@param	CommonObject		$object		Object receipt
 	 *	@return	string					Valeur
 	 */
 	function getNextValue($object)

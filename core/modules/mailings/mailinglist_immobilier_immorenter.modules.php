@@ -177,6 +177,8 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	 */
 	function getSqlArrayForStats()
 	{
+		global $langs;
+
 		$langs->load("commercial");
 
 		$statssql=array();

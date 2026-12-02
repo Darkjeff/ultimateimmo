@@ -284,6 +284,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 			$paiement = new ImmoPayment($this->db);
 			$result = $paiement->fetch_by_loyer((int) $object->rowid);
 
+			$resql = null;
 			if (! empty($object->id))
 			{
 				// New page
@@ -300,6 +301,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 				$posX = $this->marge_gauche;			
 
 				
+					$text = '';
 				$text .= "\n";
 				$text .= 'Fait à ' . $owner->town . ' le ' . dol_print_date(dol_now(), 'daytext') . "\n";				
 				$pdf->SetFont(pdf_getPDFFont($outputlangs), '', 10);
@@ -389,6 +391,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 					$num = $this->db->num_rows($resql);
 					$i = 0;
 					$total = 0;
+					$totalpaye = 0;
 					$text .= '<tr>';
 					$text .= '<td align="left">' . $langs->trans("DatePayment") . '</td>';
 					//$text .= '<td align="left">' . $langs->trans("Commentaire") . '</td>';
@@ -639,7 +642,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
-	 *  @return	void
+	 *  @return	float						Return top shift of the page
 	 */
 	private function _pagehead(&$pdf, $object, $showaddress, $outputlangs)
 	{
@@ -803,6 +806,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 			$result = $renter->fetch($object->fk_renter);
 			$carac_client_name= $outputlangs->convToOutputCharset($renter->getFullName($outputlangs));
 			
+			$carac_client = '';
 			$property = new ImmoProperty($this->db);
 			$result = $property->fetch($object->fk_property);
 			$carac_client .= $property->label . "\n";
@@ -841,7 +845,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 		}
 
 		$pdf->SetTextColor(0, 0, 0);
-		return $top_shift;
+		return (float) $top_shift;
 	}
 
 	/**
@@ -864,11 +868,11 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	 *  Define Array Column Field
 	 *
 	 *  @param	object			$object    		common object
-	 *  @param	outputlangs		$outputlangs    langs
+	 *  @param	Translate		$outputlangs    langs
      *  @param	int			   $hidedetails		Do not show line details
      *  @param	int			   $hidedesc		Do not show desc
      *  @param	int			   $hideref			Do not show ref
-     *  @return	null
+     *  @return	void
      */
     public function defineColumnField($object, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0)
     {

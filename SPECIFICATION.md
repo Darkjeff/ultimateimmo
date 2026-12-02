@@ -1194,3 +1194,26 @@ Update history:
   and loses the orphan docblock above ImmoPaymentLine;
   FormUltimateimmo::select_juridique stops concatenating an
   undefined $htmloption into the select tag.
+
+- 2026-12-02: phan obvious-fix batch, part two, the pdf
+  models, core helpers and analysis runtime: the five pdf
+  models type defineColumnField with Translate and void like
+  the core CommonDocGenerator signature, type the _pagehead
+  top shift float (returned cast) and the _tableau tab height
+  float; write_file starts $resql, $text, $totalpaye,
+  $carac_client, $i and $j assigned; the etatpaiement
+  defineColumnField hook call passes an initialised $parameters
+  array like its siblings; the bail_vide models build
+  FormUltimateimmo from $this->db instead of an undefined
+  $code (its label helpers were fatal); the numbering-model
+  docblocks take CommonObject and getNextValue returns the
+  string '-1' where the callers compare as int; the mailing
+  list stats query declares $langs global; modUltimateimmo
+  init() declares $conf global before reading $conf->entity;
+  the renter box showBox override types ?array heads and a
+  string return like ModeleBoxes; the company address feeds
+  pdf_ultimate_pageheadinfo as a string; the compteur head
+  helper phpdoc names ImmoCompteur; DOL_VERSION and ROWS_3
+  join the .ci runtime stub with the core values; the analyse
+  workflow is back to the committed-baseline procedure, the
+  temporary findings-dump step is gone.

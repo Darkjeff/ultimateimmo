@@ -154,7 +154,7 @@ function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany
 		}
 		// Address
 		if ($fromcompany->address) {
-			$line1 .= ($line1 ? " - " : "") . str_replace("\n", ", ", $fromcompany->address);
+			$line1 .= ($line1 ? " - " : "") . str_replace("\n", ", ", (string) $fromcompany->address);
 		}
 		// Zip code
 		if ($fromcompany->zip) {

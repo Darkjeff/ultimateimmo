@@ -288,6 +288,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			$paiement = new ImmoPayment($this->db);
 			$result = $paiement->fetch_by_loyer((int) $object->id);
 
+			$resql = null;
 			if (! empty($object->id)) {
 				// New page
 				$pdf->AddPage();
@@ -321,6 +322,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				if ($resql) {
 					$num = $this->db->num_rows($resql);
+					$i = 0;
 					while ( $i < $num ) {
 						$objp = $this->db->fetch_object($resql);
 						$i++;
@@ -350,13 +352,14 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				if ($resql) {
 					$num = $this->db->num_rows($resql);
+					$j = 0;
 					while ( $j < $num ) {
 						$objproperty = $this->db->fetch_object($resql);
 						$j++;
 					}
 				}
 
-				$formultimateimmo = new FormUltimateimmo($code);
+				$formultimateimmo = new FormUltimateimmo($this->db);
 
 				$text = $outputlangs->transnoentities("Adresse : ").$property->address.' '.$outputlangs->transnoentities("/ bâtiment : ").$property->building.' '.$outputlangs->transnoentities("/escalier : ").$property->staircase.' '. $outputlangs->transnoentities("/étage : ").$property->numfloor.' '. $outputlangs->transnoentities("/porte : ").$property->numdoor."\n" ;
 				$text .= $property->zip.' '.$property->town.' '.$property->country."\n";
@@ -1543,7 +1546,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	 *
 	 *   @param		PDF			$pdf     		Object PDF
 	 *   @param		string		$tab_top		Top position of table
-	 *   @param		string		$tab_height		Height of table (rectangle)
+	 *   @param		float		$tab_height		Height of table (rectangle)
 	 *   @param		int			$nexY			Y
 	 *   @param		Translate	$outputlangs	Langs object
 	 *   @param		int			$hidetop		Hide top bar of array
@@ -1588,7 +1591,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
-	 *  @return	void
+	 *  @return	float						Return top shift of the page
 	 */
 	private function _pagehead(&$pdf, $object, $showaddress, $outputlangs)
 	{
@@ -1764,6 +1767,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			$result = $renter->fetch($object->fk_renter);
 			$carac_client_name= $outputlangs->convToOutputCharset($renter->getFullName($outputlangs));
 
+			$carac_client = '';
 			$property = new ImmoProperty($this->db);
 			$result = $property->fetch($object->fk_property);
 			$carac_client .= $property->label . "\n";
@@ -1847,7 +1851,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 		}
 
 		$pdf->SetTextColor(0, 0, 0);
-		return $top_shift;
+		return (float) $top_shift;
 	}
 
 	/**
@@ -1870,11 +1874,11 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	 *  Define Array Column Field
 	 *
 	 *  @param	object			$object    		common object
-	 *  @param	outputlangs		$outputlangs    langs
+	 *  @param	Translate		$outputlangs    langs
 	 *  @param	int			   $hidedetails		Do not show line details
 	 *  @param	int			   $hidedesc		Do not show desc
 	 *  @param	int			   $hideref			Do not show ref
-	 *  @return	null
+	 *  @return	void
 	 */
 	public function defineColumnField($object, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0)
 	{

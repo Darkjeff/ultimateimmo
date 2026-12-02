@@ -295,6 +295,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 				$widthbox = $this->page_largeur - $this->marge_gauche - $this->marge_droite;
 				$posY = $this->marge_haute + $hautcadre + 50;
 				$posX = $this->marge_gauche;
+					$text = '';
 				$text .= "\n";
 				$text .= 'Fait à ' . $owner->town . ' le ' . dol_print_date(dol_now(), 'daytext') . "\n";
 				$pdf->SetFont(pdf_getPDFFont($outputlangs), '', 10);
@@ -474,6 +475,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 
 						$i = 0;
 						$total = 0;
+						$totalpaye = 0;
 						while ($i < $num) {
 							$objp = $this->db->fetch_object($resql);
 
@@ -652,7 +654,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
-	 *  @return	void
+	 *  @return	float						Return top shift of the page
 	 */
 	private function _pagehead(&$pdf, $object, $showaddress, $outputlangs)
 	{
@@ -840,7 +842,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 		}
 
 		$pdf->SetTextColor(0, 0, 0);
-		return $top_shift;
+		return (float) $top_shift;
 	}
 
 	/**
@@ -863,11 +865,11 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	 *  Define Array Column Field
 	 *
 	 *  @param	object			$object    		common object
-	 *  @param	outputlangs		$outputlangs    langs
+	 *  @param	Translate		$outputlangs    langs
 	 *  @param	int			   $hidedetails		Do not show line details
 	 *  @param	int			   $hidedesc		Do not show desc
 	 *  @param	int			   $hideref			Do not show ref
-	 *  @return	null
+	 *  @return	void
 	 */
 	public function defineColumnField($object, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0)
 	{

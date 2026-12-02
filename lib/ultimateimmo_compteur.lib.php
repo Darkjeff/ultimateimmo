@@ -25,7 +25,7 @@
 /**
  * Prepare array of tabs for Compteur
  *
- * @param	Compteur	$object		Compteur
+ * @param	ImmoCompteur	$object		Compteur
  * @return 	array<int|string, mixed>					Array of tabs
  */
 function compteurPrepareHead($object)
