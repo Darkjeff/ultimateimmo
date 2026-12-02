@@ -1,28 +1,10 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Call to function header\(\) with incorrect case\: Header$#'
-			identifier: function.nameCase
-			count: 2
-			path: admin/gmaps.php
-
-		-
 			message: '#^Variable \$mesg might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
 			path: admin/gmaps.php
-
-		-
-			message: '#^Call to function ultimateimmoAdminPrepareHead\(\) with incorrect case\: UltimateimmoAdminPrepareHead$#'
-			identifier: function.nameCase
-			count: 1
-			path: admin/immopayment.php
-
-		-
-			message: '#^Call to function ultimateimmoAdminPrepareHead\(\) with incorrect case\: UltimateimmoAdminPrepareHead$#'
-			identifier: function.nameCase
-			count: 1
-			path: admin/immoreceipt.php
 
 		-
 			message: '#^Variable \$error might not be defined\.$#'
@@ -133,64 +115,10 @@ parameters:
 			path: building/immobuilding_list.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: building/immobuilding_list.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: building/immobuilding_list.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: building/immobuilding_list.php
-
-		-
 			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 2
 			path: building/immobuilding_list.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addMoreMassActions\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addMoreMassActions\(\) has parameter \$parameters with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addSearchEntry\(\) has parameter \$action with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addSearchEntry\(\) has parameter \$hookmanager with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addSearchEntry\(\) has parameter \$object with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addSearchEntry\(\) has parameter \$parameters with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
 
 		-
 			message: '#^Method ActionsUltimateimmo\:\:addSearchEntry\(\) should return string but return statement is missing\.$#'
@@ -199,50 +127,8 @@ parameters:
 			path: class/actions_ultimateimmo.class.php
 
 		-
-			message: '#^Method ActionsUltimateimmo\:\:addToLandingPageList\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addToLandingPageList\(\) has parameter \$action with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addToLandingPageList\(\) has parameter \$hookmanager with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addToLandingPageList\(\) has parameter \$object with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:addToLandingPageList\(\) has parameter \$parameters with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:afterPDFCreation\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
 			message: '#^Method ActionsUltimateimmo\:\:afterPDFCreation\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:beforePDFCreation\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: class/actions_ultimateimmo.class.php
 
@@ -253,113 +139,9 @@ parameters:
 			path: class/actions_ultimateimmo.class.php
 
 		-
-			message: '#^Method ActionsUltimateimmo\:\:doActions\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:doActions\(\) has parameter \$parameters with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:doMassActions\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:doMassActions\(\) has parameter \$parameters with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:getElementProperties\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:getElementProperties\(\) has parameter \$action with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:getElementProperties\(\) has parameter \$hookmanager with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:getElementProperties\(\) has parameter \$object with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:getElementProperties\(\) has parameter \$parameters with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 3
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^PHPDoc tag @param has invalid value \(array\(\)         \$parameters     Hook metadatas \(context, etc\.\.\.\)\)\: Unexpected token "\(", expected variable at offset 127 on line 4$#'
-			identifier: phpDoc.parseError
-			count: 2
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^PHPDoc tag @param has invalid value \(array\(\)         \$parameters     Hook metadatas \(context, etc\.\.\.\)\)\: Unexpected token "\(", expected variable at offset 136 on line 4$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^PHPDoc tag @param references unknown parameter\: \$param$#'
-			identifier: parameter.notFound
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '''
-				#^PHPDoc tag @return has invalid value \(int 		        	\<0 if KO,
-				                         		\=0 if OK but we want to process standard actions too,
-				 	                            \>0 if OK and we want to replace standard actions\.\)\: Unexpected token "if", expected '\>' at offset 237 on line 7$#
-			'''
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '''
-				#^PHPDoc tag @return has invalid value \(int 		        	\<0 if KO,
-				                         		\=0 if OK but we want to process standard actions too,
-				 	                            \>0 if OK and we want to replace standard actions\.\)\: Unexpected token "if", expected '\>' at offset 238 on line 7$#
-			'''
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int                             \< 0 on error, 0 on success, 1 to replace standard code\)\: Unexpected token "on", expected ''\>'' at offset 598 on line 8$#'
-			identifier: phpDoc.parseError
-			count: 2
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int                             \< 0 on error, 0 on success, 1 to replace standard code\)\: Unexpected token "on", expected ''\>'' at offset 607 on line 8$#'
-			identifier: phpDoc.parseError
-			count: 1
 			path: class/actions_ultimateimmo.class.php
 
 		-
@@ -447,74 +229,8 @@ parameters:
 			path: class/html.formultimateimmo.class.php
 
 		-
-			message: '#^Method FormUltimateimmo\:\:selectYearCompteur\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:selectYearCompteur\(\) has parameter \$htmlname with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:selectYearCompteur\(\) has parameter \$selected with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:selectYearImmoCost\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:selectYearImmoCost\(\) has parameter \$htmlname with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:selectYearImmoCost\(\) has parameter \$selected with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:select_juridique\(\) has parameter \$addspecialentries with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:select_juridique\(\) has parameter \$disablefavorites with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:select_juridique\(\) has parameter \$showempty with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Method FormUltimateimmo\:\:select_juridique\(\) has parameter \$usecodeaskey with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
 			message: '#^Parameter \#1 \$array of function dol_sort_array contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Return type of call to function dol_sort_array contains unresolvable type\.$#'
-			identifier: function.unresolvableReturnType
 			count: 1
 			path: class/html.formultimateimmo.class.php
 
@@ -585,30 +301,6 @@ parameters:
 			path: class/immobuilding.class.php
 
 		-
-			message: '#^Method ImmoBuilding\:\:cancel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
 			message: '#^Method ImmoBuilding\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -633,80 +325,8 @@ parameters:
 			path: class/immobuilding.class.php
 
 		-
-			message: '#^Method ImmoBuilding\:\:reopen\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:setDraft\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:validate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 179 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 190 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 178 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<\=0 if OK, 0\=Nothing done, \>0 if KO\)\: Unexpected token "\=", expected type at offset 186 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immobuilding.class.php
 
@@ -813,30 +433,6 @@ parameters:
 			path: class/immocompteur.class.php
 
 		-
-			message: '#^Method ImmoCompteur\:\:cancel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
 			message: '#^Method ImmoCompteur\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -845,12 +441,6 @@ parameters:
 		-
 			message: '#^Method ImmoCompteur\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:fetchLines\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: class/immocompteur.class.php
 
@@ -867,86 +457,8 @@ parameters:
 			path: class/immocompteur.class.php
 
 		-
-			message: '#^Method ImmoCompteur\:\:reopen\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:setDraft\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:validate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 179 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 190 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 178 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<\=0 if OK, 0\=Nothing done, \>0 if KO\)\: Unexpected token "\=", expected type at offset 186 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 85 on line 4$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immocompteur.class.php
 
@@ -1101,30 +613,6 @@ parameters:
 			path: class/immocompteur_cost.class.php
 
 		-
-			message: '#^Method ImmoCompteur_Cost\:\:cancel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
 			message: '#^Method ImmoCompteur_Cost\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -1133,12 +621,6 @@ parameters:
 		-
 			message: '#^Method ImmoCompteur_Cost\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:fetchLines\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: class/immocompteur_cost.class.php
 
@@ -1155,86 +637,8 @@ parameters:
 			path: class/immocompteur_cost.class.php
 
 		-
-			message: '#^Method ImmoCompteur_Cost\:\:reopen\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:setDraft\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:validate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 179 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 190 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 178 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<\=0 if OK, 0\=Nothing done, \>0 if KO\)\: Unexpected token "\=", expected type at offset 186 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 85 on line 4$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immocompteur_cost.class.php
 
@@ -1341,24 +745,6 @@ parameters:
 			path: class/immocompteur_type.class.php
 
 		-
-			message: '#^Method ImmoCompteur_Type\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Type\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Type\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
 			message: '#^Method ImmoCompteur_Type\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -1367,36 +753,6 @@ parameters:
 		-
 			message: '#^Method ImmoCompteur_Type\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Type\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immocompteur_type.class.php
 
@@ -1470,54 +826,6 @@ parameters:
 			message: '#^Method ImmoCost\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/immocost.class.php
-
-		-
-			message: '#^Method ImmoCost\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Method ImmoCost\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Method ImmoCost\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Method ImmoCost\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 187 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 190 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 189 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 135 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
 			path: class/immocost.class.php
 
 		-
@@ -1659,24 +967,6 @@ parameters:
 			path: class/immocost_detail.class.php
 
 		-
-			message: '#^Method ImmoCost_Detail\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Method ImmoCost_Detail\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Method ImmoCost_Detail\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
 			message: '#^Method ImmoCost_Detail\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -1685,36 +975,6 @@ parameters:
 		-
 			message: '#^Method ImmoCost_Detail\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Method ImmoCost_Detail\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immocost_detail.class.php
 
@@ -1815,24 +1075,6 @@ parameters:
 			path: class/immocost_type.class.php
 
 		-
-			message: '#^Method ImmoCost_Type\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Method ImmoCost_Type\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Method ImmoCost_Type\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
 			message: '#^Method ImmoCost_Type\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -1841,36 +1083,6 @@ parameters:
 		-
 			message: '#^Method ImmoCost_Type\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Method ImmoCost_Type\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immocost_type.class.php
 
@@ -1989,30 +1201,6 @@ parameters:
 			path: class/immoindice.class.php
 
 		-
-			message: '#^Method ImmoIndice\:\:cancel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoindice.class.php
-
-		-
 			message: '#^Method ImmoIndice\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -2021,12 +1209,6 @@ parameters:
 		-
 			message: '#^Method ImmoIndice\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:fetchLines\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: class/immoindice.class.php
 
@@ -2043,86 +1225,8 @@ parameters:
 			path: class/immoindice.class.php
 
 		-
-			message: '#^Method ImmoIndice\:\:reopen\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:setDraft\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:validate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoindice.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 179 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 190 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 178 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<\=0 if OK, 0\=Nothing done, \>0 if KO\)\: Unexpected token "\=", expected type at offset 186 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 85 on line 4$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immoindice.class.php
 
@@ -2295,24 +1399,6 @@ parameters:
 			path: class/immoowner.class.php
 
 		-
-			message: '#^Method ImmoOwner\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Method ImmoOwner\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Method ImmoOwner\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner.class.php
-
-		-
 			message: '#^Method ImmoOwner\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -2327,60 +1413,6 @@ parameters:
 		-
 			message: '#^Method ImmoOwner\:\:fetchCommon\(\) should return int\<\-4, 1\> but returns false\.$#'
 			identifier: return.type
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Method ImmoOwner\:\:fetchLines\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Method ImmoOwner\:\:set_vars_by_db\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Method ImmoOwner\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         			\<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 226 on line 7$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 209 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 212 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 211 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 156 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 94 on line 4$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immoowner.class.php
 
@@ -2547,62 +1579,14 @@ parameters:
 			path: class/immoowner_type.class.php
 
 		-
-			message: '#^Method ImmoOwner_Type\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^Method ImmoOwner_Type\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^Method ImmoOwner_Type\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
 			message: '#^Method ImmoOwner_Type\:\:liste_array\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: class/immoowner_type.class.php
 
 		-
-			message: '#^Method ImmoOwner_Type\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 2
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immoowner_type.class.php
 
@@ -2697,36 +1681,6 @@ parameters:
 			path: class/immopayment.class.php
 
 		-
-			message: '#^Method ImmoPayment\:\:addPaymentToBank\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Method ImmoPayment\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Method ImmoPayment\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Method ImmoPayment\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Method ImmoPayment\:\:fetchAll\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immopayment.class.php
-
-		-
 			message: '#^Method ImmoPayment\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -2735,72 +1689,6 @@ parameters:
 		-
 			message: '#^Method ImmoPayment\:\:fetchCommon\(\) should return int\<\-4, 1\> but returns false\.$#'
 			identifier: return.type
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Method ImmoPayment\:\:fetch_by_loyer\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Method ImmoPayment\:\:fetch_by_loyer\(\) has parameter \$id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Method ImmoPayment\:\:set_vars_by_db\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Method ImmoPayment\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int     					\<0 if KO, id of payment if OK\)\: Unexpected token "if", expected ''\>'' at offset 287 on line 7$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int                 		\<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 676 on line 11$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 2
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 85 on line 4$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 335 on line 11$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immopayment.class.php
 
@@ -3029,90 +1917,6 @@ parameters:
 		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty\:\:fetchAllByBuilding\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty\:\:fetchAllByBuilding\(\) has parameter \$activ with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty\:\:fetchLines\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty\:\:set_vars_by_db\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Method ImmoProperty\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         			\<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 209 on line 7$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 85 on line 4$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immoproperty.class.php
 
@@ -3411,54 +2215,6 @@ parameters:
 			path: class/immoproperty_type.class.php
 
 		-
-			message: '#^Method ImmoProperty_Type\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^Method ImmoProperty_Type\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^Method ImmoProperty_Type\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^Method ImmoProperty_Type\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
 			message: '#^PHPDoc type array of property ImmoProperty_Type\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
 			identifier: property.phpDocType
 			count: 1
@@ -3537,24 +2293,6 @@ parameters:
 			path: class/immoreceipt.class.php
 
 		-
-			message: '#^Method ImmoReceipt\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Method ImmoReceipt\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Method ImmoReceipt\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
 			message: '#^Method ImmoReceipt\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -3563,12 +2301,6 @@ parameters:
 		-
 			message: '#^Method ImmoReceipt\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Method ImmoReceipt\:\:fetchByLocalId\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: class/immoreceipt.class.php
 
@@ -3597,69 +2329,9 @@ parameters:
 			path: class/immoreceipt.class.php
 
 		-
-			message: '#^Method ImmoReceipt\:\:set_vars_by_db\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Method ImmoReceipt\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Method ImmoReceipt\:\:validate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 2
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc tag @param references unknown parameter\: \$multicurrency$#'
-			identifier: parameter.notFound
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<\=0 if OK, 0\=Nothing done, \>0 if KO\)\: Unexpected token "\=", expected type at offset 186 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         			\<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 208 on line 7$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 2
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
 			path: class/immoreceipt.class.php
 
 		-
@@ -4005,24 +2677,6 @@ parameters:
 			path: class/immorent.class.php
 
 		-
-			message: '#^Method ImmoRent\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Method ImmoRent\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Method ImmoRent\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorent.class.php
-
-		-
 			message: '#^Method ImmoRent\:\:fetchCommon\(\) should return int\<\-4, 1\> but returns false\.$#'
 			identifier: return.type
 			count: 1
@@ -4031,42 +2685,6 @@ parameters:
 		-
 			message: '#^Method ImmoRent\:\:generateDocument\(\) has parameter \$moreparams with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Method ImmoRent\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 187 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 190 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 189 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 135 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 174 on line 7$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immorent.class.php
 
@@ -4299,135 +2917,9 @@ parameters:
 			path: class/immorenter.class.php
 
 		-
-			message: '#^Method ImmoRenter\:\:cancel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:fetchLines\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:reopen\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:setDraft\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:set_vars_by_db\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Method ImmoRenter\:\:validate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 3
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 179 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 190 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 178 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<\=0 if OK, 0\=Nothing done, \>0 if KO\)\: Unexpected token "\=", expected type at offset 186 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         			\<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 208 on line 7$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             	\<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 200 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 2
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 85 on line 4$#'
-			identifier: phpDoc.parseError
-			count: 1
 			path: class/immorenter.class.php
 
 		-
@@ -4557,56 +3049,8 @@ parameters:
 			path: class/immorenter_type.class.php
 
 		-
-			message: '#^Method ImmoRenter_Type\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^Method ImmoRenter_Type\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^Method ImmoRenter_Type\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
 			message: '#^Method ImmoRenter_Type\:\:liste_array\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^Method ImmoRenter_Type\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immorenter_type.class.php
 
@@ -4767,30 +3211,6 @@ parameters:
 			path: class/immospreadzone.class.php
 
 		-
-			message: '#^Method ImmoSpreadZone\:\:cancel\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:delete\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
 			message: '#^Method ImmoSpreadZone\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -4799,12 +3219,6 @@ parameters:
 		-
 			message: '#^Method ImmoSpreadZone\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:fetchLines\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: class/immospreadzone.class.php
 
@@ -4821,86 +3235,8 @@ parameters:
 			path: class/immospreadzone.class.php
 
 		-
-			message: '#^Method ImmoSpreadZone\:\:reopen\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:setDraft\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:validate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 179 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, 0\=Nothing done, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 190 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 178 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int						\<\=0 if OK, 0\=Nothing done, \>0 if KO\)\: Unexpected token "\=", expected type at offset 186 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 194 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 197 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int             \<0 if KO, Id of created object if OK\)\: Unexpected token "if", expected ''\>'' at offset 196 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 141 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int         \<0 if KO, 0 if not found, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 85 on line 4$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/immospreadzone.class.php
 
@@ -5025,18 +3361,6 @@ parameters:
 			path: class/ultimateimmo_infobox.class.php
 
 		-
-			message: '#^Method UltimateImmoInfoBox\:\:saveboxorder\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: class/ultimateimmo_infobox.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int \<0 if KO, 0\=Nothing done, \> 0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 364 on line 8$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: class/ultimateimmo_infobox.class.php
-
-		-
 			message: '#^Call to function is_object\(\) with object will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -5051,12 +3375,6 @@ parameters:
 		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Method UltimateImmoModeleBoxes\:\:fetch\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: class/ultimateimmo_modele_boxes.class.php
 
@@ -5099,12 +3417,6 @@ parameters:
 		-
 			message: '#^Method UltimateImmoModeleBoxes\:\:showBox\(\) has parameter \$styles with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int \< 0 if KO, \> 0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 123 on line 5$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: class/ultimateimmo_modele_boxes.class.php
 
@@ -5247,24 +3559,6 @@ parameters:
 			path: compteurcost/immocompteur_cost_list.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: compteurcost/immocompteur_cost_list.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: compteurcost/immocompteur_cost_list.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: compteurcost/immocompteur_cost_list.php
-
-		-
 			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 2
@@ -5349,12 +3643,6 @@ parameters:
 			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
 
 		-
-			message: '#^PHPDoc tag @return has invalid value \(int           			\<0 if error, number of emails added if ok\)\: Unexpected token "if", expected ''\>'' at offset 230 on line 6$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
-
-		-
 			message: '#^Property mailing_mailinglist_ultimateimmo_immorenter\:\:\$enabled \(string\) does not accept default value of type int\.$#'
 			identifier: property.defaultValue
 			count: 1
@@ -5411,12 +3699,6 @@ parameters:
 		-
 			message: '#^Method mailing_mailinglist_ultimateimmo_myobject\:\:getSqlArrayForStats\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int           			\<0 if error, number of emails added if ok\)\: Unexpected token "if", expected ''\>'' at offset 230 on line 6$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
 
@@ -5514,51 +3796,6 @@ parameters:
 			message: '#^Method pdf_bail_vide\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
 			identifier: return.missing
 			count: 3
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$courrier with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$object with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$outputlangs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$socid with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '''
-				#^PHPDoc tag @var has invalid value \(array\(\) Minimum version of PHP required by module\.
-				e\.g\.\: PHP ≥ 5\.4 \= array\(5, 4\)\)\: Unexpected token "\(", expected TOKEN_HORIZONTAL_WS at offset 21 on line 2$#
-			'''
-			identifier: phpDoc.parseError
-			count: 1
 			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
 
 		-
@@ -5754,39 +3991,6 @@ parameters:
 			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
 
 		-
-			message: '#^Method pdf_etatpaiement\:\:write_file\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^Method pdf_etatpaiement\:\:write_file\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^Method pdf_etatpaiement\:\:write_file\(\) has parameter \$object with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^Method pdf_etatpaiement\:\:write_file\(\) has parameter \$outputlangs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '''
-				#^PHPDoc tag @var has invalid value \(array\(\) Minimum version of PHP required by module\.
-				e\.g\.\: PHP ≥ 5\.4 \= array\(5, 4\)\)\: Unexpected token "\(", expected TOKEN_HORIZONTAL_WS at offset 21 on line 2$#
-			'''
-			identifier: phpDoc.parseError
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
 			message: '#^PHPDoc type array of property pdf_etatpaiement\:\:\$format is not covariant with PHPDoc type array\{float, float\} of overridden property CommonDocGenerator\:\:\$format\.$#'
 			identifier: property.phpDocType
 			count: 1
@@ -5922,45 +4126,6 @@ parameters:
 			message: '#^Method pdf_quittance\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
 			identifier: return.missing
 			count: 3
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$courrier with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$object with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$outputlangs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$socid with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '''
-				#^PHPDoc tag @var has invalid value \(array\(\) Minimum version of PHP required by module\.
-				e\.g\.\: PHP ≥ 5\.6 \= array\(5, 6\)\)\: Unexpected token "\(", expected TOKEN_HORIZONTAL_WS at offset 18 on line 2$#
-			'''
-			identifier: phpDoc.parseError
-			count: 1
 			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
 
 		-
@@ -6132,12 +4297,6 @@ parameters:
 			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
 
 		-
-			message: '#^PHPDoc tag @param references unknown parameter\: \$objsoc$#'
-			identifier: parameter.notFound
-			count: 1
-			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
-
-		-
 			message: '#^Property mod_ultimateimmo_standard\:\:\$prefix has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -6168,140 +4327,8 @@ parameters:
 			path: core/modules/ultimateimmo/modules_ultimateimmo.php
 
 		-
-			message: '#^Function bail_vide_pdf_create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function bail_vide_pdf_create\(\) has parameter \$db with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function bail_vide_pdf_create\(\) has parameter \$filedir with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function bail_vide_pdf_create\(\) has parameter \$filename with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function bail_vide_pdf_create\(\) has parameter \$outputlangs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function bail_vide_pdf_create\(\) has parameter \$typeModele with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function bail_vide_pdf_create\(\) has parameter \$year with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function quittance_pdf_create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function quittance_pdf_create\(\) has parameter \$db with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function quittance_pdf_create\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function quittance_pdf_create\(\) has parameter \$id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function quittance_pdf_create\(\) has parameter \$message with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function quittance_pdf_create\(\) has parameter \$outputlangs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function quittance_pdf_create\(\) has parameter \$typeModele with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function ultimateimmo_pdf_create\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function ultimateimmo_pdf_create\(\) has parameter \$db with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function ultimateimmo_pdf_create\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function ultimateimmo_pdf_create\(\) has parameter \$id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function ultimateimmo_pdf_create\(\) has parameter \$message with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function ultimateimmo_pdf_create\(\) has parameter \$outputlangs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Function ultimateimmo_pdf_create\(\) has parameter \$typeModele with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
 			message: '#^Method ModelePDFUltimateimmo\:\:liste_modeles\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^PHPDoc tag @param references unknown parameter\: \$objsoc$#'
-			identifier: parameter.notFound
 			count: 1
 			path: core/modules/ultimateimmo/modules_ultimateimmo.php
 
@@ -6381,51 +4408,6 @@ parameters:
 			message: '#^Method pdf_bail_vide\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
 			identifier: return.missing
 			count: 3
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$courrier with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$object with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$outputlangs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Method pdf_bail_vide\:\:write_file\(\) has parameter \$socid with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '''
-				#^PHPDoc tag @var has invalid value \(array\(\) Minimum version of PHP required by module\.
-				e\.g\.\: PHP ≥ 5\.4 \= array\(5, 4\)\)\: Unexpected token "\(", expected TOKEN_HORIZONTAL_WS at offset 18 on line 2$#
-			'''
-			identifier: phpDoc.parseError
-			count: 1
 			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
 
 		-
@@ -6606,51 +4588,6 @@ parameters:
 			message: '#^Method pdf_quittance\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
 			identifier: return.missing
 			count: 3
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$courrier with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$file with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$object with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$outputlangs with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Method pdf_quittance\:\:write_file\(\) has parameter \$socid with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '''
-				#^PHPDoc tag @var has invalid value \(array\(\) Minimum version of PHP required by module\.
-				e\.g\.\: PHP ≥ 5\.4 \= array\(5, 4\)\)\: Unexpected token "\(", expected TOKEN_HORIZONTAL_WS at offset 21 on line 2$#
-			'''
-			identifier: phpDoc.parseError
-			count: 1
 			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
 
 		-
@@ -6840,12 +4777,6 @@ parameters:
 			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
 
 		-
-			message: '#^PHPDoc tag @return has invalid value \(int              		\<0 if KO, 0 if no triggered ran, \>0 if OK\)\: Unexpected token "if", expected ''\>'' at offset 404 on line 11$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: core/triggers/interface_99_modUltimateimmo_UltimateimmoTriggers.class.php
-
-		-
 			message: '#^Variable \$total might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -6876,24 +4807,6 @@ parameters:
 			path: cost/immocost_card.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: cost/immocost_card.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: cost/immocost_card.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: cost/immocost_card.php
-
-		-
 			message: '#^Result of && is always false\.$#'
 			identifier: booleanAnd.alwaysFalse
 			count: 2
@@ -6916,24 +4829,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: cost/immocost_document.php
-
-		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: cost/immocost_list.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: cost/immocost_list.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: cost/immocost_list.php
 
 		-
 			message: '#^Ternary operator condition is always false\.$#'
@@ -7018,18 +4913,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: cost/stats.php
-
-		-
-			message: '#^Call to function header\(\) with incorrect case\: Header$#'
-			identifier: function.nameCase
-			count: 1
-			path: cost/ventil_cost.php
-
-		-
-			message: '#^Call to function llxHeader\(\) with incorrect case\: llxheader$#'
-			identifier: function.nameCase
-			count: 1
-			path: cost/ventil_cost.php
 
 		-
 			message: '#^Class ImmoReceipt referenced with incorrect case\: Immoreceipt\.$#'
@@ -7272,27 +5155,9 @@ parameters:
 			path: dict.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: dict.php
-
-		-
 			message: '#^Parameter \#4 \$nextpage of function print_fleche_navigation expects int, bool given\.$#'
 			identifier: argument.type
 			count: 1
-			path: dict.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: dict.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
 			path: dict.php
 
 		-
@@ -7398,64 +5263,10 @@ parameters:
 			path: indice/immoindice_list.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: indice/immoindice_list.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: indice/immoindice_list.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: indice/immoindice_list.php
-
-		-
 			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 2
 			path: indice/immoindice_list.php
-
-		-
-			message: '#^Function getOwnerNumber\(\) has parameter \$status with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: lib/dashboard.lib.php
-
-		-
-			message: '#^Function getPropertiesNumber\(\) has parameter \$status with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: lib/dashboard.lib.php
-
-		-
-			message: '#^Function getRentNumber\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: lib/dashboard.lib.php
-
-		-
-			message: '#^Function getRentNumber\(\) has parameter \$status with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: lib/dashboard.lib.php
-
-		-
-			message: '#^Function getRenterNumber\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: lib/dashboard.lib.php
-
-		-
-			message: '#^Function getRenterNumber\(\) has parameter \$status with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: lib/dashboard.lib.php
 
 		-
 			message: '#^Function immocostPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
@@ -7516,24 +5327,6 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: lib/immorenter.lib.php
-
-		-
-			message: '#^Function llxHeaderUltimateImmoPublic\(\) has parameter \$addJsSign with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: lib/ultimateimmo.lib.php
-
-		-
-			message: '#^Function llxHeaderUltimateImmoPublic\(\) has parameter \$addQuagga with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: lib/ultimateimmo.lib.php
-
-		-
-			message: '#^Function llxHeaderUltimateImmoPublic\(\) has parameter \$title with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: lib/ultimateimmo.lib.php
 
 		-
 			message: '#^Function top_htmlhead not found\.$#'
@@ -7806,24 +5599,6 @@ parameters:
 			path: payment/immopayment_card.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 4
-			path: payment/immopayment_card.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 4
-			path: payment/immopayment_card.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 4
-			path: payment/immopayment_card.php
-
-		-
 			message: '#^Property ImmoPayment\:\:\$fk_account \(int\|null\) does not accept string\.$#'
 			identifier: assign.propertyType
 			count: 2
@@ -7896,24 +5671,6 @@ parameters:
 			path: payment/immopayment_list.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: payment/immopayment_list.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: payment/immopayment_list.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: payment/immopayment_list.php
-
-		-
 			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 2
@@ -7932,18 +5689,6 @@ parameters:
 			path: payment/immopayment_note.php
 
 		-
-			message: '#^Call to function header\(\) with incorrect case\: Header$#'
-			identifier: function.nameCase
-			count: 2
-			path: property/diagnostic.php
-
-		-
-			message: '#^Call to function llxHeader\(\) with incorrect case\: llxheader$#'
-			identifier: function.nameCase
-			count: 1
-			path: property/diagnostic.php
-
-		-
 			message: '#^Class ImmoProperty referenced with incorrect case\: Immoproperty\.$#'
 			identifier: class.nameCase
 			count: 1
@@ -7954,18 +5699,6 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: property/diagnostic.php
-
-		-
-			message: '#^Call to function header\(\) with incorrect case\: Header$#'
-			identifier: function.nameCase
-			count: 2
-			path: property/equipement.php
-
-		-
-			message: '#^Call to function llxHeader\(\) with incorrect case\: llxheader$#'
-			identifier: function.nameCase
-			count: 1
-			path: property/equipement.php
 
 		-
 			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
@@ -8016,30 +5749,6 @@ parameters:
 			path: property/immoproperty_card.php
 
 		-
-			message: '#^Call to function llxHeader\(\) with incorrect case\: llxheader$#'
-			identifier: function.nameCase
-			count: 1
-			path: property/immoproperty_compteur.php
-
-		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: property/immoproperty_compteur.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: property/immoproperty_compteur.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: property/immoproperty_compteur.php
-
-		-
 			message: '#^Variable \$form might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -8058,34 +5767,10 @@ parameters:
 			path: property/immoproperty_list.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: property/immoproperty_list.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: property/immoproperty_list.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: property/immoproperty_list.php
-
-		-
 			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 2
 			path: property/immoproperty_list.php
-
-		-
-			message: '#^Call to function llxHeader\(\) with incorrect case\: llxheader$#'
-			identifier: function.nameCase
-			count: 1
-			path: property/spread.php
 
 		-
 			message: '#^Variable \$form might not be defined\.$#'
@@ -8142,12 +5827,6 @@ parameters:
 			path: receipt/immoreceipt_agenda.php
 
 		-
-			message: '#^Call to function header\(\) with incorrect case\: Header$#'
-			identifier: function.nameCase
-			count: 7
-			path: receipt/immoreceipt_card.php
-
-		-
 			message: '#^Parameter \#1 \$links of function dol_get_fiche_head expects array\<int, array\<int\<0, 5\>, string\>\>, null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -8157,24 +5836,6 @@ parameters:
 			message: '#^Parameter \#1 \$string of function urlencode expects string, int\<1, max\> given\.$#'
 			identifier: argument.type
 			count: 1
-			path: receipt/immoreceipt_card.php
-
-		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 10
-			path: receipt/immoreceipt_card.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 10
-			path: receipt/immoreceipt_card.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 10
 			path: receipt/immoreceipt_card.php
 
 		-
@@ -8310,24 +5971,6 @@ parameters:
 			path: receipt/immoreceipt_list.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: receipt/immoreceipt_list.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: receipt/immoreceipt_list.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: receipt/immoreceipt_list.php
-
-		-
 			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 2
@@ -8364,24 +6007,6 @@ parameters:
 			path: receipt/payment/card.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: receipt/payment/card.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: receipt/payment/card.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: receipt/payment/card.php
-
-		-
 			message: '#^Property CommonObject\:\:\$fk_bank \(int\|null\) does not accept string\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -8412,24 +6037,6 @@ parameters:
 			path: receipt/payment/paiement.php
 
 		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: receipt/payment/paiement.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: receipt/payment/paiement.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: receipt/payment/paiement.php
-
-		-
 			message: '#^Property CommonObject\:\:\$fk_bank \(int\|null\) does not accept string\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -8446,12 +6053,6 @@ parameters:
 			identifier: variable.undefined
 			count: 5
 			path: receipt/payment/paiement.php
-
-		-
-			message: '#^Call to function llxHeader\(\) with incorrect case\: llxheader$#'
-			identifier: function.nameCase
-			count: 1
-			path: rent/bilan_contrat.php
 
 		-
 			message: '#^Instantiated class Project not found\.$#'
@@ -8494,12 +6095,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: rent/immorent_agenda.php
-
-		-
-			message: '#^Call to function header\(\) with incorrect case\: Header$#'
-			identifier: function.nameCase
-			count: 1
-			path: rent/immorent_card.php
 
 		-
 			message: '#^Parameter \#1 \$mesg of function setEventMessages expects string\|null, array\<string\> given\.$#'
@@ -8554,24 +6149,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: rent/immorent_document.php
-
-		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: rent/immorent_list.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: rent/immorent_list.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: rent/immorent_list.php
 
 		-
 			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
@@ -8640,33 +6217,9 @@ parameters:
 			path: renter/immorenter_agenda.php
 
 		-
-			message: '#^Call to function llxHeader\(\) with incorrect case\: llxheader$#'
-			identifier: function.nameCase
-			count: 1
-			path: renter/immorenter_bilan.php
-
-		-
 			message: '#^File begins with UTF\-8 BOM character\. This may cause problems when running the code in the web browser\.$#'
 			identifier: whitespace.bom
 			count: 1
-			path: renter/immorenter_bilan.php
-
-		-
-			message: '#^Parameter \#4 \$month of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: renter/immorenter_bilan.php
-
-		-
-			message: '#^Parameter \#5 \$day of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: renter/immorenter_bilan.php
-
-		-
-			message: '#^Parameter \#6 \$year of function dol_mktime expects int, string given\.$#'
-			identifier: argument.type
-			count: 2
 			path: renter/immorenter_bilan.php
 
 		-

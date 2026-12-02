@@ -955,3 +955,21 @@ Update history:
   message entries (10470 to 8940 lines), .phan/baseline.txt from
   1093 to 829 lines, which is the measure of the stale entries
   the fix batch lifted.
+
+- 2026-12-02: the phpstan categories of the regenerated
+  baseline were fixed at the source and dropped from the
+  baseline (404 entries, 1486 to 1082 message blocks, 8940
+  to 6493 lines): the 15 wrong-case calls (header,
+  llxHeader, ultimateimmoAdminPrepareHead), the 48
+  month/day/year feeds of the page dol_mktime calls now cast
+  to int (core GETPOST returns string|array), 129 phpdoc
+  parse errors (the "@return int <0 if KO" descriptions now
+  start with the word Return the way the core writes them,
+  the invalid array() and "$x type" tag forms are repaired),
+  134 missing return types, 73 untyped parameters, 4 stale
+  @param tags and the one unresolvable dol_sort_array return
+  (kept behind an identifier ignore, the generic template
+  of the core signature does not resolve in the module
+  analysis). Side fixes: fetch_by_loyer returns its success
+  1 now instead of a stray statement, and the ten files of
+  the batch that lacked the copyright line carry it.
