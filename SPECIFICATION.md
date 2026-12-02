@@ -1069,3 +1069,12 @@ Update history:
   the precedent), and the head literal feeds 0 to
   the graph key the core shape types int<0,1>
   (false and 0 are both falsy for the reader).
+
+- 2026-12-02: the 61 docblocks above the commented-out
+  line-table properties of the 12 business classes, which
+  the varTag.misplaced fix had removed, are back above
+  their properties with the tag marker neutralized: the
+  leading @ of the @var lines is a ~ now, so phpstan no
+  longer parses them (no tag, no misplaced-tag finding)
+  while the documentation of the commented-out subtable
+  shape stays readable in the sources.

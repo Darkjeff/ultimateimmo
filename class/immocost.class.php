@@ -168,10 +168,25 @@ class ImmoCost extends CommonObject
 
 	// If this object has a subtable with lines
 
+	/**
+	 * ~var int    Name of subtable line
+	 */
 	//public $table_element_line = 'immocostdet';
+	/**
+	 * ~var int    Field with ID of parent key if this field has a parent
+	 */
 	//public $fk_element = 'fk_immocost';
+	/**
+	 * ~var int    Name of subtable class that manage subtable lines
+	 */
 	//public $class_element_line = 'ImmoCostline';
+	/**
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
+	 */
 	//protected $childtables=array('immocostdet');
+	/**
+	 * ~var ImmoCostLine[]     Array of subtable lines
+	 */
 	//public $lines = array();
 
 

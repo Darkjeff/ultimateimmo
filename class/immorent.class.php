@@ -197,10 +197,25 @@ class ImmoRent extends CommonObject
 
 	// If this object has a subtable with lines
 
+	/**
+	 * ~var int    Name of subtable line
+	 */
 	//public $table_element_line = 'immorentdet';
+	/**
+	 * ~var int    Field with ID of parent key if this field has a parent
+	 */
 	//public $fk_element = 'fk_immorent';
+	/**
+	 * ~var int    Name of subtable class that manage subtable lines
+	 */
 	//public $class_element_line = 'ImmoRentline';
+	/**
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
+	 */
 	//protected $childtables=array('immorentdet');
+	/**
+	 * ~var ImmoRentLine[]     Array of subtable lines
+	 */
 	//public $lines = array();
 
 	/**

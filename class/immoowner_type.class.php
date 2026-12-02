@@ -108,10 +108,25 @@ class ImmoOwner_Type extends CommonObject
 
 	// If this object has a subtable with lines
 
+	/**
+	 * ~var int    Name of subtable line
+	 */
 	//public $table_element_line = 'immorenter_typedet';
+	/**
+	 * ~var int    Field with ID of parent key if this field has a parent
+	 */
 	//public $fk_element = 'fk_immorenter_type';
+	/**
+	 * ~var int    Name of subtable class that manage subtable lines
+	 */
 	//public $class_element_line = 'ImmoRenter_Typeline';
+	/**
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
+	 */
 	//protected $childtables=array('immorenter_typedet');
+	/**
+	 * ~var ImmoRenter_TypeLine[]     Array of subtable lines
+	 */
 	//public $lines = array();
 
 	/**
