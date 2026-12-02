@@ -394,10 +394,17 @@ compteur_workflow() {
 	if [ -f "${dolibarr_log}" ]; then
 		logstart=$(wc -l < "${dolibarr_log}")
 	fi
+	// The jquery calendar posts a text input named date_relever next to
+	// its hidden day/month/year inputs, and core gates every field on
+	// GETPOSTISSET(fieldname): the POST must carry the text input too, or
+	// the add loop skips the date and the insert answers
+	// ErrorFieldRequired ImmoCompteurDateStatement. The raw value itself
+	// is ignored for date fields, core rebuilds it from the parts.
 	if ! dict_request "${file}" 'the compteur card on the add' "${page}" -b "${jar}" -c "${jar}" \
 		--data-urlencode "token=${token}" --data-urlencode 'action=add' \
 		--data-urlencode "backtopage=${page}?id=__ID__" \
 		--data-urlencode "compteur_type_id=${rowid}" \
+		--data-urlencode 'date_relever=06/15/2026' \
 		--data-urlencode 'date_releverday=15' --data-urlencode 'date_relevermonth=6' --data-urlencode 'date_releveryear=2026' \
 		--data-urlencode 'qty=1.25'; then
 		return
@@ -451,6 +458,7 @@ compteur_workflow() {
 	if ! dict_request "${file}" 'the compteur card on the update' "${page}" -b "${jar}" -c "${jar}" \
 		--data-urlencode "token=${token}" --data-urlencode 'action=update' --data-urlencode "id=${compteurid}" \
 		--data-urlencode "compteur_type_id=${rowid}" \
+		--data-urlencode 'date_relever=06/15/2026' \
 		--data-urlencode 'date_releverday=15' --data-urlencode 'date_relevermonth=6' --data-urlencode 'date_releveryear=2026' \
 		--data-urlencode 'qty=2.5'; then
 		return
