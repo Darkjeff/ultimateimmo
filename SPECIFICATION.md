@@ -1298,3 +1298,9 @@ Update history:
   updated cost go through price2num() to keep the string typed
   properties; the limit, id and search_country_id parameters
   dropped their urlencode() calls, those values are ints now.
+
+- 2026-12-02: follow-up of the GETPOSTINT sweep, second round:
+  the counter statistics pages pass their int search values to
+  CommonObject::showInputField() as (string) casts, the preselected
+  value parameter of that method is typed string in the core and
+  the casts keep the preselection of the two filter selects.

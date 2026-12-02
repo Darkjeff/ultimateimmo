@@ -108,13 +108,13 @@ if ($resql) {
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 print '<td class="left">';
-print $object->showInputField($object->fields['fk_immoproperty'], 'fk_immoproperty', $search['fk_immoproperty'], '', '', 'search_', 'maxwidth150', 1);
+print $object->showInputField($object->fields['fk_immoproperty'], 'fk_immoproperty', (string) $search['fk_immoproperty'], '', '', 'search_', 'maxwidth150', 1);
 print '</td>';
 print '<td colspan="1"></td>';
 
 
 print '<td class="left">';
-print $object->showInputField($object->fields['compteur_type_id'], 'compteur_type_id', $search['compteur_type_id'], '', '', 'search_', 'maxwidth150', 1);
+print $object->showInputField($object->fields['compteur_type_id'], 'compteur_type_id', (string) $search['compteur_type_id'], '', '', 'search_', 'maxwidth150', 1);
 print '</td>';
 print '<td colspan="6"></td>';
 // Action column
