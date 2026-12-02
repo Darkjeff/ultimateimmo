@@ -1528,3 +1528,12 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 	// Presend form
 	$modelmail = 'immoreceipt';
 	$defaulttopic = 'InformationMessage';
+	$diroutput = $conf->ultimateimmo->dir_output . '/receipt';
+	$trackid = 'immo' . $object->id;
+
+	include DOL_DOCUMENT_ROOT . '/core/tpl/card_presend.tpl.php';
+}
+
+// End of page
+llxFooter();
+$db->close();
