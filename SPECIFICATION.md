@@ -1031,3 +1031,30 @@ Update history:
   exists, and the juridique list of the form
   helper now stops on a failed row fetch instead
   of feeding false to dol_sort_array.
+
+- 2026-12-02: the second batch tripped the covariance
+  rules its own typed phpdoc activated, fixed in an
+  iteration on top of it: the $fields @var of the 18
+  business classes now repeats the exact
+  CommonObject field shape (the previous
+  array<string, mixed> was not covariant with the
+  closed core shape), and 16 field definition
+  literals conformed to it ('noteditable' and
+  'isameasure' lose their string '1', one
+  'notnull' 20 becomes 1); the box head and
+  contents phpdoc stays a bare array because the
+  core ModeleBoxes property shape omits the
+  subpicto and subclass keys the box writes (the
+  showBox parameter shape of the core includes
+  them, no type satisfies both); saveboxorder
+  became static like the core InfoBox method it
+  mirrors, with int casts on the userid argument
+  at both call sites; the border_style @var of
+  the three pdf modules carries its key and
+  value types; the second immobuilding case of
+  the building list matches the class name; and
+  the dol_sort_array ignore of the form helper
+  extended to argument.unresolvableType, the
+  Object|false phpdoc of the core DoliDB
+  fetch_object keeps the array unresolvable for
+  the core generic.

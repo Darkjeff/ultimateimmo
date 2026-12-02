@@ -119,7 +119,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	 */
     public $emetteur;	// Objet societe qui emet
     /**
-     * @var array Border style of the frames drawn around the tables
+     * @var array<int|string, mixed> Border style of the frames drawn around the tables
      */
     public $border_style = array();
 

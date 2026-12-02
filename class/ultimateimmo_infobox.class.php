@@ -171,7 +171,7 @@ class UltimateImmoInfoBox
      * @param int       $userid         Id of user
      * @return int Return <0 if KO, 0=Nothing done, > 0 if OK
      */
-    public function saveboxorder($db, $zone, $boxorder, $userid = 0)
+    public static function saveboxorder($db, $zone, $boxorder, $userid = 0)
     {
         global $conf;
 

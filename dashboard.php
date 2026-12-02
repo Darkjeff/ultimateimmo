@@ -119,7 +119,7 @@ if (GETPOST('addbox'))	// Add box (when submit is done from a form when ajax dis
     $boxorder=GETPOST('boxorder', 'aZ09');
     $boxorder.=GETPOST('boxcombo', 'aZ09');
 
-    $result=UltimateImmoInfoBox::saveboxorder($db, $zone, $boxorder, $userid);
+    $result=UltimateImmoInfoBox::saveboxorder($db, $zone, $boxorder, (int) $userid);
     if ($result > 0) setEventMessages($langs->trans("BoxAdded"), null);
 }
 

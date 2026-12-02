@@ -176,7 +176,7 @@ class FormUltimateimmo extends Form
 				}
 
 				if (empty($disablefavorites)) array_multisort($favorite, SORT_DESC, $label, SORT_ASC, $juridiqueArray);
-				else $juridiqueArray = dol_sort_array($juridiqueArray, 'label'); // @phpstan-ignore function.unresolvableReturnType (core dol_sort_array generic template does not resolve here)
+				else $juridiqueArray = dol_sort_array($juridiqueArray, 'label'); // @phpstan-ignore function.unresolvableReturnType, argument.unresolvableType (the Object|false phpdoc of the core DoliDB::fetch_object keeps this array unresolvable for the core generic)
 
 				if ($showempty)
 				{

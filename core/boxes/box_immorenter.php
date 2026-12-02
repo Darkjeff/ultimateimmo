@@ -68,12 +68,12 @@ class box_immorenter extends ModeleBoxes
 	public $param;
 
 	/**
-	 * @var array<string, mixed> Header informations. Usually created at runtime by loadBox().
+	 * @var array Header informations. Usually created at runtime by loadBox().
 	 */
 	public $info_box_head = array();
 
 	/**
-	 * @var array<int, array<int, array<string, mixed>>> Contents informations. Usually created at runtime by loadBox().
+	 * @var array Contents informations. Usually created at runtime by loadBox().
 	 */
 	public $info_box_contents = array();
 
