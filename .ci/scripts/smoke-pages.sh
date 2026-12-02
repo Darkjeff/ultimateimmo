@@ -388,6 +388,12 @@ compteur_workflow() {
 	# new id and redirects to the card view, whose Modify button
 	# carries the id the next step reads. Without it the core falls
 	# back to the list, which renders the statement with no id link.
+	# The Dolibarr file log at DEBUG level answers what the page
+	# hides: read its window around the add when the id is missing.
+	logstart=0
+	if [ -f "${dolibarr_log}" ]; then
+		logstart=$(wc -l < "${dolibarr_log}")
+	fi
 	if ! dict_request "${file}" 'the compteur card on the add' "${page}" -b "${jar}" -c "${jar}" \
 		--data-urlencode "token=${token}" --data-urlencode 'action=add' \
 		--data-urlencode "backtopage=${page}?id=__ID__" \
@@ -412,14 +418,23 @@ compteur_workflow() {
 		# area and the tail of the whole page. The ERROR prefix is on
 		# purpose: the annotation step of the workflow surfaces only
 		# the ERROR: lines of the smoke log.
-		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs; s/^.*?id="id-right"//s' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-300)
+		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs; s/^.*?id="id-right"//s' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-1200)
 		endtext=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | awk '{print substr($0, length($0)-599)}')
-		# The event messages render as error/warning divs: read
-		# them directly, the text tail only holds the footer box.
-		msgs=$(grep -oE 'class="(error|warning)"[^>]*>[^<]{0,200}' "${file}" | head -4 | tr '\n' ' ' | cut -c1-380)
+		# The event messages render as error/warning divs, or as a
+		# jnotify call when the page runs its messages through ajax:
+		# read both, the text tail only holds the footer box.
+		msgs=$(grep -oE 'class="(error|warning)"[^>]*>[^<]{0,200}' "${file}" | head -4 | tr '\n' ' ' | cut -c1-200)
+		jmsgs=$(grep -oE 'jnotify\("[^"]{0,300}' "${file}" | head -4 | tr '\n' ' ' | cut -c1-400)
 		echo "ERROR: page text head: ${text}"
 		echo "ERROR: page messages: ${msgs}"
+		echo "ERROR: page jnotify messages: ${jmsgs}"
 		echo "ERROR: page text end: ${endtext}"
+		# The Dolibarr file log carries the SQL of the add and its
+		# error at DEBUG level: the page only hides them.
+		if [ -f "${dolibarr_log}" ]; then
+			echo "ERROR: dolibarr.log window of the add:"
+			tail -n +"$((logstart + 1))" "${dolibarr_log}" | grep -aiE 'immocompteur|ErrorFieldRequired|DB_ERROR|Mandatory|query fail' | tail -40 | cut -c1-260
+		fi
 		failed=1
 		return
 	fi
