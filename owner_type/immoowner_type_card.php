@@ -35,11 +35,11 @@ dol_include_once('/ultimateimmo/lib/immoowner_type.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","other"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
-$lineid    = GETPOST('lineid', 'int');
+$lineid    = GETPOSTINT('lineid');
 $backtopage = GETPOST('backtopage', 'alpha');
 
 // Initialize technical objects
@@ -170,7 +170,7 @@ if ($action == 'create')
 		else print $langs->trans($val['label']);
 		print '</td>';
 		print '<td>';
-		if (in_array($val['type'], array('int', 'integer'))) $value = GETPOST($key, 'int');
+		if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTINT($key);
 		elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOST($key, 'none');
 		else $value = GETPOST($key, 'alpha');
 		print $object->showInputField($val, $key, $value, '', '', '', 0);

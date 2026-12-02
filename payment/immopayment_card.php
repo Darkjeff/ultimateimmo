@@ -45,16 +45,16 @@ if (!empty($conf->accounting->enabled)) {
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","other", "contracts", "bills"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $actionlist		= GETPOST('actionlist', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
 $backtopage = GETPOST('backtopage', 'alpha');
-$socid 		= GETPOST('socid', 'int');
-$accountid	= GETPOST('accountid', 'int');
+$socid 		= GETPOSTINT('socid');
+$accountid	= GETPOSTINT('accountid');
 $fk_mode_reglement	= GETPOST("fk_mode_reglement");
-$receipt_id = GETPOST('receipt', 'int');
+$receipt_id = GETPOSTINT('receipt');
 
 $search_loyer = GETPOST('search_loyer', 'alpha');
 $search_local = GETPOST('search_local', 'alpha');
@@ -156,7 +156,7 @@ if (empty($reshook)) {
 		$db->begin();
 
 		if (!$error) {
-			$result = $object->setPaymentTerms(GETPOST('cond_reglement_id', 'int'));
+			$result = $object->setPaymentTerms(GETPOSTINT('cond_reglement_id'));
 			if ($result < 0) {
 				$error++;
 				setEventMessages($object->error, $object->errors, 'errors');
@@ -182,12 +182,12 @@ if (empty($reshook)) {
 	// payment mode
 	elseif ($action == 'setmode' && $permissiontoadd)
 	{
-		$result = $object->setPaymentMethods(GETPOST('mode_reglement_id', 'int'));
+		$result = $object->setPaymentMethods(GETPOSTINT('mode_reglement_id'));
 	}
 
 	// bank account
 	elseif ($action == 'setbankaccount' && $permissiontoadd) {
-		$result = $object->setBankAccount(GETPOST('fk_account', 'int'));
+		$result = $object->setBankAccount(GETPOSTINT('fk_account'));
 	}
 
 	// Actions Create
@@ -442,7 +442,7 @@ if ($action == 'create') {
 				$form->select_comptes($accountid, 'accountid', 0, '', 2);
 			}
 		} else {
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOST($key, 'int');
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTINT($key);
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOST($key, 'none');
 			else $value = GETPOST($key, 'alpha');
 			print $object->showInputField($val, $key, $value, '', '', '', 0);
@@ -510,7 +510,7 @@ if (($id || $ref) && $action == 'edit') {
 			else $selected = '';
 			$form->select_types_paiements($selected, 'fk_mode_reglement', 'CRDT', 0, 1);
 		} else {
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOST($key, 'int') : $object->$key;
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOSTINT($key) : $object->$key;
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOSTISSET($key) ? GETPOST($key, 'none') : $object->$key;
 			else $value = GETPOSTISSET($key) ? GETPOST($key, 'alpha') : $object->$key;
 			//var_dump($val.' '.$key.' '.$value);
@@ -911,12 +911,12 @@ if ($action == 'createall') {
 
 	// Payment mode
 	print '<td class="center">';
-	print $form->select_types_paiements(GETPOST('fk_mode_reglement', 'int') ? GETPOST('fk_mode_reglement', 'int') : $payment->fk_mode_reglement, "fk_mode_reglement");
+	print $form->select_types_paiements(GETPOSTINT('fk_mode_reglement') ? GETPOSTINT('fk_mode_reglement') : $payment->fk_mode_reglement, "fk_mode_reglement");
 	print '</td>';
 
 	// AccountToCredit
 	print '<td class="left">';
-	$form->select_comptes(GETPOSTISSET('accountid', 'int') ? GETPOST('accountid', 'int') : $payment->fk_bank, "accountid", 0, '', 1);  // Show open bank account list
+	$form->select_comptes(GETPOSTISSET('accountid', 'int') ? GETPOSTINT('accountid') : $payment->fk_bank, "accountid", 0, '', 1);  // Show open bank account list
 	print '</td>';
 	//var_dump($payment->fk_bank);exit;
 	// num_payment

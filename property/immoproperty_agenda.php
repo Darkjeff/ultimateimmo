@@ -38,7 +38,7 @@ dol_include_once('/ultimateimmo/lib/immoproperty.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
@@ -57,10 +57,10 @@ $search_agenda_label = GETPOST('search_agenda_label');
 //if ($user->societe_id > 0) $socid = $user->societe_id;
 //$result = restrictedArea($user, 'ultimateimmo', $id);
 
-$limit = GETPOST('limit', 'int') ? GETPOST('limit', 'int') : $conf->liste_limit;
+$limit = GETPOSTINT('limit') ? GETPOSTINT('limit') : $conf->liste_limit;
 $sortfield = GETPOST("sortfield", 'alpha');
 $sortorder = GETPOST("sortorder", 'alpha');
-$page = GETPOST("page", 'int');
+$page = GETPOSTINT("page");
 if (empty($page) || $page == -1) {
 	$page = 0;
 }     // If $page is not defined, or '' or -1
@@ -78,7 +78,7 @@ $hookmanager->initHooks(array('immopropertyagenda'));     // Note that conf->hoo
 // Fetch optionals attributes and labels
 $extralabels = $extrafields->fetch_name_optionals_label('immoproperty');
 
-$socid = GETPOST('socid', 'int');
+$socid = GETPOSTINT('socid');
 $permissiontoadd = $user->rights->ultimateimmo->property->write;
 
 // Load object

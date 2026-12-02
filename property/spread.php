@@ -41,7 +41,7 @@ $langs->loadLangs(array("admin", "ultimateimmo@ultimateimmo"));
 // Parameters
 $action = GETPOST('action', 'alpha');
 $backtopage = GETPOST('backtopage', 'alpha');
-$id = GETPOST('rowid') ? GETPOST('rowid', 'int') : GETPOST('id', 'int');
+$id = GETPOST('rowid') ? GETPOSTINT('rowid') : GETPOSTINT('id');
 
 // Security check
 if (! $user->rights->ultimateimmo->read) {
@@ -67,7 +67,7 @@ if ($action=='save') {
 	if (!empty($object->lines)) {
 		$total=0;
 		foreach($object->lines as $property) {
-			$total +=(int)GETPOST('property_'.$property->id,'int');
+			$total +=GETPOSTINT('property_'.$property->id);
 
 		}
 		if ($total!==1000) {
@@ -82,7 +82,7 @@ if ($action=='save') {
 				} elseif (count($data) > 1) {
 					setEventMessages('ProblemInTableSpread', null, 'errors');
 				} elseif (!empty($data)) {
-					reset($data)->percent_application = GETPOST('property_' . $property->id, 'int');
+					reset($data)->percent_application = GETPOSTINT('property_' . $property->id);
 					$result = reset($data)->update($user);
 					if ($result < 0) {
 						setEventMessages(reset($data)->error, reset($data)->errors, 'errors');
@@ -91,7 +91,7 @@ if ($action=='save') {
 					$spreadDataNew = new ImmoSpreadZone($db);
 					$spreadDataNew->fk_property_parent=$object->id;
 					$spreadDataNew->fk_property_child=$property->id;
-					$spreadDataNew->percent_application=GETPOST('property_' . $property->id, 'int');
+					$spreadDataNew->percent_application=GETPOSTINT('property_' . $property->id);
 					$resultCreate = $spreadDataNew->create($user);
 					if ($result < 0) {
 						setEventMessages($spreadDataNew->error, $spreadDataNew->errors, 'errors');
@@ -179,7 +179,7 @@ if (!empty($object->lines)) {
 		print '</td>';
 		print '<td align="center" width="100">';
 
-		$value_millieme=GETPOST('property_'.$property->id,'int');
+		$value_millieme=GETPOSTINT('property_'.$property->id);
 		$spreadData = new ImmoSpreadZone($db);
 		$data = $spreadData->fetchAll('','',0,0, array('t.fk_property_parent'=>$object->id, 't.fk_property_child'=>$property->id));
 		if (!is_array($data) && $data<0) {

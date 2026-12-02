@@ -37,7 +37,7 @@ require_once (DOL_DOCUMENT_ROOT . "/core/lib/date.lib.php");
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other", "bills"));
 
 // Filter
-$year = (int)GETPOST("year", 'int');
+$year = GETPOSTINT("year");
 if ($year == 0) {
 	$year_current = (int)date("Y");
 	$year_start = $year_current;

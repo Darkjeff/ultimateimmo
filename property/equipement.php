@@ -40,7 +40,7 @@ $langs->loadLangs(array("admin", "ultimateimmo@ultimateimmo"));
 // Parameters
 $action = GETPOST('action', 'alpha');
 $backtopage = GETPOST('backtopage', 'alpha');
-$id = GETPOST('rowid') ? GETPOST('rowid', 'int') : GETPOST('id', 'int');
+$id = GETPOST('rowid') ? GETPOSTINT('rowid') : GETPOSTINT('id');
 
 // Security check
 if (! $user->rights->ultimateimmo->read) {

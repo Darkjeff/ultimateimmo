@@ -1274,3 +1274,8 @@ Update history:
   dashboard and dictionary pages: same rule, the int-checked
   GETPOST reads become GETPOSTINT() calls and the redundant
   (int) casts in front of those reads are gone.
+
+- 2026-12-02: GETPOSTINT sweep, part three, the owner type,
+  payment, property and receipt pages: same rule, the
+  int-checked GETPOST reads become GETPOSTINT() calls and the
+  redundant (int) casts in front of those reads are gone.

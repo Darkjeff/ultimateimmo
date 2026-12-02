@@ -40,14 +40,14 @@ $ref = GETPOST('ref', 'alpha');
 $optioncss = GETPOST('optioncss', 'alpha');
 
 $search = array();
-$search['fk_immoproperty'] = GETPOST('search_fk_immoproperty', 'int');
-$search['compteur_type_id'] = GETPOST('search_compteur_type_id', 'int');
+$search['fk_immoproperty'] = GETPOSTINT('search_fk_immoproperty');
+$search['compteur_type_id'] = GETPOSTINT('search_compteur_type_id');
 
 $mesg = '';
 
 $limit = 500;
-$from_date = dol_mktime(0, 0, 0, (int) GETPOST('frmdtmonth', 'int'), (int) GETPOST('frmdtday', 'int'), (int) GETPOST('frmdtyear', 'int'));
-$to_date = dol_mktime(23, 59, 59, (int) GETPOST('todtmonth', 'int'), (int) GETPOST('todtday', 'int'), (int) GETPOST('todtyear', 'int'));
+$from_date = dol_mktime(0, 0, 0, GETPOSTINT('frmdtmonth'), GETPOSTINT('frmdtday'), GETPOSTINT('frmdtyear'));
+$to_date = dol_mktime(23, 59, 59, GETPOSTINT('todtmonth'), GETPOSTINT('todtday'), GETPOSTINT('todtyear'));
 
 /*
  * Bilan Compteur Property

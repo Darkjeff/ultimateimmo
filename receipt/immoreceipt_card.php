@@ -48,12 +48,12 @@ dol_include_once('/ultimateimmo/class/immopayment.class.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other", "compta", "bills", "contracts"));
 
 // Get parameters
-$id = (GETPOST('id', 'int') ? GETPOST('id', 'int') : GETPOST('recid', 'int'));
-$rowid = GETPOST('rowid', 'int');
+$id = (GETPOSTINT('id') ? GETPOSTINT('id') : GETPOSTINT('recid'));
+$rowid = GETPOSTINT('rowid');
 $ref = GETPOST('ref', 'alpha');
 $action = GETPOST('action', 'aZ09');
 $massaction = GETPOST('massaction', 'alpha');
-$lineid = GETPOST('lineid', 'int');
+$lineid = GETPOSTINT('lineid');
 $confirm = GETPOST('confirm', 'alpha');
 $toselect = GETPOST('toselect', 'array');
 $cancel = GETPOST('cancel', 'aZ09');
@@ -63,11 +63,11 @@ $backtopage = GETPOST('backtopage', 'alpha');
 $backtopageforcancel = GETPOST('backtopageforcancel', 'alpha');
 $search_fk_soc = GETPOST('search_fk_soc', 'alpha');
 
-$limit = GETPOST('limit', 'int') ? GETPOST('limit', 'int') : $conf->liste_limit;
+$limit = GETPOSTINT('limit') ? GETPOSTINT('limit') : $conf->liste_limit;
 $sortfield = GETPOST('sortfield', 'alpha');
 $sortorder = GETPOST('sortorder', 'alpha');
-$page = GETPOSTISSET('pageplusone') ? (GETPOST('pageplusone') - 1) : GETPOST("page", 'int');
-$userid = GETPOST('userid', 'int');
+$page = GETPOSTISSET('pageplusone') ? (GETPOSTINT('pageplusone') - 1) : GETPOSTINT("page");
+$userid = GETPOSTINT('userid');
 $begin = GETPOST('begin');
 if (!$sortorder) $sortorder = "ASC";
 if (!$sortfield) $sortfield = "own.lastname";
@@ -125,11 +125,11 @@ if ($reshook < 0) setEventMessages($hookmanager->error, $hookmanager->errors, 'e
 if (empty($reshook)) {
 
 	if ($action == 'regulcharge_confirm' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-		//$dt_start = dol_mktime(0, 0, 0, GETPOST('dt_startmonth', 'int'), GETPOST('dt_startday', 'int'), GETPOST('dt_startyear', 'int'));
-		$dt_start =GETPOST('dt_start','int');
-		//$dt_end = dol_mktime(23, 59, 59, GETPOST('dt_endmonth', 'int'), GETPOST('dt_endday', 'int'), GETPOST('dt_endyear', 'int'));
-		$dt_end =GETPOST('dt_end','int');
-		$chargeAmount = GETPOST('total_charge', 'int');
+		//$dt_start = dol_mktime(0, 0, 0, GETPOSTINT('dt_startmonth'), GETPOSTINT('dt_startday'), GETPOSTINT('dt_startyear'));
+		$dt_start =GETPOSTINT('dt_start');
+		//$dt_end = dol_mktime(23, 59, 59, GETPOSTINT('dt_endmonth'), GETPOSTINT('dt_endday'), GETPOSTINT('dt_endyear'));
+		$dt_end =GETPOSTINT('dt_end');
+		$chargeAmount = GETPOSTFLOAT('total_charge');
 		$receipt = new ImmoReceipt($db);
 		$resultData = $receipt->fetchAll('', '', 0, 0, array('t.fk_rent' => $object->fk_rent, 'finddate' => array('dtstart' => $dt_start, 'dtend' => $dt_end)));
 		$totalChargeAllocated = 0;
@@ -298,7 +298,7 @@ if (empty($reshook)) {
 	// Action clone object
 	if ($action == 'confirm_clone' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontoadd) {
 		$objectutil = dol_clone($object, 1);   // To avoid to denaturate loaded object when setting some properties for clone. We use native clone to keep this->db valid.
-		$objectutil->date = dol_mktime(12, 0, 0, (int) GETPOST('newdatemonth', 'int'), (int) GETPOST('newdateday', 'int'), (int) GETPOST('newdateyear', 'int'));
+		$objectutil->date = dol_mktime(12, 0, 0, GETPOSTINT('newdatemonth'), GETPOSTINT('newdateday'), GETPOSTINT('newdateyear'));
 		$objectutil->socid = $socid;
 
 		$result = $objectutil->createFromClone($user, $id);
@@ -379,11 +379,11 @@ if (empty($reshook)) {
 
 	if ($action == 'addall' && $_SERVER['REQUEST_METHOD'] == 'POST' && $permissiontoadd) {
 		$error = 0;
-		$date_echeance = dol_mktime(12, 0, 0, (int) GETPOST('echmonth', 'int'), (int) GETPOST('echday', 'int'), (int) GETPOST('echyear', 'int'));
+		$date_echeance = dol_mktime(12, 0, 0, GETPOSTINT('echmonth'), GETPOSTINT('echday'), GETPOSTINT('echyear'));
 
-		$dateperiod = dol_mktime(12, 0, 0, (int) GETPOST('periodmonth', 'int'), (int) GETPOST('periodday', 'int'), (int) GETPOST('periodyear', 'int'));
+		$dateperiod = dol_mktime(12, 0, 0, GETPOSTINT('periodmonth'), GETPOSTINT('periodday'), GETPOSTINT('periodyear'));
 
-		$dateperiodend = dol_mktime(12, 0, 0, (int) GETPOST('periodendmonth', 'int'), (int) GETPOST('periodendday', 'int'), (int) GETPOST('periodendyear', 'int'));
+		$dateperiodend = dol_mktime(12, 0, 0, GETPOSTINT('periodendmonth'), GETPOSTINT('periodendday'), GETPOSTINT('periodendyear'));
 
 		if (empty($date_echeance)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("DateDue")), null, 'errors');
@@ -467,9 +467,9 @@ if (empty($reshook)) {
 	 */
 
 	if ($action == 'update') {
-		$date_echeance = dol_mktime(12, 0, 0, (int) GETPOST("date_echeancemonth", 'int'), (int) GETPOST("date_echeanceday", 'int'), (int) GETPOST("date_echeanceyear", 'int'));
-		$date_start = dol_mktime(12, 0, 0, (int) GETPOST("date_startmonth", 'int'), (int) GETPOST("date_startday", 'int'), (int) GETPOST("date_startyear", 'int'));
-		$date_end = dol_mktime(12, 0, 0, (int) GETPOST("date_endmonth", 'int'), (int) GETPOST("date_endday", 'int'), (int) GETPOST("date_endyear", 'int'));
+		$date_echeance = dol_mktime(12, 0, 0, GETPOSTINT("date_echeancemonth"), GETPOSTINT("date_echeanceday"), GETPOSTINT("date_echeanceyear"));
+		$date_start = dol_mktime(12, 0, 0, GETPOSTINT("date_startmonth"), GETPOSTINT("date_startday"), GETPOSTINT("date_startyear"));
+		$date_end = dol_mktime(12, 0, 0, GETPOSTINT("date_endmonth"), GETPOSTINT("date_endday"), GETPOSTINT("date_endyear"));
 
 		$receipt = new ImmoReceipt($db);
 		$result = $receipt->fetch($id);
@@ -538,10 +538,10 @@ if (empty($reshook)) {
 	}
 
 	if ($action == 'set_thirdparty' && $permissiontoadd) {
-		$object->setValueFrom('fk_soc', GETPOST('fk_soc', 'int'), '', '', 'date', '', $user, 'IMMORECEIPT_MODIFY');
+		$object->setValueFrom('fk_soc', GETPOSTINT('fk_soc'), '', '', 'date', '', $user, 'IMMORECEIPT_MODIFY');
 	}
 	if ($action == 'classin' && $permissiontoadd) {
-		$object->setProject(GETPOST('projectid', 'int'));
+		$object->setProject(GETPOSTINT('projectid'));
 	}
 
 	// Actions to send emails
@@ -643,7 +643,7 @@ if ($action == 'create') {
 			print $form->selectDate(($object->date_echeance ? $object->date_echeance : -1),
 				"date_echeance", 0, 0, 0, "", 1, 1, 1);
 		} else {
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOST($key, 'int');
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTINT($key);
 
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOST($key, 'none');
 			else $value = GETPOST($key, 'alpha');
@@ -683,7 +683,7 @@ $arrayofmassactions = array(
 	//'presend'=>$langs->trans("SendByMail"),
 );
 if ($permissiontodelete) $arrayofmassactions['predelete'] = '<span class="fa fa-trash paddingrightonly"></span>' . $langs->trans("Delete");
-if (GETPOST('nomassaction', 'int') || in_array($massaction, array('presend', 'predelete'))) $arrayofmassactions = array();
+if (GETPOSTINT('nomassaction') || in_array($massaction, array('presend', 'predelete'))) $arrayofmassactions = array();
 $massactionbutton = $form->selectMassAction('', $arrayofmassactions);
 
 if ($action == 'createall') {
@@ -879,7 +879,7 @@ if (($id || $ref) && $action == 'edit') {
 				print '<input name="partiallypaidreceipt" class="flat" size="25" value="' . $object->paye . '">';
 			}
 		} else {
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOST($key, 'int') : $object->$key;
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOSTINT($key) : $object->$key;
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOSTISSET($key) ? GETPOST($key, 'none') : $object->$key;
 			else $value = GETPOSTISSET($key) ? GETPOST($key, 'alpha') : $object->$key;
 			//var_dump($val.' '.$key.' '.$value);
@@ -1048,7 +1048,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 			dol_include_once('/ultimateimmo/class/immocompteur_cost.class.php');
 			$cptCost = new ImmoCompteur_Cost($db);
-			$result = $cptCost->fetch(GETPOST('cost_cpt','int'));
+			$result = $cptCost->fetch(GETPOSTINT('cost_cpt'));
 			if ($result < 0) {
 				setEventMessages($cptCost->error, $cptCost->errors, 'errors');
 			}
@@ -1360,7 +1360,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 		// Show object lines
 		$result = $object->getLinesArray();
 
-		print '	<form name="addproduct" id="addproduct" action="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . (($action != 'editline') ? '#addline' : '#line_' . GETPOST('lineid', 'int')) . '" method="POST">
+		print '	<form name="addproduct" id="addproduct" action="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . (($action != 'editline') ? '#addline' : '#line_' . GETPOSTINT('lineid')) . '" method="POST">
 			<input type="hidden" name="token" value="' . $_SESSION['newtoken'] . '">
 			<input type="hidden" name="action" value="' . (($action != 'editline') ? 'addline' : 'updateline') . '">
 			<input type="hidden" name="mode" value="">
@@ -1377,7 +1377,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 		}
 
 		if (!empty($object->lines)) {
-			$object->printObjectLines($action, $mysoc, null, GETPOST('lineid', 'int'), 1);
+			$object->printObjectLines($action, $mysoc, null, GETPOSTINT('lineid'), 1);
 		}
 
 		// Form to add new line

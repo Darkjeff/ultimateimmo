@@ -33,7 +33,7 @@ dol_include_once('/ultimateimmo/lib/immoowner.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "companies"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
@@ -56,7 +56,7 @@ $extralabels = $extrafields->fetch_name_optionals_label('immoowner');
 include DOL_DOCUMENT_ROOT . '/core/actions_fetchobject.inc.php';  // Must be include, not include_once  // Must be include, not include_once. Include fetch and fetch_thirdparty but not fetch_optionals
 if ($id > 0 || !empty($ref)) $upload_dir = $conf->ultimateimmo->multidir_output[$object->entity > 0 ? $object->entity : $conf->entity] . "/" . $object->id;
 
-$socid = GETPOST('socid', 'int');
+$socid = GETPOSTINT('socid');
 $permissionnote = 1;
 //$permissionnote=$user->rights->ultimateimmo->write;	// Used by the include of actions_setnotes.inc.php
 

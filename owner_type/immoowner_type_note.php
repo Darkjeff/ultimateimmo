@@ -33,7 +33,7 @@ dol_include_once('/ultimateimmo/lib/immoowner_type.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","companies"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
