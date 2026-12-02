@@ -444,6 +444,22 @@ family, `tools/call` on `ultimateimmo_authorizations` must answer
 the route matrix of the service user, and a request without the
 key must answer 401.
 
+A dedicated activation gate (`.ci/scripts/mcp-smoke.sh`, a workflow
+step right after the activation) proves the server is properly
+activated with the minimum number of calls, three: a `ping` without
+the key (401 proves the endpoint exists and is gated; 404 is the
+release without the `ai` module and ends the gate as a pass), one
+`initialize` with the key (the protocol answers and the server
+identifies itself as `Dolibarr MCP Server`) and one `tools/list`
+with the key (the handler lists its tools and the `aimcp` hook
+registered the `ultimateimmo_` tools of the module). The gates of
+`mcp_server.php` make the three answers name a broken activation on
+their own: 503 `MCP Server Disabled` when the module or
+`AI_MCP_ENABLED` is missing, 503 `MCP Server Misconfigured` when
+`AI_MCP_USER_ID` is unset, 500 when the service user does not
+exist, 401 when the key does not match. The full round trip of the
+tools stays in the api smoke.
+
 ## Upstream state and pickup policy
 
 Fork base: `main` of Darkjeff/ultimateimmo, commit `10d8f6c83a8`

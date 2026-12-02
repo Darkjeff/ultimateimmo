@@ -196,6 +196,27 @@ jobs:
           if [ ! -s activate-module.log ]; then exit 0; fi
           tail -12 activate-module.log | cut -c1-400 | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
 
+      # The MCP server of the core ai module activates with the module
+      # (the activation step enables the ai module and seeds
+      # AI_MCP_ENABLED, AI_MCP_API_KEY and AI_MCP_USER_ID on the
+      # releases carrying it). A gate with the minimum number of
+      # calls right after the activation: a broken activation fails
+      # here with its own message instead of surfacing as unrelated
+      # MCP failures later in the api smoke. On 20.0.4 the ai module
+      # does not exist, the script reports the skip and passes.
+      - name: MCP server activation smoke
+        run: |
+          set -o pipefail
+          bash .ci/scripts/mcp-smoke.sh 2>&1 | tee mcp-smoke.log
+      - name: Surface the MCP activation smoke failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s mcp-smoke.log ]; then exit 0; fi
+          grep -aE 'ERROR:|PHP (Fatal|Parse|Warning|Deprecated|Notice)|Uncaught' mcp-smoke.log | head -30 > /tmp/mcp-smoke-lines.log || true
+          if [ ! -s /tmp/mcp-smoke-lines.log ]; then tail -12 mcp-smoke.log > /tmp/mcp-smoke-lines.log; fi
+          cut -c1-400 /tmp/mcp-smoke-lines.log | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
       # One process per test file: a fatal in one file takes that file
       # down, not the whole suite. The test files bootstrap themselves
       # against the htdocs of this instance (TARGET_HTDOCS).
@@ -274,5 +295,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: dolibarr-server-log-${{ matrix.dolibarr }}
-          path: php-server.log
+          path: |
+            php-server.log
+            mcp-server.log
           retention-days: 2
