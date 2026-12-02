@@ -1485,3 +1485,8 @@ Update history:
   compares the fk_soc both objects declare instead of a socid
   property ImmoReceipt never had: the property_exists guard
   made the copy dead code (case 57).
+
+- 2026-12-02: the two baselines are reset to their placeholders
+  so the next analyse run snapshots the current findings of the
+  lifted undefined-variable families and commits the shrunken
+  state (the documented regeneration dance).
