@@ -61,6 +61,15 @@ dol_include_once('/ultimateimmo/class/api_ultimateimmo.class.php');
 dol_include_once('/ultimateimmo/class/ultimateimmoapi_immocompteur.class.php');
 dol_include_once('/ultimateimmo/class/ultimateimmoapi_immorenter.class.php');
 
+// The MCP tools class extends the core McpTool class of the ai
+// module, which the releases before 24.0 do not ship: the classes
+// load here only when the release carries them, and the MCP test
+// case skips itself otherwise.
+if (file_exists(DOL_DOCUMENT_ROOT . '/ai/class/mcptool.class.php')) {
+	require_once DOL_DOCUMENT_ROOT . '/ai/class/mcptool.class.php';
+	dol_include_once('/ultimateimmo/class/ultimateimmomcptools.class.php');
+}
+
 /**
  * PHPUnit cases of the ultimateimmo API backend.
  *
@@ -232,5 +241,50 @@ final class UltimateimmoApiTest extends TestCase
 	{
 		$api = new UltimateimmoApiImmocompteur($this->db);
 		$this->assertSame(version_compare(DOL_VERSION, '24.0.0', '>='), Ultimateimmo::hasExtrafieldsApiCheck($api), 'The probe must answer true exactly on the versions carrying the method');
+	}
+
+	/**
+	 * The MCP tools of the module answer the authorizations picture of
+	 * the service user, carry the tools of every crud route family and
+	 * no tool of the dict routes, and refuse an operation the user
+	 * lacks the right for the same way the REST routes do. The core
+	 * McpTool base class ships with the ai module (24.0 and newer),
+	 * so the case skips itself on the releases without it.
+	 */
+	public function testMcpToolsAnswerTheAuthorizationsMatrix()
+	{
+		if (!class_exists('McpTool')) {
+			$this->markTestSkipped('No core McpTool class in this Dolibarr: the ai module ships it from 24.0');
+		}
+		global $conf;
+
+		$user = $this->loadCiUser(1);
+		$tools = new UltimateimmoMcpTools($this->db, $user, $conf);
+
+		$definitions = $tools->getDefinitions();
+		$names = array();
+		foreach ($definitions as $definition) {
+			$names[] = $definition['name'];
+		}
+		$this->assertContains('ultimateimmo_authorizations', $names, 'The definitions must carry the authorizations tool');
+		$this->assertContains('ultimateimmo_immoowners_search', $names, 'The definitions must carry the tools of a route family');
+		$this->assertNotContains('ultimateimmo_immopropertytypes_save', $names, 'The dict routes carry no save tool');
+
+		$answer = $tools->execute('ultimateimmo_authorizations', array());
+		$this->assertIsArray($answer, 'The authorizations tool must answer an array');
+		$this->assertSame('ultimateimmo', $answer['module'], 'The authorizations tool must answer the module picture');
+		$this->assertNotEmpty($answer['routes'], 'The authorizations tool must answer the route matrix');
+
+		$refused = $tools->execute('ultimateimmo_immoowners_get', array('id' => 999999999));
+		$this->assertIsArray($refused, 'The get tool must answer the missing record as an error array');
+		$this->assertArrayHasKey('error', $refused, 'The get tool must answer the missing record as an error');
+		$this->assertStringContainsString('404', $refused['error'], 'The get tool must answer the 404 of the missing record');
+
+		$readonly = $this->loadCiUser(0, 'ultimateimmoapi');
+		$toolsro = new UltimateimmoMcpTools($this->db, $readonly, $conf);
+		$refusedwrite = $toolsro->execute('ultimateimmo_immoowners_save', array('data' => array('ref' => 'CISMCP-REFUSED')));
+		$this->assertIsArray($refusedwrite, 'The save tool of the read-only user must answer an error array');
+		$this->assertArrayHasKey('error', $refusedwrite, 'The save tool must refuse the read-only user');
+		$this->assertStringContainsString('write right', $refusedwrite['error'], 'The refusal must name the missing right');
 	}
 }

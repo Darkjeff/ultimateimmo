@@ -20,8 +20,12 @@
 # rental chain (owner, property type, property, renter, rent,
 # receipt); the read-only key must read the lists and be refused
 # every write. The api keys are the ones .ci/scripts/activate-module
-# .php seeds. A wrong status code, a PHP error inside an answer or
-# a wrong JSON value fails the run.
+# .php seeds. On a release carrying the ai module (Dolibarr 24 and
+# newer), the integrated MCP server answers the same registration
+# through the aimcp hook: initialize, tools/list, one tools/call
+# round trip and the 401 of a keyless request, skipped on a release
+# answering 404 on the endpoint. A wrong status code, a PHP error
+# inside an answer or a wrong JSON value fails the run.
 set -uo pipefail
 
 port="${SMOKE_PORT:-8080}"
@@ -80,6 +84,8 @@ api() {
 }
 
 # jsonv <file> <python expression over the decoded answer d>
+# For a tools/call answer of the MCP server, the decoded payload of
+# the first text content block is bound as t as well.
 jsonv() {
 	python3 -c 'import json,sys
 try:
@@ -87,8 +93,15 @@ try:
 except Exception:
 	print("")
 	sys.exit(0)
+t = None
 try:
-	v = eval(sys.argv[2], {"d": d})
+	c = d["result"]["content"]
+	if isinstance(c, list) and c and isinstance(c[0], dict) and "text" in c[0]:
+		t = json.loads(c[0]["text"])
+except Exception:
+	t = None
+try:
+	v = eval(sys.argv[2], {"d": d, "t": t})
 except Exception:
 	print("")
 	sys.exit(0)
@@ -229,6 +242,68 @@ api "${tmp}/ro_post.json" "POST immorenters with the read-only key" 403 "${reado
 	--data '{"ref":"CISMAPI-REFUSED","civility_id":3,"firstname":"No","lastname":"Write","birth":631152000,"status":1}' \
 	"${apibase}/ultimateimmo/immorenters" || true
 api "${tmp}/ro_del.json" "DELETE immorenters with the read-only key" 403 "${readonlykey}" -X DELETE "${apibase}/ultimateimmo/immorenters/999999999" || true
+
+# The integrated MCP server of the core ai module (Dolibarr 24 and
+# newer), the key .ci/scripts/activate-module.php seeds. A release
+# without the ai module (20.0.x) answers 404 on the endpoint, so the
+# probe decides whether the block runs at all; the block proves the
+# module registration (initialize, the tools of the routes map), a
+# tools/call of the authorizations answer, one save/get/delete round
+# trip through the tools and the 401 of a request without the key.
+mcpurl="${base}/ai/server/mcp_server.php"
+mcpkey='ci-ultimateimmo-mcp-key'
+
+# mcp <file> <what> <expected code> <key> <json request>
+mcp() {
+	local file="$1" what="$2" want="$3" key="$4" body="$5" code
+	local -a headers
+	headers=(-H 'Content-Type: application/json')
+	if [ -n "${key}" ]; then
+		headers+=(-H "X-API-Key: ${key}")
+	fi
+	code=$(curl -sS -o "${file}" -w '%{http_code}' -X POST "${headers[@]}" --data "${body}" "${mcpurl}")
+	if [ "${code}" != "${want}" ]; then
+		echo "ERROR: ${what} answered ${code}, expected ${want} :: $(head -c 280 "${file}" 2>/dev/null | tr -d '\r' | tr -s ' \n' ' ')"
+		failed=1
+		return 1
+	fi
+	return 0
+}
+
+mcprobe=$(curl -sS -o "${tmp}/mcp_probe.json" -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":0,"method":"ping","params":{}}' "${mcpurl}")
+if [ "${mcprobe}" = "404" ]; then
+	echo "  mcp smoke: no ai module on this release, skipped"
+elif [ "${mcprobe}" != "401" ]; then
+	echo "ERROR: the mcp server probe answered ${mcprobe}, expected 401 without a key or 404 without the ai module :: $(head -c 280 "${tmp}/mcp_probe.json" 2>/dev/null | tr -s ' \n' ' ')"
+	failed=1
+else
+	mcp "${tmp}/mcp_init.json" "mcp initialize" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-smoke","version":"1"}}}' || true
+	expect "the mcp server name" "$(jsonv "${tmp}/mcp_init.json" 'd["result"]["serverInfo"]["name"]')" "Dolibarr MCP Server"
+	mcp "${tmp}/mcp_401.json" "mcp initialize without a key" 401 "" '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' || true
+
+	mcp "${tmp}/mcp_tools.json" "mcp tools/list" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' || true
+	expect "mcp tools/list carries the authorizations tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_authorizations" in [x["name"] for x in d["result"]["tools"]]')" "True"
+	expect "mcp tools/list carries the owner search tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immoowners_search" in [x["name"] for x in d["result"]["tools"]]')" "True"
+	expect "mcp tools/list carries the owner save tool" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immoowners_save" in [x["name"] for x in d["result"]["tools"]]')" "True"
+	expect "mcp tools/list carries no save tool of the dict routes" "$(jsonv "${tmp}/mcp_tools.json" '"ultimateimmo_immopropertytypes_save" in [x["name"] for x in d["result"]["tools"]]')" "False"
+
+	mcp "${tmp}/mcp_auth.json" "mcp tools/call authorizations" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"ultimateimmo_authorizations","arguments":{}}}' || true
+	expect "the mcp authorizations module" "$(jsonv "${tmp}/mcp_auth.json" 't["module"]')" "ultimateimmo"
+	expect "the mcp authorizations allow immoowners GET" "$(jsonv "${tmp}/mcp_auth.json" '[r["GET"] for r in t["routes"] if r["route"] == "immoowners"][0]')" "True"
+
+	mcp "${tmp}/mcp_owner.json" "mcp tools/call immoowners save" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"ultimateimmo_immoowners_save","arguments":{"data":{"ref":"CISMMCP-OWNER","civility_id":3,"firstname":"Marie","lastname":"Cismcp","email":"cismcp-owner@example.com","address":"1 rue de la Gare","zip":"75001","town":"Paris","phone":"0102030405","status":1}}}}' || true
+	mcpownerid=$(jsonv "${tmp}/mcp_owner.json" 'str(t) if isinstance(t, int) else ""')
+	expectid "mcp tools/call immoowners save" "${mcpownerid}"
+
+	mcp "${tmp}/mcp_ownerget.json" "mcp tools/call immoowners get" 200 "${mcpkey}" "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"name\":\"ultimateimmo_immoowners_get\",\"arguments\":{\"id\":${mcpownerid}}}}" || true
+	expect "the mcp owner ref on the read" "$(jsonv "${tmp}/mcp_ownerget.json" 't["ref"]')" "CISMMCP-OWNER"
+
+	mcp "${tmp}/mcp_ownerdel.json" "mcp tools/call immoowners delete" 200 "${mcpkey}" "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"tools/call\",\"params\":{\"name\":\"ultimateimmo_immoowners_delete\",\"arguments\":{\"id\":${mcpownerid}}}}" || true
+	expect "the mcp owner delete success code" "$(jsonv "${tmp}/mcp_ownerdel.json" 't["success"]["code"]')" "200"
+
+	mcp "${tmp}/mcp_owner404.json" "mcp tools/call immoowners get of the deleted owner" 200 "${mcpkey}" "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"ultimateimmo_immoowners_get\",\"arguments\":{\"id\":${mcpownerid}}}}" || true
+	expect "the mcp get of the deleted owner answers the JSON-RPC error code" "$(jsonv "${tmp}/mcp_owner404.json" 'd["error"]["code"]')" "-32000"
+fi
 
 if [ "${failed}" -eq 0 ]; then
 	echo "  api smoke: status, authorizations, the CRUD round trip and the read-only refusals all green"

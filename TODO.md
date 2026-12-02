@@ -792,7 +792,7 @@ implementation steps, each one its own commit:
       carrying the method. The file bootstraps itself the way
       htdocs/api/index.php does (restler autoloader, api.class
       and api_access), so the cases run on both matrix versions.
-- [ ] MCP: `aimcp` in the descriptor hooks, `addMcpTools` in
+- [x] MCP: `aimcp` in the descriptor hooks, `addMcpTools` in
       `actions_ultimateimmo.class.php`,
       `class/ultimateimmomcptools.class.php` guarded on the core
       `McpTool` class; 24.0.4 job: `ai` module on, the three

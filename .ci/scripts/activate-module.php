@@ -146,6 +146,46 @@ if (!empty($resultapi['errors'])) {
 }
 echo 'Module modApi activated (' . (int) $resultapi['nbmodules'] . " module(s))\n";
 
+// The integrated MCP server of the core ai module (Dolibarr 24 and
+// newer): the api smoke drives it the way an MCP client does, so the
+// release under test ships the module. 20.0.x carries no htdocs/ai at
+// all, so the whole seeding is conditional on the module class file:
+// the smoke probes the server endpoint and skips its MCP block when
+// the release answers 404 there.
+if (file_exists(DOL_DOCUMENT_ROOT . '/core/modules/modAi.class.php')) {
+	$resultai = activateModule('modAi');
+	if (!empty($resultai['errors'])) {
+		fwrite(STDERR, 'AI activation failed: ' . implode(' | ', $resultai['errors']) . "\n");
+		exit(1);
+	}
+	echo 'Module modAi activated (' . (int) $resultai['nbmodules'] . " module(s))\n";
+
+	// The MCP server answers only with AI_MCP_ENABLED, authenticates
+	// the client against AI_MCP_API_KEY (the X-API-Key header of the
+	// smoke) and runs every request as the service user AI_MCP_USER_ID:
+	// user 1, whose module rights are granted below. The allow-list
+	// constant AI_MCP_SERVER_ALLOWED_TOOLS stays unset, so the client
+	// sees every tool.
+	$mcpconsts = array(
+		'AI_MCP_ENABLED' => array('1', 'int'),
+		'AI_MCP_API_KEY' => array('ci-ultimateimmo-mcp-key', 'text'),
+		'AI_MCP_USER_ID' => array('1', 'int'),
+	);
+	foreach ($mcpconsts as $name => $spec) {
+		$resql = $db->query(
+			'REPLACE INTO ' . MAIN_DB_PREFIX . 'const (name, entity, value, type, visible, note)'
+			. " VALUES ('" . $db->escape($name) . "', " . (int) $conf->entity . ", '" . $db->escape($spec[0]) . "', '" . $db->escape($spec[1]) . "', 0, '')"
+		);
+		if (!$resql) {
+			fwrite(STDERR, 'Cannot set ' . $name . ': ' . $db->lasterror() . "\n");
+			exit(1);
+		}
+	}
+	echo "MCP server constants seeded (key ci-ultimateimmo-mcp-key, user 1)\n";
+} else {
+	echo "No ai module in this Dolibarr; the MCP seeding is skipped\n";
+}
+
 // An API request authenticates with the api key of a Dolibarr user,
 // never with a web session: DolibarrApiAccess loads the user of the
 // key with loadRights(), and every route checks that user. Two keys,

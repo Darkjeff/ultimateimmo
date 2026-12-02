@@ -1,5 +1,6 @@
 <?php
 /* Copyright (C) 2018-2019 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -449,5 +450,47 @@ class ActionsUltimateimmo
                 ];
             }
         }
+    }
+
+    /**
+     * Register the MCP tools of the module on the integrated MCP
+     * server of the core ai module (Dolibarr 24 and newer): the ai
+     * tool handler initializes the hook context 'aimcp' and runs this
+     * method, and every entry of the hook result array must be an
+     * array of McpTool instances. The releases without the ai module
+     * (20.0.x) never run the context, and the class_exists guard
+     * keeps the tool class load inert everywhere else.
+     *
+     * @param   array           $parameters     Hook parameters: the db, user and conf of the ai tool handler
+     * @param   object|null     $object         The object of the hook caller
+     * @param   string          $action         The action of the caller page
+     * @param   HookManager     $hookmanager    The hook manager
+     * @return  int                             0
+     */
+    function addMcpTools($parameters, &$object, &$action, $hookmanager)
+    {
+        if (!class_exists('McpTool')) {
+            // Dolibarr releases without the ai module carry no
+            // McpTool class to extend.
+            return 0;
+        }
+
+        dol_include_once('/ultimateimmo/class/ultimateimmomcptools.class.php');
+
+        $mcpuser = null;
+        if (isset($parameters['user']) && $parameters['user'] instanceof User) {
+            $mcpuser = $parameters['user'];
+        }
+        $mcpconf = null;
+        if (isset($parameters['conf']) && $parameters['conf'] instanceof Conf) {
+            $mcpconf = $parameters['conf'];
+        } else {
+            global $conf;
+            $mcpconf = $conf;
+        }
+
+        $this->results = array(array(new UltimateimmoMcpTools($this->db, $mcpuser, $mcpconf)));
+
+        return 0;
     }
 }

@@ -370,7 +370,7 @@ a PHP error. The api smoke runs on both versions, the MCP block on
 24.0.4 only.
 
 
-## Integrated MCP server (specification recorded 2026-12-02, implementation pending)
+## Integrated MCP server (specification recorded 2026-12-02, implemented)
 
 Dolibarr ships an experimental MCP server in the core `ai` module
 since 24.0.4 (`htdocs/ai/server/mcp_server.php`, JSON-RPC 2.0 over
@@ -847,3 +847,31 @@ Update history:
   checkUserAccessToObject calls hasRight on that null. The test sets
   the api access user by hand now, the same way the authentication
   does, and the case runs the exact code path the api smoke walks.
+
+- 2026-12-02: MCP integration implemented (Dolibarr 24 and newer).
+  The registration contract of the integrated MCP server section
+  is code now: 'aimcp' joins the hooks data of the descriptor,
+  ActionsUltimateimmo::addMcpTools registers one
+  UltimateimmoMcpTools instance behind the class_exists('McpTool')
+  guard (a release without the ai module never runs the context
+  nor loads the class), and
+  class/ultimateimmomcptools.class.php answers 61 tools: the
+  authorizations tool plus the search, get, save and delete tool
+  of the fifteen crud route families, every tool calling the api
+  helper of its route in process and applying the routes map of
+  the dispatcher to the MCP service user (the helpers read
+  DolibarrApiAccess::$user through their instance checks, so the
+  tools point both the api access user and the acting user at the
+  service user before the first call). The activation enables the
+  ai module and seeds AI_MCP_ENABLED, AI_MCP_API_KEY
+  (ci-ultimateimmo-mcp-key) and AI_MCP_USER_ID (user 1) on the
+  releases carrying core/modules/modAi.class.php only; the api
+  smoke probes mcp_server.php, skips its MCP block on a 404
+  answer (20.0.4) and otherwise asserts initialize, the tools of
+  the routes map in tools/list, the authorizations tools/call,
+  one save/get/delete round trip through the immoowners tools, the
+  JSON-RPC error of the read of the deleted record and the 401 of
+  a keyless request. A PHPUnit case walks the same answers in
+  process and skips itself on the releases without the McpTool
+  class. phpstan and phan scan htdocs/ai for the new class, no
+  baseline addition.
