@@ -1141,11 +1141,12 @@ class ImmoPayment extends CommonObject
 				$this->nomloyer = $obj->nomloyer;
 				$this->fk_owner = $obj->fk_owner;
 
+				$this->db->free ( $resql );
 				return 1;
 			} else {
+				$this->db->free ( $resql );
 				return 0;
 			}
-			$this->db->free ( $resql );
 		} else {
 			$this->error = $this->db->error ();
 			return - 1;

@@ -2,6 +2,7 @@
 /**
  * Copyright (C) 2012-2013 Florian Henry  <florian.henry@open-concept.pro>
  * Copyright (C) 2018-2019 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -66,7 +67,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
     public $type;
 
 	/**
-     * @var array Minimum version of PHP required by module.
+     * @var array{int, int} Minimum version of PHP required by module.
 	 * e.g.: PHP ≥ 5.4 = array(5, 4)
      */
 	public $phpmin = array(5, 4);

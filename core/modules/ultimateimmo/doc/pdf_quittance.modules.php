@@ -66,7 +66,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	public $type;
 
 	/**
-	 * @var array Minimum version of PHP required by module.
+	 * @var array{int, int} Minimum version of PHP required by module.
 	 * e.g.: PHP ≥ 5.6 = array(5, 6)
 	 */
 	public $phpmin = array(5, 6);
