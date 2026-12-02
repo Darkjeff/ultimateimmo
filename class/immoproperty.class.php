@@ -294,6 +294,13 @@ class ImmoProperty extends CommonObject
 			$this->fetch($this->id);
 			$this->ref = $this->id;
 			$result = $this->update($user);
+			// The core add include substitutes the return value into
+			// the backtopage of the create form: it must be the rowid of
+			// the new record, not the plain 1 of the ref update, or
+			// every form create redirects to record 1.
+			if ($result > 0) {
+				return $this->id;
+			}
 		}
 		return $result;
 	}

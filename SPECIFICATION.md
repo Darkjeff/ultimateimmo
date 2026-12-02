@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 50), fed by the
+Census and details in TODO.md (cases 1 to 51), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -352,4 +352,12 @@ Update history:
   carries the backtopage of the create form, so the core
   redirect lands on the card view instead of the id-less list
   row.
+
+- 2026-12-02: case 51 recorded: ImmoCompteur::create() and
+  ImmoProperty::create() returned the result of their ref update
+  instead of the rowid, so the core add include substituted 1
+  into the __ID__ placeholder of the create-form backtopage and
+  every form create of a compteur or a property redirected to
+  record 1; both return $this->id now, and the compteur workflow
+  of the smoke prints the page text when a marker is missing.
 

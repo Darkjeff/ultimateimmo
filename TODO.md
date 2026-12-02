@@ -652,6 +652,20 @@ Warning/Deprecated/Notice now failures):
     requires the bare preadcharges card to answer its year form
     and the submit without a year to come back to it.
 
+51. ImmoCompteur::create() and ImmoProperty::create() return the
+    result of their ref update instead of the rowid of the new
+    record (ImmoRent returns the createCommon result, ImmoOwner,
+    ImmoCost and ImmoReceipt call createCommon straight through).
+    The core add include (actions_addupdatedelete.inc.php, 24.0.4
+    line 245, 20.0.4 line 204) substitutes the create return into
+    the backtopage the create form carries (...?id=__ID__), so
+    every form create of a compteur or a property redirected the
+    user to record 1 whatever the new rowid was. Both return
+    $this->id now, the way ImmoRent does. The compteur workflow
+    of the smoke prints the page text when a step marker is
+    missing from now on, so a failing step says what the page
+    rendered instead of only what it did not.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
@@ -758,6 +772,12 @@ of the CI:
     announces does not exist; the submit lands on an empty
     center for every user, and does on upstream main as well
     (the identical stub).
+
+18. The create return of case 51: ImmoCompteur::create() and
+    ImmoProperty::create() return the result of the ref update
+    (1) instead of the rowid, so the __ID__ placeholder of the
+    create-form backtopage redirects every form create to
+    record 1.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

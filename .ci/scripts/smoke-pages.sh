@@ -404,6 +404,11 @@ compteur_workflow() {
 	compteurid=$(perl -0777 -ne "print \$1 if /id=(\d+)&(?:amp;)?action=edit&(?:amp;)?token=/" "${file}")
 	if [ -z "${compteurid}" ]; then
 		echo "ERROR: the compteur card renders the added statement without its id"
+		# The page text says what the markers cannot: an add that
+		# failed and re-rendered its form, or a view without its
+		# button, look the same without it.
+		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-340)
+		echo "  page text: ${text}"
 		failed=1
 		return
 	fi
