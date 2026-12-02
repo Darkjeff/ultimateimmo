@@ -414,7 +414,11 @@ compteur_workflow() {
 		# the ERROR: lines of the smoke log.
 		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs; s/^.*?id="id-right"//s' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-300)
 		endtext=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | awk '{print substr($0, length($0)-599)}')
+		# The event messages render as error/warning divs: read
+		# them directly, the text tail only holds the footer box.
+		msgs=$(grep -oE 'class="(error|warning)"[^>]*>[^<]{0,200}' "${file}" | head -4 | tr '\n' ' ' | cut -c1-380)
 		echo "ERROR: page text head: ${text}"
+		echo "ERROR: page messages: ${msgs}"
 		echo "ERROR: page text end: ${endtext}"
 		failed=1
 		return
