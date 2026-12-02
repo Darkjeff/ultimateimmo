@@ -847,7 +847,7 @@ $db->close();
 /**
  *    Show fields in insert/edit mode
  *
- * @param array $fieldlist Array of fields
+ * @param array<int|string, mixed> $fieldlist Array of fields
  * @param Object $obj If we show a particular record, obj is filled with record fields
  * @param string $tabname Name of SQL table
  * @param string $context 'add'=Output field for the "add form", 'edit'=Output field for the "edit form", 'hide'=Output field for the "add form" but we dont want it to be rendered
@@ -914,18 +914,18 @@ function fieldList($fieldlist, $obj = '', $tabname = '', $context = '')
 /**
  *  Add external modules to list of dictionaries
  *
- * @param array $taborder Taborder
- * @param array $tabname Tabname
- * @param array $tablib Tablib
- * @param array $tabsql Tabsql
- * @param array $tabsqlsort Tabsqlsort
- * @param array $tabfield Tabfield
- * @param array $tabfieldvalue Tabfieldvalue
- * @param array $tabfieldinsert Tabfieldinsert
- * @param array $tabrowid Tabrowid
- * @param array $tabcond Tabcond
- * @param array $tabhelp Tabhelp
- * @param array $tabfieldcheck Tabfieldcheck
+ * @param array<int|string, mixed> $taborder Taborder
+ * @param array<int|string, mixed> $tabname Tabname
+ * @param array<int|string, mixed> $tablib Tablib
+ * @param array<int|string, mixed> $tabsql Tabsql
+ * @param array<int|string, mixed> $tabsqlsort Tabsqlsort
+ * @param array<int|string, mixed> $tabfield Tabfield
+ * @param array<int|string, mixed> $tabfieldvalue Tabfieldvalue
+ * @param array<int|string, mixed> $tabfieldinsert Tabfieldinsert
+ * @param array<int|string, mixed> $tabrowid Tabrowid
+ * @param array<int|string, mixed> $tabcond Tabcond
+ * @param array<int|string, mixed> $tabhelp Tabhelp
+ * @param array<int|string, mixed> $tabfieldcheck Tabfieldcheck
  * @return int            1
  */
 function complete_dictionary_with_ultimateimmo(&$taborder, &$tabname, &$tablib, &$tabsql, &$tabsqlsort, &$tabfield, &$tabfieldvalue, &$tabfieldinsert, &$tabrowid, &$tabcond, &$tabhelp, &$tabfieldcheck)

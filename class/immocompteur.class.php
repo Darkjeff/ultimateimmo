@@ -92,7 +92,7 @@ class ImmoCompteur extends CommonObject
 
 	// BEGIN MODULEBUILDER PROPERTIES
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string, mixed>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields=array(
 		'rowid' => array('type'=>'integer', 'label'=>'TechnicalID', 'enabled'=>'1', 'position'=>1, 'notnull'=>1, 'visible'=>0, 'noteditable'=>'1', 'index'=>1, 'comment'=>"Id"),
@@ -133,36 +133,16 @@ class ImmoCompteur extends CommonObject
 
 	// If this object has a subtable with lines
 
-	/**
-	 * @var int    Name of subtable line
-	 */
 	//public $table_element_line = 'ultimateimmo_immocompteurline';
 
-	/**
-	 * @var int    Field with ID of parent key if this object has a parent
-	 */
 	//public $fk_element = 'fk_immocompteur';
 
-	/**
-	 * @var int    Name of subtable class that manage subtable lines
-	 */
 	//public $class_element_line = 'ImmoCompteurline';
 
-	/**
-	 * @var array	List of child tables. To test if we can delete object.
-	 */
 	//protected $childtables = array();
 
-	/**
-	 * @var array    List of child tables. To know object to delete on cascade.
-	 *               If name matches '@ClassNAme:FilePathClass;ParentFkFieldName' it will
-	 *               call method deleteByParentField(parentId, ParentFkFieldName) to fetch and delete child object
-	 */
 	//protected $childtablesoncascade = array('ultimateimmo_immocompteurdet');
 
-	/**
-	 * @var ImmoCompteurLine[]     Array of subtable lines
-	 */
 	//public $lines = array();
 
 
@@ -369,9 +349,9 @@ class ImmoCompteur extends CommonObject
 	 * @param  string      $sortfield    Sort field
 	 * @param  int         $limit        limit
 	 * @param  int         $offset       Offset
-	 * @param  array       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
+	 * @param  array<string, mixed>       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
 	 * @param  string      $filtermode   Filter mode (AND or OR)
-	 * @return array|int                 int <0 if KO, array of pages if OK
+	 * @return array<int|string, mixed>|int                 int <0 if KO, array of pages if OK
 	 */
 	public function fetchAll($sortorder = '', $sortfield = '', $limit = 0, $offset = 0, array $filter = array(), $filtermode = 'AND')
 	{
@@ -900,7 +880,7 @@ class ImmoCompteur extends CommonObject
 	/**
 	 * 	Create an array of lines
 	 *
-	 * 	@return array|int		array of lines if OK, <0 if KO
+	 * 	@return array<int|string, mixed>|int		array of lines if OK, <0 if KO
 	 */
 	public function getLinesArray()
 	{
@@ -993,7 +973,7 @@ class ImmoCompteur extends CommonObject
 	 *  @param      int			$hidedetails    Hide details of lines
 	 *  @param      int			$hidedesc       Hide description
 	 *  @param      int			$hideref        Hide ref
-	 *  @param      null|array  $moreparams     Array to provide more information
+	 *  @param      null|array<string, mixed>  $moreparams     Array to provide more information
 	 *  @return     int         				0 if KO, 1 if OK
 	 */
 	public function generateDocument($modele, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0, $moreparams = null)
@@ -1067,6 +1047,11 @@ class ImmoCompteurLine
 	 * @var int  Does object support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 0;
+
+	/**
+	 * @var DoliDB Database handler
+	 */
+	public $db;
 
 	/**
 	 * Constructor

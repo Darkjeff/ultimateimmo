@@ -211,7 +211,7 @@ if (empty($reshook)) {
 	}
 
 	// Mass actions
-	$objectclass = 'immobuilding';
+	$objectclass = 'ImmoBuilding';
 	$objectlabel = 'immobuilding';
 	$uploaddir = $conf->ultimateimmo->dir_output;
 	include DOL_DOCUMENT_ROOT.'/core/actions_massactions.inc.php';

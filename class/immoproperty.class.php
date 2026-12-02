@@ -96,7 +96,7 @@ class ImmoProperty extends CommonObject
 
 	// BEGIN MODULEBUILDER PROPERTIES
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string, mixed>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields = array(
 		'rowid'         => array('type' => 'integer', 'label' => 'TechnicalID', 'enabled' => 1, 'visible' => -2, 'noteditable' => 1, 'notnull' => 1, 'index' => 1, 'position' => 1, 'comment' => 'Id'),
@@ -225,25 +225,10 @@ class ImmoProperty extends CommonObject
 
 	// If this object has a subtable with lines
 
-	/**
-	 * @var int    Name of subtable line
-	 */
 	//public $table_element_line = 'immopropertydet';
-	/**
-	 * @var int    Field with ID of parent key if this field has a parent
-	 */
 	//public $fk_element = 'fk_immoproperty';
-	/**
-	 * @var int    Name of subtable class that manage subtable lines
-	 */
 	//public $class_element_line = 'ImmoPropertyline';
-	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
-	 */
 	//protected $childtables=array('immopropertydet');
-	/**
-	 * @var ImmoPropertyLine[]     Array of subtable lines
-	 */
 	//public $lines = array();
 
 	/**

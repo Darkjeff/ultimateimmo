@@ -85,7 +85,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
     public $page_hauteur;
 	
 	/**
-     * @var array format
+     * @var array{0: float, 1: float} format
      */
     public $format;
 	
@@ -114,6 +114,16 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	 * @var Societe
 	 */
     public $emetteur;	// Objet societe qui emet
+    /**
+     * @var int Show product-service code
+     */
+    public $option_codeproduitservice = 0;
+
+    /**
+     * @var int Situation invoice flag
+     */
+    public $situationinvoice = 0;
+
 
 	/**
 	 *	Constructor
