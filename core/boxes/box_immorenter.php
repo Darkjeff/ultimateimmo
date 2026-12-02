@@ -68,16 +68,6 @@ class box_immorenter extends ModeleBoxes
 	public $param;
 
 	/**
-	 * @var array Header informations. Usually created at runtime by loadBox().
-	 */
-	public $info_box_head = array();
-
-	/**
-	 * @var array Contents informations. Usually created at runtime by loadBox().
-	 */
-	public $info_box_contents = array();
-
-	/**
 	 * Constructor
 	 *
 	 * @param DoliDB $db Database handler
@@ -136,7 +126,7 @@ class box_immorenter extends ModeleBoxes
 			// Limit and truncate with "…" the displayed text lenght, 0 = disabled
 			'limit' => 0,
 			// Adds translated " (Graph)" to a hidden form value's input (?)
-			'graph' => false
+			'graph' => 0
 		);
 		
 		if ($user->rights->ultimateimmo->read)

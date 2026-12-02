@@ -1058,3 +1058,14 @@ Update history:
   Object|false phpdoc of the core DoliDB
   fetch_object keeps the array unresolvable for
   the core generic.
+
+- 2026-12-02: the box head and contents properties ended
+  up following the core pattern instead of a local
+  type: no redeclaration at all in box_immorenter,
+  the inherited ModeleBoxes shapes carry the value
+  types (the core boxes write their extra subpicto
+  and subclass keys on the inherited shape at
+  level 10, box_bookmarks and box_external_rss are
+  the precedent), and the head literal feeds 0 to
+  the graph key the core shape types int<0,1>
+  (false and 0 are both falsy for the reader).
