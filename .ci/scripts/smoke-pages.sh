@@ -408,7 +408,9 @@ compteur_workflow() {
 		# failed and re-rendered its form, or a view without its
 		# button, look the same without it.
 		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-340)
-		echo "  page text: ${text}"
+		// ERROR prefix on purpose: the annotation step of the workflow
+		// surfaces only the ERROR: lines of the smoke log.
+		echo "ERROR: page text: ${text}"
 		failed=1
 		return
 	fi
