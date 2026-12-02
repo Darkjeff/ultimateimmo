@@ -407,12 +407,15 @@ compteur_workflow() {
 		# The page text says what the markers cannot: an add that
 		# failed and re-rendered its form, or a view without its
 		# button, look the same without it.
-		# The main area after id-right, not the whole page: the left
-		# menu would eat the excerpt. The ERROR prefix is on purpose:
-		# the annotation step of the workflow surfaces only the ERROR:
-		# lines of the smoke log.
-		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs; s/^.*?id="id-right"//s' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-400)
-		echo "ERROR: page text: ${text}"
+		# The Dolibarr event messages print at llxFooter, at the end
+		# of the page, so the excerpt carries the head of the main
+		# area and the tail of the whole page. The ERROR prefix is on
+		# purpose: the annotation step of the workflow surfaces only
+		# the ERROR: lines of the smoke log.
+		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs; s/^.*?id="id-right"//s' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-300)
+		endtext=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | awk '{print substr($0, length($0)-599)}')
+		echo "ERROR: page text head: ${text}"
+		echo "ERROR: page text end: ${endtext}"
 		failed=1
 		return
 	fi
