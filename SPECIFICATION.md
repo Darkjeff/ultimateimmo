@@ -770,3 +770,16 @@ Update history:
   and test.yml logs the phpunit output and surfaces its failures
   the same way: the phpunit step had no annotation surfacing, its
   failures were blind.
+- 2026-12-02: the PHPUnit failures were the bootstrap: PHPUnit
+  includes a test file from a method of its own, so the file scope
+  is a function scope and master.inc.php wrote $conf, $db, $langs
+  and $user into local variables of the loader; dol_include_once
+  then read a null $conf and never loaded the api classes. The
+  file binds the four globals by hand before the master include
+  now, the pattern of every core test/phpunit file, and the class
+  carries @backupGlobals disabled. The phan surfacing reads its
+  log tail, so its findings arrive in batches of ten: the remaining
+  five module skeletons of scripts/ (immocost, immocost_detail,
+  immocost_type, immoowner, immopayment) carry the same fetch('')
+  and getrights() calls and are fixed the same way as the first
+  five.

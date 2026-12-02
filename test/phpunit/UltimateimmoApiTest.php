@@ -35,6 +35,13 @@ if (PHP_SAPI !== 'cli') {
 	exit(1);
 }
 
+// PHPUnit includes this file from a method of its own, so the file
+// scope here is a function scope: the core test files
+// (test/phpunit/*.php) bind the Dolibarr globals by hand before the
+// master include, and master.inc.php then writes into the real
+// globals instead of into local variables of the loader.
+global $conf, $db, $langs, $user;
+
 $htdocs = getenv('DOLIBARR_HTDOCS');
 if (!$htdocs || !file_exists($htdocs . '/master.inc.php')) {
 	fwrite(STDERR, 'DOLIBARR_HTDOCS does not point at an htdocs directory (got "' . $htdocs . '")' . "\n");
@@ -55,6 +62,9 @@ dol_include_once('/ultimateimmo/class/ultimateimmoapi_immocompteur.class.php');
 
 /**
  * PHPUnit cases of the ultimateimmo API backend.
+ *
+ * @backupGlobals disabled
+ * @remarks backupGlobals must be disabled to keep db, conf and user.
  */
 final class UltimateimmoApiTest extends TestCase
 {
