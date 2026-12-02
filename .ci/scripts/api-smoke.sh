@@ -301,6 +301,7 @@ else
 	mcp "${tmp}/mcp_auth.json" "mcp tools/call authorizations" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"ultimateimmo_authorizations","arguments":{}}}' || true
 	mcpexpect "the mcp authorizations module" "$(jsonv "${tmp}/mcp_auth.json" 't["module"]')" "ultimateimmo" "${tmp}/mcp_auth.json"
 	mcpexpect "the mcp authorizations allow immoowners GET" "$(jsonv "${tmp}/mcp_auth.json" '[r["GET"] for r in t["routes"] if r["route"] == "immoowners"][0]')" "True" "${tmp}/mcp_auth.json"
+	mcpexpect "the mcp authorizations allow immoowners POST" "$(jsonv "${tmp}/mcp_auth.json" '[r["POST"] for r in t["routes"] if r["route"] == "immoowners"][0]')" "True" "${tmp}/mcp_auth.json"
 
 	mcp "${tmp}/mcp_owner.json" "mcp tools/call immoowners save" 200 "${mcpkey}" '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"ultimateimmo_immoowners_save","arguments":{"data":{"ref":"CISMMCP-OWNER","civility_id":3,"firstname":"Marie","lastname":"Cismcp","email":"cismcp-owner@example.com","address":"1 rue de la Gare","zip":"75001","town":"Paris","phone":"0102030405","status":1}}}}' || true
 	mcpownerid=$(jsonv "${tmp}/mcp_owner.json" 'str(t) if isinstance(t, int) else ""')
@@ -317,6 +318,21 @@ else
 
 	mcp "${tmp}/mcp_owner404.json" "mcp tools/call immoowners get of the deleted owner" 200 "${mcpkey}" "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"ultimateimmo_immoowners_get\",\"arguments\":{\"id\":${mcpownerid}}}}" || true
 	mcpexpect "the mcp get of the deleted owner answers the JSON-RPC error code" "$(jsonv "${tmp}/mcp_owner404.json" 'd["error"]["code"]')" "-32000" "${tmp}/mcp_owner404.json"
+
+	# The MCP protocol hides the message of a refused tool behind a
+	# generic Internal server error: the real message lives in the
+	# [MCP] and [McpHandler] ERR lines of dolibarr.log. Print those
+	# lines on failure, the annotation then names the refusal.
+	if [ "${failed}" -ne 0 ]; then
+		mcplog="${DOLIBARR_DOCUMENTS_ROOT:-}/dolibarr.log"
+		if [ -f "${mcplog}" ]; then
+			mcploglines=$(grep -aiE 'McpHandler|\[MCP' "${mcplog}" | tail -12 | cut -c1-300)
+			if [ -n "${mcploglines}" ]; then
+				echo "ERROR: the [MCP] and [McpHandler] lines of dolibarr.log of the failed requests:"
+				printf '%s\n' "${mcploglines}"
+			fi
+		fi
+	fi
 fi
 
 if [ "${failed}" -eq 0 ]; then
