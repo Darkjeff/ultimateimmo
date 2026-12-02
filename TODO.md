@@ -553,6 +553,47 @@ Warning/Deprecated/Notice now failures):
     variables, token on the edit, disable, activate and
     delete reads, mirroring the page links).
 
+48. The receipt 403 of a hardened instance: the menu entries
+    "Generate receipts" (immoreceipt_card.php?action=createall)
+    and "Add all payments" (immopayment_card.php?action=createall),
+    the dashboard renter box link and the three addall error
+    redirects of the receipt card all build GETs whose action
+    parameter is createall, and with MAIN_SECURITY_CSRF_WITH_TOKEN
+    at 3 main.inc.php answers 403 to every GET action outside its
+    own whitelist (24.0.4 lines 373-398, 20.0.4 lines 629-632:
+    create, edit, presend, preview and friends, never createall),
+    so the menu answers "Token not provided" to a real user (the
+    report of this case). The receipt card now defaults to
+    createall when the URL carries no action, id or ref (it used
+    to default to view and rendered an empty page), its three
+    error redirects point at the bare page, and the payment menu
+    and dashboard links carry actionlist=createall instead: the
+    payment card already reads that parameter (line 795) and the
+    CSRF check never looks at it. The CI activation now sets
+    MAIN_SECURITY_CSRF_WITH_TOKEN to 3 so the smoke reads the
+    pages the way the hardened user does (the inventory GETs
+    carry whitelisted or no actions, the dict workflow passes
+    the tokens of its pages), and the smoke requires both menu
+    targets to render their generation form. The same class stays
+    open on the button bars and list rows, recorded as upstream
+    items 14 and 15. The immoowner_list.php fatal of the same
+    report (Cannot declare class ImmoOwner_Type) is not a defect
+    of this branch: the class is declared once
+    (class/immoowner_type.class.php line 33), every inclusion
+    goes through dol_include_once, and the include_once inside
+    only redeclares when one request loads the same file through
+    two realpaths - exactly what the copied-directory deployment
+    of the report creates; a single copy cannot reproduce it.
+    The compteur create question of the report (missing smoke
+    test) stays out of the code: the reported error was not
+    reproducible, but the review findings stand for upstream -
+    ImmoCompteur::$fields['ref'] is notnull with visible 2
+    (absent from the create form) and carries no default, so a
+    form create fails the mandatory check before the rowid-based
+    ref overwrite of ImmoCompteur::create() can run, and the
+    create buttons of the compteur_type_id and property_type_id
+    selectors point at module-root card pages that do not exist.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
@@ -631,6 +672,21 @@ of the CI:
     on an installation that activated the module earlier; grant them
     in `init()` to every user holding an older permission of the
     module.
+
+14. Menu and dashboard links on a non-whitelisted GET action
+    (case 48 above): "Generate receipts" and "Add all payments"
+    and the renter dashboard box answer 403 to a user with
+    MAIN_SECURITY_CSRF_WITH_TOKEN at 3; the receipt card must
+    default to its generation form and the payment entry must
+    carry a parameter the CSRF check never reads.
+
+15. GET action links without token on the card and list pages
+    (cases 47 and 48 above): validate, regulcharge and builddoc
+    on the receipt card, clone, delete, enable, disable and
+    revel_indice on the rent and cost_type cards, and the row
+    action links of the list pages; Dolibarr 19+ answers 403
+    without a token, and the delete and clone ones write through
+    a plain GET.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

@@ -112,6 +112,28 @@ foreach ($syslogconsts as $name => $spec) {
 }
 echo "Syslog file handler enabled at DEBUG level\n";
 
+// The smoke must read the module pages the way a hardened user
+// does: with MAIN_SECURITY_CSRF_WITH_TOKEN at 3, main.inc.php
+// answers 403 to every GET that carries a non-whitelisted action
+// without a token, which is how a menu entry built on such an URL
+// breaks for a real user while a CI that never sets the level
+// stays green. The page inventory GETs carry whitelisted or no
+// actions and the dict workflow passes the tokens its pages
+// print, so the level only fails the smoke on the defect class
+// it stands for.
+$csrfconsts = array('MAIN_SECURITY_CSRF_WITH_TOKEN' => array('3', 'int'));
+foreach ($csrfconsts as $name => $spec) {
+	$resql = $db->query(
+		'REPLACE INTO ' . MAIN_DB_PREFIX . 'const (name, entity, value, type, visible, note)'
+		. " VALUES ('" . $db->escape($name) . "', " . (int) $conf->entity . ", '" . $db->escape($spec[0]) . "', '" . $db->escape($spec[1]) . "', 0, '')"
+	);
+	if (!$resql) {
+		fwrite(STDERR, 'Cannot set ' . $name . ': ' . $db->lasterror() . "\n");
+		exit(1);
+	}
+}
+echo "CSRF protection enabled at MAIN_SECURITY_CSRF_WITH_TOKEN 3\n";
+
 // The CI reads the pages as user 1 (conf.php forces the authentication to
 // that user). A Dolibarr admin does not implicitly hold the rights of a
 // module - User::loadRights() adds only the user-module rights to an

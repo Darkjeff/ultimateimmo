@@ -207,7 +207,7 @@ if ($user->rights->ultimateimmo->read) {
 				$lineData[]=array(
 					'title' => $objp->nom,
 					'value' => price($objp->totalbalance),
-					'url' => dol_buildpath('custom/ultimateimmo/payment/immopayment_card.php', 1).'?action=createall&search_renter='.urlencode($objp->nom));
+					'url' => dol_buildpath('custom/ultimateimmo/payment/immopayment_card.php', 1).'?actionlist=createall&search_renter='.urlencode($objp->nom));
 			}
 
 			$globalboxes[] = array('name' => strtoupper($langs->trans('RenterLetToPay')), 'color' => '#C19875',

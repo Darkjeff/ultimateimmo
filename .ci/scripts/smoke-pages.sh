@@ -268,6 +268,27 @@ dict_workflow 7 ref="${dict_marker}" 'label=CI smoke dict row' -- ref="${dict_ma
 dict_workflow 8 "type_indice=${dict_marker}" 'amount=1.25' date_start_addday=1 date_start_addmonth=1 date_start_addyear=2026 date_end_addday=31 date_end_addmonth=12 date_end_addyear=2026 \
 	-- "type_indice=${dict_marker}" 'amount=1.5' date_start_editday=2 date_start_editmonth=2 date_start_edityear=2026 date_end_editday=30 date_end_editmonth=11 date_end_edityear=2026
 
+# The left menu opens the two generation pages with plain GETs:
+# "Generate receipts" and "Add all payments" used to carry
+# action=createall, which the CSRF protection of a hardened user
+# (MAIN_SECURITY_CSRF_WITH_TOKEN 3, the level the activation now
+# sets) refuses on a GET, so both menu entries answered 403. The
+# receipt entry now carries no action and the card defaults to
+# its generation form, the payment entry carries
+# actionlist=createall, a parameter the CSRF check never reads
+# and the card renders its payment list on. Require both menu
+# targets to answer the form the menu stands for.
+if ! dict_request "${tmp}/menu-receipt.html" "the receipt card of the Generate-receipts menu" "/custom/ultimateimmo/receipt/immoreceipt_card.php" \
+	|| ! grep -qF 'name="action" value="addall"' "${tmp}/menu-receipt.html"; then
+	echo "ERROR: the receipt card answers no generation form on the menu GET"
+	failed=1
+fi
+if ! dict_request "${tmp}/menu-payment.html" "the payment card of the Add-all-payments menu" "/custom/ultimateimmo/payment/immopayment_card.php?actionlist=createall" \
+	|| ! grep -qF 'name="button_addallpayment"' "${tmp}/menu-payment.html"; then
+	echo "ERROR: the payment card answers no generation form on the menu GET"
+	failed=1
+fi
+
 # The server log is scanned at the end. The core itself warns under
 # the built-in server and the forced authentication of this CI
 # (QUERY_STRING and SERVER_ADMIN in main.inc.php, dol_loginmesg in

@@ -94,7 +94,12 @@ foreach ($object->fields as $key => $val) {
 	if (GETPOST('search_' . $key, 'alpha')) $search[$key] = GETPOST('search_' . $key, 'alpha');
 }
 
-if (empty($action) && empty($id) && empty($ref)) $action = 'view';
+// The "Generate receipts" menu entry and the addall error redirects
+// call this page with no action parameter: a menu GET that carries a
+// non-whitelisted action is refused by the CSRF protection of a
+// hardened setup (MAIN_SECURITY_CSRF_WITH_TOKEN 3), so the card picks
+// the display the menu stands for itself when nothing else was asked.
+if (empty($action) && empty($id) && empty($ref)) $action = 'createall';
 
 // Load object
 include DOL_DOCUMENT_ROOT . '/core/actions_fetchobject.inc.php';  // Must be include, not include_once  // Must be include, not include_once. Include fetch and fetch_thirdparty but not fetch_optionals
@@ -383,17 +388,17 @@ if (empty($reshook)) {
 
 		if (empty($date_echeance)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("DateDue")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"] . "?action=createall");
+			Header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} elseif (empty($dateperiod)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("Periode_du")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"] . "?action=createall");
+			Header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} elseif (empty($dateperiodend)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("Periode_au")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"] . "?action=createall");
+			Header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} else {

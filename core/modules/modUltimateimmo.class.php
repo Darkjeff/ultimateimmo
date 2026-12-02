@@ -955,7 +955,7 @@ class modUltimateimmo extends DolibarrModules
 			'titre' => 'MenuAllReceiptperContract',
 			'mainmenu' => 'properties',
 			'leftmenu' => 'ultimateimmo_immoreceipt_createall',
-			'url' => '/ultimateimmo/receipt/immoreceipt_card.php?action=createall',
+			'url' => '/ultimateimmo/receipt/immoreceipt_card.php',
 			'langs' => 'ultimateimmo@ultimateimmo',
 			// Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position' => 1100 + $r,
@@ -1030,7 +1030,7 @@ class modUltimateimmo extends DolibarrModules
 			'titre' => 'MenuNewImmoPayment',
 			'mainmenu' => 'properties',
 			'leftmenu' => 'ultimateimmo_immopayment_new',
-			'url' => '/ultimateimmo/payment/immopayment_card.php?action=createall',
+			'url' => '/ultimateimmo/payment/immopayment_card.php?actionlist=createall',
 			'langs' => 'ultimateimmo@ultimateimmo',
 			// Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position' => 1100 + $r,

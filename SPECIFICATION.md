@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 47), fed by the
+Census and details in TODO.md (cases 1 to 48), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -317,3 +317,15 @@ Update history:
   through the page; core admin/dict.php carries the token on
   the same links); the workflow harness keeps its labels in
   locals and reads the sensitive GETs with the token.
+
+- 2026-12-02: case 48 recorded: the receipt and payment generation
+  menu entries, the dashboard renter box and the addall error
+  redirects carried action=createall on a GET, which a hardened
+  user (MAIN_SECURITY_CSRF_WITH_TOKEN 3) never reaches (403:
+  only whitelisted actions pass); the receipt card defaults to
+  its generation form when no action is asked, the payment entry
+  uses actionlist=createall, the CI activation sets the CSRF
+  level to 3 and the smoke requires both menu targets to render
+  their form. The immoowner_list ImmoOwner_Type fatal of the same
+  report is local to the two-copies deployment (single class
+  declaration, one realpath), not a branch defect.
