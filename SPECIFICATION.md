@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 53), fed by the
+Census and details in TODO.md (cases 1 to 54), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -620,3 +620,11 @@ Update history:
   (ultimateimmoapi), which receives the default rights of a new
   user with every ultimateimmo row replaced by the module level
   read right alone.
+
+- 2026-12-02: case 54 recorded: ImmoIndice, ImmoCompteur_Cost and
+  ImmoCost_Detail declare isextrafieldmanaged 1 but the module
+  creates no matching extrafields table (upstream main neither),
+  so deleteCommon fails every delete of these records on the
+  deleteExtraFields step of both covered versions and no list can
+  join the table; the three flags tell the truth (0) now, which
+  the REST API list join of the backlog builds on.

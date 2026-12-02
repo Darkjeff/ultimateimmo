@@ -694,6 +694,26 @@ Warning/Deprecated/Notice now failures):
     so every activation and upgrade rebuilds the menu from the
     descriptor of the running version.
 
+54. ImmoIndice, ImmoCompteur_Cost and ImmoCost_Detail declare
+    isextrafieldmanaged 1, but the module creates no
+    llx_ultimateimmo_immoindice_extrafields,
+    llx_ultimateimmo_immocompteur_cost_extrafields or
+    llx_ultimateimmo_immocost_detail_extrafields table (upstream
+    main ships none of the three either), so
+    CommonObject::deleteCommon fails every delete of these
+    records: the extrafields DELETE of deleteExtraFields answers a
+    table-not-found error on both covered versions (24.0.4
+    commonobject.class.php around line 11484, 20.0.4 around line
+    10594, both gate the call on the flag) and deleteCommon
+    returns a negative result, which makes the delete button of
+    the indice, compteur cost and cost detail cards a dead end,
+    and no list SQL can join the extrafields table the
+    modulebuilder template way. The flag tells the truth (0) in
+    the three classes now: delete works again, and the objects
+    declare as extrafields-managed exactly what the module
+    creates, nothing. The REST API of the backlog builds its list
+    join on this flag.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
@@ -872,6 +892,13 @@ of the CI:
     descriptor answer 403 to a hardened user forever, even after
     the descriptor is fixed; the module init must rebuild its menu
     rows, and the upstream URLs need the case 48 treatment first.
+
+21. The extrafields flags of case 54: ImmoIndice,
+    ImmoCompteur_Cost and ImmoCost_Detail declare
+    isextrafieldmanaged 1 while the module creates no matching
+    extrafields table, which breaks deleteCommon on every delete
+    of these records on any Dolibarr version; upstream main
+    carries the same defect.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

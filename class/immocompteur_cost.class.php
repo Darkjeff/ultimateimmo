@@ -56,7 +56,7 @@ class ImmoCompteur_Cost extends CommonObject
 	/**
 	 * @var int  Does object support extrafields ? 0=No, 1=Yes
 	 */
-	public $isextrafieldmanaged = 1;
+	public $isextrafieldmanaged = 0;
 
 	/**
 	 * @var string String with name of icon for immocompteur_cost. Must be the part after the 'object_' into object_immocompteur_cost.png
