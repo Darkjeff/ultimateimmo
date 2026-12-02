@@ -705,3 +705,11 @@ Update history:
   property, renter, rent, receipt, then the deletes walking the
   chain back up), 404 on a missing id, and the refusal matrix of
   the read-only key (list 200, writes 403).
+
+- 2026-12-02: phpstan red on the first api commit, function.
+  alreadyNarrowedType: the runtime probe of the Dolibarr 24
+  extrafields check, method_exists($this, '_checkValExtrafields
+  ForAPI'), is statically always true against the 24.0.4 analysis
+  target, where the method exists. The probe goes through a
+  variable now, which keeps the 20 branch alive at runtime and
+  gives the analysis nothing to fold.
