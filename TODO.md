@@ -738,16 +738,33 @@ implementation steps, each one its own commit:
 - [x] Activation: enable the api module in the CI instances and
       seed the API keys (an admin key and a read-only module key;
       the read-only user holds the module level read right only).
-- [ ] Rewrite `class/api_ultimateimmo.class.php`: drop the dead
-      stub routes, keep the `UltimateimmoApi` class name, add
-      `GET ultimateimmo/authorizations` and the shared rights map
-      helper (single source of truth of the route permissions).
-- [ ] The fifteen CRUD api classes of the endpoint table, each
-      with get / index / post / put / delete on the
-      modulebuilder template (card rights of the table,
-      sqlfilters, `_checkValForAPI`, `array_options`,
-      `_cleanObjectDatas`).
-- [ ] The two read-only type routes (immopropertytypes,
+- [x] Rewrite `class/api_ultimateimmo.class.php`: drop the dead
+      stub routes, declare every route of the endpoint table in
+      the one dispatchable class (named `Ultimateimmo`, not
+      `UltimateimmoApi`: 20.0.4 dispatches `ucwords()` of the
+      URL segment without trying the `Api` suffix), add
+      `GET ultimateimmo/authorizations` and the routes map
+      (route to right family, crud flag) as the single source of
+      truth of the route permissions. The `@url` annotations are
+      relative: restler prefixes the class-derived path
+      `ultimateimmo/` itself (addAPIClass without an explicit
+      resource path and `Defaults::$autoRoutingEnabled` true on
+      both covered versions; the convention of every core api
+      class, the modulebuilder template and the Dolicar api
+      class).
+- [x] The fifteen route families carried by one implementation
+      helper each, `class/ultimateimmoapi_<object>.class.php`
+      (named after `api_*.class.php` so no file of the module
+      other than the dispatcher can end up registered: the
+      explorer scan of `api_*.class.php` runs on swagger.json
+      requests only and would choke on a class with routes it
+      cannot dispatch), with get / index / post / put / delete
+      on the modulebuilder template (card rights of the table,
+      sqlfilters, `_checkValForAPI`, `array_options` with the
+      24.0.4 per-key `_checkValExtrafieldsForAPI` when it
+      exists, `_cleanObjectDatas`), no `@url` so the helpers are
+      reusable in process by the MCP tools.
+- [x] The two read-only type routes (immopropertytypes,
       immocompteurtypes), dict family read.
 - [ ] api smoke (`.ci/scripts/api-smoke.sh`, called by
       `smoke-pages.sh` after the page smoke): `status`, the

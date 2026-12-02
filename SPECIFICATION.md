@@ -170,29 +170,64 @@ fork-specific until the matrix is green end to end.
 ## REST API interface (specification recorded 2026-12-02, implementation pending)
 
 The module endpoints are served by the Dolibarr REST API on both
-covered versions. The registration is automatic and needs no
-descriptor entry: `htdocs/api/index.php` scans the
-`class/api_*.class.php` files of every enabled module and registers
-the class each file declares (identical loader in 20.0.4 and
-24.0.4, class name built from the file suffix, `<Name>Api`
-accepted). The acting user is `DolibarrApiAccess::$user`, loaded by
+covered versions. The registration needs no descriptor entry:
+for a request on `ultimateimmo`, `htdocs/api/index.php` takes the
+first URL segment after `/api/index.php/`, resolves it to the
+module directory through `getModuleDirForApiClass()`, includes
+`class/api_ultimateimmo.class.php` and registers the class named
+after the segment (`ucwords()` of it: `Ultimateimmo`; 24.0.4 also
+tries the `Api` suffix first, 20.0.4 does not, so the
+dispatchable class name is `Ultimateimmo` on both). The explorer
+scan that registers every `api_*.class.php` of the enabled
+modules runs on the `swagger.json` requests only, so no other
+`api_*.class.php` file of the module may exist: a helper named
+that way would never be dispatched and would break the explorer
+scan with a class it cannot route. The implementation helpers of
+the routes are therefore named
+`class/ultimateimmoapi_<object>.class.php` and carry no `@url`
+annotation: only the dispatchable class registers routes.
+
+Restler maps every `@url` pattern of the registered class with
+the class-derived resource path in front (addAPIClass without an
+explicit path and `Defaults::$autoRoutingEnabled` true on both
+covered versions), so the public paths are
+`/api/index.php/ultimateimmo/<route>[/{id}]` and the `@url`
+annotations of the dispatcher are relative (`immoowners/{id}`,
+not `ultimateimmo/immoowners/{id}`), the convention of every
+core api class, of the 24.0.4 modulebuilder template and of the
+Dolicar module api class, all verified on the covered sources.
+
+The acting user is `DolibarrApiAccess::$user`, loaded by
 the framework from the API key of the request (`DOLAPIKEY` header,
 `api_key` parameter or basic authentication) with `loadRights()`
 already run, so every endpoint checks that user with `hasRight()`
-and never a web session.
+and never a web session. When the same code runs in process
+(integrated MCP tools below), `Ultimateimmo::setActingUser()` and
+`getActingUser()` carry the acting user instead.
 
-Every api class follows the modulebuilder template contract
+Every route family follows the modulebuilder template contract
 (`htdocs/modulebuilder/template/class/api_mymodule.class.php`):
 `get` fetches and answers `_cleanObjectDatas($object)`; `index`
 answers a filtered list (sortfield, sortorder, limit, page,
-sqlfilters forged through `DolibarrApi::_forge_criteria_callback`,
-properties); `post` writes every field through `_checkValForAPI`,
-the extrafields through `array_options`, calls `create()` and
-answers the new id; `put` fetches, rewrites through
-`_checkValForAPI`, calls `update()` and answers the cleaned
-object; `delete` calls `delete()` and answers the success block.
-A refusal is a `RestException` (403 permission, 404 not found, 500
-with the module error), never a PHP fatal.
+sqlfilters forged through `forgeSQLFromUniversalSearchCriteria`,
+properties; the extrafields LEFT JOIN follows
+`isextrafieldmanaged`, which case 54 aligns with the tables the
+module really creates); `post` writes every field through
+`_checkValForAPI`, the extrafields through `array_options` (the
+per-key `_checkValExtrafieldsForAPI` of 24.0.4 when it exists,
+the extrafields branch of `_checkValForAPI` of 20.0.4 otherwise),
+calls `create()` and answers the new id; `put` fetches, rewrites
+through `_checkValForAPI`, calls `update()` and answers the cleaned
+object; `delete` calls `delete()` once and branches 0 (children
+still present, `RestException` 409) against a negative result
+(500 with the module error; the modulebuilder template reads the
+return twice, which runs the delete twice on success). A refusal
+is a `RestException` (403 permission, 404 not found), never a PHP
+fatal. `DolibarrApi::_checkAccessToResource()` guards every
+instance route the template way; the list routes check the
+family right only, because `checkUserAccessToObject()` restricts
+an internal user without the societe client voir right on
+`fk_soc` columns the module tables do not carry.
 
 `class/api_ultimateimmo.class.php` is rewritten for this: the file
 at the fork base is a dead stub (it checks an `immorenter` right
@@ -200,64 +235,76 @@ family the descriptor never declares, `_validate()` reads the
 undefined `ImmoRenterApi::$FIELDS`, and its list SQL joins
 `fk_stcomm` and `societe_commerciaux` columns that do not exist on
 `llx_ultimateimmo_immorenter`), so none of its routes ever
-answered.
+answered. The new dispatcher declares every route itself and
+delegates the work of each family to its helper; the routes map
+of the dispatcher (route to right family, crud flag) is the
+single source of truth the wrappers, the helpers and the
+authorizations answer all read.
 
-Endpoint list (paths relative to `/api/index.php/`; the permission
-is the right the corresponding card page checks today, so the API
-never allows what the user interface refuses; module level means
-the `ultimateimmo` read / write / delete rights):
+Endpoint table (paths relative to `/api/index.php/ultimateimmo/`;
+the permission is the right the corresponding card page checks
+today, so the API never allows what the user interface refuses;
+module level means the `ultimateimmo` read / write / delete
+rights; CRUD means GET {id}, GET /, POST /, PUT {id}, DELETE {id};
+each bullet names the helper file that carries the code):
 
-- `api_ultimateimmo.class.php` (`UltimateimmoApi`):
-  `GET ultimateimmo/authorizations`, the authorizations answer
-  below.
-- `api_immoowner.class.php` (`ImmoownerApi`), route `immoowners`:
-  the five CRUD methods, module level.
-- `api_immoproperty.class.php` (`ImmopropertyApi`), route
-  `immoproperties`: the five CRUD methods, `property` family.
-- `api_immobuilding.class.php` (`ImmobuildingApi`), route
-  `immobuildings`: the five CRUD methods, `immobuilding` family.
-- `api_immorenter.class.php` (`ImmorenterApi`), route
-  `immorenters`: the five CRUD methods, module level.
-- `api_immorent.class.php` (`ImmorentApi`), route `immorents`:
-  the five CRUD methods, `rent` family.
-- `api_immoreceipt.class.php` (`ImmoreceiptApi`), route
-  `immoreceipts`: the five CRUD methods, module level, plus the
-  phase 2 workflow routes below.
-- `api_immopayment.class.php` (`ImmopaymentApi`), route
-  `immopayments`: the five CRUD methods, module level, plus
-  phase 2.
-- `api_immocost.class.php` (`ImmocostApi`), route `immocosts`:
-  the five CRUD methods, module level.
-- `api_immocostdetail.class.php` (`ImmocostdetailApi`), route
-  `immocostdetails`: the five CRUD methods, module level.
-- `api_immocosttype.class.php` (`ImmocosttypeApi`), route
-  `immocosttypes`: the five CRUD methods, module level.
-- `api_immocompteur.class.php` (`ImmocompteurApi`), route
-  `immocompteurs`: the five CRUD methods, `immocompteur` family.
-- `api_immocompteurcost.class.php` (`ImmocompteurcostApi`), route
-  `immocompteurcosts`: the five CRUD methods, `immocompteur`
-  family.
-- `api_immoindice.class.php` (`ImmoindiceApi`), route
-  `immoindices`: the five CRUD methods, `immoindice` family.
-- `api_immoownertype.class.php` (`ImmoownertypeApi`), route
-  `immoownertypes`: the five CRUD methods, module level (what the
-  owner type card checks).
-- `api_immorentertype.class.php` (`ImmorentertypeApi`), route
-  `immorentertypes`: the five CRUD methods, module level. The
-  renter type card checks no permission at all (an upstream
-  defect, see the backlog); the API is stricter than the page
-  today.
+- `immoowners` (`ultimateimmoapi_immoowner.class.php`), module
+  level, CRUD.
+- `immoproperties`
+  (`ultimateimmoapi_immoproperty.class.php`), `property` family,
+  CRUD.
+- `immobuildings`
+  (`ultimateimmoapi_immobuilding.class.php`), `immobuilding`
+  family, CRUD.
+- `immorenters` (`ultimateimmoapi_immorenter.class.php`), module
+  level, CRUD.
+- `immorents` (`ultimateimmoapi_immorent.class.php`), `rent`
+  family, CRUD.
+- `immoreceipts`
+  (`ultimateimmoapi_immoreceipt.class.php`), module level, CRUD,
+  plus the phase 2 workflow routes below.
+- `immopayments`
+  (`ultimateimmoapi_immopayment.class.php`), module level, CRUD,
+  plus phase 2.
+- `immocosts` (`ultimateimmoapi_immocost.class.php`), module
+  level, CRUD.
+- `immocostdetails`
+  (`ultimateimmoapi_immocostdetail.class.php`), module level,
+  CRUD.
+- `immocosttypes`
+  (`ultimateimmoapi_immocosttype.class.php`), module level, CRUD.
+- `immocompteurs`
+  (`ultimateimmoapi_immocompteur.class.php`), `immocompteur`
+  family, CRUD.
+- `immocompteurcosts`
+  (`ultimateimmoapi_immocompteurcost.class.php`), `immocompteur`
+  family, CRUD.
+- `immoindices`
+  (`ultimateimmoapi_immoindice.class.php`), `immoindice` family,
+  CRUD.
+- `immoownertypes`
+  (`ultimateimmoapi_immoownertype.class.php`), module level (what
+  the owner type card checks), CRUD.
+- `immorentertypes`
+  (`ultimateimmoapi_immorentertype.class.php`), module level,
+  CRUD. The renter type card checks no permission at all (an
+  upstream defect, see the backlog); the API is stricter than
+  the page today.
+- `authorizations`: `GET ultimateimmo/authorizations`, the
+  authorizations answer below.
 
 Read-only reference types (dictionary tables written through the
 dictionary page, whose delete link is guarded by `$user->admin`;
 the writes stay on that page):
 
-- `api_immopropertytype.class.php` (`ImmopropertytypeApi`), route
-  `immopropertytypes`: `GET /` and `GET {id}` only, `dict` family
-  read (table `c_ultimateimmo_immoproperty_type`).
-- `api_immocompteurtype.class.php` (`ImmocompteurtypeApi`), route
-  `immocompteurtypes`: `GET /` and `GET {id}` only, `dict` family
-  read (dictionary table of the compteur types).
+- `immopropertytypes`
+  (`ultimateimmoapi_immopropertytype.class.php`): `GET /` and
+  `GET {id}` only, `dict` family read (table
+  `c_ultimateimmo_immoproperty_type`).
+- `immocompteurtypes`
+  (`ultimateimmoapi_immocompteurtype.class.php`): `GET /` and
+  `GET {id}` only, `dict` family read (dictionary table of the
+  compteur types).
 
 Phase 2, once the CRUD is green:
 
@@ -628,3 +675,18 @@ Update history:
   deleteExtraFields step of both covered versions and no list can
   join the table; the three flags tell the truth (0) now, which
   the REST API list join of the backlog builds on.
+
+- 2026-12-02: REST API routes implemented (dispatcher and
+  helpers). The dispatch facts of the interface section were
+  re-verified against the covered sources before writing the
+  code: `htdocs/api/index.php` registers `ucwords()` of the first
+  URL segment for module requests (the `Api` suffix retry exists
+  on 24.0.4 only, so the dispatchable class is `Ultimateimmo`
+  on both versions) and restler prefixes the class-derived
+  resource path `ultimateimmo/` to every `@url` pattern, so the
+  dispatcher annotations are relative. `api_ultimateimmo.class.php`
+  now declares the eighteen routes of the endpoint table and
+  delegates each family to its `ultimateimmoapi_*.class.php`
+  helper; the routes map of the dispatcher is the single source
+  of truth of the permissions, and `authorizations` answers from
+  it.
