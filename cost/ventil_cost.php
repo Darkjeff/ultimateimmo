@@ -120,7 +120,7 @@ if ($action == 'ventil') {
  */
 
 $form = new Form($db);
-$loyer = new Immoreceipt($db);
+$loyer = new ImmoReceipt($db);
 
 $help_url = '';
 llxHeader('', $langs->trans("newventilcharge"), $help_url);

@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2004-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2019 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -67,12 +68,12 @@ class box_immorenter extends ModeleBoxes
 	public $param;
 
 	/**
-	 * @var array Header informations. Usually created at runtime by loadBox().
+	 * @var array<string, mixed> Header informations. Usually created at runtime by loadBox().
 	 */
 	public $info_box_head = array();
 
 	/**
-	 * @var array Contents informations. Usually created at runtime by loadBox().
+	 * @var array<int, array<int, array<string, mixed>>> Contents informations. Usually created at runtime by loadBox().
 	 */
 	public $info_box_contents = array();
 
@@ -221,8 +222,8 @@ class box_immorenter extends ModeleBoxes
 	/**
 	 * Method to show box. Called by Dolibarr eatch time it wants to display the box.
 	 *
-	 * @param array $head Array with properties of box title
-	 * @param array $contents Array with properties of box lines
+	 * @param array<int|string, mixed> $head Array with properties of box title
+	 * @param array<int|string, mixed> $contents Array with properties of box lines
 	 * @return void
 	 */
 	public function showBox($head = null, $contents = null, $nooutput=0)

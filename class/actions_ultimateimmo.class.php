@@ -41,12 +41,12 @@ class ActionsUltimateimmo
     public $error = '';
 
     /**
-     * @var array Errors
+     * @var array<int|string, mixed> Errors
      */
     public $errors = array();
 
     /**
-     * @var array Hook results. Propagated to $hookmanager->resArray for later reuse
+     * @var array<int|string, mixed> Hook results. Propagated to $hookmanager->resArray for later reuse
      */
     public $results = array();
 

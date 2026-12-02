@@ -116,9 +116,9 @@ if ($object->id) {
 	$linkback = '<a href="' . dol_buildpath('/ultimateimmo/payment/immopayment_list.php', 1) . '?restore_lastsearch_values=1' . (!empty($socid) ? '&socid=' . $socid : '') . '">' . $langs->trans("BackToList") . '</a>';
 
 	$morehtmlref = '<div class="refidno">';
-	$payment = new Immopayment($db);
+	$payment = new ImmoPayment($db);
 	$payment->fetch($id);
-	$receipt = new Immoreceipt($db);
+	$receipt = new ImmoReceipt($db);
 	$result = $receipt->fetch($payment->fk_rent);
 	$morehtmlref .= $receipt->label;
 	$morehtmlref .= '</div>';

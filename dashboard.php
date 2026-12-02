@@ -245,7 +245,7 @@ $db->close();
  *
  * @param   User    $user           Object User
  * @param   String  $areacode       Code of area for pages ('0'=value for Home page)
- * @return  array
+ * @return  array<int|string, mixed>
  */
 function UltimateImmoGetBoxesArea($user, $areacode)
 {

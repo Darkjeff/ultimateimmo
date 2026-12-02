@@ -86,7 +86,7 @@ class RenterStats extends Stats
 	 *
      * @param   int		$year       Year
      * @param   int		$format     0=Label of abscissa is a translated month, 1=Month number, 2=First letter of month
-     * @return	array				Array of nb each month
+     * @return	array<int|string, mixed>				Array of nb each month
 	 */
 	function getNbByMonth($year, $format = 0)
 	{
@@ -106,7 +106,7 @@ class RenterStats extends Stats
 	/**
 	 * Return the number of subscriptions by year
 	 *
-     * @return	array				Array of nb each year
+     * @return	array<int|string, mixed>				Array of nb each year
 	 */
 	function getNbByYear()
 	{
@@ -127,7 +127,7 @@ class RenterStats extends Stats
 	 *
      * @param   int		$year       Year
      * @param   int		$format     0=Label of abscissa is a translated month, 1=Month number, 2=First letter of month
-     * @return	array				Array of amount each month
+     * @return	array<int|string, mixed>				Array of amount each month
 	 */
 	function getAmountByMonth($year, $format = 0)
 	{
@@ -148,7 +148,7 @@ class RenterStats extends Stats
 	 * Return average amount each month
 	 *
      * @param   int		$year       Year
-     * @return	array				Array of average each month
+     * @return	array<int|string, mixed>				Array of average each month
 	 */
 	function getAverageByMonth($year)
 	{
@@ -169,7 +169,7 @@ class RenterStats extends Stats
 	/**
 	 *	Return nb, total and average
 	 *
-	 * 	@return		array					Array with nb, total amount, average for each year
+	 * 	@return		array<int|string, mixed>					Array with nb, total amount, average for each year
 	 */
 	function getAllByYear()
 	{

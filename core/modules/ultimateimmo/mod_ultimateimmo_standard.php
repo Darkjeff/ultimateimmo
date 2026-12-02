@@ -47,6 +47,11 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 	public $error = '';
 
 	/**
+	 * @var string[] Array of error strings
+	 */
+	public $errors = array();
+
+	/**
 	 * @var string model name
 	 */
 	public $name = 'standard';
@@ -143,7 +148,7 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 		else
 		{
 			dol_syslog("mod_ultimateimmo_standard::getNextValue", LOG_DEBUG);
-			$this->errors[]=$this->db->lasterror;
+			$this->errors[] = $db->lasterror;
 			return -1;
 		}
 

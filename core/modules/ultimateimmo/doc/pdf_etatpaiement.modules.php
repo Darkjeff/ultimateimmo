@@ -89,7 +89,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
     public $page_hauteur;
 
 	/**
-     * @var array format
+     * @var array{0: float, 1: float} format
      */
     public $format;
 
@@ -118,6 +118,26 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	 * @var Societe
 	 */
     public $emetteur;	// Objet societe qui emet
+    /**
+     * @var array Border style of the frames drawn around the tables
+     */
+    public $border_style = array();
+
+    /**
+     * @var int Show product-service code
+     */
+    public $option_codeproduitservice = 0;
+
+    /**
+     * @var int Width of the receipt name boxes
+     */
+    public $widthrecbox = 39;
+
+    /**
+     * @var int Width of the receipt amount boxes
+     */
+    public $widthrecboxamount = 22;
+
 
 	/**
 	 *	Constructor

@@ -37,10 +37,6 @@ $res = dol_include_once ( "/ultimateimmo/core/modules/ultimateimmo/modules_ultim
 // Load traductions files requiredby by page
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","other","bills"));
 
-$model='chargefourn';
-$action=GETPOST('action');
-
-
 // Filter
 $year = GETPOST('year', 'int');
 if (empty($year)) {
@@ -55,19 +51,6 @@ $filename = 'chargefourn_' . dol_sanitizeFileName((string) $year_start) . '.pdf'
 $filedir = $conf->ultimateimmo->dir_output . '/chargefourn/';
 
 
-
-if ($action == 'builddoc') {
-	
-	$result = chargefourn_pdf_create($db, $year_start, $model, $langs,$filedir,$filename);
-	
-	if ($result <= 0) {
-		dol_print_error($db, $result);
-		exit();
-	} else {
-		header('Location: ' . $_SERVER["PHP_SELF"] . '?year=' . $year_start);
-		exit();
-	}
-}
 
 /*
  * View
@@ -241,10 +224,6 @@ print '</td></tr></table>';
 	print '<img src="' . DOL_URL_ROOT . '/theme/' . $conf->theme . '/img/pdf2.png" border="0" align="absmiddle" hspace="2px" ></a>';
 	print '</td></tr></table>';
 }
-
-print "<div class=\"tabsAction\">\n";
-print '<a class="butAction" href="' . $_SERVER['PHP_SELF'] . '?action=builddoc&year=' . $year_start . '">' . $langs->trans('GenererPDF') . '</a>';
-print '</div>';
 
 llxFooter('');
 $db->close();

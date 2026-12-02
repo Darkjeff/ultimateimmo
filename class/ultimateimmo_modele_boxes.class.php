@@ -115,8 +115,8 @@ class UltimateImmoModeleBoxes
     /**
      * Standard method to get content of a box.
      *
-     * @param array         $head           Array with properties of box title
-     * @param array         $contents       Array with properties of box lines
+     * @param array<int|string, mixed>         $head           Array with properties of box title
+     * @param array<int|string, mixed>         $contents       Array with properties of box lines
      * @return string
      */
     public function outputBox($head = null, $contents = null)
@@ -132,10 +132,10 @@ class UltimateImmoModeleBoxes
     /**
      * Standard method to show a box (usage by boxes not mandatory, a box can still use its own showBox function)
      *
-     * @param array     $head           Array with properties of box title
-     * @param array     $contents       Array with properties of box lines
+     * @param array<int|string, mixed>     $head           Array with properties of box title
+     * @param array<int|string, mixed>     $contents       Array with properties of box lines
      * @param int       $nooutput       No print, only return string
-     * @param array     $styles         Array with properties of box style
+     * @param array<int|string, mixed>     $styles         Array with properties of box style
      * @return string
      */
     public function showBox($head = null, $contents = null, $nooutput = 0, $styles = null)
@@ -325,8 +325,8 @@ class UltimateImmoModeleBoxes
      * Return list of widget.
      * Function used by dashboard page. List is sorted by widget filename so by priority to run.
      *
-     * @param array     $forcedirwidget     null=All default directories. This parameter is used by modulebuilder module only.
-     * @return array
+     * @param array<int|string, mixed>     $forcedirwidget     null=All default directories. This parameter is used by modulebuilder module only.
+     * @return array<int|string, mixed>
      */
     public function getWidgetsList($forcedirwidget = null)
     {

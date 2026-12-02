@@ -163,6 +163,9 @@ class FormUltimateimmo extends Form
 				while ($i < $num)
 				{
 					$obj = $this->db->fetch_object($resql);
+					if (!$obj) {
+						break;
+					}
 					$juridiqueArray[$i]['rowid'] = $obj->rowid;
 					$juridiqueArray[$i]['code'] = $obj->code;
 					$juridiqueArray[$i]['label'] = $obj->label;

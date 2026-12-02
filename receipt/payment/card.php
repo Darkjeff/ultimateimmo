@@ -150,7 +150,7 @@ if ($action == 'addall')
 
 					if (! empty($reference) && !empty($amount))
 					{
-						$payment = new Immopayment($db);
+						$payment = new ImmoPayment($db);
 
 						$payment->fk_rent			= GETPOST('fk_rent'.$reference);
 						$payment->fk_property		= GETPOST('fk_property_'.$reference);

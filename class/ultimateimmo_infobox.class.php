@@ -25,7 +25,7 @@ class UltimateImmoInfoBox
     /**
      * Name of positions 0=Home, 1=...
      *
-     * @return array with list of zones
+     * @return array<int|string, mixed> with list of zones
      */
     public function getListOfPagesForBoxes()
     {
@@ -39,9 +39,9 @@ class UltimateImmoInfoBox
      * @param string        $mode                   'available' or 'activated'
      * @param string        $zone                   Name or area (-1 for all, 0 for Homepage, 1 for xxx, ...)
      * @param User | null   $user                   Object user to filter
-     * @param array         $excludelist            Array of box id (box.box_id = boxes_def.rowid) to exclude
+     * @param array<int|string, mixed>         $excludelist            Array of box id (box.box_id = boxes_def.rowid) to exclude
      * @param int           $includehidden          Include also hidden boxes
-     * @return array of boxes
+     * @return array<int|string, mixed> of boxes
      */
     public static function listBoxes($db, $mode, $zone, $user = null, $excludelist = array(), $includehidden = 1)
     {

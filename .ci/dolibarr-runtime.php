@@ -88,3 +88,30 @@ if (!function_exists('newToken')) {
 		return '';
 	}
 }
+if (!function_exists('top_httphead')) {
+	/**
+	 * @param string    $contenttype  Content type. For example, 'text/html'
+	 * @param int<0,1>  $forcenocache Force disabling of cache for the page
+	 * @return void
+	 */
+	function top_httphead($contenttype = 'text/html', $forcenocache = 0)
+	{
+	}
+}
+if (!function_exists('top_htmlhead')) {
+	/**
+	 * @param string      $head            Optional head lines
+	 * @param string      $title           HTML title
+	 * @param int<0,2>    $disablejs       Disable js output (1) or disable output except jquery (2)
+	 * @param int<0,1>    $disablehead     Disable head output
+	 * @param string[]    $arrayofjs       Array of complementary js files
+	 * @param string[]    $arrayofcss      Array of complementary css files
+	 * @param int<0,1>    $disableforlogin Do not load heavy js and css for login pages
+	 * @param int<0,1>    $disablenofollow Disable nofollow tag for meta robots
+	 * @param int<0,1>    $disablenoindex  Disable noindex tag for meta robots
+	 * @return void
+	 */
+	function top_htmlhead($head, $title = '', $disablejs = 0, $disablehead = 0, $arrayofjs = array(), $arrayofcss = array(), $disableforlogin = 0, $disablenofollow = 0, $disablenoindex = 0)
+	{
+	}
+}

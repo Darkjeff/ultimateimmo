@@ -2,6 +2,7 @@
 /* Copyright (C) 2013-2016	Olivier Geffroy    <jeff@jeffinfo.com>
  * Copyright (C) 2015-2016  Alexandre Spangaro <aspangaro@zendsi.com>
  * Copyright (C) 2018-2019  Philippe GRAND 	   <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -37,7 +38,7 @@ abstract class ModelePDFUltimateimmo extends CommonDocGenerator
 	 *
 	 * @param DoliDB $db handler
 	 * @param string $maxfilenamelength length of value to show
-	 * @return array of templates
+	 * @return array<int|string, mixed> of templates
 	 */
 	static function liste_modeles($db, $maxfilenamelength = 0)
 	{
@@ -106,6 +107,12 @@ abstract class ModeleNumRefUltimateimmo
 	 * @var string Error code (or message)
 	 */
 	public $error='';
+
+	/**
+	 * Dolibarr version of the numbering model ('development', 'experimental', 'dolibarr')
+	 * @var string
+	 */
+	public $version = 'dolibarr';
 
 	/**
 	 *  Return if a model can be used or not

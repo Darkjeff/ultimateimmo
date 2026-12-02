@@ -95,7 +95,7 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	 *  This is the main function that returns the array of emails
 	 *
 	 *  @param	int		$mailing_id    	Id of emailing
-	 *  @param	array	$filtersarray   Requete sql de selection des destinataires
+	 *  @param	array<int|string, mixed>	$filtersarray   Requete sql de selection des destinataires
 	 *  @return int           			Return <0 if error, number of emails added if ok
 	 */
 	function add_to_target($mailing_id,$filtersarray=array())
@@ -168,7 +168,7 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	 *	array of SQL request that returns two field:
 	 *	One called "label", One called "nb".
 	 *
-	 *	@return		array
+	 *	@return		array<int|string, mixed>
 	 */
 	function getSqlArrayForStats()
 	{
