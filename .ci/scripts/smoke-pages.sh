@@ -407,9 +407,11 @@ compteur_workflow() {
 		# The page text says what the markers cannot: an add that
 		# failed and re-rendered its form, or a view without its
 		# button, look the same without it.
-		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-340)
-		// ERROR prefix on purpose: the annotation step of the workflow
-		// surfaces only the ERROR: lines of the smoke log.
+		# The main area after id-right, not the whole page: the left
+		# menu would eat the excerpt. The ERROR prefix is on purpose:
+		# the annotation step of the workflow surfaces only the ERROR:
+		# lines of the smoke log.
+		text=$(perl -0777 -pe 's/<script\b[^>]*>.*?<\/script>//gs; s/<style\b[^>]*>.*?<\/style>//gs; s/^.*?id="id-right"//s' "${file}" | sed 's/<[^>]*>/ /g' | tr -s ' \t\n\r' ' ' | cut -c1-400)
 		echo "ERROR: page text: ${text}"
 		failed=1
 		return
