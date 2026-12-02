@@ -206,7 +206,12 @@ final class UltimateimmoApiTest extends TestCase
 	 */
 	public function testGetOfAMissingIdAnswers404()
 	{
-		Ultimateimmo::setActingUser($this->loadCiUser(1));
+		$user = $this->loadCiUser(1);
+		Ultimateimmo::setActingUser($user);
+		// DolibarrApi::_checkAccessToResource reads the user of the
+		// api access, not the acting user: the REST api sets it during
+		// the authentication, the CLI test sets it by hand.
+		DolibarrApiAccess::$user = $user;
 
 		$api = new UltimateimmoApiImmorenter($this->db);
 		try {

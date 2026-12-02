@@ -840,3 +840,10 @@ Update history:
   Ubuntu 24.04 user the 20.0.4 job tests on purpose, so the step
   reports a warning annotation instead of a pass it did not earn;
   the 24.0.4 job stays under its 8.5 maximum and answers OK.
+- 2026-12-02: the 404 PHPUnit case of the previous entry crashed on
+  both versions: DolibarrApi::_checkAccessToResource reads the user
+  of DolibarrApiAccess, which the REST api fills during the
+  authentication and which stays null in a CLI test, and
+  checkUserAccessToObject calls hasRight on that null. The test sets
+  the api access user by hand now, the same way the authentication
+  does, and the case runs the exact code path the api smoke walks.
