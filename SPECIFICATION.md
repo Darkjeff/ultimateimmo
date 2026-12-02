@@ -1304,3 +1304,13 @@ Update history:
   CommonObject::showInputField() as (string) casts, the preselected
   value parameter of that method is typed string in the core and
   the casts keep the preselection of the two filter selects.
+
+- 2026-12-02: the addall loop of the receipt card moved into
+  ImmoReceipt::createAll(), the first step of the phase 2 API
+  routes: the card now collects the rent rowids of its checked
+  lines and the class reads the amounts, the vat flag and the
+  fk_owner/fk_soc back from the rent row, which also stops
+  trusting the packed checkbox value for the SQL and fixes the
+  dead total_amount assignment the create() recomputation
+  already overwrote; the generation error of every rent is
+  collected in $this->errors and shown by the card.

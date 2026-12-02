@@ -539,6 +539,73 @@ class ImmoReceipt extends CommonObject
 	}
 
 	/**
+	 * Create one draft receipt per rent of a set, the loop the receipt
+	 * card runs on its addall screen: the amounts and the vat are read
+	 * back from the rent row, the owner and its thirdparty from the
+	 * fk_owner and fk_soc of the rent row.
+	 *
+	 * @param  User    $user           User creating the receipts
+	 * @param  int[]   $rentids        Ids of the rents to create a receipt of
+	 * @param  string  $label          Label shared by every receipt
+	 * @param  int     $date_echeance  Due date, a dol_mktime timestamp
+	 * @param  int     $date_start     Start of the period, a dol_mktime timestamp
+	 * @param  int     $date_end       End of the period, a dol_mktime timestamp
+	 * @return int[]                   Ids of the created receipts, an empty array when none was created
+	 */
+	public function createAll(User $user, array $rentids, $label, $date_echeance, $date_start, $date_end)
+	{
+		dol_include_once('/ultimateimmo/class/immorent.class.php');
+
+		$ids = array();
+
+		foreach ($rentids as $rentid) {
+			$rentid = (int) $rentid;
+
+			$rent = new ImmoRent($this->db);
+			if ($rent->fetch($rentid) <= 0) {
+				$this->error = 'ImmoRent id=' . $rentid . ' not found';
+				$this->errors[] = $this->error;
+				continue;
+			}
+
+			$receipt = new self($this->db);
+			$receipt->ref = '(PROV)';
+			$receipt->label = $label;
+			$receipt->date_echeance = $date_echeance;
+			$receipt->date_start = $date_start;
+			$receipt->date_end = $date_end;
+			$receipt->fk_rent = $rentid;
+			$receipt->fk_property = $rent->fk_property;
+			$receipt->fk_renter = $rent->fk_renter;
+			$receipt->fk_owner = $rent->fk_owner;
+			$receipt->fk_soc = $rent->fk_soc;
+			$receipt->rentamount = $rent->rentamount;
+			$receipt->chargesamount = $rent->chargesamount;
+
+			// The rent row stores the vat flag as the Oui/Non string of
+			// the card lists; create() recomputes the total from the
+			// two amounts.
+			if ($rent->vat == 'Oui') {
+				$receipt->vat_amount = price2num((float) $rent->totalamount * 0.2);
+			} else {
+				$receipt->vat_amount = 0;
+			}
+
+			$receipt->status = 0;
+			$receipt->paye = 0;
+
+			if ($receipt->create($user) > 0) {
+				$ids[] = $receipt->id;
+			} else {
+				$this->error = $receipt->error;
+				$this->errors[] = $receipt->error;
+			}
+		}
+
+		return $ids;
+	}
+
+	/**
 	 * Clone an object into another one
 	 *
 	 * @param  	User 	$user      	User that creates

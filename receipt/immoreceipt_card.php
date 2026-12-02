@@ -402,52 +402,23 @@ if (empty($reshook)) {
 			$error++;
 		} else {
 			$mesLignesCochees = GETPOST('mesCasesCochees');
-			if (!empty($mesLignesCochees)) {
+			if (is_array($mesLignesCochees) && !empty($mesLignesCochees)) {
+				// The checkbox value is the rent rowid followed by the
+				// columns of the list; the amounts and the vat are read
+				// back from the rent row in ImmoReceipt::createAll().
+				$rentids = array();
 				foreach ($mesLignesCochees as $maLigneCochee) {
-					$receipt = new ImmoReceipt($db);
-
-					$maLigneCourante = preg_split("/[\_,]/", $maLigneCochee);
-
-					$monId = $maLigneCourante[0];
-					$monLocal = $maLigneCourante[1];
-					$monLocataire = $maLigneCourante[2];
-					$monMontant = $maLigneCourante[3];
-					$monLoyer = $maLigneCourante[4];
-					$mesCharges = $maLigneCourante[5];
-					$maTVA = $maLigneCourante[6];
-					$monProprio = $maLigneCourante[7];
-					$socProprio = $maLigneCourante[8];
-
-					// main info rent
-					$receipt->label = GETPOST('label', 'alpha');
-					$receipt->date_echeance = $date_echeance;
-					$receipt->date_start = $dateperiod;
-					$receipt->date_end = $dateperiodend;
-
-					// main info contract
-					$receipt->ref = '(PROV)';
-					$receipt->fk_rent = (int) $monId;
-					$receipt->fk_property = (int) $monLocal;
-					$receipt->fk_renter = (int) $monLocataire;
-
-					if ($maTVA == 'Oui') {
-						$receipt->total_amount = price2num($monMontant * 1.2);
-						$receipt->vat_amount = price2num($monMontant * 0.2);
-					} else {
-						$receipt->total_amount = $monMontant;
-						$receipt->vat_amount = '0';
+					$maLigneCourante = preg_split("/[\_,]/", (string) $maLigneCochee);
+					if (!empty($maLigneCourante)) {
+						$rentids[] = (int) $maLigneCourante[0];
 					}
+				}
 
-					$receipt->rentamount = $monLoyer;
-					$receipt->chargesamount = $mesCharges;
-					$receipt->fk_owner = (int) $monProprio;
-					$receipt->fk_soc = (int) $socProprio;
-					$receipt->status = 0;
-					$receipt->paye = 0;
-					$result = $receipt->create($user);
-
-					if ($result < 0) {
-						setEventMessages(null, $receipt->errors, 'errors');
+				if (!empty($rentids)) {
+					$generator = new ImmoReceipt($db);
+					$created = $generator->createAll($user, $rentids, GETPOST('label', 'alpha'), $date_echeance, $dateperiod, $dateperiodend);
+					if (count($created) < count($rentids)) {
+						setEventMessages($generator->error, $generator->errors, 'errors');
 						$action = 'createall';
 						$error++;
 					}
