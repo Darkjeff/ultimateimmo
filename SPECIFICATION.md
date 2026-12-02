@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 51), fed by the
+Census and details in TODO.md (cases 1 to 52), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -587,3 +587,19 @@ Update history:
   server of the 24.0.4 `ai` module through the `aimcp` hook, and
   the implementation backlog in TODO.md; nothing implemented yet,
   the backlog is gated on the green matrix).
+
+- 2026-12-02: the compteur workflow of the smoke failed its add
+  on ErrorFieldRequired ImmoCompteurDateStatement although the
+  POST carried the day/month/year parts: core gates every field
+  of the add include on GETPOSTISSET(fieldname), and the jquery
+  calendar posts a text input named after the date field next to
+  its hidden parts, so a POST without that text input skips the
+  date and the insert answers the mandatory error; the smoke
+  POSTs now carry the input like a browser does.
+
+- 2026-12-02: case 52 recorded: eleven card pages read $lineid
+  in their hook parameters without defining it, so every card
+  render that passes there answers the PHP warning "Undefined
+  variable $lineid" and the end-of-run log scan of the smoke
+  fails on it; the eleven cards define it now, the way the five
+  cards that already did and the modulebuilder template do.

@@ -59,6 +59,7 @@ $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'aZ09');
 $confirm    = GETPOST('confirm', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
+$lineid    = GETPOST('lineid', 'int');
 $contextpage= GETPOST('contextpage','aZ')?GETPOST('contextpage','aZ'):'immocost_detailcard';   // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
 

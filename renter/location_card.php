@@ -43,6 +43,7 @@ $id			= GETPOST('id', 'int');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
+$lineid    = GETPOST('lineid', 'int');
 $backtopage = GETPOST('backtopage', 'alpha');
 
 // Initialize technical objects

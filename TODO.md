@@ -666,6 +666,17 @@ Warning/Deprecated/Notice now failures):
     missing from now on, so a failing step says what the page
     rendered instead of only what it did not.
 
+52. Eleven card pages read $lineid in their hook parameters
+    without ever defining it (building, compteur and compteurcost
+    ship the definition commented out, cost, cost detail, both
+    cost type, owner type, rent, renter and location never had
+    it), so every card render that passes there answers the PHP
+    warning "Undefined variable $lineid" and the end-of-run log
+    scan of the smoke fails on it. The modulebuilder template of
+    24.0.4 reads lineid with GETPOSTINT next to the other GETPOST
+    reads; the eleven cards define $lineid the way preadcharges,
+    indice, owner, property and receipt already do.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
@@ -831,6 +842,11 @@ of the CI:
     (1) instead of the rowid, so the __ID__ placeholder of the
     create-form backtopage redirects every form create to
     record 1.
+
+19. The undefined $lineid of case 52: eleven card pages read
+    $lineid in their hook parameters without defining it, which
+    answers a PHP warning on every card render that passes
+    there.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

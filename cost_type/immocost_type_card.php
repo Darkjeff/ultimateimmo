@@ -38,6 +38,7 @@ $id			= GETPOST('id', 'int');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
+$lineid    = GETPOST('lineid', 'int');
 $contextpage= GETPOST('contextpage','aZ')?GETPOST('contextpage','aZ'):'immocost_typecard';   // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
 

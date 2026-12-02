@@ -40,6 +40,7 @@ $action = GETPOST('action', 'alpha');
 $confirm = GETPOST('confirm', 'alpha');
 $massaction = GETPOST('massaction', 'alpha');
 $cancel = GETPOST('cancel', 'aZ09');
+$lineid = GETPOST('lineid', 'int');
 $backtopage = GETPOST('backtopage', 'alpha');
 
 // Initialize technical objects
