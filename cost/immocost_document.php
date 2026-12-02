@@ -75,7 +75,7 @@ $permissiontoadd = $user->rights->ultimateimmo->cost->write; // Used by the incl
 
 
 //if ($id > 0 || ! empty($ref)) $upload_dir = $conf->sellyoursaas->multidir_output[$object->entity] . "/packages/" . dol_sanitizeFileName($object->id);
-$upload_dir = null;
+$upload_dir = '';
 if ($id > 0 || ! empty($ref)) $upload_dir = $conf->ultimateimmo->multidir_output[$conf->entity] . "/cost/" . dol_sanitizeFileName($object->ref);
 
 /*

@@ -792,7 +792,11 @@ Warning/Deprecated/Notice now failures):
       _pagehead copies used $widthrecbox before its first
       assignment.
     - ImmoReceipt::createFromClone kept a dead $objsoc block
-      reading a $socid the function never receives.
+      reading a $socid the function never receives, and
+      guarded its external-contact copy behind
+      property_exists($this, 'socid') although ImmoReceipt
+      declares fk_soc only: the copy never ran, the guard
+      compares the fk_soc both objects declare now.
     The other reports are genuine page-local reads
     (GETPOST-initialized ids, upload_dir before the id test,
     sortfield of location_card): fixed with the core idioms; no

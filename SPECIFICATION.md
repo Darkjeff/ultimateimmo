@@ -1476,3 +1476,12 @@ Update history:
   of the generic dictionary view as offsets that cannot exist;
   the docblock restores the array shape the core coredict gives
   these lists once filled.
+
+- 2026-12-02: the phan follow-up of the batch: the document
+  pages initialize $upload_dir with '' instead of null
+  (dol_dir_list() takes a non-nullable string, and the call is
+  guarded by the same id condition that fills the path), and
+  the external-contact copy of ImmoReceipt::createFromClone
+  compares the fk_soc both objects declare instead of a socid
+  property ImmoReceipt never had: the property_exists guard
+  made the copy dead code (case 57).

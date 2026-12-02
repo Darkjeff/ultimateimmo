@@ -668,7 +668,7 @@ class ImmoReceipt extends CommonObject
 
 		if (!$error) {
 			// copy external contacts if same company
-			if (property_exists($this, 'socid') && $this->socid == $object->socid) {
+			if (!empty($object->fk_soc) && $this->fk_soc == $object->fk_soc) {
 				if ($this->copy_linked_contact($object, 'external') < 0)
 					$error++;
 			}
