@@ -961,10 +961,10 @@ class ImmoIndice extends CommonObject
 				$dir = dol_buildpath($reldir."core/modules/ultimateimmo/");
 
 				// Load file with numbering class (if found)
-				$mybool |= @include_once $dir.$file;
+				$mybool = ((bool) @include_once $dir.$file) || $mybool;
 			}
 
-			if ($mybool === false) {
+			if (!$mybool) {
 				dol_print_error('', "Failed to include file ".$file);
 				return '';
 			}

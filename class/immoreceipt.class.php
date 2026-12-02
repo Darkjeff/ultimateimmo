@@ -384,7 +384,7 @@ class ImmoReceipt extends CommonObject
 	 * Create object into database
 	 *
 	 * @param  User $user      User that creates
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
+	 * @param  bool|int $notrigger false=launch triggers after, true=disable triggers
 	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	public function createCommon(User $user, $notrigger = false)
@@ -579,7 +579,7 @@ class ImmoReceipt extends CommonObject
 
 		// Clear fields
 		$object->ref = empty($this->fields['ref']['default']) ? "copy_of_" . $object->ref : $this->fields['ref']['default'];
-		$object->label = empty($this->fields['label']['default']) ? $langs->trans("CopyOf") . " " . $object->label : $this->fields['label']['default'];
+		$object->label = empty($this->fields['label']['default'] ?? '') ? $langs->trans("CopyOf") . " " . $object->label : ($this->fields['label']['default'] ?? '');
 		$object->status = self::STATUS_DRAFT;
 		// ...
 		// Clear extrafields that are unique
@@ -687,7 +687,7 @@ class ImmoReceipt extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param	int    $id				Id object
-	 * @param	string $ref				Ref
+	 * @param	string|null $ref				Ref
 	 * @param	string	$morewhere		More SQL filters (' AND ...')
 	 * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
 	 */
@@ -994,10 +994,10 @@ class ImmoReceipt extends CommonObject
 				$dir = dol_buildpath($reldir."ultimateimmo/core/modules/ultimateimmo/");
 
 				// Load file with numbering class (if found)
-				$mybool |= @include_once $dir.$file;
+				$mybool = ((bool) @include_once $dir.$file) || $mybool;
 			}
 
-			if ($mybool === false)
+			if (!$mybool)
 			{
 				dol_print_error('', "Failed to include file ".$file);
 				return '';
@@ -1015,14 +1015,14 @@ class ImmoReceipt extends CommonObject
 				$this->error = $obj->error;
 				$this->errors = array_merge($this->errors,$obj->errors);
 				//dol_print_error($this->db,get_class($this)."::getNextNumRef ".$obj->error);
-				return -1;
+				return '-1';
 			}
 		}
 		else
 		{
 			$this->error = $langs->trans("Error")." ".$langs->trans("Error_ULTIMATEIMMO_ADDON_NUMBER_NotDefined");
 			$this->errors[] = $langs->trans("Error")." ".$langs->trans("Error_ULTIMATEIMMO_ADDON_NUMBER_NotDefined");
-			return -1;
+			return '-1';
 		}
 	}
 
@@ -1442,8 +1442,8 @@ class ImmoReceipt extends CommonObject
 	}
 
 	/**
-	 * @param unknown $user
-	 * @return number
+	 * @param User $user
+	 * @return int
 	 */
 	public function set_paid($user)
 	{

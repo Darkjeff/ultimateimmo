@@ -1170,3 +1170,27 @@ Update history:
   current findings and commits them with the workflow token.
   The baselines left to shrink from: phpstan 536 message
   blocks over 3217 lines, phan 829 lines.
+
+- 2026-12-02: phan obvious-fix batch, part one, the data classes
+  (from the findings dump of the temporary log commit): the
+  fetchCommon $ref phpdoc is string|null in the six classes whose
+  core parent declares ?string; createCommon/updateCommon
+  $notrigger is bool|int in the three classes overriding the int
+  core signature; set_paid takes User and returns int;
+  fk_element is a string fieldname in ImmoOwner and ImmoCost;
+  ImmoCost gains the STATUS_DRAFT/STATUS_VALIDATED/
+  STATUS_CANCELED constants its preadcharges card already reads
+  (fatal until now); getNextNumRef builds $mybool with the core
+  ((bool) include) || pattern instead of |= on include_once in
+  the six classes; the CopyOf label guards read fields['label']
+  ['default'] with ?? '' in the four classes whose field
+  descriptor has no default; select_civility starts $label as an
+  array in ImmoOwner and ImmoRenter; ImmoRenter_Type create()
+  reads $this->fields[$key]['default'] instead of the undefined
+  $val and drops the bogus $this->birth = jdate($res->birth)
+  line; ImmoRenter_Type declares $langs global so its
+  arrayofkeyval translations run; ImmoPayment assigns $amount
+  unconditionally (every caller passes the immopayment mode)
+  and loses the orphan docblock above ImmoPaymentLine;
+  FormUltimateimmo::select_juridique stops concatenating an
+  undefined $htmloption into the select tag.

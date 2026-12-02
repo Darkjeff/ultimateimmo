@@ -42,7 +42,7 @@ class ImmoCost extends CommonObject
 	 */
 	public $table_element = 'ultimateimmo_immocost';
 	/**
-	 * @var int    Field with ID of parent key if this field has a parent
+	 * @var string    Field with ID of parent key if this field has a parent
 	 */
 	public $fk_element = 'fk_immocost';
 	/**
@@ -61,6 +61,10 @@ class ImmoCost extends CommonObject
 	 * @var string String with name of icon for immocost. Must be the part after the 'object_' into object_immocost.png
 	 */
 	public $picto = 'immocost@ultimateimmo';
+
+	const STATUS_DRAFT = 0;
+	const STATUS_VALIDATED = 1;
+	const STATUS_CANCELED = 9;
 
 
 	/**

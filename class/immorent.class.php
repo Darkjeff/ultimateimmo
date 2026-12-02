@@ -394,7 +394,7 @@ class ImmoRent extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param int $id Id object
-	 * @param string $ref Ref
+	 * @param string|null $ref Ref
 	 * @param string $morewhere morewhere
 	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */

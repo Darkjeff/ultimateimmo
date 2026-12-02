@@ -155,7 +155,7 @@ class FormUltimateimmo extends Form
 		$resql=$db->query($sql);
 		if ($resql)
 		{
-			$out.= '<select id="select'.$htmlname.'" class="flat maxwidth200onsmartphone selectjuridique'.($morecss?' '.$morecss:'').'" name="'.$htmlname.'" '.$htmloption.'>';
+			$out.= '<select id="select'.$htmlname.'" class="flat maxwidth200onsmartphone selectjuridique'.($morecss?' '.$morecss:'').'" name="'.$htmlname.'">';
 			$num = $db->num_rows($resql);
 			$i = 0;
 			if ($num)

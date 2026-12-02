@@ -50,7 +50,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
     public $table_element = 'ultimateimmo_immoowner';
 
     /**
-     * @var int Field with ID of parent key if this field has a parent
+     * @var string Field with ID of parent key if this field has a parent
      */
     public $fk_element = 'fk_owner';
 
@@ -399,7 +399,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
      * Load object in memory from the database
      *
      * @param	int    $id				Id object
-     * @param	string $ref				Ref
+     * @param	string|null $ref				Ref
      * @param	string	$morewhere		More SQL filters (' AND ...')
      * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
      */
@@ -983,6 +983,7 @@ class ImmoOwner extends CommonObjectUltimateImmo
 
         $out           = '';
         $civilityArray = array();
+        $label         = array();
 
         $sql = "SELECT rowid, code, label, active FROM " . MAIN_DB_PREFIX . "c_civility";
         $sql .= " WHERE active = 1";

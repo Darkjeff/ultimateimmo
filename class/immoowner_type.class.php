@@ -179,7 +179,7 @@ class ImmoOwner_Type extends CommonObject
 	 * Create object into database
 	 *
 	 * @param  User $user      User that creates
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
+	 * @param  bool|int $notrigger false=launch triggers after, true=disable triggers
 	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	public function createCommon(User $user, $notrigger = false)
@@ -211,7 +211,7 @@ class ImmoOwner_Type extends CommonObject
 			if (! empty($this->fields[$key]['foreignkey']) && $values[$key] == '-1') $values[$key]='';
 
 			//var_dump($key.'-'.$values[$key].'-'.($this->fields[$key]['notnull'] == 1));
-			if (isset($this->fields[$key]['notnull']) && $this->fields[$key]['notnull'] == 1 && ! isset($values[$key]) && is_null($val['default']))
+			if (isset($this->fields[$key]['notnull']) && $this->fields[$key]['notnull'] == 1 && ! isset($values[$key]) && is_null($this->fields[$key]['default']))
 			{
 				$error++;
 				$this->errors[]=$langs->trans("ErrorFieldRequired", $this->fields[$key]['label']);
@@ -242,7 +242,6 @@ class ImmoOwner_Type extends CommonObject
 		if (! $error)
 		{
 			$this->id = $this->db->last_insert_id(MAIN_DB_PREFIX . $this->table_element);
-			$this->birth = $this->db->jdate($res->birth);
 		}
 
 		// Create extrafields

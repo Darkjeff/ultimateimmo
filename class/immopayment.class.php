@@ -631,7 +631,7 @@ class ImmoPayment extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param int    $id   Id object
-	 * @param string $ref  Ref
+	 * @param string|null $ref  Ref
 	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
@@ -1036,7 +1036,7 @@ class ImmoPayment extends CommonObject
 			$acc->fetch($accountid);
 
 			$total = $this->amount;
-			if ($mode == 'immopayment') $amount = $total;
+			$amount = $total;
 
 			// Insert payment into llx_bank
 			$bank_line_id = $acc->addline(
@@ -1269,11 +1269,6 @@ class ImmoPayment extends CommonObject
 	}
 }
 
-	/**
-	 * Load object lines in memory from the database
-	 *
-	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
-	 */
 
 	class ImmoPaymentLine extends CommonObjectLine
 	{

@@ -385,7 +385,7 @@ class ImmoProperty extends CommonObject
 
 	    // Clear fields
 	    $object->ref = empty($this->fields['ref']['default']) ? "copy_of_".$object->ref : $this->fields['ref']['default'];
-	    $object->label = empty($this->fields['label']['default']) ? $langs->trans("CopyOf")." ".$object->label : $this->fields['label']['default'];
+	    $object->label = empty($this->fields['label']['default'] ?? '') ? $langs->trans("CopyOf")." ".$object->label : ($this->fields['label']['default'] ?? '');
 	    $object->status = self::STATUS_DRAFT;
 	    // ...
 	    // Clear extrafields that are unique
@@ -504,7 +504,7 @@ class ImmoProperty extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param	int     $id				Id object
-	 * @param	string  $ref			Ref
+	 * @param	string|null  $ref			Ref
 	 * @param	string	$morewhere		More SQL filters (' AND ...')
 	 * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
 	 */

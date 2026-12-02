@@ -292,7 +292,7 @@ class ImmoRenter extends CommonObject
 	 * Create object into database
 	 *
 	 * @param  User $user      User that creates
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
+	 * @param  bool|int $notrigger false=launch triggers after, true=disable triggers
 	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	public function createCommon(User $user, $notrigger = false)
@@ -569,7 +569,7 @@ class ImmoRenter extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param	int    $id				Id object
-	 * @param	string $ref				Ref
+	 * @param	string|null $ref				Ref
 	 * @param	string	$morewhere		More SQL filters (' AND ...')
 	 * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
 	 */
@@ -676,7 +676,7 @@ class ImmoRenter extends CommonObject
 	 * Update object into database
 	 *
 	 * @param  User $user      	User that modifies
-	 * @param  bool $notrigger 	false=launch triggers after, true=disable triggers
+	 * @param  bool|int $notrigger 	false=launch triggers after, true=disable triggers
 	 * @return int             	Return <0 if KO, >0 if OK
 	 */
 	public function updateCommon(User $user, $notrigger = false)
@@ -1350,6 +1350,7 @@ class ImmoRenter extends CommonObject
 
 		$out = '';
 		$civilityArray = array();
+		$label = array();
 
 		$sql = "SELECT rowid, code, label, active FROM " . MAIN_DB_PREFIX . "c_civility";
 		$sql .= " WHERE active = 1";
