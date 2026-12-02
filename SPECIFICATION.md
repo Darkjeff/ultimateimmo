@@ -829,3 +829,14 @@ Update history:
   17 helpers compare the fetch answer against 0 now and throw the
   404 their docblocks announce, and a PHPUnit case guards the get of
   a missing id.
+- 2026-12-02: the "Enforce Dolibarr max PHP version" step answered
+  OK for PHP 8.3 against a Dolibarr 20.0.4 maximum of 8.2: exit()
+  uses only an int as the process status, version_compare answers a
+  bool, so the comparison was printed and swallowed and the step
+  always took the OK branch. The check casts its answer by hand now
+  and tells the truth about the combination the matrix pins: 8.3
+  exceeds the maximum the 20.0.4 check.php documents, at the warning
+  level there (the install proceeds), which is the state of an
+  Ubuntu 24.04 user the 20.0.4 job tests on purpose, so the step
+  reports a warning annotation instead of a pass it did not earn;
+  the 24.0.4 job stays under its 8.5 maximum and answers OK.
