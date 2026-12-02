@@ -1078,3 +1078,36 @@ Update history:
   longer parses them (no tag, no misplaced-tag finding)
   while the documentation of the commented-out subtable
   shape stays readable in the sources.
+
+- 2026-12-02: the property phpstan batch fixed the three
+  largest remaining categories at the source and pruned the
+  matching baseline entries (912 to 546 blocks, 5473 to 3277
+  lines). missingType.property (219): every previously untyped
+  public property of the business classes, the boxes base
+  class and the numbering model now carries a @var docblock
+  (about 160 declarations), following the types of the core
+  modulebuilder template and CommonObject parents; the three
+  ImmoOwnerLine sample line comments became real docblocks;
+  the Line classes ImmoreceiptLine, ImmopropertyLine and
+  ImmoPaymentLine now extend CommonObjectLine with a db
+  constructor so their $lines arrays satisfy the parent type.
+  property.phpDocType (104): the extrafields and multicompany
+  flags follow the core parent types int<0,1> and
+  int<0,1>|string|null, date_creation and date_validation
+  follow the integer|''|null covariance of CommonObject (the
+  dead GETPOST assignments of the receipt card removed), the
+  mailing target modules declare $enabled as the core
+  isModEnabled() string convention, and the 25 stale entries
+  (18 $fields, 5 $format, 2 box head/contents) were pruned
+  without code change. assign.propertyType (43): the pdf
+  quittance column widths became float literals and the photo
+  padding array floats (the shape check rejects int where the
+  core CommonDocGenerator shape types float), the module
+  descriptor $const entries became complete literals and the
+  dictionaries tabcond entries (bool) casts with a tabhelp key
+  added, the (int)/(string) casts added at the GETPOST, trim
+  and $this->id feeds of the card and payment pages, and the
+  computed receipt, rent and regularisation amounts now go
+  through price2num() so the string amount properties receive
+  strings; ImmoReceipt::$paye stays int|string because the
+  card views reuse it to carry the translated status label.

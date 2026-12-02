@@ -229,30 +229,6 @@ parameters:
 			path: class/immobuilding.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoBuilding\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoBuilding\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoBuilding\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoBuildingLine\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
 			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
 			identifier: argument.type
 			count: 1
@@ -277,26 +253,8 @@ parameters:
 			path: class/immobuilding.class.php
 
 		-
-			message: '#^Property ImmoBuilding\:\:\$fk_property has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
 			message: '#^Property ImmoBuilding\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Property ImmoBuilding\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Property ImmoBuilding\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immobuilding.class.php
 
@@ -321,24 +279,6 @@ parameters:
 		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc type array of property ImmoCompteur\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCompteur\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCompteur\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
 			count: 1
 			path: class/immocompteur.class.php
 
@@ -373,56 +313,8 @@ parameters:
 			path: class/immocompteur.class.php
 
 		-
-			message: '#^Property ImmoCompteur\:\:\$compteur_type_id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Property ImmoCompteur\:\:\$date_relever has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Property ImmoCompteur\:\:\$description has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Property ImmoCompteur\:\:\$fk_immoproperty has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
 			message: '#^Property ImmoCompteur\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Property ImmoCompteur\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Property ImmoCompteur\:\:\$qty has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Property ImmoCompteur\:\:\$ref \(string\|null\) does not accept int\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Property ImmoCompteur\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immocompteur.class.php
 
@@ -469,30 +361,6 @@ parameters:
 			path: class/immocompteur_cost.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoCompteur_Cost\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCompteur_Cost\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCompteur_Cost\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCompteur_CostLine\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
 			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
 			identifier: argument.type
 			count: 1
@@ -523,32 +391,8 @@ parameters:
 			path: class/immocompteur_cost.class.php
 
 		-
-			message: '#^Property ImmoCompteur_Cost\:\:\$amount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Property ImmoCompteur_Cost\:\:\$cost_year has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Property ImmoCompteur_Cost\:\:\$fk_immocompteur_type has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
 			message: '#^Property ImmoCompteur_Cost\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Property ImmoCompteur_Cost\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immocompteur_cost.class.php
 
@@ -565,24 +409,6 @@ parameters:
 			path: class/immocompteur_type.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoCompteur_Type\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCompteur_Type\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCompteur_Type\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
 			count: 1
@@ -597,12 +423,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^Property ImmoCompteur_Type\:\:\$active has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immocompteur_type.class.php
 
@@ -613,45 +433,9 @@ parameters:
 			path: class/immocompteur_type.class.php
 
 		-
-			message: '#^Property ImmoCompteur_Type\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^Property ImmoCompteur_Type\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
 			message: '#^Method ImmoCost\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc type array of property ImmoCost\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc type array\<ImmopropertyLine\> of property ImmoCost\:\:\$lines is not covariant with PHPDoc type array\<CommonObject\|stdClass\> of overridden property CommonObject\:\:\$lines\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCost\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCost\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
 			path: class/immocost.class.php
 
 		-
@@ -673,80 +457,8 @@ parameters:
 			path: class/immocost.class.php
 
 		-
-			message: '#^Property ImmoCost\:\:\$amount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$amount_ht has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$amount_vat has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$date_end has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$date_start has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$dispatch has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$fk_cost_type has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
 			message: '#^Property ImmoCost\:\:\$fk_element \(int\) does not accept default value of type string\.$#'
 			identifier: property.defaultValue
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$fk_owner has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$fk_property has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$fk_soc has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost.class.php
-
-		-
-			message: '#^Property ImmoCost\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immocost.class.php
 
@@ -754,24 +466,6 @@ parameters:
 			message: '#^Method ImmoCost_Detail\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 6
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^PHPDoc type array of property ImmoCost_Detail\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCost_Detail\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCost_Detail\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
 			path: class/immocost_detail.class.php
 
 		-
@@ -799,63 +493,9 @@ parameters:
 			path: class/immocost_detail.class.php
 
 		-
-			message: '#^Property ImmoCost_Detail\:\:\$amount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Property ImmoCost_Detail\:\:\$fk_cost_type has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Property ImmoCost_Detail\:\:\$fk_immocost has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Property ImmoCost_Detail\:\:\$fk_property has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Property ImmoCost_Detail\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Property ImmoCost_Detail\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
 			message: '#^Method ImmoCost_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^PHPDoc type array of property ImmoCost_Type\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCost_Type\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoCost_Type\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
 			path: class/immocost_type.class.php
 
 		-
@@ -877,32 +517,8 @@ parameters:
 			path: class/immocost_type.class.php
 
 		-
-			message: '#^Property ImmoCost_Type\:\:\$famille has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Property ImmoCost_Type\:\:\$fk_user_create has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
 			message: '#^Property ImmoCost_Type\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Property ImmoCost_Type\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Property ImmoCost_Type\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immocost_type.class.php
 
@@ -949,30 +565,6 @@ parameters:
 			path: class/immoindice.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoIndice\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoIndice\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoIndice\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoIndiceLine\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoindice.class.php
-
-		-
 			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
 			identifier: argument.type
 			count: 1
@@ -1003,44 +595,8 @@ parameters:
 			path: class/immoindice.class.php
 
 		-
-			message: '#^Property ImmoIndice\:\:\$active has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Property ImmoIndice\:\:\$amount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Property ImmoIndice\:\:\$date_end has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Property ImmoIndice\:\:\$date_start has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoindice.class.php
-
-		-
 			message: '#^Property ImmoIndice\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Property ImmoIndice\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Property ImmoIndice\:\:\$type_indice has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immoindice.class.php
 
@@ -1117,30 +673,6 @@ parameters:
 			path: class/immoowner.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoOwner\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoOwner\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoOwner\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc type int\|string of property ImmoOwner\:\:\$date_creation is not covariant with PHPDoc type ''''\|int\|null of overridden property CommonObject\:\:\$date_creation\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoowner.class.php
-
-		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
 			count: 1
@@ -1159,44 +691,8 @@ parameters:
 			path: class/immoowner.class.php
 
 		-
-			message: '#^Property ImmoOwner\:\:\$address has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$birth has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$civility has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$email has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
 			message: '#^Property ImmoOwner\:\:\$fk_element \(int\) does not accept default value of type string\.$#'
 			identifier: property.defaultValue
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$fk_owner_type has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$fk_soc has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immoowner.class.php
 
@@ -1207,56 +703,8 @@ parameters:
 			path: class/immoowner.class.php
 
 		-
-			message: '#^Property ImmoOwner\:\:\$phone has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$phone_mobile has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$societe has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
 			message: '#^Property ImmoOwner\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$town has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$zip has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwnerLine\:\:\$id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwnerLine\:\:\$prop1 has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwnerLine\:\:\$prop2 has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immoowner.class.php
 
@@ -1269,24 +717,6 @@ parameters:
 		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^PHPDoc type array of property ImmoOwner_Type\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoOwner_Type\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoOwner_Type\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
 			count: 1
 			path: class/immoowner_type.class.php
 
@@ -1305,18 +735,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^Property ImmoOwner_Type\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^Property ImmoOwner_Type\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immoowner_type.class.php
 
@@ -1357,30 +775,6 @@ parameters:
 			path: class/immopayment.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoPayment\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc type array\<ImmoPaymentLine\> of property ImmoPayment\:\:\$lines is not covariant with PHPDoc type array\<CommonObject\|stdClass\> of overridden property CommonObject\:\:\$lines\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoPayment\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoPayment\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immopayment.class.php
-
-		-
 			message: '#^Parameter \#1 \$string of function trim expects string, int given\.$#'
 			identifier: argument.type
 			count: 3
@@ -1395,138 +789,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$amount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$amounts has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$check_transmitter has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$chequebank has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$date_payment has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_account \(int\|null\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_mode_reglement has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_owner has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_payment has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_property has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_receipt has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_rent has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_renter has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_soc has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_user_creat \(int\|null\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fk_user_modif \(int\|null\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$nomlocal has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$nomlocataire has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$nomloyer has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$num_payment has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$sqlquerymassgen has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immopayment.class.php
 
@@ -1573,30 +835,6 @@ parameters:
 			path: class/immoproperty.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoProperty\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc type array\<ImmopropertyLine\> of property ImmoProperty\:\:\$lines is not covariant with PHPDoc type array\<CommonObject\|stdClass\> of overridden property CommonObject\:\:\$lines\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoProperty\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoProperty\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
 			count: 1
@@ -1611,84 +849,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$address has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$area has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$building has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$datebuilt has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$fk_owner has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$fk_soc has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$juridique_id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$numdoor has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$numflat has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$numfloor has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$numroom has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$ref \(string\) does not accept int\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$staircase has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immoproperty.class.php
 
@@ -1699,177 +859,9 @@ parameters:
 			path: class/immoproperty.class.php
 
 		-
-			message: '#^Property ImmoProperty\:\:\$target has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$town has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$zip has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$address has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$area has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$building has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$country_id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$datep has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$entity has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$fk_owner has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$fk_property has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$fk_user_creat has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$fk_user_modif has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$note_private has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$note_public has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$numdoor has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$numfloor has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$numroom has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$property_type_id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$staircase has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$status has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$tms has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$town has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmopropertyLine\:\:\$zip has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
 			message: '#^Method ImmoProperty_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^PHPDoc type array of property ImmoProperty_Type\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoProperty_Type\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoProperty_Type\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
 			path: class/immoproperty_type.class.php
 
 		-
@@ -1887,30 +879,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^Property ImmoProperty_Type\:\:\$active has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^Property ImmoProperty_Type\:\:\$code has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^Property ImmoProperty_Type\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
-			message: '#^Property ImmoProperty_Type\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immoproperty_type.class.php
 
@@ -1939,42 +907,6 @@ parameters:
 			path: class/immoreceipt.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoReceipt\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc type array\<ImmoreceiptLine\> of property ImmoReceipt\:\:\$lines is not covariant with PHPDoc type array\<CommonObject\|stdClass\> of overridden property CommonObject\:\:\$lines\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoReceipt\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoReceipt\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc type int\|string of property ImmoReceipt\:\:\$date_creation is not covariant with PHPDoc type ''''\|int\|null of overridden property CommonObject\:\:\$date_creation\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc type int\|string of property ImmoReceipt\:\:\$date_validation is not covariant with PHPDoc type ''''\|int\|null of overridden property CommonObject\:\:\$date_validation\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
 			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
 			identifier: argument.type
 			count: 1
@@ -1999,230 +931,14 @@ parameters:
 			path: class/immoreceipt.class.php
 
 		-
-			message: '#^Property ImmoReceipt\:\:\$balance has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$chargesamount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fk_owner has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fk_property has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fk_rent has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fk_renter has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fk_soc has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
 			message: '#^Property ImmoReceipt\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
 			path: class/immoreceipt.class.php
 
 		-
-			message: '#^Property ImmoReceipt\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$partial_payment has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$paye has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$rentamount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
 			message: '#^Property ImmoReceipt\:\:\$status \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$total_amount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$vat_amount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$vat_tx has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$balance has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$chargesamount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$date_echeance has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$date_end has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$date_rent has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$date_start has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$fk_owner has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$fk_payment has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$fk_property has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$fk_renter has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$nomlocal has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$nomlocataire has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$note_public has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$partial_payment has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$paye has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$property_id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$rentamount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$renter_id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$status has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$total_amount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoreceiptLine\:\:\$vat_amount has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immoreceipt.class.php
 
@@ -2275,24 +991,6 @@ parameters:
 			path: class/immorent.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoRent\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoRent\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoRent\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorent.class.php
-
-		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:createCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2307,132 +1005,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$chargesamount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$date_end has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$date_last_regul has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$date_last_regul_charge has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$date_next_rent has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$date_start has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$deposit has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$encours has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$fk_owner has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$fk_property has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$fk_renter has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$fk_soc has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$location_type_id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$nomlocataire has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$periode has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$preavis has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$ref \(string\|null\) does not accept int\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$rentamount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$totalamount has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$vat has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immorent.class.php
 
@@ -2497,30 +1069,6 @@ parameters:
 			path: class/immorenter.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoRenter\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoRenter\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoRenter\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^PHPDoc type int\|string of property ImmoRenter\:\:\$date_creation is not covariant with PHPDoc type ''''\|int\|null of overridden property CommonObject\:\:\$date_creation\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorenter.class.php
-
-		-
 			message: '#^Parameter \#2 \$notrigger \(bool\) of method ImmoRenter\:\:createCommon\(\) should be compatible with parameter \$notrigger \(int\<0, 1\>\) of method CommonObject\:\:createCommon\(\)$#'
 			identifier: method.childParameterType
 			count: 1
@@ -2539,62 +1087,8 @@ parameters:
 			path: class/immorenter.class.php
 
 		-
-			message: '#^Property ImmoRenter\:\:\$birth has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$civility has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$email has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$fk_owner has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$fk_rent has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$fk_soc has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
 			message: '#^Property ImmoRenter\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$phone has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$phone_mobile has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter.class.php
-
-		-
-			message: '#^Property ImmoRenter\:\:\$societe has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immorenter.class.php
 
@@ -2608,24 +1102,6 @@ parameters:
 			message: '#^Method ImmoRenter_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^PHPDoc type array of property ImmoRenter_Type\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoRenter_Type\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoRenter_Type\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
 			path: class/immorenter_type.class.php
 
 		-
@@ -2647,46 +1123,10 @@ parameters:
 			path: class/immorenter_type.class.php
 
 		-
-			message: '#^Property ImmoRenter_Type\:\:\$label has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^Property ImmoRenter_Type\:\:\$renters has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^Property ImmoRenter_Type\:\:\$rentok has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^Property ImmoRenter_Type\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
 			message: '#^Undefined variable\: \$langs$#'
 			identifier: variable.undefined
 			count: 1
 			path: class/immorenter_type.class.php
-
-		-
-			message: '#^Property RenterStats\:\:\$socid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenterstats.class.php
-
-		-
-			message: '#^Property RenterStats\:\:\$userid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immorenterstats.class.php
 
 		-
 			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''date_creation'' will always evaluate to true\.$#'
@@ -2731,30 +1171,6 @@ parameters:
 			path: class/immospreadzone.class.php
 
 		-
-			message: '#^PHPDoc type array of property ImmoSpreadZone\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoSpreadZone\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoSpreadZone\:\:\$ismultientitymanaged is not covariant with PHPDoc type int\<0, 1\>\|string\|null of overridden property CommonObject\:\:\$ismultientitymanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^PHPDoc type int of property ImmoSpreadZoneLine\:\:\$isextrafieldmanaged is not covariant with PHPDoc type int\<0, 1\> of overridden property CommonObject\:\:\$isextrafieldmanaged\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
 			message: '#^Parameter \#1 \$db of function dol_print_error expects DoliDB\|null, string given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2785,32 +1201,8 @@ parameters:
 			path: class/immospreadzone.class.php
 
 		-
-			message: '#^Property ImmoSpreadZone\:\:\$fk_property_child has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Property ImmoSpreadZone\:\:\$fk_property_parent has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
 			message: '#^Property ImmoSpreadZone\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Property ImmoSpreadZone\:\:\$percent_application has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Property ImmoSpreadZone\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/immospreadzone.class.php
 
@@ -2841,96 +1233,6 @@ parameters:
 		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$box_id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$box_order has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$boxcode has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$class has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$db has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$enabled has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$error has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$fk_user has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$hidden has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$max has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$note has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$position has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$rowid has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Property UltimateImmoModeleBoxes\:\:\$sourcefile has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: class/ultimateimmo_modele_boxes.class.php
 
@@ -2995,24 +1297,6 @@ parameters:
 			path: core/boxes/box_immorenter.php
 
 		-
-			message: '#^PHPDoc type array of property box_immorenter\:\:\$info_box_contents is not covariant with PHPDoc type array\<array\<array\{td\?\: string, text\: string, asis\?\: int\<0, 1\>, maxlength\?\: int\}\|array\{td\?\: string, textnoformat\: string, asis\?\: int\<0, 1\>, maxlength\?\: int\}\|int\|string\>\> of overridden property ModeleBoxes\:\:\$info_box_contents\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/boxes/box_immorenter.php
-
-		-
-			message: '#^PHPDoc type array of property box_immorenter\:\:\$info_box_head is not covariant with PHPDoc type array\<array\{text\: string, nbcol\?\: int, limit\?\: int, graph\?\: int\<0, 1\>, sublink\?\: string, subtext\?\: string, picto\?\: string, target\?\: string, \.\.\.\}\|int\|string\> of overridden property ModeleBoxes\:\:\$info_box_head\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/boxes/box_immorenter.php
-
-		-
-			message: '#^PHPDoc type mixed of property box_immorenter\:\:\$param is not covariant with PHPDoc type string of overridden property ModeleBoxes\:\:\$param\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/boxes/box_immorenter.php
-
-		-
 			message: '#^Return type \(void\) of method box_immorenter\:\:showBox\(\) should be compatible with return type \(string\) of method ModeleBoxes\:\:showBox\(\)$#'
 			identifier: method.childReturnType
 			count: 1
@@ -3033,30 +1317,6 @@ parameters:
 		-
 			message: '#^Property mailing_mailinglist_ultimateimmo_immorenter\:\:\$enabled \(string\) does not accept default value of type int\.$#'
 			identifier: property.defaultValue
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
-
-		-
-			message: '#^Property mailing_mailinglist_ultimateimmo_immorenter\:\:\$enabled \(string\) does not accept int\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
-
-		-
-			message: '#^Property mailing_mailinglist_ultimateimmo_immorenter\:\:\$picto has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
-
-		-
-			message: '#^Property mailing_mailinglist_ultimateimmo_immorenter\:\:\$require_admin has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
-
-		-
-			message: '#^Property mailing_mailinglist_ultimateimmo_immorenter\:\:\$require_module has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
 
@@ -3085,44 +1345,8 @@ parameters:
 			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
 
 		-
-			message: '#^Property mailing_mailinglist_ultimateimmo_myobject\:\:\$enabled \(string\) does not accept int\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
-
-		-
-			message: '#^Property mailing_mailinglist_ultimateimmo_myobject\:\:\$picto has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
-
-		-
-			message: '#^Property mailing_mailinglist_ultimateimmo_myobject\:\:\$require_admin has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
-
-		-
-			message: '#^Property mailing_mailinglist_ultimateimmo_myobject\:\:\$require_module has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
-
-		-
 			message: '#^Loose comparison using \=\= between ''ImmoCompteur'' and ''ImmoCompteur'' will always evaluate to true\.$#'
 			identifier: equal.alwaysTrue
-			count: 1
-			path: core/modules/modUltimateimmo.class.php
-
-		-
-			message: '#^Property DolibarrModules\:\:\$const \(array\<array\{0\: string, 1\: string, 2\: int\|string, 3\?\: string, 4\?\: int\<0, 1\>, 5\?\: string, 6\?\: int\<0, 1\>\}\>\) does not accept non\-empty\-array\<array\{0\: string, 1\: string, 2\?\: int\|string, 3\?\: string, 4\?\: int\<0, 1\>, 5\?\: string, 6\?\: int\<0, 1\>\}\>\.$#'
-			identifier: assign.propertyType
-			count: 3
-			path: core/modules/modUltimateimmo.class.php
-
-		-
-			message: '#^Property DolibarrModules\:\:\$dictionaries \(array\{\}\|array\{langs\: string, tabname\: array\<string\>, tablib\: array\<string\>, tabsql\: array\<string\>, tabsqlsort\: array\<string\>, tabfield\: array\<string\>, tabfieldvalue\: array\<string\>, tabfieldinsert\: array\<string\>, \.\.\.\}\) does not accept array\{langs\: ''ultimateimmo…'', tabname\: array\{''llx_c_ultimateimmo…'', ''llx_c_ultimateimmo…'', ''llx_c_ultimateimmo…'', ''llx_c_ultimateimmo…'', ''llx_c_ultimateimmo…'', ''llx_c_ultimateimmo…'', ''llx_c_ultimateimmo…'', ''llx_ultimateimmo…''\}, tablib\: array\{''DiagnosticImmo'', ''ImmorentType'', ''ImmoProperty_Type'', ''Juridique'', ''BuiltDate'', ''ImmoCost_Type'', ''ImmoCompteurType'', ''ImmoIndice''\}, tabsql\: array\{''SELECT d\.rowid as…'', ''SELECT t\.rowid as…'', ''SELECT tp\.rowid as…'', ''SELECT t\.rowid as…'', ''SELECT t\.rowid as…'', ''SELECT t\.rowid as…'', ''SELECT t\.rowid as…'', ''SELECT t\.rowid as…''\}, tabsqlsort\: array\{''label ASC'', ''label ASC'', ''label ASC'', ''label ASC'', ''label ASC'', ''label ASC'', ''label ASC'', ''rowid ASC''\}, tabfield\: array\{''code,label'', ''code,label'', ''code,label'', ''code,label'', ''code,label'', ''ref,label,famille…'', ''ref,label'', ''date_start,date_end…''\}, tabfieldvalue\: array\{''code,label'', ''code,label'', ''code,label'', ''code,label'', ''code,label'', ''ref,label,famille…'', ''ref,label'', ''date_start,date_end…''\}, tabfieldinsert\: array\{''code,label'', ''code,label'', ''code,label'', ''code,label'', ''code,label'', ''ref,label,famille…'', ''ref,label'', ''date_start,date_end…''\}, \.\.\.\}\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: core/modules/modUltimateimmo.class.php
 
@@ -3154,48 +1378,6 @@ parameters:
 			message: '#^Method pdf_bail_vide\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
 			identifier: return.missing
 			count: 3
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type array of property pdf_bail_vide\:\:\$format is not covariant with PHPDoc type array\{float, float\} of overridden property CommonDocGenerator\:\:\$format\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$marge_basse is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_basse\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$marge_droite is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_droite\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$marge_gauche is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_gauche\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$marge_haute is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_haute\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$page_hauteur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_hauteur\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$page_largeur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_largeur\.$#'
-			identifier: property.phpDocType
-			count: 1
 			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
 
 		-
@@ -3319,48 +1501,6 @@ parameters:
 			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
 
 		-
-			message: '#^PHPDoc type array of property pdf_etatpaiement\:\:\$format is not covariant with PHPDoc type array\{float, float\} of overridden property CommonDocGenerator\:\:\$format\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_etatpaiement\:\:\$marge_basse is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_basse\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_etatpaiement\:\:\$marge_droite is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_droite\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_etatpaiement\:\:\$marge_gauche is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_gauche\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_etatpaiement\:\:\$marge_haute is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_haute\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_etatpaiement\:\:\$page_hauteur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_hauteur\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_etatpaiement\:\:\$page_largeur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_largeur\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
 			message: '#^Parameter \#1 \$pdf of function pdf_pagehead expects TCPDF, PDF given\.$#'
 			identifier: argument.type
 			count: 1
@@ -3439,48 +1579,6 @@ parameters:
 			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
 
 		-
-			message: '#^PHPDoc type array of property pdf_quittance\:\:\$format is not covariant with PHPDoc type array\{float, float\} of overridden property CommonDocGenerator\:\:\$format\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$marge_basse is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_basse\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$marge_droite is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_droite\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$marge_gauche is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_gauche\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$marge_haute is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_haute\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$page_hauteur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_hauteur\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$page_largeur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_largeur\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
 			message: '#^Parameter \#1 \$pdf of function pdf_pagefoot expects TCPDF, PDF given\.$#'
 			identifier: argument.type
 			count: 1
@@ -3490,78 +1588,6 @@ parameters:
 			message: '#^Parameter \#2 \$sourcecompany of function pdf_build_address expects Societe, ImmoOwner given\.$#'
 			identifier: argument.type
 			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 20, status\: false, width\: 16, title\: array\{textkey\: ''VAT''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 20, status\: true, width\: 16, title\: array\{textkey\: ''VAT''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 30, width\: 19, status\: true, title\: array\{textkey\: ''PriceUHT''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 40, width\: 16, status\: true, title\: array\{textkey\: ''Qty''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 50, width\: 19, status\: false, title\: array\{textkey\: ''Progress''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 50, width\: 19, status\: true, title\: array\{textkey\: ''Progress''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 60, width\: 11, status\: false, title\: array\{textkey\: ''Unit''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 60, width\: 11, status\: true, title\: array\{textkey\: ''Unit''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 70, width\: 13, status\: false, title\: array\{textkey\: ''ReductionShort''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 70, width\: 13, status\: true, title\: array\{textkey\: ''ReductionShort''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 80, width\: 26, status\: true, title\: array\{textkey\: ''TotalHT''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: int, width\: mixed, status\: bool\|int\<0, 1\>, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\|array\{padding\: array\{0, 0, 0, 0\}\}, border\-left\?\: bool\}\>\.$#'
-			identifier: assign.propertyType
-			count: 2
 			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
 
 		-
@@ -3585,18 +1611,6 @@ parameters:
 		-
 			message: '#^Method mod_ultimateimmo_standard\:\:getNextValue\(\) should return string but returns int\.$#'
 			identifier: return.type
-			count: 1
-			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
-
-		-
-			message: '#^Property mod_ultimateimmo_standard\:\:\$prefix has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
-
-		-
-			message: '#^Property mod_ultimateimmo_standard\:\:\$version has no type specified\.$#'
-			identifier: missingType.property
 			count: 1
 			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
 
@@ -3670,48 +1684,6 @@ parameters:
 			message: '#^Method pdf_bail_vide\:\:defineColumnField\(\) should return null but return statement is missing\.$#'
 			identifier: return.missing
 			count: 3
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type array of property pdf_bail_vide\:\:\$format is not covariant with PHPDoc type array\{float, float\} of overridden property CommonDocGenerator\:\:\$format\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$marge_basse is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_basse\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$marge_droite is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_droite\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$marge_gauche is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_gauche\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$marge_haute is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_haute\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$page_hauteur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_hauteur\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_bail_vide\:\:\$page_largeur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_largeur\.$#'
-			identifier: property.phpDocType
-			count: 1
 			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
 
 		-
@@ -3835,48 +1807,6 @@ parameters:
 			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
 
 		-
-			message: '#^PHPDoc type array of property pdf_quittance\:\:\$format is not covariant with PHPDoc type array\{float, float\} of overridden property CommonDocGenerator\:\:\$format\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$marge_basse is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_basse\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$marge_droite is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_droite\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$marge_gauche is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_gauche\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$marge_haute is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$marge_haute\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$page_hauteur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_hauteur\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^PHPDoc type int of property pdf_quittance\:\:\$page_largeur is not covariant with PHPDoc type float of overridden property CommonDocGenerator\:\:\$page_largeur\.$#'
-			identifier: property.phpDocType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
 			message: '#^Parameter \#1 \$pdf of function pdf_pagefoot expects TCPDF, PDF given\.$#'
 			identifier: argument.type
 			count: 1
@@ -3916,78 +1846,6 @@ parameters:
 			message: '#^Parameter \#2 \$sourcecompany of function pdf_build_address expects Societe, ImmoOwner given\.$#'
 			identifier: argument.type
 			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 20, status\: false, width\: 16, title\: array\{textkey\: ''VAT''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 20, status\: true, width\: 16, title\: array\{textkey\: ''VAT''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 30, width\: 19, status\: true, title\: array\{textkey\: ''PriceUHT''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 40, width\: 16, status\: true, title\: array\{textkey\: ''Qty''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 50, width\: 19, status\: false, title\: array\{textkey\: ''Progress''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 50, width\: 19, status\: true, title\: array\{textkey\: ''Progress''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 60, width\: 11, status\: false, title\: array\{textkey\: ''Unit''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 60, width\: 11, status\: true, title\: array\{textkey\: ''Unit''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 70, width\: 13, status\: false, title\: array\{textkey\: ''ReductionShort''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 70, width\: 13, status\: true, title\: array\{textkey\: ''ReductionShort''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: 80, width\: 26, status\: true, title\: array\{textkey\: ''TotalHT''\}, border\-left\: true\}\|array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Property CommonDocGenerator\:\:\$cols \(array\<string, array\{rank\: int, width\: float\|false, status\: bool\|int\<0, 1\>, border\-left\?\: bool, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\}\>\) does not accept non\-empty\-array\<string, array\{rank\: int, width\: mixed, status\: bool\|int\<0, 1\>, title\: array\{textkey\: string, label\?\: string, align\?\: string, padding\?\: array\{float, float, float, float\}\}, content\?\: array\{align\?\: string, padding\?\: array\{float, float, float, float\}\}\|array\{padding\: array\{0, 0, 0, 0\}\}, border\-left\?\: bool\}\>\.$#'
-			identifier: assign.propertyType
-			count: 2
 			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
 
 		-
@@ -4615,18 +2473,6 @@ parameters:
 			path: payment/immopayment_card.php
 
 		-
-			message: '#^Property ImmoPayment\:\:\$fk_account \(int\|null\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 2
-			path: payment/immopayment_card.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$status \(array\<int, string\>\|int\|null\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: payment/immopayment_card.php
-
-		-
 			message: '#^Variable \$confirm might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -4695,12 +2541,6 @@ parameters:
 		-
 			message: '#^Property ImmoProperty\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
-			count: 1
-			path: property/immoproperty_card.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$fk_property \(int\) does not accept string\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: property/immoproperty_card.php
 
@@ -4828,30 +2668,6 @@ parameters:
 			message: '#^Property ImmoReceipt\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
-			path: receipt/immoreceipt_card.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fk_user_creat \(int\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: receipt/immoreceipt_card.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fk_user_modif \(int\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: receipt/immoreceipt_card.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fk_user_valid \(int\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: receipt/immoreceipt_card.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$status \(int\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 2
 			path: receipt/immoreceipt_card.php
 
 		-
@@ -4987,12 +2803,6 @@ parameters:
 			path: receipt/payment/card.php
 
 		-
-			message: '#^Property CommonObject\:\:\$fk_bank \(int\|null\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: receipt/payment/card.php
-
-		-
 			message: '#^Variable \$payment might not be defined\.$#'
 			identifier: variable.undefined
 			count: 2
@@ -5013,12 +2823,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$check of function GETPOST expects ''''\|''alpha''\|''alphanohtml''\|''alphawithlgt''\|''array''\|''array\:alpha''\|''array\:alphanohtml''\|''array\:aZ09''\|''array\:int''\|''array\:intcomma''\|''array\:restricthtml''\|''aZ''\|''aZ09''\|''aZ09arobase''\|''aZ09comma''\|''custom''\|''email''\|''int''\|''intcomma''\|''nohtml''\|''none''\|''password''\|''restricthtml''\|''restricthtmlallowcl…''\|''restricthtmlallowif…''\|''restricthtmlallowli…''\|''restricthtmlallowun…''\|''san_alpha''\|''url'', ''string'' given\.$#'
 			identifier: argument.type
-			count: 1
-			path: receipt/payment/paiement.php
-
-		-
-			message: '#^Property CommonObject\:\:\$fk_bank \(int\|null\) does not accept string\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: receipt/payment/paiement.php
 
