@@ -594,6 +594,34 @@ Warning/Deprecated/Notice now failures):
     create buttons of the compteur_type_id and property_type_id
     selectors point at module-root card pages that do not exist.
 
+49. The compteur findings of case 48 move into the code with the
+    smoke that proves them. ImmoCompteur::$fields['ref'] carries
+    notnull 1, visible 2 and no default: the create form never
+    printed it (commonfields_add.tpl.php keeps abs(visible) 1 and
+    3 only, 20.0.4 line 41, and 1, 3 and 6, 24.0.4 line 54) and
+    actions_addupdatedelete.inc.php skips a field the POST does
+    not hold (GETPOSTISSET), so the mandatory check of createCommon
+    (commonobject.class.php 20.0.4 line 10126, 24.0.4 line 10977)
+    answered ErrorFieldRequired on every form create: no compteur
+    ever came out of the card, and the rowid-based ref overwrite
+    of ImmoCompteur::create() never ran. The ref now defaults to
+    '(PROV)' the way ImmoRent does, and the smoke walks the whole
+    user path from the state the module ships: a type row added
+    through the dict tab 7 form must appear in the selector of the
+    create form (the (active:=:1) filter of compteur_type_id reads
+    it back), the add POST must render the statement (qty 1.25),
+    the edit form and update POST must render the change (qty
+    2.50), the delete confirmation must remove the row, and the
+    type row leaves with the compteur. The create buttons of the
+    compteur_type_id and property_type_id selectors are gone too:
+    their AddCreateButtonOrNot token (commonobject.class.php
+    24.0.4 line 8715) made showInputField build plus links at
+    module-root immocompteur_type_card.php and
+    immoproperty_type_card.php, pages the module has never shipped
+    (the types live in the dictionary tabs), so the buttons
+    answered 404; the token is 0 now, and fk_owner keeps its
+    button because owner/immoowner_card.php exists.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
@@ -687,6 +715,12 @@ of the CI:
     action links of the list pages; Dolibarr 19+ answers 403
     without a token, and the delete and clone ones write through
     a plain GET.
+
+16. The compteur card create of case 49: the ref of ImmoCompteur
+    (notnull, visible 2, no default) made every form create fail on
+    ErrorFieldRequired, and the plus buttons of the compteur_type_id
+    and property_type_id selectors linked to card pages the module
+    has never shipped.
 
 A second PR, a reformatting one this time, to propose only after
 discussion (wide change, 111 pages): the conversion to the

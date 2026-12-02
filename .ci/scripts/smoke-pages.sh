@@ -289,6 +289,139 @@ if ! dict_request "${tmp}/menu-payment.html" "the payment card of the Add-all-pa
 	failed=1
 fi
 
+# The compteur card completes the dict workflows with the one
+# write path they do not cover: the card create. The ref of
+# ImmoCompteur carries notnull without a default and visible 2,
+# so the create form never printed it and every form create
+# died on ErrorFieldRequired before ImmoCompteur::create()
+# could overwrite the ref with the rowid; the ref defaults to
+# '(PROV)' now, the way ImmoRent does. Walk what a user runs,
+# from the state the module ships: add a type row through the
+# dict tab 7 form, require it in the selector of the create
+# form (the (active:=:1) filter of compteur_type_id must read
+# it back), add the compteur through the form POST, read the
+# statement on the card, edit it through the update POST,
+# delete it through the confirmation, and remove the type row
+# again.
+compteur_marker='CISMCTYPE'
+compteur_workflow() {
+	local jar="${tmp}/compteur-cookies"
+	local file="${tmp}/compteur.html"
+	local dict_page='/custom/ultimateimmo/dict.php?id=7'
+	local page='/custom/ultimateimmo/compteur/immocompteur_card.php'
+	local token rowid compteurid
+
+	if ! dict_request "${file}" 'dict.php?id=7 on the type read for the compteur' "${dict_page}" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	token=$(grep -o 'name="token" value="[^"]*"' "${file}" | head -1 | sed -e 's/.*value="//' -e 's/"$//')
+	if [ -z "${token}" ]; then
+		echo "ERROR: dict.php?id=7 carries no token to add a compteur type with"
+		failed=1
+		return
+	fi
+	if ! dict_request "${file}" 'dict.php?id=7 on the type add for the compteur' "${dict_page}" -b "${jar}" -c "${jar}" \
+		--data-urlencode "token=${token}" --data-urlencode 'actionadd=Add' \
+		--data-urlencode "ref=${compteur_marker}" --data-urlencode 'label=CI smoke compteur type'; then
+		return
+	fi
+	if ! dict_request "${file}" 'dict.php?id=7 after the type add for the compteur' "${dict_page}" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	rowid=$(perl -0777 -ne "print \$1 if /${compteur_marker}(?:(?!<\/tr>).)*?rowid=(\d+)/s" "${file}")
+	if [ -z "${rowid}" ]; then
+		echo "ERROR: dict.php?id=7 renders the added compteur type without its rowid"
+		failed=1
+		return
+	fi
+
+	if ! dict_request "${file}" 'the compteur card on the create form' "${page}?action=create" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	if ! grep -qF -- "value=\"${rowid}\"" "${file}"; then
+		echo "ERROR: the compteur card create form does not offer the added type"
+		failed=1
+		return
+	fi
+	token=$(grep -o 'name="token" value="[^"]*"' "${file}" | head -1 | sed -e 's/.*value="//' -e 's/"$//')
+	if [ -z "${token}" ]; then
+		echo "ERROR: the compteur card create form carries no token to add with"
+		failed=1
+		return
+	fi
+
+	if ! dict_request "${file}" 'the compteur card on the add' "${page}" -b "${jar}" -c "${jar}" \
+		--data-urlencode "token=${token}" --data-urlencode 'action=add' \
+		--data-urlencode "compteur_type_id=${rowid}" \
+		--data-urlencode 'date_releverday=15' --data-urlencode 'date_relevermonth=6' --data-urlencode 'date_releveryear=2026' \
+		--data-urlencode 'qty=1.25'; then
+		return
+	fi
+	if ! grep -qF -- '1.25' "${file}"; then
+		echo "ERROR: the compteur card does not render the added statement"
+		failed=1
+		return
+	fi
+	compteurid=$(perl -0777 -ne "print \$1 if /id=(\d+)&(?:amp;)?action=edit&(?:amp;)?token=/" "${file}")
+	if [ -z "${compteurid}" ]; then
+		echo "ERROR: the compteur card renders the added statement without its id"
+		failed=1
+		return
+	fi
+
+	if ! dict_request "${file}" 'the compteur card on the edit form' "${page}?id=${compteurid}&action=edit" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	token=$(grep -o 'name="token" value="[^"]*"' "${file}" | head -1 | sed -e 's/.*value="//' -e 's/"$//')
+	if [ -z "${token}" ]; then
+		echo "ERROR: the compteur card edit form carries no token to update with"
+		failed=1
+		return
+	fi
+	if ! dict_request "${file}" 'the compteur card on the update' "${page}" -b "${jar}" -c "${jar}" \
+		--data-urlencode "token=${token}" --data-urlencode 'action=update' --data-urlencode "id=${compteurid}" \
+		--data-urlencode "compteur_type_id=${rowid}" \
+		--data-urlencode 'date_releverday=15' --data-urlencode 'date_relevermonth=6' --data-urlencode 'date_releveryear=2026' \
+		--data-urlencode 'qty=2.5'; then
+		return
+	fi
+	if ! grep -qF -- '2.50' "${file}"; then
+		echo "ERROR: the compteur card does not render the updated statement"
+		failed=1
+		return
+	fi
+
+	if ! dict_request "${file}" 'the compteur card on the delete confirmation' "${page}?id=${compteurid}&action=delete&token=${token}" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	if ! dict_request "${file}" 'the compteur card on the delete' "${page}" -b "${jar}" -c "${jar}" \
+		--data-urlencode "token=${token}" --data-urlencode 'action=confirm_delete' \
+		--data-urlencode 'confirm=yes' --data-urlencode "id=${compteurid}"; then
+		return
+	fi
+	if grep -qF -- '2.50' "${file}"; then
+		echo "ERROR: the compteur list still renders the deleted statement"
+		failed=1
+		return
+	fi
+
+	if ! dict_request "${file}" 'dict.php?id=7 on the type delete for the compteur' "${dict_page}" -b "${jar}" -c "${jar}" \
+		--data-urlencode "token=${token}" --data-urlencode 'action=confirm_delete' \
+		--data-urlencode 'confirm=yes' --data-urlencode "rowid=${rowid}"; then
+		return
+	fi
+	if ! dict_request "${file}" 'dict.php?id=7 after the type delete for the compteur' "${dict_page}" -b "${jar}" -c "${jar}"; then
+		return
+	fi
+	if grep -qF -- "${compteur_marker}" "${file}"; then
+		echo "ERROR: dict.php?id=7 still renders the deleted compteur type"
+		failed=1
+		return
+	fi
+	echo "  ok   the compteur card add, read, edit, delete (compteur id ${compteurid})"
+}
+compteur_workflow
+
 # The server log is scanned at the end. The core itself warns under
 # the built-in server and the forced authentication of this CI
 # (QUERY_STRING and SERVER_ADMIN in main.inc.php, dol_loginmesg in

@@ -118,7 +118,7 @@ output.
 
 ## Known defects
 
-Census and details in TODO.md (cases 1 to 48), fed by the
+Census and details in TODO.md (cases 1 to 49), fed by the
 baselines, the smoke and the functional test. Pages excluded from
 the smoke are listed in `.ci/smoke-pages.txt` with the reason in
 comment.
@@ -329,3 +329,14 @@ Update history:
   their form. The immoowner_list ImmoOwner_Type fatal of the same
   report is local to the two-copies deployment (single class
   declaration, one realpath), not a branch defect.
+
+- 2026-12-02: case 49 recorded: the create form of the compteur
+  card was a dead end (ref notnull without a default and never
+  printed, ErrorFieldRequired on every add) and the plus buttons
+  of the compteur and property type selectors pointed at
+  module-root card pages that do not exist; the ref defaults to
+  '(PROV)' now, the buttons are gone, and the smoke walks the
+  whole card workflow (type row from the dict tab, create-form
+  selector, add, read, update, delete) from the state the module
+  ships.
+
