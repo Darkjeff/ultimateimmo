@@ -278,7 +278,7 @@ class UltimateimmoApiImmoindice extends DolibarrApi
 			$this->immoindice->{$field} = $this->_checkValForAPI((string) $field, $value, $this->immoindice);
 		}
 
-		if ($this->immoindice->update(Ultimateimmo::getActingUser(), 0) > 0) {
+		if ($this->immoindice->update(Ultimateimmo::getActingUser(), false) > 0) {
 			return $this->get($id);
 		} else {
 			throw new RestException(500, $this->immoindice->error);

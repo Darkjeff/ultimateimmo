@@ -278,7 +278,7 @@ class UltimateimmoApiImmocost extends DolibarrApi
 			$this->immocost->{$field} = $this->_checkValForAPI((string) $field, $value, $this->immocost);
 		}
 
-		if ($this->immocost->update(Ultimateimmo::getActingUser(), 0) > 0) {
+		if ($this->immocost->update(Ultimateimmo::getActingUser(), false) > 0) {
 			return $this->get($id);
 		} else {
 			throw new RestException(500, $this->immocost->error);

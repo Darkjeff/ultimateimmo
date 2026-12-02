@@ -74,6 +74,7 @@ return [
 		// Parsed for context, excluded from analysis below.
 		'dolibarr/htdocs/core',
 		'dolibarr/htdocs/api/class',
+		'dolibarr/htdocs/user/class',
 		'dolibarr/htdocs/includes/restler/framework',
 		'dolibarr/htdocs/compta/bank/class',
 		'dolibarr/htdocs/compta/paiement/class',

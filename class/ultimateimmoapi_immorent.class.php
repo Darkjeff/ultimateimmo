@@ -278,7 +278,7 @@ class UltimateimmoApiImmorent extends DolibarrApi
 			$this->immorent->{$field} = $this->_checkValForAPI((string) $field, $value, $this->immorent);
 		}
 
-		if ($this->immorent->update(Ultimateimmo::getActingUser(), 0) > 0) {
+		if ($this->immorent->update(Ultimateimmo::getActingUser(), false) > 0) {
 			return $this->get($id);
 		} else {
 			throw new RestException(500, $this->immorent->error);

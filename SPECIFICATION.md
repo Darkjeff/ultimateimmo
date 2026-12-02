@@ -721,3 +721,19 @@ Update history:
   typed parameter gives the analysis nothing to fold, and the 15
   api helper classes call it instead of the in-class
   method_exists().
+- 2026-12-02: the api smoke of the previous entry never ran:
+  `.ci/scripts/api-smoke.sh` is committed mode 100644 without an
+  interpreter line, and the page smoke called it directly, so the
+  call died on Permission denied without any ERROR line and only
+  set the failure flag (the tail of the log looked green). The
+  call goes through `bash` now, the way test.yml calls
+  smoke-pages.sh itself, which needs no executable bit.
+- 2026-12-02: first phan run on the api backend, two findings.
+  The User class of the core was not in the parsed context of
+  .phan/config.php, so every `getActingUser()->login` of the 403
+  messages was PhanUndeclaredClassProperty; the
+  `dolibarr/htdocs/user/class` directory joins the context dirs
+  (User extends CommonObject, which the context already parses).
+  And the module update() signatures declare `bool $notrigger`
+  while the helpers passed 0: they pass false now, which matches
+  the declared type and behaves the same at runtime.

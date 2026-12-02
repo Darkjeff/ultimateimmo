@@ -507,7 +507,7 @@ compteur_workflow
 # rental chain and the refusal matrix of the read-only key. Its
 # failures are this step's failures, and the log scans below read
 # the api requests too.
-if ! "$(dirname "$0")/api-smoke.sh"; then
+if ! bash "$(dirname "$0")/api-smoke.sh"; then
 	failed=1
 fi
 
