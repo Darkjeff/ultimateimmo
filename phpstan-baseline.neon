@@ -25,30 +25,6 @@ parameters:
 			path: admin/public.php
 
 		-
-			message: '#^Function getNodesAndEdgesFromEquipment not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: ajax/ajax_get_vis_link_datas.php
-
-		-
-			message: '#^Access to undefined constant UltimateImmoInfoBox\:\:InfoBox\.$#'
-			identifier: classConstant.notFound
-			count: 1
-			path: ajax/box.php
-
-		-
-			message: '#^Function top_httphead not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: ajax/box.php
-
-		-
-			message: '#^Function top_httphead not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: ajax/publiccounter.php
-
-		-
 			message: '#^Variable \$renterId might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -83,12 +59,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: building/immobuilding_document.php
-
-		-
-			message: '#^Class ImmoBuilding referenced with incorrect case\: immobuilding\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: building/immobuilding_list.php
 
 		-
 			message: '#^If condition is always false\.$#'
@@ -127,33 +97,9 @@ parameters:
 			path: class/actions_ultimateimmo.class.php
 
 		-
-			message: '#^Method ActionsUltimateimmo\:\:afterPDFCreation\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Method ActionsUltimateimmo\:\:beforePDFCreation\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 3
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Property ActionsUltimateimmo\:\:\$errors type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/actions_ultimateimmo.class.php
-
-		-
-			message: '#^Property ActionsUltimateimmo\:\:\$results type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
 			path: class/actions_ultimateimmo.class.php
 
 		-
@@ -175,27 +121,9 @@ parameters:
 			path: class/actions_ultimateimmo.class.php
 
 		-
-			message: '#^Method CommonObjectUltimateImmo\:\:showInputField\(\) has parameter \$val with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/commonobjectultimateimmo.class.php
-
-		-
-			message: '#^Method CommonObjectUltimateImmo\:\:showInputField\(\) has parameter \$value with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/commonobjectultimateimmo.class.php
-
-		-
 			message: '#^Method CommonObjectUltimateImmo\:\:showInputField\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/commonobjectultimateimmo.class.php
-
-		-
-			message: '#^Method CommonObjectUltimateImmo\:\:showOutputField\(\) has parameter \$val with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
 			path: class/commonobjectultimateimmo.class.php
 
 		-
@@ -225,12 +153,6 @@ parameters:
 		-
 			message: '#^Method FormUltimateimmo\:\:getLabelBuiltDate\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
-			count: 1
-			path: class/html.formultimateimmo.class.php
-
-		-
-			message: '#^Parameter \#1 \$array of function dol_sort_array contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
 			count: 1
 			path: class/html.formultimateimmo.class.php
 
@@ -301,30 +223,6 @@ parameters:
 			path: class/immobuilding.class.php
 
 		-
-			message: '#^Method ImmoBuilding\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:generateDocument\(\) has parameter \$moreparams with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
-			message: '#^Method ImmoBuilding\:\:getLinesArray\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 1
@@ -379,12 +277,6 @@ parameters:
 			path: class/immobuilding.class.php
 
 		-
-			message: '#^Property ImmoBuilding\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immobuilding.class.php
-
-		-
 			message: '#^Property ImmoBuilding\:\:\$fk_property has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -421,50 +313,14 @@ parameters:
 			path: class/immobuilding.class.php
 
 		-
-			message: '#^Access to an undefined property ImmoCompteurLine\:\:\$db\.$#'
-			identifier: property.notFound
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
 			message: '#^If condition is always false\.$#'
 			identifier: if.alwaysFalse
 			count: 1
 			path: class/immocompteur.class.php
 
 		-
-			message: '#^Method ImmoCompteur\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:generateDocument\(\) has parameter \$moreparams with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Method ImmoCompteur\:\:getLinesArray\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
 			count: 1
 			path: class/immocompteur.class.php
 
@@ -531,12 +387,6 @@ parameters:
 		-
 			message: '#^Property ImmoCompteur\:\:\$description has no type specified\.$#'
 			identifier: missingType.property
-			count: 1
-			path: class/immocompteur.class.php
-
-		-
-			message: '#^Property ImmoCompteur\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immocompteur.class.php
 
@@ -613,30 +463,6 @@ parameters:
 			path: class/immocompteur_cost.class.php
 
 		-
-			message: '#^Method ImmoCompteur_Cost\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:generateDocument\(\) has parameter \$moreparams with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Cost\:\:getLinesArray\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 1
@@ -709,12 +535,6 @@ parameters:
 			path: class/immocompteur_cost.class.php
 
 		-
-			message: '#^Property ImmoCompteur_Cost\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_cost.class.php
-
-		-
 			message: '#^Property ImmoCompteur_Cost\:\:\$fk_immocompteur_type has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -742,18 +562,6 @@ parameters:
 			message: '#^Method ImmoCompteur_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Type\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
-			message: '#^Method ImmoCompteur_Type\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
 			path: class/immocompteur_type.class.php
 
 		-
@@ -799,12 +607,6 @@ parameters:
 			path: class/immocompteur_type.class.php
 
 		-
-			message: '#^Property ImmoCompteur_Type\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocompteur_type.class.php
-
-		-
 			message: '#^Property ImmoCompteur_Type\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
@@ -826,12 +628,6 @@ parameters:
 			message: '#^Method ImmoCost\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/immocost.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
-			count: 1
 			path: class/immocost.class.php
 
 		-
@@ -913,12 +709,6 @@ parameters:
 			path: class/immocost.class.php
 
 		-
-			message: '#^Property ImmoCost\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocost.class.php
-
-		-
 			message: '#^Property ImmoCost\:\:\$fk_cost_type has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -964,24 +754,6 @@ parameters:
 			message: '#^Method ImmoCost_Detail\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 6
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Method ImmoCost_Detail\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^Method ImmoCost_Detail\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
-			count: 1
 			path: class/immocost_detail.class.php
 
 		-
@@ -1033,12 +805,6 @@ parameters:
 			path: class/immocost_detail.class.php
 
 		-
-			message: '#^Property ImmoCost_Detail\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocost_detail.class.php
-
-		-
 			message: '#^Property ImmoCost_Detail\:\:\$fk_cost_type has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -1072,24 +838,6 @@ parameters:
 			message: '#^Method ImmoCost_Type\:\:LibStatut\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 2
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Method ImmoCost_Type\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Method ImmoCost_Type\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
-			count: 1
 			path: class/immocost_type.class.php
 
 		-
@@ -1131,12 +879,6 @@ parameters:
 		-
 			message: '#^Property ImmoCost_Type\:\:\$famille has no type specified\.$#'
 			identifier: missingType.property
-			count: 1
-			path: class/immocost_type.class.php
-
-		-
-			message: '#^Property ImmoCost_Type\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immocost_type.class.php
 
@@ -1197,30 +939,6 @@ parameters:
 		-
 			message: '#^Left side of && is always true\.$#'
 			identifier: booleanAnd.leftAlwaysTrue
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:generateDocument\(\) has parameter \$moreparams with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoindice.class.php
-
-		-
-			message: '#^Method ImmoIndice\:\:getLinesArray\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immoindice.class.php
 
@@ -1309,12 +1027,6 @@ parameters:
 			path: class/immoindice.class.php
 
 		-
-			message: '#^Property ImmoIndice\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoindice.class.php
-
-		-
 			message: '#^Property ImmoIndice\:\:\$ismultientitymanaged \(int\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
@@ -1399,26 +1111,8 @@ parameters:
 			path: class/immoowner.class.php
 
 		-
-			message: '#^Method ImmoOwner\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Method ImmoOwner\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoowner.class.php
-
-		-
 			message: '#^Method ImmoOwner\:\:fetchCommon\(\) should return int\<\-4, 1\> but returns false\.$#'
 			identifier: return.type
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
 			count: 1
 			path: class/immoowner.class.php
 
@@ -1485,12 +1179,6 @@ parameters:
 		-
 			message: '#^Property ImmoOwner\:\:\$email has no type specified\.$#'
 			identifier: missingType.property
-			count: 1
-			path: class/immoowner.class.php
-
-		-
-			message: '#^Property ImmoOwner\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immoowner.class.php
 
@@ -1579,20 +1267,8 @@ parameters:
 			path: class/immoowner_type.class.php
 
 		-
-			message: '#^Method ImmoOwner_Type\:\:liste_array\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
 			count: 1
 			path: class/immoowner_type.class.php
 
@@ -1629,12 +1305,6 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$notrigger of method CommonObject\:\:updateCommon\(\) expects int\<0, 1\>, bool given\.$#'
 			identifier: argument.type
-			count: 1
-			path: class/immoowner_type.class.php
-
-		-
-			message: '#^Property ImmoOwner_Type\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immoowner_type.class.php
 
@@ -1681,20 +1351,8 @@ parameters:
 			path: class/immopayment.class.php
 
 		-
-			message: '#^Method ImmoPayment\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immopayment.class.php
-
-		-
 			message: '#^Method ImmoPayment\:\:fetchCommon\(\) should return int\<\-4, 1\> but returns false\.$#'
 			identifier: return.type
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
 			count: 1
 			path: class/immopayment.class.php
 
@@ -1767,12 +1425,6 @@ parameters:
 		-
 			message: '#^Property ImmoPayment\:\:\$date_payment has no type specified\.$#'
 			identifier: missingType.property
-			count: 1
-			path: class/immopayment.class.php
-
-		-
-			message: '#^Property ImmoPayment\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immopayment.class.php
 
@@ -1921,12 +1573,6 @@ parameters:
 			path: class/immoproperty.class.php
 
 		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
 			message: '#^PHPDoc type array of property ImmoProperty\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
 			identifier: property.phpDocType
 			count: 1
@@ -1989,12 +1635,6 @@ parameters:
 		-
 			message: '#^Property ImmoProperty\:\:\$datebuilt has no type specified\.$#'
 			identifier: missingType.property
-			count: 1
-			path: class/immoproperty.class.php
-
-		-
-			message: '#^Property ImmoProperty\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immoproperty.class.php
 
@@ -2263,12 +1903,6 @@ parameters:
 			path: class/immoproperty_type.class.php
 
 		-
-			message: '#^Property ImmoProperty_Type\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoproperty_type.class.php
-
-		-
 			message: '#^Property ImmoProperty_Type\:\:\$label has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -2281,44 +1915,14 @@ parameters:
 			path: class/immoproperty_type.class.php
 
 		-
-			message: '#^Class ImmoreceiptLine referenced with incorrect case\: immoreceiptLine\.$#'
-			identifier: class.nameCase
-			count: 2
-			path: class/immoreceipt.class.php
-
-		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
 			count: 1
 			path: class/immoreceipt.class.php
 
 		-
-			message: '#^Method ImmoReceipt\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Method ImmoReceipt\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Method ImmoReceipt\:\:fetchByLocalId\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
 			message: '#^Method ImmoReceipt\:\:fetchCommon\(\) should return int\<\-4, 1\> but returns false\.$#'
 			identifier: return.type
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Method ImmoReceipt\:\:generateDocument\(\) has parameter \$moreparams with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immoreceipt.class.php
 
@@ -2332,12 +1936,6 @@ parameters:
 			message: '#^Negated boolean expression is always true\.$#'
 			identifier: booleanNot.alwaysTrue
 			count: 2
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
-			count: 1
 			path: class/immoreceipt.class.php
 
 		-
@@ -2409,12 +2007,6 @@ parameters:
 		-
 			message: '#^Property ImmoReceipt\:\:\$chargesamount has no type specified\.$#'
 			identifier: missingType.property
-			count: 1
-			path: class/immoreceipt.class.php
-
-		-
-			message: '#^Property ImmoReceipt\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immoreceipt.class.php
 
@@ -2683,18 +2275,6 @@ parameters:
 			path: class/immorent.class.php
 
 		-
-			message: '#^Method ImmoRent\:\:generateDocument\(\) has parameter \$moreparams with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
-			count: 1
-			path: class/immorent.class.php
-
-		-
 			message: '#^PHPDoc type array of property ImmoRent\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
 			identifier: property.phpDocType
 			count: 1
@@ -2775,12 +2355,6 @@ parameters:
 		-
 			message: '#^Property ImmoRent\:\:\$encours has no type specified\.$#'
 			identifier: missingType.property
-			count: 1
-			path: class/immorent.class.php
-
-		-
-			message: '#^Property ImmoRent\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immorent.class.php
 
@@ -2923,12 +2497,6 @@ parameters:
 			path: class/immorenter.class.php
 
 		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
-			count: 1
-			path: class/immorenter.class.php
-
-		-
 			message: '#^PHPDoc type array of property ImmoRenter\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
 			identifier: property.phpDocType
 			count: 1
@@ -2989,12 +2557,6 @@ parameters:
 			path: class/immorenter.class.php
 
 		-
-			message: '#^Property ImmoRenter\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenter.class.php
-
-		-
 			message: '#^Property ImmoRenter\:\:\$fk_owner has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -3049,18 +2611,6 @@ parameters:
 			path: class/immorenter_type.class.php
 
 		-
-			message: '#^Method ImmoRenter_Type\:\:liste_array\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
-			message: '#^PHPDoc tag @var above a method has no effect\.$#'
-			identifier: varTag.misplaced
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
 			message: '#^PHPDoc type array of property ImmoRenter_Type\:\:\$fields is not covariant with PHPDoc type array\<string, array\{type\: string, label\: string, enabled\: int\<0, 2\>\|string, position\: int, visible\: int\<\-6, 6\>\|string, langfile\?\: string, notnull\?\: int\<\-1, 1\>, noteditable\?\: int\<0, 1\>, \.\.\.\}\> of overridden property CommonObject\:\:\$fields\.$#'
 			identifier: property.phpDocType
 			count: 1
@@ -3097,12 +2647,6 @@ parameters:
 			path: class/immorenter_type.class.php
 
 		-
-			message: '#^Property ImmoRenter_Type\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenter_type.class.php
-
-		-
 			message: '#^Property ImmoRenter_Type\:\:\$label has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -3131,36 +2675,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: class/immorenter_type.class.php
-
-		-
-			message: '#^Method RenterStats\:\:getAllByYear\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenterstats.class.php
-
-		-
-			message: '#^Method RenterStats\:\:getAmountByMonth\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenterstats.class.php
-
-		-
-			message: '#^Method RenterStats\:\:getAverageByMonth\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenterstats.class.php
-
-		-
-			message: '#^Method RenterStats\:\:getNbByMonth\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenterstats.class.php
-
-		-
-			message: '#^Method RenterStats\:\:getNbByYear\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immorenterstats.class.php
 
 		-
 			message: '#^Property RenterStats\:\:\$socid has no type specified\.$#'
@@ -3207,30 +2721,6 @@ parameters:
 		-
 			message: '#^Left side of && is always true\.$#'
 			identifier: booleanAnd.leftAlwaysTrue
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:fetchAll\(\) has parameter \$filter with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:fetchAll\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:generateDocument\(\) has parameter \$moreparams with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
-			message: '#^Method ImmoSpreadZone\:\:getLinesArray\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/immospreadzone.class.php
 
@@ -3295,12 +2785,6 @@ parameters:
 			path: class/immospreadzone.class.php
 
 		-
-			message: '#^Property ImmoSpreadZone\:\:\$fields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/immospreadzone.class.php
-
-		-
 			message: '#^Property ImmoSpreadZone\:\:\$fk_property_child has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -3343,24 +2827,6 @@ parameters:
 			path: class/immospreadzone.class.php
 
 		-
-			message: '#^Method UltimateImmoInfoBox\:\:getListOfPagesForBoxes\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_infobox.class.php
-
-		-
-			message: '#^Method UltimateImmoInfoBox\:\:listBoxes\(\) has parameter \$excludelist with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_infobox.class.php
-
-		-
-			message: '#^Method UltimateImmoInfoBox\:\:listBoxes\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_infobox.class.php
-
-		-
 			message: '#^Call to function is_object\(\) with object will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -3375,48 +2841,6 @@ parameters:
 		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Method UltimateImmoModeleBoxes\:\:getWidgetsList\(\) has parameter \$forcedirwidget with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Method UltimateImmoModeleBoxes\:\:getWidgetsList\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Method UltimateImmoModeleBoxes\:\:outputBox\(\) has parameter \$contents with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Method UltimateImmoModeleBoxes\:\:outputBox\(\) has parameter \$head with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Method UltimateImmoModeleBoxes\:\:showBox\(\) has parameter \$contents with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Method UltimateImmoModeleBoxes\:\:showBox\(\) has parameter \$head with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: class/ultimateimmo_modele_boxes.class.php
-
-		-
-			message: '#^Method UltimateImmoModeleBoxes\:\:showBox\(\) has parameter \$styles with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: class/ultimateimmo_modele_boxes.class.php
 
@@ -3565,18 +2989,6 @@ parameters:
 			path: compteurcost/immocompteur_cost_list.php
 
 		-
-			message: '#^Method box_immorenter\:\:showBox\(\) has parameter \$contents with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/boxes/box_immorenter.php
-
-		-
-			message: '#^Method box_immorenter\:\:showBox\(\) has parameter \$head with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/boxes/box_immorenter.php
-
-		-
 			message: '#^Method box_immorenter\:\:showBox\(\) with return type void returns string but should not return anything\.$#'
 			identifier: return.void
 			count: 1
@@ -3601,18 +3013,6 @@ parameters:
 			path: core/boxes/box_immorenter.php
 
 		-
-			message: '#^Property box_immorenter\:\:\$info_box_contents type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/boxes/box_immorenter.php
-
-		-
-			message: '#^Property box_immorenter\:\:\$info_box_head type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/boxes/box_immorenter.php
-
-		-
 			message: '#^Return type \(void\) of method box_immorenter\:\:showBox\(\) should be compatible with return type \(string\) of method ModeleBoxes\:\:showBox\(\)$#'
 			identifier: method.childReturnType
 			count: 1
@@ -3627,18 +3027,6 @@ parameters:
 		-
 			message: '#^Method MailingTargets\:\:add_to_target\(\) invoked with 2 parameters, 1 required\.$#'
 			identifier: arguments.count
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
-
-		-
-			message: '#^Method mailing_mailinglist_ultimateimmo_immorenter\:\:add_to_target\(\) has parameter \$filtersarray with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
-
-		-
-			message: '#^Method mailing_mailinglist_ultimateimmo_immorenter\:\:getSqlArrayForStats\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
 
@@ -3687,18 +3075,6 @@ parameters:
 		-
 			message: '#^Method MailingTargets\:\:add_to_target\(\) invoked with 2 parameters, 1 required\.$#'
 			identifier: arguments.count
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
-
-		-
-			message: '#^Method mailing_mailinglist_ultimateimmo_myobject\:\:add_to_target\(\) has parameter \$filtersarray with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
-
-		-
-			message: '#^Method mailing_mailinglist_ultimateimmo_myobject\:\:getSqlArrayForStats\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
 
@@ -3755,24 +3131,6 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 1
 			path: core/modules/modUltimateimmo.class.php
-
-		-
-			message: '#^Access to an undefined property pdf_bail_vide\:\:\$border_style\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_bail_vide\:\:\$option_codeproduitservice\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Class ImmoPayment referenced with incorrect case\: Immopayment\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
 
 		-
 			message: '#^Constant DOL_VERSION not found\.$#'
@@ -3889,12 +3247,6 @@ parameters:
 			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
 
 		-
-			message: '#^Property pdf_bail_vide\:\:\$format type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
 			message: '#^Undefined variable\: \$carac_client$#'
 			identifier: variable.undefined
 			count: 1
@@ -3941,30 +3293,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_etatpaiement\:\:\$border_style\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_etatpaiement\:\:\$option_codeproduitservice\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_etatpaiement\:\:\$widthrecbox\.$#'
-			identifier: property.notFound
-			count: 17
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_etatpaiement\:\:\$widthrecboxamount\.$#'
-			identifier: property.notFound
-			count: 11
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
 
 		-
 			message: '#^Constant DOL_VERSION not found\.$#'
@@ -4063,12 +3391,6 @@ parameters:
 			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
 
 		-
-			message: '#^Property pdf_etatpaiement\:\:\$format type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
 			message: '#^Result of method pdf_etatpaiement\:\:_pagehead\(\) \(void\) is used\.$#'
 			identifier: method.void
 			count: 2
@@ -4091,18 +3413,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_quittance\:\:\$option_codeproduitservice\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_quittance\:\:\$situationinvoice\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
 
 		-
 			message: '#^Constant DOL_VERSION not found\.$#'
@@ -4255,12 +3565,6 @@ parameters:
 			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
 
 		-
-			message: '#^Property pdf_quittance\:\:\$format type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
 			message: '#^Undefined variable\: \$text$#'
 			identifier: variable.undefined
 			count: 1
@@ -4271,18 +3575,6 @@ parameters:
 			identifier: variable.undefined
 			count: 3
 			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
-
-		-
-			message: '#^Access to an undefined property mod_ultimateimmo_standard\:\:\$db\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
-
-		-
-			message: '#^Access to an undefined property mod_ultimateimmo_standard\:\:\$errors\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
 
 		-
 			message: '#^Default value of the parameter \#1 \$object \(string\) of method mod_ultimateimmo_standard\:\:ultimateimmo_get_num\(\) is incompatible with type object\.$#'
@@ -4309,12 +3601,6 @@ parameters:
 			path: core/modules/ultimateimmo/mod_ultimateimmo_standard.php
 
 		-
-			message: '#^Access to an undefined property ModeleNumRefUltimateimmo\:\:\$version\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
 			message: '#^Constant DOL_VERSION not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -4323,12 +3609,6 @@ parameters:
 		-
 			message: '#^Default value of the parameter \#2 \$maxfilenamelength \(int\) of method ModelePDFUltimateimmo\:\:liste_modeles\(\) is incompatible with type string\.$#'
 			identifier: parameter.defaultValue
-			count: 1
-			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Method ModelePDFUltimateimmo\:\:liste_modeles\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: core/modules/ultimateimmo/modules_ultimateimmo.php
 
@@ -4367,24 +3647,6 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: core/modules/ultimateimmo/modules_ultimateimmo.php
-
-		-
-			message: '#^Access to an undefined property pdf_bail_vide\:\:\$border_style\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_bail_vide\:\:\$option_codeproduitservice\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Class ImmoPayment referenced with incorrect case\: Immopayment\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
 
 		-
 			message: '#^Constant DOL_VERSION not found\.$#'
@@ -4501,12 +3763,6 @@ parameters:
 			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
 
 		-
-			message: '#^Property pdf_bail_vide\:\:\$format type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
 			message: '#^Undefined variable\: \$carac_client$#'
 			identifier: variable.undefined
 			count: 1
@@ -4553,18 +3809,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_quittance\:\:\$option_codeproduitservice\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
-			message: '#^Access to an undefined property pdf_quittance\:\:\$situationinvoice\.$#'
-			identifier: property.notFound
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
 
 		-
 			message: '#^Constant DOL_VERSION not found\.$#'
@@ -4747,12 +3991,6 @@ parameters:
 			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
 
 		-
-			message: '#^Property pdf_quittance\:\:\$format type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
-
-		-
 			message: '#^Undefined variable\: \$carac_client$#'
 			identifier: variable.undefined
 			count: 1
@@ -4781,12 +4019,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: cost/cost_renter.php
-
-		-
-			message: '#^Function chargefourn_pdf_create not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: cost/cost_supplier.php
 
 		-
 			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
@@ -4915,12 +4147,6 @@ parameters:
 			path: cost/stats.php
 
 		-
-			message: '#^Class ImmoReceipt referenced with incorrect case\: Immoreceipt\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: cost/ventil_cost.php
-
-		-
 			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
 			identifier: greater.alwaysTrue
 			count: 1
@@ -4999,20 +4225,8 @@ parameters:
 			path: cost_type/immocost_type_list.php
 
 		-
-			message: '#^Function top_httphead not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: css/ultimateimmo.css.php
-
-		-
 			message: '#^Constant DOL_VERSION not found\.$#'
 			identifier: constant.notFound
-			count: 1
-			path: dashboard.php
-
-		-
-			message: '#^Function UltimateImmoGetBoxesArea\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: dashboard.php
 
@@ -5049,84 +4263,6 @@ parameters:
 		-
 			message: '#^Default value of the parameter \#2 \$obj \(string\) of function fieldList\(\) is incompatible with type object\.$#'
 			identifier: parameter.defaultValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabcond with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabfield with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabfieldcheck with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabfieldinsert with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabfieldvalue with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabhelp with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tablib with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabname with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$taborder with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabrowid with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabsql with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function complete_dictionary_with_ultimateimmo\(\) has parameter \$tabsqlsort with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: dict.php
-
-		-
-			message: '#^Function fieldList\(\) has parameter \$fieldlist with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
 			count: 1
 			path: dict.php
 
@@ -5269,78 +4405,6 @@ parameters:
 			path: indice/immoindice_list.php
 
 		-
-			message: '#^Function immocostPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immocost.lib.php
-
-		-
-			message: '#^Function immocost_detailPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immocost_detail.lib.php
-
-		-
-			message: '#^Function immocost_typePrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immocost_type.lib.php
-
-		-
-			message: '#^Function immoownerPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immoowner.lib.php
-
-		-
-			message: '#^Function immoowner_typePrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immoowner_type.lib.php
-
-		-
-			message: '#^Function immopaymentPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immopayment.lib.php
-
-		-
-			message: '#^Function immopropertyPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immoproperty.lib.php
-
-		-
-			message: '#^Function immoreceiptPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immoreceipt.lib.php
-
-		-
-			message: '#^Function immorentPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immorent.lib.php
-
-		-
-			message: '#^Function immorenterPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/immorenter.lib.php
-
-		-
-			message: '#^Function top_htmlhead not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: lib/ultimateimmo.lib.php
-
-		-
-			message: '#^Function ultimateimmoAdminPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/ultimateimmo.lib.php
-
-		-
 			message: '#^Parameter \#1 \$code of function getFormeJuridiqueLabel expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -5357,36 +4421,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: lib/ultimateimmo.lib.php
-
-		-
-			message: '#^Function compteurPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/ultimateimmo_compteur.lib.php
-
-		-
-			message: '#^Function immobuildingPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/ultimateimmo_immobuilding.lib.php
-
-		-
-			message: '#^Function immocompteurPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/ultimateimmo_immocompteur.lib.php
-
-		-
-			message: '#^Function immocompteur_costPrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/ultimateimmo_immocompteur_cost.lib.php
-
-		-
-			message: '#^Function immoindicePrepareHead\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: lib/ultimateimmo_immoindice.lib.php
 
 		-
 			message: '#^Instantiated class Project not found\.$#'
@@ -5557,18 +4591,6 @@ parameters:
 			path: owner_type/immoowner_type_list.php
 
 		-
-			message: '#^Class ImmoPayment referenced with incorrect case\: Immopayment\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: payment/immopayment_agenda.php
-
-		-
-			message: '#^Class ImmoReceipt referenced with incorrect case\: Immoreceipt\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: payment/immopayment_agenda.php
-
-		-
 			message: '#^Result of function dol_print_object_info \(void\) is used\.$#'
 			identifier: function.void
 			count: 1
@@ -5579,12 +4601,6 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: payment/immopayment_agenda.php
-
-		-
-			message: '#^Class ImmoReceipt referenced with incorrect case\: Immoreceipt\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: payment/immopayment_card.php
 
 		-
 			message: '#^Function GETPOSTISSET invoked with 2 parameters, 1 required\.$#'
@@ -5647,18 +4663,6 @@ parameters:
 			path: payment/immopayment_card.php
 
 		-
-			message: '#^Class ImmoPayment referenced with incorrect case\: Immopayment\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: payment/immopayment_document.php
-
-		-
-			message: '#^Class ImmoReceipt referenced with incorrect case\: Immoreceipt\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: payment/immopayment_document.php
-
-		-
 			message: '#^Variable \$upload_dir might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -5675,24 +4679,6 @@ parameters:
 			identifier: empty.variable
 			count: 2
 			path: payment/immopayment_list.php
-
-		-
-			message: '#^Class ImmoPayment referenced with incorrect case\: Immopayment\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: payment/immopayment_note.php
-
-		-
-			message: '#^Class ImmoReceipt referenced with incorrect case\: Immoreceipt\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: payment/immopayment_note.php
-
-		-
-			message: '#^Class ImmoProperty referenced with incorrect case\: Immoproperty\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: property/diagnostic.php
 
 		-
 			message: '#^Variable \$form might not be defined\.$#'
@@ -5987,12 +4973,6 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: receipt/immoreceipt_note.php
-
-		-
-			message: '#^Class ImmoPayment referenced with incorrect case\: Immopayment\.$#'
-			identifier: class.nameCase
-			count: 1
-			path: receipt/payment/card.php
 
 		-
 			message: '#^Empty array passed to foreach\.$#'

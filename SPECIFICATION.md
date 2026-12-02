@@ -999,3 +999,35 @@ Update history:
   needs phpstan and so ran for the first time, flagged the
   echo of the void selectYearImmoCost helper, now a plain
   statement like its contract says. All six checks green.
+
+- 2026-12-02: a second phpstan category batch was fixed
+  at the source and dropped from the baseline (170
+  entries, 1082 to 912 message blocks, 6493 to 5473
+  lines): the 15 wrong-case class references
+  (ImmoBuilding, ImmoPayment, ImmoProperty,
+  ImmoReceipt and the line classes behind the
+  wrong case), the 120 bare array tags now carrying
+  key and value types (array<string, mixed> for the
+  filter and hook parameter arrays,
+  array<int|string, mixed> elsewhere, the pdf
+  $format matching the array{0: float, 1: float}
+  of the core generator), the 12 misplaced @var
+  docblocks above commented-out properties (61 dead
+  blocks removed), the missing property
+  declarations the pdf and numbering modules
+  referenced, the InfoBox::InfoBox double-scope
+  typo of the box order save, and the 6 unknown
+  functions: top_httphead and top_htmlhead joined
+  .ci/dolibarr-runtime.php with the signatures
+  copied from the 24.0 main.inc.php, the
+  chargefourn builddoc action and its GenererPDF
+  button went away (chargefourn_pdf_create never
+  existed anywhere, the button always fataled),
+  and the gestionparc vis link endpoint
+  ajax/ajax_get_vis_link_datas.php was deleted (a
+  leftover that calls classes the module does not
+  ship). Defects the fixes exposed: getNextValue
+  read $this->db where only the global $db
+  exists, and the juridique list of the form
+  helper now stops on a failed row fetch instead
+  of feeding false to dol_sort_array.
