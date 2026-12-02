@@ -777,9 +777,9 @@ class ImmoOwner extends CommonObjectUltimateImmo
     }
 
     /**
-     * 	Create an array of owner lines
+     * 	Create an array of lines
      *
-     * 	@return int		>0 if OK, <0 if KO
+     * 	@return array<int|string, mixed>|int		array of lines if OK, <0 if KO
      */
     public function getLinesArray()
     {

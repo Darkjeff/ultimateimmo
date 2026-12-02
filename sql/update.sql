@@ -43,6 +43,9 @@ ALTER TABLE llx_ultimateimmo_immocost_type add fk_user_creat integer NOT NULL in
 
 ALTER TABLE llx_ultimateimmo_immocost CHANGE COLUMN fk_user_create fk_user_creat integer;
 
+-- The VAT rate of a receipt is a decimal (5.5), the column was INT
+ALTER TABLE llx_ultimateimmo_immoreceipt MODIFY COLUMN vat_tx double(24,8);
+
 ALTER TABLE llx_ultimateimmo_immopayment MODIFY COLUMN tms timestamp NOT NULL default CURRENT_TIMESTAMP;
 ALTER TABLE llx_ultimateimmo_immocost MODIFY COLUMN tms timestamp NOT NULL default CURRENT_TIMESTAMP;
 

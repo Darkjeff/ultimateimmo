@@ -441,11 +441,9 @@ if ($id) {
 	$fieldlist = explode(',', $tabfield[$id]);
 
 	print '<form action="' . $_SERVER['PHP_SELF'] . '?id=' . $id . '" method="POST">';
-	if ((float)DOL_VERSION >= 11) {
-		print '<input type="hidden" name="token" value="' . newToken() . '">';
-	} else {
-		print '<input type="hidden" name="token" value="' . $_SESSION['newtoken'] . '">';
-	}
+	// Dolibarr 11 replaced the session token with newToken(); the module
+	// requires Dolibarr 20 or newer, so the old fallback is dead code.
+	print '<input type="hidden" name="token" value="' . newToken() . '">';
 	print '<input type="hidden" name="from" value="' . dol_escape_htmltag(GETPOST('from', 'alpha')) . '">';
 
 	// Form to add a new line
@@ -555,11 +553,9 @@ if ($id) {
 	print '<br>';
 
 	print '<form action="' . $_SERVER['PHP_SELF'] . '?id=' . $id . '" method="POST">';
-	if ((float)DOL_VERSION >= 11) {
-		print '<input type="hidden" name="token" value="' . newToken() . '">';
-	} else {
-		print '<input type="hidden" name="token" value="' . $_SESSION['newtoken'] . '">';
-	}
+	// Dolibarr 11 replaced the session token with newToken(); the module
+	// requires Dolibarr 20 or newer, so the old fallback is dead code.
+	print '<input type="hidden" name="token" value="' . newToken() . '">';
 	print '<input type="hidden" name="from" value="' . dol_escape_htmltag(GETPOST('from', 'alpha')) . '">';
 
 	// List of available record in database

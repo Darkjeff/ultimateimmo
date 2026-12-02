@@ -861,12 +861,22 @@ Warning/Deprecated/Notice now failures):
 
 59. `receipt/immoreceipt_card.php` read the rent VAT rate as
     `(int) GETPOST("vat_tx")` (5.5 becomes 5): the rate goes
-    through `price2num(GETPOST("vat_tx"))` now, the idiom of
-    the card. The five pages that read ids and years with
-    `(int) GETPOST(...)` use `GETPOSTINT(...)` instead
+    through `(float) price2num(GETPOST("vat_tx"))` now, the
+    idiom of the card. The deeper finding came with the
+    phpstan run of the fix: the column itself is INT(11), so
+    5.5 could never be stored either; `vat_tx` becomes
+    double(24,8) (CREATE and the matching MODIFY of
+    `sql/update.sql`), the field type `double` and the
+    property a float. The five pages that read ids and years
+    with `(int) GETPOST(...)` use `GETPOSTINT(...)` instead
     (payment/immopayment_card.php, receipt/immoreceipt_card.php,
     receipt/payment/card.php, receipt/payment/paiement.php,
-    cost/ventil_cost.php).
+    cost/ventil_cost.php). The same phpstan run, now that the
+    analysers know DOL_VERSION, evaluates the three
+    `(float) DOL_VERSION >= 11` token guards of dict.php and
+    dashboard.php as always true (the module requires
+    Dolibarr 20 or newer): the dead $_SESSION['newtoken']
+    fallbacks are removed.
 
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the

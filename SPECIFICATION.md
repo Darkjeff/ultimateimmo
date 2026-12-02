@@ -1578,3 +1578,17 @@ Update history:
   their PhanParamTooMany suppressions (no caller anywhere, the
   owner one even queried fk_immorenter_type on the owner
   table).
+
+- 2026-12-03: the DOL_VERSION define of the analyser runtime
+  file made phpstan evaluate the three
+  "(float) DOL_VERSION >= 11" token guards of dict.php (twice)
+  and dashboard.php: always true, the module requires Dolibarr
+  20 or newer. The dead $_SESSION['newtoken'] fallbacks leave
+  with the guards. The same run reports the vat_tx follow-up
+  of case 59: price2num() returns a string to an int property,
+  and the column itself was INT(11), so a 5.5 rate could never
+  be stored either; the column becomes double(24,8) (CREATE
+  file and the matching MODIFY of sql/update.sql), the field
+  type double, the property a float and the card casts the
+  rate. ImmoOwner::getLinesArray() documents its
+  array-or-error return the way ImmoBuilding does.

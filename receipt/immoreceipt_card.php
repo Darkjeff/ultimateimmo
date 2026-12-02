@@ -349,7 +349,7 @@ if (empty($reshook)) {
 		$object->fk_payment = GETPOSTINT("fk_payment");
 		$object->paye = GETPOST("paye");
 		$object->vat_amount = GETPOST("vat_amount");
-		$object->vat_tx = price2num(GETPOST("vat_tx"));
+		$object->vat_tx = (float) price2num(GETPOST("vat_tx"));
 		//$object->fk_statut = GETPOST("fk_statut");
 		$object->fk_user_creat = GETPOSTINT("fk_user_creat");
 		$object->fk_user_modif = GETPOSTINT("fk_user_modif");
