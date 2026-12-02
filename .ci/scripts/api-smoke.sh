@@ -325,13 +325,16 @@ else
 	# the SQL of the failing request. Print those lines on failure,
 	# unconditionally, the annotation then names the refusal.
 	if [ "${failed}" -ne 0 ]; then
+		# The lines are joined into two ERROR lines only: the
+		# annotation step of the workflow carries a limited number
+		# of annotations, one line per log entry would push the
+		# interesting lines out of them.
 		mcplog="${DOLIBARR_DOCUMENTS_ROOT:-}/dolibarr.log"
-		echo "ERROR: mcp diagnostics: dolibarr.log at ${mcplog}"
 		if [ -f "${mcplog}" ]; then
-			echo "ERROR: mcp diagnostics: $(wc -l < "${mcplog}") lines, the ERR lines:"
-			grep -aE ' ERR ' "${mcplog}" | tail -15 | cut -c1-300 | sed 's/^/ERROR: mcp ERR: /'
-			echo "ERROR: mcp diagnostics: the last lines of the log:"
-			tail -25 "${mcplog}" | cut -c1-300 | sed 's/^/ERROR: mcp log: /'
+			mcpdiag=$(grep -aiE 'McpHandler|\[MCP' "${mcplog}" | tail -8 | cut -c1-160 | tr '\n' '|' | tr -s ' ')
+			echo "ERROR: mcp diagnostics, the [MCP] and [McpHandler] lines of dolibarr.log: ${mcpdiag}"
+			mcpdiag=$(tail -12 "${mcplog}" | cut -c1-160 | tr '\n' '|' | tr -s ' ')
+			echo "ERROR: mcp diagnostics, the last lines of dolibarr.log: ${mcpdiag}"
 		else
 			echo "ERROR: mcp diagnostics: dolibarr.log does not exist"
 		fi

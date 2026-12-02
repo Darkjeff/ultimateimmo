@@ -253,7 +253,7 @@ if (empty($user->id)) {
     $sqlBilan        .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
     $sqlBilan        .= " WHERE  l.fk_renter =" . (int) $renterId;
     $sqlBilan        .= ")";
-    $sqlBilan        .= "UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
+    $sqlBilan        .= " UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
     $sqlBilan        .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
     $sqlBilan        .= " WHERE p.fk_renter =" . (int) $renterId;
     $sqlBilan        .= ")";

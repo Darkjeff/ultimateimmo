@@ -87,7 +87,7 @@ $sql = "SELECT t.rowid, t.label,";
 $sql.= " d.status, count(d.rowid) as somme";
 $sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner_type as t";
 $sql.= " LEFT JOIN ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d";
-$sql.= " ON t.rowid = d.fk_immoowner_type";
+$sql.= " ON t.rowid = d.fk_owner_type";
 $sql.= " AND d.entity IN (".getEntity('immoowner').")";
 $sql.= " WHERE t.entity IN (".getEntity('immoowner_type').")";
 $sql.= " GROUP BY t.rowid, t.label, d.status";
@@ -120,13 +120,13 @@ $now=dol_now();
 
 // current rule: uptodate = the end date is in future whatever is type
 // old rule: uptodate = if type does not need payment, that end date is null, if type need payment that end date is in future)
-$sql = "SELECT count(*) as somme , d.fk_immoowner_type";
+$sql = "SELECT count(*) as somme , d.fk_owner_type";
 $sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d, ".MAIN_DB_PREFIX."ultimateimmo_immoowner_type as t";
 $sql.= " WHERE d.entity IN (".getEntity('immoowner').")";
 //$sql.= " AND d.statut = 1 AND ((t.subscription = 0 AND d.datefin IS NULL) OR d.datefin >= '".$db->idate($now)."')";
 $sql.= " AND d.status = 1 AND d.datefin >= '".$db->idate($now)."'";
-$sql.= " AND t.rowid = d.fk_immoowner_type";
-$sql.= " GROUP BY d.fk_immoowner_type";
+$sql.= " AND t.rowid = d.fk_owner_type";
+$sql.= " GROUP BY d.fk_owner_type";
 
 dol_syslog("index.php::select nb of uptodate owners by type", LOG_DEBUG);
 $result = $db->query($sql);
@@ -137,7 +137,7 @@ if ($result)
 	while ($i < $num)
 	{
 		$objp = $db->fetch_object($result);
-		$OwnerUpToDate[$objp->fk_immoowner_type]=$objp->somme;
+		$OwnerUpToDate[$objp->fk_owner_type]=$objp->somme;
 		$i++;
 	}
 	$db->free();
@@ -280,7 +280,7 @@ $sql.= " a.tms as datem, a.date_creation,";
 $sql.= " ta.rowid as typeid, ta.label";
 $sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as a, ".MAIN_DB_PREFIX."ultimateimmo_immoowner_type as ta";
 $sql.= " WHERE a.entity IN (".getEntity('immoowner').")";
-$sql.= " AND a.fk_immoowner_type = ta.rowid";
+$sql.= " AND a.fk_owner_type = ta.rowid";
 $sql.= $db->order("a.tms","DESC");
 $sql.= $db->plimit($max, 0);
 

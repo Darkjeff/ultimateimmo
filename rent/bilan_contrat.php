@@ -60,11 +60,11 @@ $sql = "(SELECT l.date_start as date , l.total_amount as debit, 0 as credit , l.
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
 $sql .= " WHERE l.fk_rent =" . (int) $id;
 $sql .= ")";
-$sql .= "UNION (SELECT p.date_payment as date, 0 as debit , p.amount as credit, p.note_public as des";
+$sql .= " UNION (SELECT p.date_payment as date, 0 as debit , p.amount as credit, p.note_public as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
 $sql .= " WHERE p.fk_rent =" . (int) $id;
 $sql .= ")";
-$sql .= "ORDER BY date";
+$sql .= " ORDER BY date";
 
 $result = $db->query ( $sql );
 if ($result) {

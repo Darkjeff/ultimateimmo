@@ -99,7 +99,7 @@ if (!empty($to_date) && !empty($from_date)) {
 	$sql .= " AND l.date_start BETWEEN '" . $db->idate($from_date) . "' AND '" . $db->idate($to_date) . "'";
 }
 $sql .= ")";
-$sql .= "UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
+$sql .= " UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
 $sql .= " WHERE p.fk_renter =" . $id;
 if (!empty($to_date) && !empty($from_date)) {
