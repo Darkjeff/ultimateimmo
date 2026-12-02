@@ -547,18 +547,6 @@ parameters:
 			path: compteurcost/immocompteur_cost_list.php
 
 		-
-			message: '#^Parameter \#2 \$cibles of method MailingTargets\:\:addTargetsToDatabase\(\) expects array\<array\{fk_contact\?\: int, lastname\: string, firstname\: string, email\: string, other\: string, source_url\: string, source_id\?\: int, source_type\: string, \.\.\.\}\>, array\<int\<0, max\>, array\{email\: mixed, name\: mixed, id\: mixed, firstname\: mixed, source_url\: string, source_id\: mixed, source_type\: ''dolicloud''\}\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_immorenter.modules.php
-
-		-
-			message: '#^Parameter \#2 \$cibles of method MailingTargets\:\:addTargetsToDatabase\(\) expects array\<array\{fk_contact\?\: int, lastname\: string, firstname\: string, email\: string, other\: string, source_url\: string, source_id\?\: int, source_type\: string, \.\.\.\}\>, array\<int\<0, max\>, array\{email\: mixed, name\: mixed, id\: mixed, firstname\: mixed, other\: non\-falsy\-string, source_url\: string, source_id\: mixed, source_type\: ''dolicloud''\}\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: core/modules/mailings/mailinglist_immobilier_myobject.modules.php
-
-		-
 			message: '#^Loose comparison using \=\= between ''ImmoCompteur'' and ''ImmoCompteur'' will always evaluate to true\.$#'
 			identifier: equal.alwaysTrue
 			count: 1

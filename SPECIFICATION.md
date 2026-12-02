@@ -1415,3 +1415,8 @@ Update history:
   mailing_cibles: a lastname key instead of the unread name,
   an other value, cast strings and a module source_type
   instead of the dolicloud template leftover (case 55).
+
+- 2026-12-02: the two argument.type entries of the cibles
+  shape leave the phpstan baseline in the same move: the
+  regenerated snapshot cannot know about the fix commit
+  that follows it.
