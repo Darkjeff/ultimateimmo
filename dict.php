@@ -95,7 +95,9 @@ $search_country_id = GETPOSTINT('search_country_id');
 $hookmanager->initHooks(array('admin'));
 
 // Define elementList and sourceList (used for dictionary type of contacts)
+/** @var array<string, string> $elementList */
 $elementList = array();
+/** @var array<string, string> $sourceList */
 $sourceList = array();
 
 //// This page is a generic page to edit dictionaries

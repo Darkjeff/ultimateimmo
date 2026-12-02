@@ -1469,3 +1469,10 @@ Update history:
   the reported variables is ever set by a caller, every fix
   is a core-idiom initialization or a dead-code removal, and
   the baselines are left to the regenerate mode of analyse.yml.
+
+- 2026-12-02: the dict.php $elementList and $sourceList
+  initializations carry a @var docblock each: phpstan types an
+  empty array literal as array{} and flags the isset() lookups
+  of the generic dictionary view as offsets that cannot exist;
+  the docblock restores the array shape the core coredict gives
+  these lists once filled.
