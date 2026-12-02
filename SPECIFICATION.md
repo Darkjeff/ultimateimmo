@@ -1502,3 +1502,8 @@ Update history:
   differential table instead of printing the stale total of the
   section above; stats.php and gmaps.php init the $total and
   $mesg their failed-query and footer paths read (case 57).
+
+- 2026-12-02: the second placeholder reset of the day: the last
+  undefined-variable batch is lifted too, the next analyse run
+  snapshots the findings again and commits the final shrunken
+  baselines.
