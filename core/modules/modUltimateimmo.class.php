@@ -1380,6 +1380,42 @@ class modUltimateimmo extends DolibarrModules
 			$sql[] = $sqlcosttype . ";";
 		}
 
+		// The meter types answer the same question: the dictionary
+		// table stays empty on activation although every reading
+		// of the compteur card carries a compteur_type_id that is
+		// notnull, and the stats pages default their filter to the
+		// first active type, so an installation without types can
+		// neither record a meter reading nor read its own stats.
+		// The types exist in every country, so they are recorded
+		// through the module lang files like the universal cost
+		// types (English fallback for a language the module does
+		// not ship), and the table is filled only when still
+		// empty, so a reactivation never duplicates nor overwrites
+		// what the users recorded themselves.
+		$resql = $this->db->query("SELECT COUNT(*) AS nb FROM " . MAIN_DB_PREFIX . "c_ultimateimmo_immocompteur_type");
+		$nbcompteurtype = ($resql ? (int) $this->db->fetch_object($resql)->nb : 0);
+		if ($resql) {
+			$this->db->free($resql);
+		}
+		if ($nbcompteurtype == 0) {
+			$compteurtypes = array(
+				array('COLD_WATER', 'ImmoCompteurTypeColdWater', 'Cold water'),
+				array('HOT_WATER', 'ImmoCompteurTypeHotWater', 'Hot water'),
+				array('ELECTRICITY', 'ImmoCompteurTypeElectricity', 'Electricity'),
+				array('GAS', 'ImmoCompteurTypeGas', 'Gas'),
+				array('HEATING', 'ImmoCompteurTypeHeating', 'Heating'),
+				array('OTHER', 'ImmoCompteurTypeOther', 'Other'),
+			);
+
+			$sqlcompteurtype = "INSERT INTO " . MAIN_DB_PREFIX . "c_ultimateimmo_immocompteur_type (ref, entity, label, active) VALUES";
+			$i = 0;
+			foreach ($compteurtypes as $compteurtype) {
+				$label = $this->transOrEnglish($langs, $compteurtype[1], $compteurtype[2]);
+				$sqlcompteurtype .= ($i++ ? "," : "") . "\n('" . $this->db->escape($compteurtype[0]) . "', " . (int) $conf->entity . ", '" . $this->db->escape($label) . "', 1)";
+			}
+			$sql[] = $sqlcompteurtype . ";";
+		}
+
 		// Document templates
 		$moduledir = 'ultimateimmo';
 		$myTmpObjects = array();

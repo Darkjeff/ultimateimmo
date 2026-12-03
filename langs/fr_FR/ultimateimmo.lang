@@ -492,3 +492,11 @@ ImmoCostTypeFamilyRecoverable = Charge récupérable/locative
 ImmoCostTypeFamilyDeductible = Charge déductible
 ImmoCostTypeFamilyNonDeductible = Charge non déductible
 ImmoCostTypeFamilyCoownership = Syndic de copropriété
+
+# Types de compteur préremplis à l'activation (c_ultimateimmo_immocompteur_type)
+ImmoCompteurTypeColdWater = Eau froide
+ImmoCompteurTypeHotWater = Eau chaude
+ImmoCompteurTypeElectricity = Électricité
+ImmoCompteurTypeGas = Gaz
+ImmoCompteurTypeHeating = Chauffage
+ImmoCompteurTypeOther = Autre

@@ -411,3 +411,11 @@ ImmoCostTypeFamilyRecoverable = Recoverable (tenant) charge
 ImmoCostTypeFamilyDeductible = Deductible expense
 ImmoCostTypeFamilyNonDeductible = Non-deductible expense
 ImmoCostTypeFamilyCoownership = Co-ownership management
+
+# Meter types seeded on activation (c_ultimateimmo_immocompteur_type)
+ImmoCompteurTypeColdWater = Cold water
+ImmoCompteurTypeHotWater = Hot water
+ImmoCompteurTypeElectricity = Electricity
+ImmoCompteurTypeGas = Gas
+ImmoCompteurTypeHeating = Heating
+ImmoCompteurTypeOther = Other

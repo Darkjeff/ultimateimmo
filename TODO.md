@@ -924,6 +924,21 @@ Warning/Deprecated/Notice now failures):
       every repartition line carried fk_cost_type 0; the
       handler reads fk_cost_type now.
 
+62. The meter types of `c_ultimateimmo_immocompteur_type`
+    (the compteur_type_id every reading of the compteur card
+    carries as notnull, the filters of compteur/stats.php and
+    compteur/stats_by_year.php, the dict.php "ImmoCompteur_Type"
+    tab and the immocompteurtype API): the dictionary table
+    stayed empty on activation, so a fresh install could not
+    record a reading without creating a type first, and the
+    stats_by_year filter, which defaults to the first active
+    type, showed nothing. init() seeds the table the same way
+    as the cost types, only when still empty: six universal
+    types (cold water, hot water, electricity, gas, heating,
+    other) with stable refs, recorded through the module lang
+    files for every country, with the English fallback for a
+    language without a module lang file.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.

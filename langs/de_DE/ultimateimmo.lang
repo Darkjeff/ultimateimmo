@@ -317,3 +317,11 @@ ImmoCostTypeFamilyRecoverable = Umlagefähige Kosten
 ImmoCostTypeFamilyDeductible = Abzugsfähige Kosten
 ImmoCostTypeFamilyNonDeductible = Nicht abzugsfähige Kosten
 ImmoCostTypeFamilyCoownership = WEG-Verwaltung
+
+# Bei der Aktivierung vorbefüllte Zählerarten (c_ultimateimmo_immocompteur_type)
+ImmoCompteurTypeColdWater = Kaltwasser
+ImmoCompteurTypeHotWater = Warmwasser
+ImmoCompteurTypeElectricity = Elektrizität
+ImmoCompteurTypeGas = Gas
+ImmoCompteurTypeHeating = Heizung
+ImmoCompteurTypeOther = Sonstige

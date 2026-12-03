@@ -1655,3 +1655,17 @@ Update history:
   sql/data.sql rows could never reveal it since they never
   run; the INSERT records tms = NOW() like date_creation
   now.
+
+- 2026-12-03: the meter types follow the cost types: the
+  dictionary table c_ultimateimmo_immocompteur_type stayed
+  empty on activation although every reading of the compteur
+  card carries a compteur_type_id that is notnull and the
+  compteur/stats_by_year.php filter defaults to the first
+  active type, so a fresh install could neither record a
+  reading without creating a type first nor read its own
+  stats; init() seeds the table when still empty with six
+  universal types (cold water, hot water, electricity, gas,
+  heating, other) with stable refs, recorded through the
+  module lang files for every country like the universal cost
+  types, with the English fallback for a language the module
+  does not ship.
