@@ -1648,3 +1648,10 @@ Update history:
   recorded with fk_cost_type 0; the handler reads the
   posted field now.
 
+- 2026-12-03: the cost-type seed of the previous commit
+  omitted the tms column of ultimateimmo_immocost_type, a
+  timestamp without a default the CI MySQL refuses in strict
+  mode ("Field 'tms' doesn't have a default value"), and the
+  sql/data.sql rows could never reveal it since they never
+  run; the INSERT records tms = NOW() like date_creation
+  now.

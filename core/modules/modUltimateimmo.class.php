@@ -1371,11 +1371,11 @@ class modUltimateimmo extends DolibarrModules
 				$costtypes[] = array('COSTTYPE018', null, "Arrêté des comptes : Charges non déductibles", $famcoownership);
 			}
 
-			$sqlcosttype = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immocost_type (entity, ref, label, famille, fk_user_create, status, date_creation) VALUES";
+			$sqlcosttype = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immocost_type (entity, ref, label, famille, fk_user_create, status, date_creation, tms) VALUES";
 			$i = 0;
 			foreach ($costtypes as $costtype) {
 				$label = (is_null($costtype[1]) ? $costtype[2] : $this->transOrEnglish($langs, $costtype[1], $costtype[2]));
-				$sqlcosttype .= ($i++ ? "," : "") . "\n(" . (int) $conf->entity . ", '" . $this->db->escape($costtype[0]) . "', '" . $this->db->escape($label) . "', '" . $this->db->escape($costtype[3]) . "', 1, 1, NOW())";
+				$sqlcosttype .= ($i++ ? "," : "") . "\n(" . (int) $conf->entity . ", '" . $this->db->escape($costtype[0]) . "', '" . $this->db->escape($label) . "', '" . $this->db->escape($costtype[3]) . "', 1, 1, NOW(), NOW())";
 			}
 			$sql[] = $sqlcosttype . ";";
 		}
