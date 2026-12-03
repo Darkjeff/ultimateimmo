@@ -65,7 +65,7 @@ class CommonObjectUltimateImmo extends CommonObject
 				$this->country = $tmparray['label'];
 			}
 			// Country
-			return $form->select_country((GETPOST('country_id', 'int') != '' ? GETPOST('country_id', 'int') : $this->country_id));
+			return $form->select_country(GETPOSTINT('country_id') ? GETPOSTINT('country_id') : $this->country_id);
 		} else {
 			return parent::showInputField($val, $key, $value, $moreparam, $keysuffix, $keyprefix, $morecss, $nonewbutton);
 		}

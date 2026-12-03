@@ -220,7 +220,7 @@ if ($action == 'create') {
 				$object->country = $tmparray['label'];
 			}
 			// Country
-			print $form->select_country((GETPOST('country_id', 'int') != '' ? GETPOST('country_id', 'int') : $object->country_id));
+			print $form->select_country(GETPOSTINT('country_id') ? GETPOSTINT('country_id') : $object->country_id);
 		} else {
 			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTINT($key);
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOST($key, 'none');
@@ -291,7 +291,7 @@ if (($id || $ref) && $action == 'edit') {
 				$object->country = $tmparray['label'];
 			}
 			// Country
-			print $form->select_country((GETPOST('country_id', 'int') != '' ? GETPOST('country_id', 'int') : $object->country_id));
+			print $form->select_country(GETPOSTINT('country_id') ? GETPOSTINT('country_id') : $object->country_id);
 		} else {
 			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOSTINT($key) : $object->$key;
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOSTISSET($key) ? GETPOST($key, 'none') : $object->$key;

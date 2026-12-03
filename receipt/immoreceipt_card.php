@@ -70,7 +70,7 @@ $sortfield = GETPOST('sortfield', 'alpha');
 $sortorder = GETPOST('sortorder', 'alpha');
 $page = GETPOSTISSET('pageplusone') ? (GETPOSTINT('pageplusone') - 1) : GETPOSTINT("page");
 $userid = GETPOSTINT('userid');
-$begin = GETPOST('begin', 'int');
+$begin = GETPOSTINT('begin');
 if (!$sortorder) $sortorder = "ASC";
 if (!$sortfield) $sortfield = "own.lastname";
 if (empty($page) || $page < 0 || GETPOST('button_search', 'alpha') || GETPOST('button_removefilter', 'alpha')) {
@@ -205,7 +205,7 @@ if (empty($reshook)) {
 		$receipt->fetch($id);
 		if ($receipt->status == ImmoReceipt::STATUS_VALIDATED && $receipt->paye == 0) {
 			$paiement = new ImmoPayment($db);
-			$result = $paiement->fetch(GETPOST('paiement_id', 'int'));
+			$result = $paiement->fetch(GETPOSTINT('paiement_id'));
 			if ($result > 0) {
 				$result = $paiement->delete($user); // If fetch ok and found
 				header("Location: " . $_SERVER['PHP_SELF'] . "?id=" . $id);
@@ -347,10 +347,10 @@ if (empty($reshook)) {
 		$object->chargesamount = GETPOST("chargesamount", 'alpha');
 		$object->partial_payment = GETPOST("partial_payment", 'alpha');
 		$object->fk_payment = GETPOSTINT("fk_payment");
-		$object->paye = GETPOST("paye", 'int');
+		$object->paye = GETPOSTINT("paye");
 		$object->vat_amount = GETPOST("vat_amount", 'alpha');
 		$object->vat_tx = (float) price2num(GETPOST("vat_tx", 'alpha'));
-		//$object->fk_statut = GETPOST("fk_statut", 'int');
+		//$object->fk_statut = GETPOSTINT("fk_statut");
 		$object->fk_user_creat = GETPOSTINT("fk_user_creat");
 		$object->fk_user_modif = GETPOSTINT("fk_user_modif");
 		$object->fk_user_valid = GETPOSTINT("fk_user_valid");
@@ -1000,8 +1000,8 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		if ($result < 0) {
 			setEventMessages($rent->error, $rent->errors, 'errors');
 		} else {
-			$dtStart = GETPOST('dt_start', 'int');
-			$dtEnd = GETPOST('dt_end', 'int');
+			$dtStart = GETPOSTINT('dt_start');
+			$dtEnd = GETPOSTINT('dt_end');
 			//Calcul Total Charge
 			$sql = "SELECT qty FROM " . MAIN_DB_PREFIX . "ultimateimmo_immocompteur WHERE fk_immoproperty=" . (int)$rent->fk_property;
 			$sql .= " AND date_relever='" . $db->idate($dtStart) . "'";

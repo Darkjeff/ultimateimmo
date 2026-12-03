@@ -74,8 +74,8 @@ $actl = array();
 $actl[0] = img_picto($langs->trans("Disabled"), 'switch_off');
 $actl[1] = img_picto($langs->trans("Activated"), 'switch_on');
 
-$listoffset = GETPOST('listoffset', 'int');
-$listlimit = GETPOST('listlimit', 'int') > 0 ? GETPOST('listlimit', 'int') : 1000;    // To avoid too long dictionaries
+$listoffset = GETPOSTINT('listoffset');
+$listlimit = GETPOSTINT('listlimit') > 0 ? GETPOSTINT('listlimit') : 1000;    // To avoid too long dictionaries
 $active = 1;
 
 $sortfield = GETPOST("sortfield", 'alpha');

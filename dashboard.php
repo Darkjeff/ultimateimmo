@@ -112,7 +112,7 @@ if (count($conf->modules) <= (getDolGlobalInt('MAIN_MIN_NB_ENABLED_MODULE_FOR_WA
     header("Location: ".DOL_URL_ROOT."/admin/index.php?mainmenu=home&leftmenu=setup&mesg=setupnotcomplete");
     exit;
 }
-if (GETPOST('addbox', 'int'))	// Add box (when submit is done from a form when ajax disabled)
+if (GETPOSTINT('addbox'))	// Add box (when submit is done from a form when ajax disabled)
 {
     $zone=GETPOST('areacode', 'aZ09');
     $userid=GETPOSTINT('userid');

@@ -53,7 +53,7 @@ $cancel     = GETPOST('cancel', 'aZ09');
 $backtopage = GETPOST('backtopage', 'alpha');
 $socid 		= GETPOSTINT('socid');
 $accountid	= GETPOSTINT('accountid');
-$fk_mode_reglement	= GETPOST("fk_mode_reglement", 'int');
+$fk_mode_reglement	= GETPOSTINT("fk_mode_reglement");
 $receipt_id = GETPOSTINT('receipt');
 $confirm = GETPOST('confirm', 'alpha');
 
@@ -217,7 +217,7 @@ if (empty($reshook)) {
 			header("Location: " . dol_buildpath('/ultimateimmo/receipt/immoreceipt_card.php', 1) . '?id=' . $payment->fk_receipt);
 			if ($id > 0) {
 				$label = '(CustomerReceiptPayment)';
-				if (GETPOST('type', 'int') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+				if (GETPOSTINT('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 				$result = $payment->addPaymentToBank($user, 'immopayment', $label, $payment->fk_bank, '', '');
 				if ($result <= 0) {
 					$errmsg = $payment->errors;
@@ -304,7 +304,7 @@ if (empty($reshook)) {
 								$error++;
 							} else {
 								$label = '(CustomerReceiptPayment)';
-								if (GETPOST('type', 'int') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+								if (GETPOSTINT('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 								$result = $payment->addPaymentToBank($user, 'immopayment', $label, $payment->fk_account, '', '');
 
 								if ($result <= 0) {

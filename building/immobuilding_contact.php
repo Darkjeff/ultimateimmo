@@ -68,7 +68,7 @@ $permission = $user->rights->ultimateimmo->immobuilding->write;
 
 if ($action == 'addcontact' && $permission) {
 	$contactid = (GETPOSTINT('userid') ? GETPOSTINT('userid') : GETPOSTINT('contactid'));
-	$typeid = (GETPOST('typecontact', 'int') ? GETPOST('typecontact', 'int') : GETPOST('type', 'int'));
+	$typeid = (GETPOSTINT('typecontact') ? GETPOSTINT('typecontact') : GETPOSTINT('type'));
 	$result = $object->add_contact($contactid, $typeid, GETPOST("source", 'aZ09'));
 
 	if ($result >= 0) {

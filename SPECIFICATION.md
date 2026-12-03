@@ -1612,3 +1612,20 @@ Update history:
   cast the rowids, and alpha for the dynamic dictionary
   fields of dict.php, matching the alphanohtml default the
   core relies on there.
+
+- 2026-12-03: the int filter of the previous batch was a
+  string filter in disguise: GETPOST('x', 'int') answers ''
+  when the parameter is absent or not numeric while GETPOSTINT
+  answers 0, so the 23 live calls of the batch move to the
+  wrapper. Two comparisons change shape to survive the
+  wrapper: the payment-date check of receipt/payment/
+  paiement.php becomes GETPOSTINT('reyear') <= 0 and its
+  payment-mode check !GETPOSTINT('fk_mode_reglement'), and
+  the country_id ternaries adopt the truthiness idiom of the
+  cards. The same page carried a dead comparison: the payment
+  select posts the numeric c_paiement id, so the
+  CheckTransmitter marker test against the code 'CHQ' never
+  fired (the core compares its code-based paiementcode
+  field there); the test resolves the id to its code with
+  dol_getIdFromCode() now.
+

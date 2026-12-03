@@ -112,12 +112,12 @@ if ($action == 'add_payment') {
 		exit;
 	}
 
-	if (!GETPOST('fk_mode_reglement', 'int') > 0) {
+	if (!GETPOSTINT('fk_mode_reglement')) {
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("PaymentMode"));
 		setEventMessages($mesg, null, 'errors');
 		$error++;
 	}
-	if (GETPOST('reyear', 'int') == '') {
+	if (GETPOSTINT('reyear') <= 0) {
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("Date"));
 		setEventMessages($mesg, null, 'errors');
 		$error++;
@@ -180,7 +180,7 @@ if ($action == 'add_payment') {
 
 			if (!$error) {
 				$label = '(CustomerReceiptPayment)';
-				if (GETPOST('type', 'int') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+				if (GETPOSTINT('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 				$result = $payment->addPaymentToBank($user, 'immopayment', $label, $_POST['accountid'], '', '');
 				if ($result <= 0) {
 					$errmsg = $payment->errors;
@@ -309,7 +309,7 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		print '</td></tr>';
 
 		print '<tr><td class="fieldrequired">' . $langs->trans("PaymentMode") . '</td><td colspan="2">';
-		$form->select_types_paiements((GETPOST('fk_mode_reglement', 'int') ? GETPOST('fk_mode_reglement', 'int') : $paymentstatic->fk_mode_reglement), 'fk_mode_reglement');
+		$form->select_types_paiements((GETPOSTINT('fk_mode_reglement') ? GETPOSTINT('fk_mode_reglement') : $paymentstatic->fk_mode_reglement), 'fk_mode_reglement');
 		print "</td>\n";
 		print '</tr>';
 
@@ -327,7 +327,8 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		print '<td><input name="num_paiement" type="text" value="' . $paymentnum . '"></td></tr>';
 
 		// Check transmitter
-		print '<tr><td class="' . (GETPOST('fk_mode_reglement', 'int') == 'CHQ' ? 'fieldrequired ' : '') . 'fieldrequireddyn">' . $langs->transnoentities('CheckTransmitter');
+		$paymentcode = GETPOSTINT('fk_mode_reglement') > 0 ? dol_getIdFromCode($db, GETPOSTINT('fk_mode_reglement'), 'c_paiement', 'id', 'code', 1) : '';
+		print '<tr><td class="' . ($paymentcode == 'CHQ' ? 'fieldrequired ' : '') . 'fieldrequireddyn">' . $langs->transnoentities('CheckTransmitter');
 		print '</td>';
 		print '<td><input id="fieldchqemetteur" name="chqemetteur" size="30" type="text" value="' . GETPOST('chqemetteur', 'alphanohtml') . '"></td></tr>';
 

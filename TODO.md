@@ -878,6 +878,29 @@ Warning/Deprecated/Notice now failures):
     Dolibarr 20 or newer): the dead $_SESSION['newtoken']
     fallbacks are removed.
 
+60. The int-filter GETPOST calls of the explicit-filter batch
+    (the 23 live calls of the two previous commits now go
+    through the GETPOSTINT wrapper of the core):
+    - GETPOST('x', 'int') answers '' for an absent or non
+      numeric parameter, GETPOSTINT answers 0, so two
+      comparisons change shape: the payment-date check of
+      receipt/payment/paiement.php reads
+      GETPOSTINT('reyear') <= 0 (a `== ''` test never fires
+      on an int), the payment-mode check keeps its empty()
+      meaning as !GETPOSTINT('fk_mode_reglement') (the old
+      `!GETPOST(...) > 0` chained a boolean into a numeric
+      comparison), and the country_id ternaries drop the
+      `!= ''` test for the truthiness idiom the four cards
+      already use.
+    - the CheckTransmitter label of receipt/payment/
+      paiement.php never showed its required marker:
+      select_types_paiements() with the default format posts
+      the numeric c_paiement id, so comparing the posted
+      fk_mode_reglement to the code 'CHQ' was always false
+      (the core compta/paiement.php compares its own code-
+      based paiementcode field); the test resolves the id to
+      its code with dol_getIdFromCode() now.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
