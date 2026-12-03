@@ -1,6 +1,7 @@
 <?php
 /*
  * Copyright (C) 2019-2020 Fabien Fernandes Alves   <fabien@code42.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,38 +23,17 @@
  if (! defined('NOREQUIREAJAX'))  define('NOREQUIREAJAX', '1');
  if (! defined('NOREQUIRESOC'))   define('NOREQUIRESOC', '1');
 
-// Load Dolibarr environment
-$res=0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (! $res && ! empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) { $res=@include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
-}
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp=empty($_SERVER['SCRIPT_FILENAME'])?'':$_SERVER['SCRIPT_FILENAME'];$tmp2=realpath(__FILE__); $i=strlen($tmp)-1; $j=strlen($tmp2)-1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i]==$tmp2[$j]) { $i--; $j--;
-}
-if (! $res && $i > 0 && file_exists(substr($tmp, 0, ($i+1))."/main.inc.php")) { $res=@include substr($tmp, 0, ($i+1))."/main.inc.php";
-}
-if (! $res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php")) { $res=@include dirname(substr($tmp, 0, ($i+1)))."/main.inc.php";
-}
-// Try main.inc.php using relative path
-if (! $res && file_exists("../main.inc.php")) { $res=@include "../main.inc.php";
-}
-if (! $res && file_exists("../../main.inc.php")) { $res=@include "../../main.inc.php";
-}
-if (! $res && file_exists("../../../main.inc.php")) { $res=@include "../../../main.inc.php";
-}
-if (! $res) { die("Include of main fails");
-}
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 dol_include_once('ultimateimmo/class/ultimateimmo_infobox.class.php');
 
 
 
- $boxid=GETPOST('boxid', 'int');
- $boxorder=GETPOST('boxorder');
- $userid=GETPOST('userid');
- $zone=GETPOST('zone', 'int');
- $userid=GETPOST('userid', 'int');
+ $boxid=GETPOSTINT('boxid');
+ $boxorder=GETPOST('boxorder', 'alpha');
+ $zone=GETPOST('zone', 'alpha');
+ $userid=GETPOSTINT('userid');
 
 
  /*
@@ -62,7 +42,7 @@ dol_include_once('ultimateimmo/class/ultimateimmo_infobox.class.php');
 
  top_httphead();
 
- print '<!-- Ajax page called with url '.dol_escape_htmltag($_SERVER["PHP_SELF"]).'?'.dol_escape_htmltag($_SERVER["QUERY_STRING"]).' -->'."\n";
+ print '<!-- Ajax page called with url '.dol_escape_htmltag($_SERVER["PHP_SELF"]).'?'.dol_escape_htmltag(isset($_SERVER["QUERY_STRING"]) ? $_SERVER["QUERY_STRING"] : '').' -->'."\n";
 
  // Add a box
 if ($boxid > 0 && $zone !='' && $userid > 0)
@@ -81,11 +61,11 @@ if ($boxorder && $zone != '' &&  $userid > 0)
 	// boxorder value is the target order: "A:idboxA1,idboxA2,A-B:idboxB1,idboxB2,B"
 	dol_syslog("AjaxBox boxorder=".$boxorder." zone=".$zone." userid=".$userid, LOG_DEBUG);
 
-	$result=UltimateImmoInfoBox::InfoBox::saveboxorder($db, $zone, $boxorder, $userid);
+	$result=UltimateImmoInfoBox::saveboxorder($db, $zone, $boxorder, $userid);
 	if ($result > 0)
 	{
 		$langs->load("boxes");
-		if (! GETPOST('closing'))
+		if (! GETPOST('closing', 'alpha'))
 		{
 			setEventMessages($langs->trans("BoxAdded"), null);
 		}

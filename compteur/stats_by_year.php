@@ -4,6 +4,7 @@
  * Copyright (C) 2013      Olivier Geffroy      <jeff@jeffinfo.com>
  * Copyright (C) 2018-2019 Philippe GRAND 	    <philippe.grand@atoo-net.com>
  * Copyright (C) 2020      Thomas OURSEL         <contact@ogest.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,36 +26,8 @@
  * \brief Page accueil ventilation
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) {
-	$res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
-}
-// Try main.inc.php into web root detected using web root calculated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME']; $tmp2 = realpath(__FILE__); $i = strlen($tmp) - 1; $j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--; $j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1))."/main.inc.php")) {
-	$res = @include substr($tmp, 0, ($i + 1))."/main.inc.php";
-}
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php")) {
-	$res = @include dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php";
-}
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) {
-	$res = @include "../main.inc.php";
-}
-if (!$res && file_exists("../../main.inc.php")) {
-	$res = @include "../../main.inc.php";
-}
-if (!$res && file_exists("../../../main.inc.php")) {
-	$res = @include "../../../main.inc.php";
-}
-if (!$res) {
-	die("Include of main fails");
-}
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 // Class
 require_once DOL_DOCUMENT_ROOT . "/core/lib/date.lib.php";
 dol_include_once('/ultimateimmo/class/immocompteur.class.php');
@@ -74,25 +47,25 @@ $formImmo = new FormUltimateimmo($db);
 $optioncss  = GETPOST('optioncss', 'aZ'); // Option for the css output (always '' except when 'print')
 
 $search=array();
-if (GETPOSTISSET('search_fk_immoproperty') && GETPOST('search_fk_immoproperty', 'int') != -1) {
-	$search['fk_immoproperty'] = GETPOST('search_fk_immoproperty', 'int');
+if (GETPOSTISSET('search_fk_immoproperty') && GETPOSTINT('search_fk_immoproperty') != -1) {
+	$search['fk_immoproperty'] = GETPOSTINT('search_fk_immoproperty');
 } else {
 	$search['fk_immoproperty']=0;
 }
-if (GETPOSTISSET('search_compteur_type_id') && GETPOST('search_compteur_type_id', 'int') != -1) {
-	$search['compteur_type_id'] = GETPOST('search_compteur_type_id', 'int');
+if (GETPOSTISSET('search_compteur_type_id') && GETPOSTINT('search_compteur_type_id') != -1) {
+	$search['compteur_type_id'] = GETPOSTINT('search_compteur_type_id');
 } else {
 	$search['compteur_type_id']=1;
 	$res=$compteur_type->fetchAll('','',0,0,array('active'=>1));
 	if (!is_array($res) && $res<0) {
 		setEventMessages($compteur_type->error,$compteur_type->errors,'errors');
-	}else {
+	} elseif (is_array($res) && count($res) > 0) {
 		$search['compteur_type_id']=reset($res)->id;
 	}
 
 }
 if (GETPOSTISSET('search_year')) {
-	$search['year'] = GETPOST('search_year', 'int');
+	$search['year'] = GETPOSTINT('search_year');
 } else {
 	$search['year']=dol_print_date(dol_now(),'%Y');
 }
@@ -184,11 +157,11 @@ if ($resql) {
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 print '<td class="left">';
-print $object->showInputField($object->fields['fk_immoproperty'], 'fk_immoproperty', $search['fk_immoproperty'], '', '', 'search_', 'maxwidth150', 1);
+print $object->showInputField($object->fields['fk_immoproperty'], 'fk_immoproperty', (string) $search['fk_immoproperty'], '', '', 'search_', 'maxwidth150', 1);
 print '</td>';
 
 print '<td class="left">';
-print $object->showInputField($object->fields['compteur_type_id'], 'compteur_type_id', $search['compteur_type_id'], '', '', 'search_', 'maxwidth150', 1);
+print $object->showInputField($object->fields['compteur_type_id'], 'compteur_type_id', (string) $search['compteur_type_id'], '', '', 'search_', 'maxwidth150', 1);
 print '</td>';
 print '<td colspan="5"></td>';
 // Action column

@@ -1,0 +1,301 @@
+# Instance tests of the module against a real Dolibarr: the PHPUnit files
+# of test/phpunit, one process per file, then the functional rental test
+# (every usual rental management operation once), then the page smoke
+# over every page of the module (see .ci/smoke-pages.txt). The instance
+# setup (MariaDB service, Dolibarr sources and demo dump held by the
+# actions/cache entry, demo dump retagged with install/step5.php,
+# conf.php with forced authentication) follows
+# mdeweerd/dolibarr_module_bankimport (.github/workflows/test.yml),
+# adapted to ultimateimmo: the repository root IS the module, deployed
+# as a real copy in htdocs/custom the way a developer does it.
+#
+# Version pinning of the ultimateimmo CI: the module declares
+# need_dolibarr_version 20.0 and no maximum; the test matrix runs one
+# job per Dolibarr release: 20.0.4 (latest patch of the declared
+# minimum series) and 24.0.4 (latest stable of the 24.0 series).
+name: test
+permissions:
+  contents: read
+on:
+  pull_request:
+  push:
+    branches: [mdeweerd]
+  workflow_dispatch:
+
+env:
+  DOLIBARR_ROOT: /home/runner/dolibarr
+  DOLIBARR_HTDOCS: /home/runner/dolibarr/htdocs
+  DOLIBARR_DOCUMENTS_ROOT: /home/runner/dolibarr/documents
+  # The Dolibarr release under test comes from the job matrix (env
+  # below). The demo dump ships at the .0 of the series; the guard
+  # step proves the retag with step5.php is sound for each tested tag.
+  MODULE: ultimateimmo
+  MODULE_CLASS: modUltimateimmo
+  RIGHTS_CLASS: ultimateimmo
+
+  DB_HOST: 127.0.0.1
+  DB_PORT: "3306"
+  DB_NAME: dolibarr
+  DB_USER: root
+  DB_PASSWORD: dolibarr
+
+jobs:
+  phpunit-smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # One job per Dolibarr release: latest patch of the declared
+        # minimum series, and latest stable.
+        dolibarr: ["20.0.4", "24.0.4"]
+    env:
+      DOLIBARR_TEST_REF: ${{ matrix.dolibarr }}
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: ${{ env.DB_PASSWORD }}
+          MARIADB_DATABASE: ${{ env.DB_NAME }}
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+
+      # The Dolibarr download IS the cache: keyed on the test ref, holding
+      # the extracted sources and the demo dump, so nothing Dolibarr-side
+      # is redone per pipeline unless the ref changes.
+      - name: Restore Dolibarr sources and demo dump from cache
+        id: dolibarr-cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.DOLIBARR_ROOT }}
+          key: dolibarr-test-${{ env.DOLIBARR_TEST_REF }}-v1
+          restore-keys: |
+            dolibarr-test-${{ env.DOLIBARR_TEST_REF }}-
+
+      - name: Download Dolibarr (cache miss only)
+        if: steps.dolibarr-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          ref="${DOLIBARR_TEST_REF}"
+          maj="${ref%%.*}"
+          mkdir -p "${DOLIBARR_ROOT}"
+          # Resumable and retried: a mid-transfer reset costs the remaining
+          # bytes, not the whole download.
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --continue-at - \
+            -o /tmp/dolibarr.tar.gz \
+            "https://github.com/Dolibarr/dolibarr/archive/refs/tags/${ref}.tar.gz"
+          tar -xzf /tmp/dolibarr.tar.gz -C "${DOLIBARR_ROOT}" --strip-components=1
+          rm -f /tmp/dolibarr.tar.gz
+          # The release tarball export-ignores dev/, so the demo dump is
+          # fetched separately from the blob at the same tag.
+          mkdir -p "${DOLIBARR_ROOT}/dev/initdemo"
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --continue-at - \
+            -o "${DOLIBARR_ROOT}/dev/initdemo/mysqldump_dolibarr_${maj}.0.0.sql" \
+            "https://raw.githubusercontent.com/Dolibarr/dolibarr/${ref}/dev/initdemo/mysqldump_dolibarr_${maj}.0.0.sql"
+
+      # Fail loudly when the step5.php retag would be unsound: the demo
+      # dump is the .0 of the series, so the branch must carry no x.y.z
+      # migration scripts within the same minor series.
+      - name: Guard the step5 retag against x.y.z migration scripts
+        run: |
+          set -euo pipefail
+          ref="${DOLIBARR_TEST_REF}"
+          series="${ref%.*}"
+          hits=$(find "${DOLIBARR_ROOT}/htdocs/install" \( -name "${series}.*-${series}.*.sql" -o -name "${series}.*-${series}.*.php" \) 2>/dev/null || true)
+          if [ -n "${hits}" ]; then
+            echo "FAIL: Dolibarr ${ref} carries x.y.z migration scripts for ${series};" >&2
+            echo "${hits}" >&2
+            echo "the demo dump is ${series}.0 and cannot be retagged to ${ref} with step5.php." >&2
+            exit 1
+          fi
+          echo "OK: no ${series}.x migration scripts in ${ref}; step5 retag is sound"
+
+      # Dolibarr documents its maximum PHP version in
+      # htdocs/install/check.php ($arrayphpmaxversionwarning). The matrix
+      # pins PHP 8.3 above the maximum of the 20.0.4 series on purpose:
+      # 8.3 stays inside the warning window of that check.php (the
+      # install proceeds there) and is the PHP an Ubuntu 24.04 user of
+      # that series runs, so the check step below reports that state
+      # honestly instead of failing the combination it must test.
+      - name: Derive max PHP version from the Dolibarr sources
+        run: |
+          max=$(sed -n 's/.*\$arrayphpmaxversionwarning\s*=\s*array\s*(\s*\([0-9]\+\)\s*,\s*\([0-9]\+\).*/\1.\2/p' \
+            "${DOLIBARR_ROOT}/htdocs/install/check.php")
+          if [ -z "${max}" ]; then
+            echo "Could not extract \$arrayphpmaxversionwarning from check.php"
+            exit 1
+          fi
+          echo "DOLIBARR_MAX_PHP=${max}" >> "${GITHUB_ENV}"
+          echo "Dolibarr ${DOLIBARR_TEST_REF} max PHP: ${max}"
+
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mysqli, gd, intl, zip, mbstring, curl, xml
+          coverage: none
+      - run: |
+          php -v
+          php -m | grep -ixE 'mysqli|gd|intl|zip|mbstring|curl|xml' | sort
+
+      - name: Check the PHP version against the Dolibarr maximum
+        run: |
+          installed=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
+          # exit() uses only an int as the process status: a bare
+          # version_compare bool is printed and swallowed, so the old
+          # comparison never took the FAIL branch and the OK message
+          # could lie. The answer is cast to an int by hand now.
+          if php -r 'exit(version_compare(PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION, getenv("DOLIBARR_MAX_PHP"), ">") ? 1 : 0);'; then
+            echo "OK: PHP ${installed} does not exceed the Dolibarr ${DOLIBARR_TEST_REF} documented maximum ${DOLIBARR_MAX_PHP} (htdocs/install/check.php)"
+          else
+            echo "::warning::PHP ${installed} exceeds the Dolibarr ${DOLIBARR_TEST_REF} documented maximum ${DOLIBARR_MAX_PHP} (htdocs/install/check.php); it stays inside the warning window of that check, and the job tests this combination on purpose"
+          fi
+
+      # Through bash on purpose: the executable bit in git never decides
+      # the job (run, not rely).
+      - name: Load demo database and configure the instance
+        run: |
+          set -o pipefail
+          bash .ci/scripts/setup-test-instance.sh 2>&1 | tee setup-test-instance.log
+      - name: Surface the instance setup failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s setup-test-instance.log ]; then exit 0; fi
+          tail -12 setup-test-instance.log | cut -c1-400 | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+      # The module lives at the root of this repository: the whole
+      # checkout is the module, deployed the way a developer does it.
+      # A real copy, not a symlink: module pages include main.inc.php
+      # through a relative path ("../../main.inc.php") that PHP
+      # resolves against the real script directory, and a symlink
+      # would leave that directory outside htdocs.
+      - name: Deploy the module as a real copy
+        run: |
+          mkdir -p "${DOLIBARR_HTDOCS}/custom/${MODULE}"
+          tar -C "${GITHUB_WORKSPACE}" --exclude=.git -cf - . \
+            | tar -C "${DOLIBARR_HTDOCS}/custom/${MODULE}" -xf -
+
+      # Activates the module the way Home - Setup - Modules does (which
+      # replays the activation data), then grants the module rights to
+      # the CI user, who does not implicitly hold them as an admin.
+      - name: Activate the module and grant its rights
+        run: |
+          set -o pipefail
+          php .ci/scripts/activate-module.php 2>&1 | tee activate-module.log
+      - name: Surface the activation failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s activate-module.log ]; then exit 0; fi
+          tail -12 activate-module.log | cut -c1-400 | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+      # The MCP server of the core ai module activates with the module
+      # (the activation step enables the ai module and seeds
+      # AI_MCP_ENABLED, AI_MCP_API_KEY and AI_MCP_USER_ID on the
+      # releases carrying it). A gate with the minimum number of
+      # calls right after the activation: a broken activation fails
+      # here with its own message instead of surfacing as unrelated
+      # MCP failures later in the api smoke. On 20.0.4 the ai module
+      # does not exist, the script reports the skip and passes.
+      - name: MCP server activation smoke
+        run: |
+          set -o pipefail
+          bash .ci/scripts/mcp-smoke.sh 2>&1 | tee mcp-smoke.log
+      - name: Surface the MCP activation smoke failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s mcp-smoke.log ]; then exit 0; fi
+          grep -aE 'ERROR:|PHP (Fatal|Parse|Warning|Deprecated|Notice)|Uncaught' mcp-smoke.log | head -30 > /tmp/mcp-smoke-lines.log || true
+          if [ ! -s /tmp/mcp-smoke-lines.log ]; then tail -12 mcp-smoke.log > /tmp/mcp-smoke-lines.log; fi
+          cut -c1-400 /tmp/mcp-smoke-lines.log | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+      # One process per test file: a fatal in one file takes that file
+      # down, not the whole suite. The test files bootstrap themselves
+      # against the htdocs of this instance (TARGET_HTDOCS).
+      - name: Run the PHPUnit test files
+        run: |
+          set -euo pipefail
+          curl -fsSLo phpunit.phar https://phar.phpunit.de/phpunit-9.6.29.phar
+          chmod +x phpunit.phar
+          shopt -s nullglob
+          files=(test/phpunit/*Test.php)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No PHPUnit test file yet; the page smoke below is the instance check of today."
+          else
+            failed=""; passed=0
+            : > phpunit.log
+            for file in "${files[@]}"; do
+              name=$(basename "${file}")
+              echo "==== ${name}" | tee -a phpunit.log
+              if php phpunit.phar --no-configuration --testdox "${file}" 2>&1 | tee -a phpunit.log; then
+                passed=$((passed + 1))
+              else
+                failed="${failed} ${name}"
+              fi
+            done
+            echo "${passed} test file(s) passed" | tee -a phpunit.log
+            if [ -n "${failed}" ]; then
+              echo "Failed test files:${failed}" | tee -a phpunit.log
+              exit 1
+            fi
+          fi
+      - name: Surface the PHPUnit failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s phpunit.log ]; then exit 0; fi
+          grep -aE '✘|⚠|Failed asserting|PHP (Fatal|Parse|Warning|Deprecated|Notice)|Uncaught|Error:|Exception' phpunit.log | head -40 > /tmp/phpunit-lines.log || true
+          if [ ! -s /tmp/phpunit-lines.log ]; then tail -30 phpunit.log > /tmp/phpunit-lines.log; fi
+          cut -c1-400 /tmp/phpunit-lines.log | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+      # Every usual rental management operation runs at least once
+      # against the real instance: owner, property, building, renter,
+      # rent, receipt, payment, cost, update of the rent, then the
+      # deletion of everything. The script wipes its own leftovers first,
+      # so it is re-iterable.
+      - name: Run the functional rental test
+        run: |
+          set -o pipefail
+          php .ci/scripts/functional-rental-test.php 2>&1 | tee functional-rental.log
+      - name: Surface the functional test failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s functional-rental.log ]; then exit 0; fi
+          grep -aE 'FAIL:|PHP (Warning|Deprecated|Notice|Fatal|Parse)|Uncaught|TypeError' functional-rental.log | head -30 > /tmp/functional-lines.log || true
+          if [ ! -s /tmp/functional-lines.log ]; then tail -12 functional-rental.log > /tmp/functional-lines.log; fi
+          cut -c1-400 /tmp/functional-lines.log | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+      # Every page of the module has to open: 200, no PHP error in the
+      # body or the server log, and the marker of an allowed view on
+      # each page (a forbidden zone answers 200 as well).
+      - name: Page smoke
+        run: |
+          set -o pipefail
+          bash .ci/scripts/smoke-pages.sh 2>&1 | tee page-smoke.log
+      - name: Surface the page smoke failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s page-smoke.log ]; then exit 0; fi
+          grep -aE 'ERROR:|PHP (Fatal|Parse|Warning|Deprecated|Notice)|Uncaught' page-smoke.log | head -30 > /tmp/smoke-lines.log || true
+          if [ ! -s /tmp/smoke-lines.log ]; then tail -12 page-smoke.log > /tmp/smoke-lines.log; fi
+          cut -c1-400 /tmp/smoke-lines.log | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+      - name: Provide server log as artifact
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: dolibarr-server-log-${{ matrix.dolibarr }}
+          path: |
+            php-server.log
+            mcp-server.log
+          retention-days: 2

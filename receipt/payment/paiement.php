@@ -2,6 +2,7 @@
 /* Copyright (C) 2001-2006  Rodolphe Quiedeville    <rodolphe@quiedeville.org>
  * Copyright (C) 2004-2017  Laurent Destailleur     <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021  Philippe GRAND          <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,27 +24,8 @@
  *	\brief      Payment page for customers invoices
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include($_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include(substr($tmp, 0, ($i + 1)) . "/main.inc.php");
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php");
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) $res = @include("../main.inc.php");
-if (!$res && file_exists("../../main.inc.php")) $res = @include("../../main.inc.php");
-if (!$res && file_exists("../../../main.inc.php")) $res = @include("../../../main.inc.php");
-if (!$res && file_exists("../../../../main.inc.php")) $res = @include("../../../../main.inc.php");
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../../core/bootstrap.php';
 
 dol_include_once('/ultimateimmo/class/immopayment.class.php');
 dol_include_once('/ultimateimmo/class/immoreceipt.class.php');
@@ -59,18 +41,18 @@ require_once DOL_DOCUMENT_ROOT . '/societe/class/societe.class.php';
 // Load translation files required by the page
 $langs->loadLangs(array('companies', 'bills', 'banks'));
 
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref		= GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $confirm	= GETPOST('confirm', 'alpha');
 
-$accountid	= GETPOST('accountid', 'int');
+$accountid	= GETPOSTINT('accountid');
 $paymentnum	= GETPOST('num_paiement', 'alpha');
-$socid      = GETPOST('socid', 'int');
+$socid      = GETPOSTINT('socid');
 
 $sortfield	= GETPOST('sortfield', 'alpha');
 $sortorder	= GETPOST('sortorder', 'alpha');
-$page		= GETPOST('page', 'int');
+$page		= GETPOSTINT('page');
 
 $amounts = array();
 $amountsresttopay = array();
@@ -124,18 +106,18 @@ $form = new Form($db);
 if ($action == 'add_payment') {
 	$error = 0;
 //var_dump($id);exit;
-	if (GETPOST('cancel')) {
+	if (GETPOST('cancel', 'alpha')) {
 		$loc = dol_buildpath("/ultimateimmo/receipt/immoreceipt_card.php", 1) . '?id=' . $id;
 		header("Location: " . $loc);
 		exit;
 	}
 
-	if (!GETPOST('fk_mode_reglement') > 0) {
+	if (!GETPOSTINT('fk_mode_reglement')) {
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("PaymentMode"));
 		setEventMessages($mesg, null, 'errors');
 		$error++;
 	}
-	if (GETPOST('reyear') == '') {
+	if (GETPOSTINT('reyear') <= 0) {
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("Date"));
 		setEventMessages($mesg, null, 'errors');
 		$error++;
@@ -147,7 +129,7 @@ if ($action == 'add_payment') {
 	}
 
 	if (!$error) {
-		$date_payment = dol_mktime(12, 0, 0, GETPOST('remonth'), GETPOST('reday'), GETPOST('reyear'));
+		$date_payment = dol_mktime(12, 0, 0, GETPOSTINT('remonth'), GETPOSTINT('reday'), GETPOSTINT('reyear') );
 		$paymentid = 0;
 
 		// Read possible payments
@@ -173,7 +155,7 @@ if ($action == 'add_payment') {
 			$result = $receipt->fetch($id);
 
 			$payment->ref          = $receipt->ref;
-			$payment->rowid        = $id;
+			$payment->rowid        = (int) $id;
        		$payment->fk_receipt   = $receipt->rowid;
 			$payment->fk_rent	   = $receipt->fk_rent;
 			$payment->fk_property  = $receipt->fk_property;
@@ -182,10 +164,10 @@ if ($action == 'add_payment') {
 			$payment->fk_owner     = $receipt->fk_owner;
 			$payment->date_payment = $date_payment;
 			$payment->amounts      = $amounts;   // Tableau de montant
-			$payment->fk_mode_reglement  = GETPOST('fk_mode_reglement', 'int');
-			$payment->fk_bank  = GETPOST('fk_bank', 'int');
-			$payment->num_payment  = GETPOST('num_payment', 'int');
-			$payment->note_public  = GETPOST('note_public', 'string');
+			$payment->fk_mode_reglement  = GETPOSTINT('fk_mode_reglement');
+			$payment->fk_bank  = GETPOSTINT('fk_bank');
+			$payment->num_payment  = GETPOST('num_payment', 'alpha');
+			$payment->note_public  = GETPOST('note_public', 'restricthtml');
 
 			if (!$error) {
 				$paymentid = $payment->create($user);
@@ -198,7 +180,7 @@ if ($action == 'add_payment') {
 
 			if (!$error) {
 				$label = '(CustomerReceiptPayment)';
-				if (GETPOST('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+				if (GETPOSTINT('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 				$result = $payment->addPaymentToBank($user, 'immopayment', $label, $_POST['accountid'], '', '');
 				if ($result <= 0) {
 					$errmsg = $payment->errors;
@@ -298,6 +280,8 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		print '<tr><td>' . $langs->trans("Renter") . "</td><td colspan=\"2\">" . $staticrenter->ref . "</td></tr>\n";
 
 		// Total amount
+		$outputlangs = $langs;
+		$sumpaid = 0;
 		print '<tr><td>' . $langs->trans("Amount") . "</td><td colspan=\"2\">" . price($receipt->total_amount, 0, $outputlangs, 1, -1, -1, $conf->currency) . '</td></tr>';
 
 		$sql = "SELECT sum(p.amount) as total";
@@ -312,20 +296,20 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		}
 
 		print '<tr><td>' . $langs->trans("AlreadyPaid") . '</td><td colspan="2">' . price($sumpaid, 0, $outputlangs, 1, -1, -1, $conf->currency) . '</td></tr>';
-		print '<tr><td class="tdtop">' . $langs->trans("RemainderToPay") . '</td><td colspan="2">' . price($receipt->total_amount - $sumpaid, 0, $outputlangs, 1, -1, -1, $conf->currency) . '</td></tr>';
+		print '<tr><td class="tdtop">' . $langs->trans("RemainderToPay") . '</td><td colspan="2">' . price((float) $receipt->total_amount - $sumpaid, 0, $outputlangs, 1, -1, -1, $conf->currency) . '</td></tr>';
 
 		print '<tr class="liste_titre">';
 		print "<td colspan=\"3\">" . $langs->trans("Payment") . '</td>';
 		print '</tr>';
 
 		print '<tr><td><span class="fieldrequired">' . $langs->trans('Date') . '</span></td><td>';
-		$date_payment = dol_mktime(12, 0, 0, $_POST['remonth'], $_POST['reday'], $_POST['reyear']);
+		$date_payment = dol_mktime(12, 0, 0, (int) $_POST['remonth'], (int) $_POST['reday'], (int) $_POST['reyear'] );
 		$datepayment = empty($conf->global->MAIN_AUTOFILL_DATE) ? (empty($_POST["remonth"]) ? -1 : $date_payment) : 0;
 		print $form->selectDate($datepayment, '', '', '', '', "add_payment", 1, 1);
 		print '</td></tr>';
 
 		print '<tr><td class="fieldrequired">' . $langs->trans("PaymentMode") . '</td><td colspan="2">';
-		$form->select_types_paiements((GETPOST('fk_mode_reglement') ? GETPOST('fk_mode_reglement') : $paymentstatic->fk_mode_reglement), 'fk_mode_reglement');
+		$form->select_types_paiements((GETPOSTINT('fk_mode_reglement') ? GETPOSTINT('fk_mode_reglement') : $paymentstatic->fk_mode_reglement), 'fk_mode_reglement');
 		print "</td>\n";
 		print '</tr>';
 
@@ -343,7 +327,8 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		print '<td><input name="num_paiement" type="text" value="' . $paymentnum . '"></td></tr>';
 
 		// Check transmitter
-		print '<tr><td class="' . (GETPOST('fk_mode_reglement') == 'CHQ' ? 'fieldrequired ' : '') . 'fieldrequireddyn">' . $langs->transnoentities('CheckTransmitter');
+		$paymentcode = GETPOSTINT('fk_mode_reglement') > 0 ? dol_getIdFromCode($db, GETPOSTINT('fk_mode_reglement'), 'c_paiement', 'id', 'code', 1) : '';
+		print '<tr><td class="' . ($paymentcode == 'CHQ' ? 'fieldrequired ' : '') . 'fieldrequireddyn">' . $langs->transnoentities('CheckTransmitter');
 		print '</td>';
 		print '<td><input id="fieldchqemetteur" name="chqemetteur" size="30" type="text" value="' . GETPOST('chqemetteur', 'alphanohtml') . '"></td></tr>';
 
@@ -410,13 +395,13 @@ if (GETPOST('action', 'aZ09') == 'create') {
 
 			print '<td class="right">' . price($sumpaid) . "</td>";
 
-			print '<td class="right">' . price($objp->total_amount - $sumpaid) . "</td>";
+			print '<td class="right">' . price((float) $objp->total_amount - $sumpaid) . "</td>";
 
 			print '<td class="center">';
 			if ($sumpaid < $objp->total_amount) {
 				$namef = "amount_" . $objp->id;
 				if (!empty($conf->use_javascript_ajax)) {
-					print img_picto("Auto fill", 'rightarrow', "class='AutoFillAmout' data-rowname='".$namef."' data-value='".($objp->total_amount - $sumpaid)."'");
+					print img_picto("Auto fill", 'rightarrow', "class='AutoFillAmout' data-rowname='".$namef."' data-value='".((float) $objp->total_amount - $sumpaid)."'");
 				}
 				print '<input type="text" size="8" name="' . $namef . '" required="required">';
 			} else {

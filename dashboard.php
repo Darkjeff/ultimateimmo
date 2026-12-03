@@ -2,6 +2,7 @@
 /*
  * Copyright (C) 2019-2022 Fabien Fernandes Alves   <fabien@code42.fr>
  * Copyright (C) 2019-2022 Florian HENRY   <florian.henry@scopen.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,28 +24,8 @@
  *    \brief      Home page of ultimateimmo top menu
  */
 
-// Load Dolibarr environment
-$res=0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (! $res && ! empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) { $res=@include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
-}
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp=empty($_SERVER['SCRIPT_FILENAME'])?'':$_SERVER['SCRIPT_FILENAME'];$tmp2=realpath(__FILE__); $i=strlen($tmp)-1; $j=strlen($tmp2)-1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i]==$tmp2[$j]) { $i--; $j--;
-}
-if (! $res && $i > 0 && file_exists(substr($tmp, 0, ($i+1))."/main.inc.php")) { $res=@include substr($tmp, 0, ($i+1))."/main.inc.php";
-}
-if (! $res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php")) { $res=@include dirname(substr($tmp, 0, ($i+1)))."/main.inc.php";
-}
-// Try main.inc.php using relative path
-if (! $res && file_exists("../main.inc.php")) { $res=@include "../main.inc.php";
-}
-if (! $res && file_exists("../../main.inc.php")) { $res=@include "../../main.inc.php";
-}
-if (! $res && file_exists("../../../main.inc.php")) { $res=@include "../../../main.inc.php";
-}
-if (! $res) { die("Include of main fails");
-}
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/core/bootstrap.php';
 
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formother.class.php';
 dol_include_once('ultimateimmo/class/ultimateimmo_infobox.class.php');
@@ -131,14 +112,14 @@ if (count($conf->modules) <= (getDolGlobalInt('MAIN_MIN_NB_ENABLED_MODULE_FOR_WA
     header("Location: ".DOL_URL_ROOT."/admin/index.php?mainmenu=home&leftmenu=setup&mesg=setupnotcomplete");
     exit;
 }
-if (GETPOST('addbox'))	// Add box (when submit is done from a form when ajax disabled)
+if (GETPOSTINT('addbox'))	// Add box (when submit is done from a form when ajax disabled)
 {
     $zone=GETPOST('areacode', 'aZ09');
-    $userid=GETPOST('userid', 'int');
+    $userid=GETPOSTINT('userid');
     $boxorder=GETPOST('boxorder', 'aZ09');
     $boxorder.=GETPOST('boxcombo', 'aZ09');
 
-    $result=UltimateImmoInfoBox::saveboxorder($db, $zone, $boxorder, $userid);
+    $result=UltimateImmoInfoBox::saveboxorder($db, $zone, $boxorder, (int) $userid);
     if ($result > 0) setEventMessages($langs->trans("BoxAdded"), null);
 }
 
@@ -227,7 +208,7 @@ if ($user->rights->ultimateimmo->read) {
 				$lineData[]=array(
 					'title' => $objp->nom,
 					'value' => price($objp->totalbalance),
-					'url' => dol_buildpath('custom/ultimateimmo/payment/immopayment_card.php', 1).'?action=createall&search_renter='.urlencode($objp->nom));
+					'url' => dol_buildpath('custom/ultimateimmo/payment/immopayment_card.php', 1).'?actionlist=createall&search_renter='.urlencode($objp->nom));
 			}
 
 			$globalboxes[] = array('name' => strtoupper($langs->trans('RenterLetToPay')), 'color' => '#C19875',
@@ -264,7 +245,7 @@ $db->close();
  *
  * @param   User    $user           Object User
  * @param   String  $areacode       Code of area for pages ('0'=value for Home page)
- * @return  array
+ * @return  array<int|string, mixed>
  */
 function UltimateImmoGetBoxesArea($user, $areacode)
 {
@@ -308,11 +289,7 @@ function UltimateImmoGetBoxesArea($user, $areacode)
         // Class Form must have been already loaded
         $selectboxlist.='<!-- Form with select box list -->'."\n";
         $selectboxlist.='<form id="addbox" name="addbox" method="POST" action="'.$_SERVER["PHP_SELF"].'" style="display:inline">';
-        if ((float) DOL_VERSION >= 11) {
-            $selectboxlist.='<input type="hidden" name="token" value="' . newToken() . '">';
-        } else {
-            $selectboxlist='<input type="hidden" name="token" value="'.$_SESSION['newtoken'].'">';
-        }
+        $selectboxlist.='<input type="hidden" name="token" value="' . newToken() . '">';
         $selectboxlist.='<input type="hidden" name="addbox" value="addbox">';
         $selectboxlist.='<input type="hidden" name="userid" value="'.$user->id.'">';
         $selectboxlist.='<input type="hidden" name="areacode" value="'.$areacode.'">';

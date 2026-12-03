@@ -2,6 +2,7 @@
 /* Copyright (C) 2013		Olivier Geffroy		<jeff@jeffinfo.com>
  * Copyright (C) 2015-2016	Alexandre Spangaro	<aspangaro@zendsi.com>
  * Copyright (C) 2018-2021 	Philippe GRAND 	    <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,26 +23,8 @@
  * \ingroup ultimateimmo
  * \brief   Equipement page
  */
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include($_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include(substr($tmp, 0, ($i + 1)) . "/main.inc.php");
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php");
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) $res = @include("../main.inc.php");
-if (!$res && file_exists("../../main.inc.php")) $res = @include("../../main.inc.php");
-if (!$res && file_exists("../../../main.inc.php")) $res = @include("../../../main.inc.php");
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 global $db, $langs, $user, $conf;
 
@@ -58,7 +41,7 @@ $langs->loadLangs(array("admin", "ultimateimmo@ultimateimmo"));
 // Parameters
 $action = GETPOST('action', 'alpha');
 $backtopage = GETPOST('backtopage', 'alpha');
-$id = GETPOST('rowid') ? GETPOST('rowid', 'int') : GETPOST('id', 'int');
+$id = GETPOSTINT('rowid') ? GETPOSTINT('rowid') : GETPOSTINT('id');
 
 // Security check
 if (! $user->rights->ultimateimmo->read) {
@@ -84,7 +67,7 @@ if ($action=='save') {
 	if (!empty($object->lines)) {
 		$total=0;
 		foreach($object->lines as $property) {
-			$total +=(int)GETPOST('property_'.$property->id,'int');
+			$total +=GETPOSTINT('property_'.$property->id);
 
 		}
 		if ($total!==1000) {
@@ -99,7 +82,7 @@ if ($action=='save') {
 				} elseif (count($data) > 1) {
 					setEventMessages('ProblemInTableSpread', null, 'errors');
 				} elseif (!empty($data)) {
-					reset($data)->percent_application = GETPOST('property_' . $property->id, 'int');
+					reset($data)->percent_application = GETPOSTINT('property_' . $property->id);
 					$result = reset($data)->update($user);
 					if ($result < 0) {
 						setEventMessages(reset($data)->error, reset($data)->errors, 'errors');
@@ -108,7 +91,7 @@ if ($action=='save') {
 					$spreadDataNew = new ImmoSpreadZone($db);
 					$spreadDataNew->fk_property_parent=$object->id;
 					$spreadDataNew->fk_property_child=$property->id;
-					$spreadDataNew->percent_application=GETPOST('property_' . $property->id, 'int');
+					$spreadDataNew->percent_application=price2num(GETPOSTINT('property_' . $property->id));
 					$resultCreate = $spreadDataNew->create($user);
 					if ($result < 0) {
 						setEventMessages($spreadDataNew->error, $spreadDataNew->errors, 'errors');
@@ -135,7 +118,7 @@ if ($result < 0) {
 }
 
 $page_name = $langs->trans("Property") . '|' . $langs->trans("Equipement");
-llxheader('', $langs->trans($page_name), '');
+llxHeader('', $langs->trans($page_name), '');
 
 // Configuration header
 $head = immopropertyPrepareHead($object);
@@ -196,7 +179,7 @@ if (!empty($object->lines)) {
 		print '</td>';
 		print '<td align="center" width="100">';
 
-		$value_millieme=GETPOST('property_'.$property->id,'int');
+		$value_millieme=GETPOSTINT('property_'.$property->id);
 		$spreadData = new ImmoSpreadZone($db);
 		$data = $spreadData->fetchAll('','',0,0, array('t.fk_property_parent'=>$object->id, 't.fk_property_child'=>$property->id));
 		if (!is_array($data) && $data<0) {
@@ -213,7 +196,7 @@ if (!empty($object->lines)) {
 
 	print '</table>';
 
-	print $form->buttonsSaveCancel("Save");
+	print $html->buttonsSaveCancel("Save");
 	print '</form>';
 }
 

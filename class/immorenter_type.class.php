@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017  Laurent Destailleur <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2020 Philippe GRAND  <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -41,11 +42,11 @@ class ImmoRenter_Type extends CommonObject
 	 */
 	public $table_element = 'ultimateimmo_immorenter_type';
 	/**
-	 * @var int  Does immorenter_type support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immorenter_type support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immorenter_type support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immorenter_type support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -74,7 +75,7 @@ class ImmoRenter_Type extends CommonObject
 
 	// BEGIN MODULEBUILDER PROPERTIES
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string,array{type:string,label:string,enabled:int<0,2>|string,position:int,visible:int<-6,6>|string,langfile?:string,notnull?:int<-1,1>,noteditable?:int<0,1>,alwayseditable?:int<0,1>|string,default?:string|int,index?:int<0,1>,foreignkey?:string,searchall?:int<0,1>,isameasure?:int<0,1>,css?:string,cssview?:string,csslist?:string,help?:string,helplist?:string,showoncombobox?:int<0,4>|string,disabled?:int<0,1>|string,arrayofkeyval?:array<int|string,string>,autofocusoncreate?:int<0,1>,comment?:string,copytoclipboard?:int<1,2>,validate?:int<0,1>|string,showonheader?:int<0,1>,searchmulti?:int<0,1>,picto?:string,required?:int<0,1>,placeholder?:string}>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields=array(
 		'rowid' => array('type'=>'integer', 'label'=>'TechnicalID', 'enabled'=>1, 'visible'=>-1, 'position'=>1, 'notnull'=>1, 'index'=>1, 'comment'=>"Id",),
@@ -91,10 +92,22 @@ class ImmoRenter_Type extends CommonObject
 		'import_key' => array('type'=>'varchar(14)', 'label'=>'ImportId', 'enabled'=>1, 'visible'=>-2, 'position'=>1000, 'notnull'=>-1,),
 		'status' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>1, 'position'=>1000, 'notnull'=>1, 'index'=>1, 'arrayofkeyval'=>array('0'=>'Draft', '1'=>'Active', '-1'=>'Cancel')),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
+	/**
+	 * @var string Label
+	 */
 	public $label;
+	/**
+	 * @var string Renters
+	 */
 	public $renters;
+	/**
+	 * @var int Rent OK
+	 */
 	public $rentok;
 	public $note_public;
 	public $note_private;
@@ -111,23 +124,23 @@ class ImmoRenter_Type extends CommonObject
 	// If this object has a subtable with lines
 
 	/**
-	 * @var int    Name of subtable line
+	 * ~var int    Name of subtable line
 	 */
 	//public $table_element_line = 'immorenter_typedet';
 	/**
-	 * @var int    Field with ID of parent key if this field has a parent
+	 * ~var int    Field with ID of parent key if this field has a parent
 	 */
 	//public $fk_element = 'fk_immorenter_type';
 	/**
-	 * @var int    Name of subtable class that manage subtable lines
+	 * ~var int    Name of subtable class that manage subtable lines
 	 */
 	//public $class_element_line = 'ImmoRenter_Typeline';
 	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
 	 */
 	//protected $childtables=array('immorenter_typedet');
 	/**
-	 * @var ImmoRenter_TypeLine[]     Array of subtable lines
+	 * ~var ImmoRenter_TypeLine[]     Array of subtable lines
 	 */
 	//public $lines = array();
 
@@ -140,7 +153,7 @@ class ImmoRenter_Type extends CommonObject
 	 */
 	public function __construct(DoliDB $db)
 	{
-		global $conf, $user;
+		global $conf, $user, $langs;
 
 		$this->db = $db;
 		$this->status = 1;
@@ -177,10 +190,10 @@ class ImmoRenter_Type extends CommonObject
 	 * Create object into database
 	 *
 	 * @param  User $user      User that creates
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
-	public function create(User $user, $notrigger = false)
+	public function create(User $user, $notrigger = 0)
 	{
 		return $this->createCommon($user, $notrigger);
 	}
@@ -239,7 +252,7 @@ class ImmoRenter_Type extends CommonObject
 	 *
 	 * @param int    $id   Id object
 	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -251,7 +264,7 @@ class ImmoRenter_Type extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	/*public function fetchLines()
 	{
@@ -266,10 +279,10 @@ class ImmoRenter_Type extends CommonObject
 	 * Update object into database
 	 *
 	 * @param  User $user      User that modifies
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function update(User $user, $notrigger = false)
+	public function update(User $user, $notrigger = 0)
 	{
 		return $this->updateCommon($user, $notrigger);
 	}
@@ -278,10 +291,10 @@ class ImmoRenter_Type extends CommonObject
 	 * Delete object in database
 	 *
 	 * @param User $user       User that deletes
-	 * @param bool $notrigger  false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function delete(User $user, $notrigger = false)
+	public function delete(User $user, $notrigger = 0)
 	{
 		return $this->deleteCommon($user, $notrigger);
 	}
@@ -289,7 +302,7 @@ class ImmoRenter_Type extends CommonObject
 	/**
 	 *  Return list of renters' type
 	 *
-	 *  @return 	array	List of types of renters
+	 *  @return 	array<int|string, mixed>	List of types of renters
 	 */
 	function liste_array()
 	{
@@ -325,62 +338,6 @@ class ImmoRenter_Type extends CommonObject
 		return $rentertypes;
 	}
 	
-	/**
-	 * 	Return array of Renter objects for renter type this->id (or all if this->id not defined)
-	 *
-	 * 	@param	string	$excludefilter		Filter to exclude
-	 *  @param	int		$mode				0=Return array of renter instance
-	 *  									1=Return array of renter instance without extra data
-	 *  									2=Return array of renters id only
-	 * 	@return	mixed						Array of renters or -1 on error
-	 */
-	function listRentersForRenterType($excludefilter='', $mode=0)
-	{
-		global $conf, $user;
-
-		$ret=array();
-
-		$sql = "SELECT a.rowid";
-		$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immorenter as a";
-		$sql.= " WHERE a.entity IN (".getEntity('immorenter').")";
-		$sql.= " AND a.fk_immorenter_type = ".$this->id;
-		if (! empty($excludefilter)) $sql.=' AND ('.$excludefilter.')';
-
-		dol_syslog(get_class($this)."::listUsersForGroup", LOG_DEBUG);
-		$resql = $this->db->query($sql);
-		if ($resql)
-		{
-			while ($obj = $this->db->fetch_object($resql))
-			{
-				if (! array_key_exists($obj->rowid, $ret))
-				{
-					if ($mode < 2)
-					{
-						$renterstatic=new ImmoRenter($this->db);
-						if ($mode == 1) {
-							$renterstatic->fetch($obj->rowid,'','','',false, false);
-						} else {
-							$renterstatic->fetch($obj->rowid);
-						}
-						$ret[$obj->rowid]=$renterstatic;
-					}
-					else $ret[$obj->rowid]=$obj->rowid;
-				}
-			}
-
-			$this->db->free($resql);
-
-			$this->renters=$ret;
-
-			return $ret;
-		}
-		else
-		{
-			$this->error=$this->db->lasterror();
-			return -1;
-		}
-	}
-
 
 
 	/**
@@ -502,6 +459,7 @@ class ImmoRenter_Type extends CommonObject
 			if ($status == 1) return $langs->trans('Enabled').' '.img_picto($langs->trans('Enabled'),'statut4');
 			if ($status == 0) return $langs->trans('Disabled').' '.img_picto($langs->trans('Disabled'),'statut5');
 		}
+		return '';
 	}
 
 	/**

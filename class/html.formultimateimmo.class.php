@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2013-2014  Florian Henry   	<florian.henry@open-concept.pro>
  * Copyright (C) 2015 		Alexandre Spangaro  <aspangaro@zendsi.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -62,9 +63,6 @@ class FormUltimateimmo extends Form
 		$out='';
 
 		$sql = "SELECT t.rowid, t.code, t.label, t.active FROM ".MAIN_DB_PREFIX."c_ultimateimmo_immoproperty_type as t";
-		if (! empty($filter)) {
-			$sql .= ' WHERE ' . $filter;
-		}
 		$sql .= " ORDER BY t.label";
 
 		dol_syslog(get_class($this) . "::select_type_property", LOG_DEBUG);
@@ -127,6 +125,10 @@ class FormUltimateimmo extends Form
 	 *  @param  string	$selected   	Juridique code preselected
 	 * 	@param	string	$htmlname		Name of HTML select combo field
 	 *  @param  string  $morecss        Add more css on SELECT element
+	 *  @param  string  $usecodeaskey   '0'=id as key (default), '1'=code as key
+	 *  @param  int     $showempty      1=add an empty value line, 0=no empty line
+	 *  @param  int     $disablefavorites 1=Do not show the favorite entries
+	 *  @param  int     $addspecialentries 1=Add the special entries
 	 *  @return	string					String with HTML select
 	 */
 	public function select_juridique($selected = '', $htmlname = 'juridique_id', $morecss = 'maxwidth100', $usecodeaskey = '', $showempty = 1, $disablefavorites = 0, $addspecialentries = 0)
@@ -140,8 +142,7 @@ class FormUltimateimmo extends Form
 		$favorite=array();
 		$label=array();
 		$atleastonefavorite=0;
-
-		if (! $rowid) return '';
+		$maxlength = 0; // dol_trunc() below needs a length, the core selects use 0
 
 		$sql = "SELECT rowid, code, label FROM ".MAIN_DB_PREFIX."c_ultimateimmo_juridique";
 		$sql.= " WHERE active > 0";
@@ -150,7 +151,7 @@ class FormUltimateimmo extends Form
 		$resql=$db->query($sql);
 		if ($resql)
 		{
-			$out.= '<select id="select'.$htmlname.'" class="flat maxwidth200onsmartphone selectjuridique'.($morecss?' '.$morecss:'').'" name="'.$htmlname.'" '.$htmloption.'>';
+			$out.= '<select id="select'.$htmlname.'" class="flat maxwidth200onsmartphone selectjuridique'.($morecss?' '.$morecss:'').'" name="'.$htmlname.'">';
 			$num = $db->num_rows($resql);
 			$i = 0;
 			if ($num)
@@ -158,6 +159,9 @@ class FormUltimateimmo extends Form
 				while ($i < $num)
 				{
 					$obj = $this->db->fetch_object($resql);
+					if (!$obj) {
+						break;
+					}
 					$juridiqueArray[$i]['rowid'] = $obj->rowid;
 					$juridiqueArray[$i]['code'] = $obj->code;
 					$juridiqueArray[$i]['label'] = $obj->label;
@@ -168,7 +172,7 @@ class FormUltimateimmo extends Form
 				}
 
 				if (empty($disablefavorites)) array_multisort($favorite, SORT_DESC, $label, SORT_ASC, $juridiqueArray);
-				else $juridiqueArray = dol_sort_array($juridiqueArray, 'label');
+				else $juridiqueArray = dol_sort_array($juridiqueArray, 'label'); // @phpstan-ignore function.unresolvableReturnType, argument.unresolvableType (the Object|false phpdoc of the core DoliDB::fetch_object keeps this array unresolvable for the core generic)
 
 				if ($showempty)
 				{
@@ -224,13 +228,13 @@ class FormUltimateimmo extends Form
 	 *    										'2'=Return code from id,
 	 *    										'3'=Return id from code,
 	 * 	   										'all'=Return array('id'=>,'code'=>,'label'=>)
-	 *    @param      DoliDB	$dbtouse       	Database handler (using in global way may fail because of conflicts with some autoload features)
-	 *    @param      Translate	$outputlangs	Langs object for output translation
+	 *    @param      DoliDB|null	$dbtouse       	Database handler (using in global way may fail because of conflicts with some autoload features)
+	 *    @param      Translate|null	$outputlangs	Langs object for output translation
 	 *    @param      int		$entconv       	0=Return value without entities and not converted to output charset, 1=Ready for html output
-	 *    @param      int		$searchlabel    Label of Juridique to search (warning: searching on label is not reliable)
+	 *    @param      string		$searchlabel    Label of Juridique to search (warning: searching on label is not reliable)
 	 *    @return     mixed       				Integer with Juridique id or String with Juridique code or translated Juridique name or Array('id','code','label') or 'NotDefined'
 	 */
-	public function getJuridique($searchkey, $withcode = '', $dbtouse = 0, $outputlangs = '', $entconv = 1, $searchlabel = '')
+	public function getJuridique($searchkey, $withcode = '', $dbtouse = null, $outputlangs = null, $entconv = 1, $searchlabel = '')
 	{
 		global $db,$langs;
 
@@ -313,13 +317,23 @@ class FormUltimateimmo extends Form
 				return $langs->trans("NotDefined");
 			}
 		}
+
+		return '';
 	}
 
+	/**
+	 * Show a HTML select of the years with costs to adjust
+	 *
+	 * @param   string  $selected   Value preselected
+	 * @param   string  $htmlname    Name of the HTML select field
+	 * @return  void
+	 */
 	public function selectYearImmoCost($selected = '', $htmlname = 'selectyearcost')
 	{
-		global $conf;
+		global $conf, $langs;
 		if (empty($conf->global->ULTIMATEIMMO_TYPECOST_ADJUST)) {
-			setEventMessage('Missing configuration TypeCostForAdjust','errors');
+			$langs->load("ultimateimmo@ultimateimmo");
+			setEventMessage($langs->trans('MissingTypeCostForAdjust'), 'errors');
 		} else {
 			$dataYear=array();
 			$sql = 'SELECT DISTINCT YEAR(date_start) as yearcost FROM ' . MAIN_DB_PREFIX . 'ultimateimmo_immocost WHERE fk_cost_type IN (' . $conf->global->ULTIMATEIMMO_TYPECOST_ADJUST . ')';
@@ -339,6 +353,13 @@ class FormUltimateimmo extends Form
 		}
 	}
 
+	/**
+	 * Show a HTML select of the years with meter readings (compteurs)
+	 *
+	 * @param   string  $selected   Value preselected
+	 * @param   string  $htmlname    Name of the HTML select field
+	 * @return  string              String with HTML select
+	 */
 	public function selectYearCompteur($selected = '', $htmlname = 'year')
 	{
 		dol_include_once('/ultimateimmo/class/immocompteur.class.php');

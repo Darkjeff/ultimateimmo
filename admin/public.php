@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2015	Alexandre Spangaro	<aspangaro@zendsi.com>
  * Copyright (C) 2018-2019  Philippe GRAND  <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,20 +23,8 @@
  *		\brief      File of main public page for ultimateimmo module
  */
 
-// Load Dolibarr environment
-$res=0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (! $res && ! empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res=@include($_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp=empty($_SERVER['SCRIPT_FILENAME'])?'':$_SERVER['SCRIPT_FILENAME'];$tmp2=realpath(__FILE__); $i=strlen($tmp)-1; $j=strlen($tmp2)-1;
-while($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i]==$tmp2[$j]) { $i--; $j--; }
-if (! $res && $i > 0 && file_exists(substr($tmp, 0, ($i+1))."/main.inc.php")) $res=@include(substr($tmp, 0, ($i+1))."/main.inc.php");
-if (! $res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php")) $res=@include(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php");
-// Try main.inc.php using relative path
-if (! $res && file_exists("../main.inc.php")) $res=@include("../main.inc.php");
-if (! $res && file_exists("../../main.inc.php")) $res=@include("../../main.inc.php");
-if (! $res && file_exists("../../../main.inc.php")) $res=@include("../../../main.inc.php");
-if (! $res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/company.lib.php';
@@ -47,6 +36,7 @@ $langs->loadLangs(array("ultimateimmo@ultimateimmo", "admin"));
 // Parameters
 $value = GETPOST('value', 'alpha');
 $action = GETPOST('action', 'alpha');
+$backtopage = GETPOST('backtopage', 'alpha');
 
 if (! $user->admin) accessforbidden();
 
@@ -57,11 +47,12 @@ if (! $user->admin) accessforbidden();
 
 if ($action == 'setULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE')
 {
-    if (GETPOST('value')) dolibarr_set_const($db, 'ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', 1, 'chaine', 0, '', $conf->entity);
+    if (GETPOST('value', 'alpha')) dolibarr_set_const($db, 'ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', 1, 'chaine', 0, '', $conf->entity);
     else dolibarr_set_const($db, 'ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', 0, 'chaine', 0, '', $conf->entity);
 }
 
 if ($action == 'setvarother') {
+    $error = 0;
     $param_enable_public_interface = GETPOST('ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', 'alpha');
     $res = dolibarr_set_const($db, 'ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', $param_enable_public_interface, 'chaine', 0, '', $conf->entity);
     if (!$res > 0) {
@@ -74,7 +65,7 @@ if ($action == 'setvarother') {
         $error++;
     }
 
-	if ($conf->global->MAIN_FEATURES_LEVEL >= 2)
+	if (getDolGlobalInt('MAIN_FEATURES_LEVEL') >= 2)
     {
     	$param_show_company_logo = GETPOST('ULTIMATEIMMO_SHOW_COMPANY_LOGO', 'alpha');
     	$res = dolibarr_set_const($db, 'ULTIMATEIMMO_SHOW_COMPANY_LOGO', $param_show_company_logo, 'chaine', 0, '', $conf->entity);
@@ -153,7 +144,7 @@ if (! empty($conf->global->ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE))
         print ajax_constantonoff('ULTIMATEIMMO_EMAIL_MUST_EXISTS');
     } else {
         $arrval = array('0' => $langs->trans("No"), '1' => $langs->trans("Yes"));
-        print $form->selectarray("ULTIMATEIMMO_EMAIL_MUST_EXISTS", $arrval, $conf->global->ULTIMATEIMMO_EMAIL_MUST_EXISTS);
+        print $form->selectarray("ULTIMATEIMMO_EMAIL_MUST_EXISTS", $arrval, getDolGlobalString('ULTIMATEIMMO_EMAIL_MUST_EXISTS'));
     }
     print '</td>';
     print '<td align="center">';
@@ -168,7 +159,7 @@ if (! empty($conf->global->ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE))
     	print ajax_constantonoff('ULTIMATEIMMO_SHOW_COMPANY_LOGO');
     } else {
     	$arrval = array('0' => $langs->trans("No"), '1' => $langs->trans("Yes"));
-    	print $form->selectarray("ULTIMATEIMMO_SHOW_COMPANY_LOGO", $arrval, $conf->global->ULTIMATEIMMO_SHOW_COMPANY_LOGO);
+    	print $form->selectarray("ULTIMATEIMMO_SHOW_COMPANY_LOGO", $arrval, getDolGlobalString('ULTIMATEIMMO_SHOW_COMPANY_LOGO'));
     }
     print '</td>';
     print '<td align="center">';

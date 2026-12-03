@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2004-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2019 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -62,19 +63,9 @@ class box_immorenter extends ModeleBoxes
 	public $db;
 
 	/**
-	 * @var mixed More parameters
+	 * @var string More parameters
 	 */
 	public $param;
-
-	/**
-	 * @var array Header informations. Usually created at runtime by loadBox().
-	 */
-	public $info_box_head = array();
-
-	/**
-	 * @var array Contents informations. Usually created at runtime by loadBox().
-	 */
-	public $info_box_contents = array();
 
 	/**
 	 * Constructor
@@ -135,7 +126,7 @@ class box_immorenter extends ModeleBoxes
 			// Limit and truncate with "…" the displayed text lenght, 0 = disabled
 			'limit' => 0,
 			// Adds translated " (Graph)" to a hidden form value's input (?)
-			'graph' => false
+			'graph' => 0
 		);
 		
 		if ($user->rights->ultimateimmo->read)
@@ -221,9 +212,10 @@ class box_immorenter extends ModeleBoxes
 	/**
 	 * Method to show box. Called by Dolibarr eatch time it wants to display the box.
 	 *
-	 * @param array $head Array with properties of box title
-	 * @param array $contents Array with properties of box lines
-	 * @return void
+	 * @param ?array<int|string, mixed> $head Array with properties of box title
+	 * @param ?array<int|string, mixed> $contents Array with properties of box lines
+	 * @param int<0,1> $nooutput 1=No output
+	 * @return string
 	 */
 	public function showBox($head = null, $contents = null, $nooutput=0)
 	{

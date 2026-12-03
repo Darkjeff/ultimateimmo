@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017 Laurent Destailleur <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -48,11 +49,11 @@ class ImmoRent extends CommonObject
 	 */
 	public $fk_element = 'fk_rent';
 	/**
-	 * @var int  Does immorent support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immorent support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immorent support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immorent support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -78,7 +79,7 @@ class ImmoRent extends CommonObject
 	 *  'showoncombobox' if field must be shown into the label of combobox
 	 */
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string,array{type:string,label:string,enabled:int<0,2>|string,position:int,visible:int<-6,6>|string,langfile?:string,notnull?:int<-1,1>,noteditable?:int<0,1>,alwayseditable?:int<0,1>|string,default?:string|int,index?:int<0,1>,foreignkey?:string,searchall?:int<0,1>,isameasure?:int<0,1>,css?:string,cssview?:string,csslist?:string,help?:string,helplist?:string,showoncombobox?:int<0,4>|string,disabled?:int<0,1>|string,arrayofkeyval?:array<int|string,string>,autofocusoncreate?:int<0,1>,comment?:string,copytoclipboard?:int<1,2>,validate?:int<0,1>|string,showonheader?:int<0,1>,searchmulti?:int<0,1>,picto?:string,required?:int<0,1>,placeholder?:string}>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields = array(
 		'rowid'            => array('type'     => 'integer', 'label' => 'TechnicalID', 'visible' => -1, 'enabled' => 1,
@@ -160,30 +161,90 @@ class ImmoRent extends CommonObject
 									'position'      => 1000, 'notnull' => 1, 'index' => 1,
 									'arrayofkeyval' => array('0' => 'ImmoRentStatusDisabled', '1' => 'ImmoRentStatusActive')),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
 	public $entity;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
+	/**
+	 * @var int Renter ID
+	 */
 	public $fk_renter;
 	public $fk_account;
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
+	/**
+	 * @var int Location type ID
+	 */
 	public $location_type_id;
+	/**
+	 * @var string Renter name
+	 */
 	public $nomlocataire;
+	/**
+	 * @var int VAT
+	 */
 	public $vat;
 	public $note_public;
 	public $note_private;
+	/**
+	 * @var string Rent amount
+	 */
 	public $rentamount;
+	/**
+	 * @var string Charges amount
+	 */
 	public $chargesamount;
+	/**
+	 * @var string Total amount
+	 */
 	public $totalamount;
+	/**
+	 * @var string Deposit
+	 */
 	public $deposit;
+	/**
+	 * @var string Running amount
+	 */
 	public $encours;
+	/**
+	 * @var string Period
+	 */
 	public $periode;
+	/**
+	 * @var int Notice
+	 */
 	public $preavis;
+	/**
+	 * @var int|string Start date
+	 */
 	public $date_start;
+	/**
+	 * @var int|string End date
+	 */
 	public $date_end;
+	/**
+	 * @var int|string Next rent date
+	 */
 	public $date_next_rent;
+	/**
+	 * @var int|string Last regulation date
+	 */
 	public $date_last_regul;
+	/**
+	 * @var int|string Last charges regulation date
+	 */
 	public $date_last_regul_charge;
 	public $date_creation;
 	public $tms;
@@ -197,23 +258,23 @@ class ImmoRent extends CommonObject
 	// If this object has a subtable with lines
 
 	/**
-	 * @var int    Name of subtable line
+	 * ~var int    Name of subtable line
 	 */
 	//public $table_element_line = 'immorentdet';
 	/**
-	 * @var int    Field with ID of parent key if this field has a parent
+	 * ~var int    Field with ID of parent key if this field has a parent
 	 */
 	//public $fk_element = 'fk_immorent';
 	/**
-	 * @var int    Name of subtable class that manage subtable lines
+	 * ~var int    Name of subtable class that manage subtable lines
 	 */
 	//public $class_element_line = 'ImmoRentline';
 	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
 	 */
 	//protected $childtables=array('immorentdet');
 	/**
-	 * @var ImmoRentLine[]     Array of subtable lines
+	 * ~var ImmoRentLine[]     Array of subtable lines
 	 */
 	//public $lines = array();
 
@@ -258,10 +319,10 @@ class ImmoRent extends CommonObject
 	 * Create object into database
 	 *
 	 * @param User $user User that creates
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
-	public function create(User $user, $notrigger = false)
+	public function create(User $user, $notrigger = 0)
 	{
 		$this->ref='(PROV)';
 		$resultCreate = $this->createCommon($user, $notrigger);
@@ -269,7 +330,7 @@ class ImmoRent extends CommonObject
 			return -1;
 		}
 		$this->fetch($this->id);
-		$this->ref=$this->id;
+		$this->ref=(string) $this->id;
 		if (empty($this->preavis)) {
 			$this->preavis=1;
 		}
@@ -333,13 +394,13 @@ class ImmoRent extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param int $id Id object
-	 * @param string $ref Ref
+	 * @param string|null $ref Ref
 	 * @param string $morewhere morewhere
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
-		if (empty($id) && empty($ref)) return false;
+		if (empty($id) && empty($ref)) return 0;
 
 		global $langs;
 
@@ -364,7 +425,7 @@ class ImmoRent extends CommonObject
 		//$sql .= " LEFT JOIN ".MAIN_DB_PREFIX."bank_account as ba ON b.fk_account = ba.rowid";
 
 		if (!empty($id)) $sql .= ' WHERE t.rowid = ' . $id;
-		else $sql .= ' WHERE t.ref = ' . $this->quote($ref, $this->fields['ref']);
+		else $sql .= ' WHERE t.ref = ' . $this->quote((string) $ref, $this->fields['ref']);
 		//print_r($sql);exit;
 		dol_syslog(get_class($this) . "::fetch", LOG_DEBUG);
 		$res = $this->db->query($sql);
@@ -447,7 +508,7 @@ class ImmoRent extends CommonObject
 	 *
 	 * @param int $id Id object
 	 * @param string $ref Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -460,10 +521,10 @@ class ImmoRent extends CommonObject
 	 * Update object into database
 	 *
 	 * @param User $user User that modifies
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function update(User $user, $notrigger = false)
+	public function update(User $user, $notrigger = 0)
 	{
 		return $this->updateCommon($user, $notrigger);
 	}
@@ -472,10 +533,10 @@ class ImmoRent extends CommonObject
 	 * Delete object in database
 	 *
 	 * @param User $user User that deletes
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function delete(User $user, $notrigger = false)
+	public function delete(User $user, $notrigger = 0)
 	{
 		return $this->deleteCommon($user, $notrigger);
 	}
@@ -604,6 +665,7 @@ class ImmoRent extends CommonObject
 			if ($status == 1) return $langs->trans('Enabled') . ' ' . img_picto($langs->trans('Enabled'), 'statut4');
 			if ($status == 0) return $langs->trans('Disabled') . ' ' . img_picto($langs->trans('Disabled'), 'statut5');
 		}
+		return '';
 	}
 
 	/**
@@ -614,7 +676,7 @@ class ImmoRent extends CommonObject
 	 * @param int $hidedetails Hide details of lines
 	 * @param int $hidedesc Hide description
 	 * @param int $hideref Hide ref
-	 * @param null|array $moreparams Array to provide more information
+	 * @param null|array<string, mixed> $moreparams Array to provide more information
 	 * @return     int                        0 if KO, 1 if OK
 	 */
 	public function generateDocument($modele, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0, $moreparams = null)

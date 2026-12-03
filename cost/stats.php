@@ -4,6 +4,7 @@
  * Copyright (C) 2013      Olivier Geffroy      <jeff@jeffinfo.com>
  * Copyright (C) 2018-2019 Philippe GRAND 	    <philippe.grand@atoo-net.com>
  * Copyright (C) 2020      Thomas OURSEL         <contact@ogest.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,36 +26,8 @@
  * \brief Page accueil ventilation
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) {
-	$res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
-}
-// Try main.inc.php into web root detected using web root calculated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME']; $tmp2 = realpath(__FILE__); $i = strlen($tmp) - 1; $j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--; $j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1))."/main.inc.php")) {
-	$res = @include substr($tmp, 0, ($i + 1))."/main.inc.php";
-}
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php")) {
-	$res = @include dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php";
-}
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) {
-	$res = @include "../main.inc.php";
-}
-if (!$res && file_exists("../../main.inc.php")) {
-	$res = @include "../../main.inc.php";
-}
-if (!$res && file_exists("../../../main.inc.php")) {
-	$res = @include "../../../main.inc.php";
-}
-if (!$res) {
-	die("Include of main fails");
-}
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 // Class
 require_once DOL_DOCUMENT_ROOT . "/core/lib/date.lib.php";
 dol_include_once('/ultimateimmo/class/immoowner.class.php');
@@ -63,9 +36,9 @@ dol_include_once('/ultimateimmo/class/immoowner.class.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other", "bills"));
 
 // Filter
-$year = (int)GETPOST("year", 'int');
+$year = GETPOSTINT("year");
 if ($year == 0) {
-	$year_current = (int)strftime("%Y", time());
+	$year_current = (int)date("Y");
 	$year_start = $year_current;
 } else {
 	$year_current = $year;
@@ -77,7 +50,7 @@ if (empty($type_stats)) {
 	$type_stats = 'cost_type';
 }
 
-$search_owner=GETPOST('search_owner','int');
+$search_owner=GETPOSTINT('search_owner');
 if ($search_owner==-1) $search_owner='';
 
 if (GETPOST('button_removefilter_x', 'alpha') || GETPOST('button_removefilter.x', 'alpha') || GETPOST('button_removefilter', 'alpha')) { // All tests are required to be compatible with all browsers
@@ -87,6 +60,7 @@ if (GETPOST('button_removefilter_x', 'alpha') || GETPOST('button_removefilter.x'
 
 $dataOwner=array();
 $owner = new ImmoOwner($db);
+$form = new Form($db);
 $resultFetch = $owner->fetchAll('','',0,0,array());
 if (!is_array($resultFetch) && $resultFetch<0) {
 	setEventMessages($owner->error,$owner->errors,'errors');
@@ -162,6 +136,8 @@ if ($type_stats=='cost_type') {
 	$fields = "it.label";
 } elseif ($type_stats=='fourn_type') {
 	$fields = "soc.nom";
+} else {
+	$fields = "it.label";
 }
 $sql = 'SELECT '.$fields.' AS label , ib.label AS nom_immeuble, count(ic.rowid) as nbcost';
 foreach ($months_list as $month_num => $month_name) {
@@ -240,11 +216,13 @@ if (!empty($search_owner)) {
 	$sql .= ' AND ip.fk_owner='.(int)$search_owner;
 }
 
+// The Average row below reads $total even when the query fails.
+$total = 0;
 $resql = $db->query($sql);
 if ($resql) {
 	$i = 0;
 	$num = $db->num_rows($resql);
-
+	$total = 0;
 	while ($i < $num) {
 		$row = $db->fetch_row($resql);
 		$total = 0;

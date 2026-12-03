@@ -2,6 +2,7 @@
 /* Copyright (C) 2013-2016 Olivier Geffroy		<jeff@jeffinfo.com>
  * Copyright (C) 2015-2016 Alexandre Spangaro	<aspangaro@zendsi.com>
  * Copyright (C) 2018-2019 Philippe GRAND 	    <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,14 +23,12 @@
  * \ingroup 	ultimateimmo
  * \brief 		Page fiche locataire
  */
-$res = @include ("../../main.inc.php"); // For root directory
-if (! $res)
-	$res = @include ("../../../main.inc.php"); // For "custom" directory
-if (! $res)
-	die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 // Class
 dol_include_once ( "/ultimateimmo/class/immoproperty.class.php" );
+dol_include_once('/ultimateimmo/class/immocompteur.class.php');
 require_once ('../class/immoproperty.class.php');
 require_once ('../lib/immoproperty.lib.php');
 
@@ -38,20 +37,28 @@ $langs->load ( "ultimateimmo@ultimateimmo" );
 
 $id = GETPOST ( 'id', 'int' );
 $ref = GETPOST('ref', 'alpha');
+$optioncss = GETPOST('optioncss', 'alpha');
+
+$search = array();
+$search['fk_immoproperty'] = GETPOSTINT('search_fk_immoproperty');
+$search['compteur_type_id'] = GETPOSTINT('search_compteur_type_id');
 
 $mesg = '';
 
 $limit = 500;
-$from_date = dol_mktime(0, 0, 0, GETPOST('frmdtmonth', 'int'), GETPOST('frmdtday', 'int'), GETPOST('frmdtyear', 'int'));
-$to_date = dol_mktime(23, 59, 59, GETPOST('todtmonth', 'int'), GETPOST('todtday', 'int'), GETPOST('todtyear', 'int'));
+$from_date = dol_mktime(0, 0, 0, GETPOSTINT('frmdtmonth'), GETPOSTINT('frmdtday'), GETPOSTINT('frmdtyear'));
+$to_date = dol_mktime(23, 59, 59, GETPOSTINT('todtmonth'), GETPOSTINT('todtday'), GETPOSTINT('todtyear'));
 
 /*
  * Bilan Compteur Property
  */
 $object = new ImmoProperty($db);
 $object->fetch($id, $ref);
+$compteurstatic = new ImmoCompteur($db);
+$properties = new ImmoProperty($db);
+$form = new Form($db);
 
-llxheader ( '', $langs->trans("Property").' | '.$langs->trans("Bilan"), '' );
+llxHeader ( '', $langs->trans("Property").' | '.$langs->trans("Bilan"), '' );
 
 $object->fetch_thirdparty();
 
@@ -78,16 +85,20 @@ print '<input type="hidden" name="action" value="list">';
 print '<table class="tagtable nobottomiftotal liste">'."\n";
 
 
-$sql = 'SELECT ';
-$sql .= $object->getFieldList('t');
-$sql .= ',t.label';
-$sql .= " FROM ".MAIN_DB_PREFIX.$object->table_element." as t";
+$sql = 'SELECT t.rowid, t.ref, t.label, t.qty, t.date_relever, t.compteur_type_id, t.fk_immoproperty, ict.label as compteur_type_label';
+$sql .= " FROM ".MAIN_DB_PREFIX.$compteurstatic->table_element." as t";
 $sql .= " LEFT JOIN ".MAIN_DB_PREFIX."c_ultimateimmo_immocompteur_type as ict ON ict.rowid=t.compteur_type_id";
-if (!empty($search['fk_immoproperty'])) {
-	$sql .=" WHERE t.fk_immoproperty=".(int) $search['fk_immoproperty'];
+$conditions = array();
+if ($id > 0) {
+	$conditions[] = 't.fk_immoproperty = '.((int) $id);
+} elseif (!empty($search['fk_immoproperty'])) {
+	$conditions[] = 't.fk_immoproperty = '.((int) $search['fk_immoproperty']);
 }
 if (!empty($search['compteur_type_id'])) {
-	$sql .=" WHERE t.compteur_type_id=".(int) $search['compteur_type_id'];
+	$conditions[] = 't.compteur_type_id = '.((int) $search['compteur_type_id']);
+}
+if (count($conditions) > 0) {
+	$sql .= ' WHERE '.implode(' AND ', $conditions);
 }
 $sql .= $db->order('t.fk_immoproperty,date_relever');
 
@@ -113,13 +124,13 @@ if ($resql) {
 // --------------------------------------------------------------------
 print '<tr class="liste_titre">';
 print '<td class="left">';
-print $object->showInputField($object->fields['fk_immoproperty'], 'fk_immoproperty', $search['fk_immoproperty'], '', '', 'search_', 'maxwidth150', 1);
+print $compteurstatic->showInputField($compteurstatic->fields['fk_immoproperty'], 'fk_immoproperty', $search['fk_immoproperty'], '', '', 'search_', 'maxwidth150', 1);
 print '</td>';
 print '<td colspan="1"></td>';
 
 
 print '<td class="left">';
-print $object->showInputField($object->fields['compteur_type_id'], 'compteur_type_id', $search['compteur_type_id'], '', '', 'search_', 'maxwidth150', 1);
+print $compteurstatic->showInputField($compteurstatic->fields['compteur_type_id'], 'compteur_type_id', $search['compteur_type_id'], '', '', 'search_', 'maxwidth150', 1);
 print '</td>';
 print '<td colspan="6"></td>';
 // Action column
@@ -145,19 +156,23 @@ print '<td class="left">' . $langs->trans("Year") . '</td>';
 print '<tr class="oddeven">';
 $i=0;
 foreach ($result_data as $obj) {
-	$result = $properties->fetch($obj->fk_immoproperty);
-	if ($result < 0) {
-		setEventMessages($properties->error, $properties->errors, 'errors');
-	}
-
 	//Property
-	print '<td class="left">' . $properties->getNomUrl() . '</td>';
+	print '<td class="left">';
+	if (!empty($obj->fk_immoproperty)) {
+		$result = $properties->fetch($obj->fk_immoproperty);
+		if ($result < 0) {
+			setEventMessages($properties->error, $properties->errors, 'errors');
+		} elseif ($result > 0) {
+			print $properties->getNomUrl();
+		}
+	}
+	print '</td>';
 
 	//Date relever
 	print '<td class="left">' . dol_print_date($obj->date_relever) . '</td>';
 
 	//Type de compteur
-	print '<td class="left">' . $obj->compteur_type_id . '</td>';
+	print '<td class="left">' . dol_escape_htmltag($obj->compteur_type_label) . '</td>';
 
 	//Relever
 	print '<td class="left">' . $obj->qty . '</td>';

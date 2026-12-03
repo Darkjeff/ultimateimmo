@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2004-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe GRAND 		<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,25 +23,8 @@
  * \brief   immoreceipt setup page.
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include($_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php");
-// Try main.inc.php into web root detected using web root calculated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include(substr($tmp, 0, ($i + 1)) . "/main.inc.php");
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php");
-// Try main.inc.php using relative path
-if (!$res && file_exists("../../main.inc.php")) $res = @include("../../main.inc.php");
-if (!$res && file_exists("../../../main.inc.php")) $res = @include("../../../main.inc.php");
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 global $langs, $user;
 
@@ -90,6 +74,7 @@ if ($action == 'updateMask') {
 			setEventMessages($langs->trans("Error"), null, 'errors');
 	}
 } else if ($action == 'set_param') {
+	$error = 0;
 	$freetext = GETPOST('ULTIMATEIMMO_FREE_TEXT', 'none');	// No alpha here, we want exact string
 	$res = dolibarr_set_const($db, "ULTIMATEIMMO_FREE_TEXT", $freetext, 'chaine', 0, '', $conf->entity);
 	if ($res <= 0) {
@@ -136,7 +121,7 @@ if ($action == 'updateMask') {
 		}
 	}
 
-	if ($filefound) {
+	if ($filefound && $classname) {
 		require_once $file;
 
 		$module = new $classname($db);
@@ -160,7 +145,7 @@ else if ($action == 'set') {
 } else if ($action == 'del') {
 	$ret = delDocumentModel($value, $type);
 	if ($ret > 0) {
-		if ($conf->global->ULTIMATEIMMO_ADDON_PDF == "$value") dolibarr_del_const($db, 'ULTIMATEIMMO_ADDON_PDF', $conf->entity);
+		if (getDolGlobalString('ULTIMATEIMMO_ADDON_PDF') == "$value") dolibarr_del_const($db, 'ULTIMATEIMMO_ADDON_PDF', $conf->entity);
 	}
 }
 
@@ -198,7 +183,7 @@ $linkback = '<a href="' . DOL_URL_ROOT . '/admin/modules.php?restore_lastsearch_
 print load_fiche_titre($langs->trans($page_name), $linkback, 'title_setup');
 
 // Configuration header
-$head = UltimateimmoAdminPrepareHead();
+$head = ultimateimmoAdminPrepareHead();
 
 print dol_get_fiche_head($head, 'quittance', $langs->trans("ModuleUltimateimmoName"), -1, "building@ultimateimmo");
 
@@ -236,10 +221,10 @@ foreach ($dirmodels as $reldir) {
 
 					if ($module->isEnabled()) {
 						// Show modules according to features level
-						if ($module->version == 'development'  && $conf->global->MAIN_FEATURES_LEVEL < 2) continue;
-						if ($module->version == 'experimental' && $conf->global->MAIN_FEATURES_LEVEL < 1) continue;
+						if ($module->version == 'development'  && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 2) continue;
+						if ($module->version == 'experimental' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 1) continue;
 
-						print '<tr class="oddeven"><td>' . $module->nom . "</td><td>\n";
+						print '<tr class="oddeven"><td>' . $module->name . "</td><td>\n";
 						print $module->info();
 						print '</td>';
 
@@ -336,6 +321,7 @@ print "</tr>\n";
 
 clearstatcache();
 
+	$filelist = array();
 foreach ($dirmodels as $reldir) {
 	foreach (array('', '/doc') as $valdir) {
 		$dir = dol_buildpath($reldir . "ultimateimmo/core/modules/ultimateimmo" . $valdir);
@@ -360,8 +346,8 @@ foreach ($dirmodels as $reldir) {
 							$module = new $classname($db);
 
 							$modulequalified = 1;
-							if ($module->version == 'development'  && $conf->global->MAIN_FEATURES_LEVEL < 2) $modulequalified = 0;
-							if ($module->version == 'experimental' && $conf->global->MAIN_FEATURES_LEVEL < 1) $modulequalified = 0;
+							if ($module->version == 'development'  && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 2) $modulequalified = 0;
+							if ($module->version == 'experimental' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 1) $modulequalified = 0;
 
 							if ($modulequalified) {
 								print '<tr class="oddeven"><td width="100">';
@@ -386,7 +372,7 @@ foreach ($dirmodels as $reldir) {
 
 								// Default
 								print "<td align=\"center\">";
-								if ($conf->global->ULTIMATEIMMO_ADDON_PDF == $name) {
+								if (getDolGlobalString('ULTIMATEIMMO_ADDON_PDF') == $name) {
 									print img_picto($langs->trans("Default"), 'on');
 								} else {
 									print '<a href="' . $_SERVER["PHP_SELF"] . '?action=setdoc&amp;value=' . $name . '&amp;scan_dir=' . $module->scandir . '&amp;label=' . urlencode($module->name) . '&token='.newToken().'" alt="' . $langs->trans("Default") . '">' . img_picto($langs->trans("Disabled"), 'off') . '</a>';
@@ -456,17 +442,17 @@ print '<tr><td>';
 print $form->textwithpicto($langs->trans("FreeLegalTextOnReceipts"), $langs->trans("AddCRIfTooLong") . '<br><br>' . $htmltext, 1, 'help', '', 0, 2, 'freetexttooltip') . '<br>';
 $variablename = 'ULTIMATEIMMO_FREE_TEXT';
 if (empty($conf->global->PDF_ALLOW_HTML_FOR_FREE_TEXT)) {
-	print '<textarea name="' . $variablename . '" class="flat" cols="120">' . $conf->global->$variablename . '</textarea>';
+	print '<textarea name="' . $variablename . '" class="flat" cols="120">' . getDolGlobalString($variablename) . '</textarea>';
 } else {
 	include_once DOL_DOCUMENT_ROOT . '/core/class/doleditor.class.php';
-	$doleditor = new DolEditor($variablename, $conf->global->$variablename, '', 80, 'dolibarr_notes');
+	$doleditor = new DolEditor($variablename, getDolGlobalString($variablename), '', 80, 'dolibarr_notes');
 	print $doleditor->Create();
 }
 print "</td></tr>\n";
 
 print '<tr><td>';
 print $form->textwithpicto($langs->trans("WatermarkOnDraftImmoCards"), $htmltext, 1, 'help', '', 0, 2, 'watermarktooltip') . '<br>';
-print '<input size="50" class="flat" type="text" name="ULTIMATEIMMO_DRAFT_WATERMARK" value="' . $conf->global->ULTIMATEIMMO_DRAFT_WATERMARK . '">';
+print '<input size="50" class="flat" type="text" name="ULTIMATEIMMO_DRAFT_WATERMARK" value="' . getDolGlobalString('ULTIMATEIMMO_DRAFT_WATERMARK') . '">';
 print "</td></tr>\n";
 
 print '<tr><td>';
@@ -487,7 +473,7 @@ if (!empty($dataArray)) {
 	if (empty($conf->global->{$variablename})) {
 		$selectedArray=array();
 	} else {
-		$selectedArray=explode(',', $conf->global->{$variablename});
+		$selectedArray=explode(',', getDolGlobalString($variablename));
 	}
 	print $form::multiselectarray($variablename,$dataArray,$selectedArray);
 }
@@ -526,9 +512,9 @@ print '<td align="center" width="100">';
 if ($conf->use_javascript_ajax) {
 	print ajax_constantonoff('ULTIMATEIMMO_MANDATAIRE_DETAILS');
 } else {
-	if ($conf->global->ULTIMATEIMMO_MANDATAIRE_DETAILS == 0) {
+	if (getDolGlobalInt('ULTIMATEIMMO_MANDATAIRE_DETAILS') == 0) {
 		print '<a href="' . $_SERVER['PHP_SELF'] . '?action=set_ULTIMATEIMMO_MANDATAIRE_DETAILS&token='.newToken().'">' . img_picto($langs->trans("Disabled"), 'off') . '</a>';
-	} else if ($conf->global->ULTIMATEIMMO_MANDATAIRE_DETAILS == 1) {
+	} else if (getDolGlobalInt('ULTIMATEIMMO_MANDATAIRE_DETAILS') == 1) {
 		print '<a href="' . $_SERVER['PHP_SELF'] . '?action=del_ULTIMATEIMMO_MANDATAIRE_DETAILS&token='.newToken().'">' . img_picto($langs->trans("Enabled"), 'on') . '</a>';
 	}
 }
@@ -543,9 +529,9 @@ print '<td align="center" width="100">';
 if ($conf->use_javascript_ajax) {
 	print ajax_constantonoff('ULTIMATEIMMO_COLOCATAIRE_DETAILS');
 } else {
-	if ($conf->global->ULTIMATEIMMO_COLOCATAIRE_DETAILS == 0) {
+	if (getDolGlobalInt('ULTIMATEIMMO_COLOCATAIRE_DETAILS') == 0) {
 		print '<a href="' . $_SERVER['PHP_SELF'] . '?action=set_ULTIMATEIMMO_COLOCATAIRE_DETAILS&token='.newToken().'">' . img_picto($langs->trans("Disabled"), 'off') . '</a>';
-	} else if ($conf->global->ULTIMATEIMMO_COLOCATAIRE_DETAILS == 1) {
+	} else if (getDolGlobalInt('ULTIMATEIMMO_COLOCATAIRE_DETAILS') == 1) {
 		print '<a href="' . $_SERVER['PHP_SELF'] . '?action=del_ULTIMATEIMMO_COLOCATAIRE_DETAILS&token='.newToken().'">' . img_picto($langs->trans("Enabled"), 'on') . '</a>';
 	}
 }

@@ -3,6 +3,7 @@
  * Copyright (C) 2018-2019 David Moyon              <david@code42.fr>
  * Copyright (C) 2018-2019 Adam Gendre              <adam@code42.fr>
  * Copyright (C) 2019-2020 Fabien Fernandes Alves   <fabien@code42.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,40 +25,8 @@
  *        \brief      Page to administer data tables
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) {
-	$res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php";
-}
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) {
-	$res = @include substr($tmp, 0, ($i + 1)) . "/main.inc.php";
-}
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) {
-	$res = @include dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php";
-}
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) {
-	$res = @include "../main.inc.php";
-}
-if (!$res && file_exists("../../main.inc.php")) {
-	$res = @include "../../main.inc.php";
-}
-if (!$res && file_exists("../../../main.inc.php")) {
-	$res = @include "../../../main.inc.php";
-}
-if (!$res) {
-	die("Include of main fails");
-}
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/core/bootstrap.php';
 
 require_once DOL_DOCUMENT_ROOT . '/core/class/html.formadmin.class.php';
 require_once DOL_DOCUMENT_ROOT . '/core/class/html.formcompany.class.php';
@@ -82,9 +51,9 @@ $langs->load("hrm");
 
 $action = GETPOST('action', 'alpha') ? GETPOST('action', 'alpha') : 'view';
 $confirm = GETPOST('confirm', 'alpha');
-$id = GETPOST('id', 'int');
+$id = GETPOSTINT('id');
 $rowid = GETPOST('rowid', 'alpha');
-$entity = GETPOST('entity', 'int');
+$entity = GETPOSTINT('entity');
 $code = GETPOST('code', 'alpha');
 
 $allowed = $user->rights->ultimateimmo->dict;
@@ -98,18 +67,20 @@ if (!$allowed) {
 	accessforbidden();
 }
 
+$acts = array();
 $acts[0] = "activate";
 $acts[1] = "disable";
+$actl = array();
 $actl[0] = img_picto($langs->trans("Disabled"), 'switch_off');
 $actl[1] = img_picto($langs->trans("Activated"), 'switch_on');
 
-$listoffset = GETPOST('listoffset');
-$listlimit = GETPOST('listlimit') > 0 ? GETPOST('listlimit') : 1000;    // To avoid too long dictionaries
+$listoffset = GETPOSTINT('listoffset');
+$listlimit = GETPOSTINT('listlimit') > 0 ? GETPOSTINT('listlimit') : 1000;    // To avoid too long dictionaries
 $active = 1;
 
 $sortfield = GETPOST("sortfield", 'alpha');
 $sortorder = GETPOST("sortorder", 'alpha');
-$page = GETPOST("page", 'int');
+$page = GETPOSTINT("page");
 if (empty($page) || $page == -1) {
 	$page = 0;
 }     // If $page is not defined, or '' or -1
@@ -118,10 +89,16 @@ $pageprev = $page - 1;
 $pagenext = $page + 1;
 
 $search_code = GETPOST('search_code', 'alpha');
-$search_country_id = GETPOST('search_country_id', 'int');
+$search_country_id = GETPOSTINT('search_country_id');
 
 // Initialize technical object to manage hooks of page. Note that conf->hooks_modules contains array of hook context
 $hookmanager->initHooks(array('admin'));
+
+// Define elementList and sourceList (used for dictionary type of contacts)
+/** @var array<string, string> $elementList */
+$elementList = array();
+/** @var array<string, string> $sourceList */
+$sourceList = array();
 
 //// This page is a generic page to edit dictionaries
 //// Put here declaration of dictionaries properties
@@ -158,13 +135,13 @@ if (empty($sortfield) && !empty($tabsqlsort[$id])) {
  * Actions
  */
 
-if (GETPOST('button_removefilter') || GETPOST('button_removefilter.x') || GETPOST('button_removefilter_x')) {
+if (GETPOST('button_removefilter', 'alpha') || GETPOST('button_removefilter.x', 'alpha') || GETPOST('button_removefilter_x', 'alpha')) {
 	$search_country_id = '';
 	$search_code = '';
 }
 
 // Actions add or modify an entry into a dictionary
-if (GETPOST('actionadd') || GETPOST('actionmodify')) {
+if (GETPOST('actionadd', 'alpha') || GETPOST('actionmodify', 'alpha')) {
 	$listfield = explode(',', str_replace(' ', '', $tabfield[$id]));
 	$listfieldinsert = explode(',', $tabfieldinsert[$id]);
 	$listfieldmodify = explode(',', $tabfieldinsert[$id]);
@@ -174,10 +151,10 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 	$ok = 1;
 
 	// Si verif ok et action add, on ajoute la ligne
-	if ($ok && GETPOST('actionadd')) {
+	if ($ok && GETPOST('actionadd', 'alpha')) {
+		$newid = 0;
 		if ($tabrowid[$id]) {
 			// Recupere id libre pour insertion
-			$newid = 0;
 			$sql = "SELECT max(" . $tabrowid[$id] . ") newid from " . $tabname[$id];
 			$result = $db->query($sql);
 			if ($result) {
@@ -217,7 +194,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 				// For column name 'sortorder', we use the field name 'position'
 				$sql .= "'" . (int)$db->escape($_POST['position']) . "'";
 			} elseif ($listfieldvalue[$i] == 'date_start' || $listfieldvalue[$i] == 'date_end') {
-				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, GETPOST($listfieldvalue[$i]."_addmonth", 'int'), GETPOST($listfieldvalue[$i]."_addday", 'int'), GETPOST($listfieldvalue[$i]."_addyear", 'int'))) . "'";
+				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, GETPOSTINT($listfieldvalue[$i]."_addmonth"), GETPOSTINT($listfieldvalue[$i]."_addday"), GETPOSTINT($listfieldvalue[$i]."_addyear"))) . "'";
 			} elseif ($_POST[$listfieldvalue[$i]] == '' && !($listfieldvalue[$i] == 'code' && $id == 10)) {
 				$sql .= "null";  // For vat, we want/accept code = ''
 			} else {
@@ -243,7 +220,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 	}
 
 	// Si verif ok et action modify, on modifie la ligne
-	if ($ok && GETPOST('actionmodify')) {
+	if ($ok && GETPOST('actionmodify', 'alpha')) {
 		if ($tabrowid[$id]) {
 			$rowidcol = $tabrowid[$id];
 		} else {
@@ -272,7 +249,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 			{
 				$sql .= "'" . (int)$db->escape($_POST['position']) . "'";
 			} elseif ($listfieldvalue[$i] == 'date_start' || $listfieldvalue[$i] == 'date_end') {
-				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, GETPOST($listfieldvalue[$i]."_editmonth", 'int'), GETPOST($listfieldvalue[$i]."_editday", 'int'), GETPOST($listfieldvalue[$i]."_edityear", 'int'))) . "'";
+				$sql .= "'" . $db->idate(dol_mktime(12, 0, 0, GETPOSTINT($listfieldvalue[$i]."_editmonth"), GETPOSTINT($listfieldvalue[$i]."_editday"), GETPOSTINT($listfieldvalue[$i]."_edityear"))) . "'";
 			} elseif ($_POST[$listfieldvalue[$i]] == '' && !($listfieldvalue[$i] == 'code' && $id == 10)) {
 				$sql .= "null";  // For vat, we want/accept code = ''
 			} else {
@@ -293,11 +270,11 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 			setEventMessages($db->error(), null, 'errors');
 		}
 	}
-	//$_GET["id"]=GETPOST('id', 'int');       // Force affichage dictionnaire en cours d'edition
+	//$_GET["id"]=GETPOSTINT('id');       // Force affichage dictionnaire en cours d'edition
 }
 
-if (GETPOST('actioncancel')) {
-	//$_GET["id"]=GETPOST('id', 'int');       // Force affichage dictionnaire en cours d'edition
+if (GETPOST('actioncancel', 'alpha')) {
+	//$_GET["id"]=GETPOSTINT('id');       // Force affichage dictionnaire en cours d'edition
 }
 
 if ($action == 'confirm_delete' && $confirm == 'yes')       // delete
@@ -308,7 +285,7 @@ if ($action == 'confirm_delete' && $confirm == 'yes')       // delete
 		$rowidcol = "rowid";
 	}
 
-	$sql = "DELETE FROM " . $tabname[$id] . " WHERE " . $rowidcol . "='" . $rowid . "'" . ($entity != '' ? " AND entity = " . (int)$entity : '');
+	$sql = "DELETE FROM " . $tabname[$id] . " WHERE " . $rowidcol . "='" . $rowid . "'" . (GETPOSTISSET('entity') ? " AND entity = " . (int)$entity : '');
 
 	dol_syslog("delete", LOG_DEBUG);
 	$result = $db->query($sql);
@@ -330,12 +307,18 @@ if ($action == $acts[0]) {
 	}
 
 	if ($rowid) {
-		$sql = "UPDATE " . $tabname[$id] . " SET active = 1 WHERE " . $rowidcol . "='" . $rowid . "'" . ($entity != '' ? " AND entity = " . (int)$entity : '');
+		$sql = "UPDATE " . $tabname[$id] . " SET active = 1 WHERE " . $rowidcol . "='" . $rowid . "'" . (GETPOSTISSET('entity') ? " AND entity = " . (int)$entity : '');
+	} else {
+		$sql = null;
 	}
 
-	$result = $db->query($sql);
-	if (!$result) {
-		dol_print_error($db);
+	if ($sql !== null) {
+		$result = $db->query($sql);
+		if (!$result) {
+			dol_print_error($db);
+		}
+	} else {
+		dol_print_error(null, "No DB entry or no code");
 	}
 }
 
@@ -348,12 +331,18 @@ if ($action == $acts[1]) {
 	}
 
 	if ($rowid) {
-		$sql = "UPDATE " . $tabname[$id] . " SET active = 0 WHERE " . $rowidcol . "='" . $rowid . "'" . ($entity != '' ? " AND entity = " . (int)$entity : '');
+		$sql = "UPDATE " . $tabname[$id] . " SET active = 0 WHERE " . $rowidcol . "='" . $rowid . "'" . (GETPOSTISSET('entity') ? " AND entity = " . (int)$entity : '');
+	} else {
+		$sql = null;
 	}
 
-	$result = $db->query($sql);
-	if (!$result) {
-		dol_print_error($db);
+	if ($sql !== null) {
+		$result = $db->query($sql);
+		if (!$result) {
+			dol_print_error($db);
+		}
+	} else {
+		dol_print_error(null, "No DB entry or no code");
 	}
 }
 
@@ -373,11 +362,11 @@ if ($id) {
 	$linkback = '<a href="' . $_SERVER['PHP_SELF'] . '">' . $langs->trans("BackToDictionaryList") . '</a>';
 }
 $titlepicto = 'title_setup';
-if ($id == 10 && GETPOST('from') == 'accountancy') {
+if ($id == 10 && GETPOST('from', 'alpha') == 'accountancy') {
 	$titre = $langs->trans("MenuVatAccounts");
 	$titlepicto = 'title_accountancy';
 }
-if ($id == 7 && GETPOST('from') == 'accountancy') {
+if ($id == 7 && GETPOST('from', 'alpha') == 'accountancy') {
 	$titre = $langs->trans("MenuTaxAccounts");
 	$titlepicto = 'title_accountancy';
 }
@@ -390,14 +379,14 @@ if (empty($id)) {
 print "<br>\n";
 
 
-$param = '&id=' . urlencode($id);
+$param = '&id=' . $id;
 if ($search_country_id > 0) {
-	$param .= '&search_country_id=' . urlencode($search_country_id);
+	$param .= '&search_country_id=' . $search_country_id;
 }
 if ($search_code != '') {
 	$param .= '&search_code=' . urlencode($search_code);
 }
-if ($entity != '') {
+if (GETPOSTISSET('entity')) {
 	$param .= '&entity=' . (int)$entity;
 }
 $paramwithsearch = $param;
@@ -407,7 +396,7 @@ if ($sortorder) {
 if ($sortfield) {
 	$paramwithsearch .= '&sortfield=' . urlencode($sortfield);
 }
-if (GETPOST('from')) {
+if (GETPOST('from', 'alpha')) {
 	$paramwithsearch .= '&from=' . urlencode(GETPOST('from', 'alpha'));
 }
 
@@ -452,11 +441,9 @@ if ($id) {
 	$fieldlist = explode(',', $tabfield[$id]);
 
 	print '<form action="' . $_SERVER['PHP_SELF'] . '?id=' . $id . '" method="POST">';
-	if ((float)DOL_VERSION >= 11) {
-		print '<input type="hidden" name="token" value="' . newToken() . '">';
-	} else {
-		print '<input type="hidden" name="token" value="' . $_SESSION['newtoken'] . '">';
-	}
+	// Dolibarr 11 replaced the session token with newToken(); the module
+	// requires Dolibarr 20 or newer, so the old fallback is dead code.
+	print '<input type="hidden" name="token" value="' . newToken() . '">';
 	print '<input type="hidden" name="from" value="' . dol_escape_htmltag(GETPOST('from', 'alpha')) . '">';
 
 	// Form to add a new line
@@ -476,6 +463,9 @@ if ($id) {
 				$withentity = getEntity($tabname[$id]);
 				continue;
 			}
+			// Define field friendly name from its technical name
+			$valuetoshow = ucfirst($fieldlist[$field]); // By default
+			$valuetoshow = $langs->trans($valuetoshow); // try to translate
 			if ($fieldlist[$field] == 'libelle' || $fieldlist[$field] == 'label') {
 				if ($id != 25) {
 					$valuetoshow = $form->textwithtooltip($langs->trans("Label"), $langs->trans("LabelUsedByDefault"), 2, 1, img_help(1, ''));
@@ -484,7 +474,7 @@ if ($id) {
 				}
 			}
 			if ($valuetoshow != '') {
-				print '<td' . ($class ? ' class="' . $class . '"' : '') . '>';
+				print '<td>';
 				if (!empty($tabhelp[$id][$value]) && preg_match('/^http(s*):/i', $tabhelp[$id][$value])) {
 					print '<a href="' . $tabhelp[$id][$value] . '" target="_blank">' . $valuetoshow . ' ' . img_help(1, $valuetoshow) . '</a>';
 				} else if (!empty($tabhelp[$id][$value])) {
@@ -517,10 +507,10 @@ if ($id) {
 
 		$obj = new stdClass();
 		// If data was already input, we define them in obj to populate input fields.
-		if (GETPOST('actionadd')) {
+		if (GETPOST('actionadd', 'alpha')) {
 			foreach ($fieldlist as $key => $val) {
-				if (GETPOST($val) != '') {
-					$obj->$val = GETPOST($val);
+				if (GETPOST($val, 'alpha') != '') {
+					$obj->$val = GETPOST($val, 'alpha');
 				}
 			}
 		}
@@ -563,11 +553,9 @@ if ($id) {
 	print '<br>';
 
 	print '<form action="' . $_SERVER['PHP_SELF'] . '?id=' . $id . '" method="POST">';
-	if ((float)DOL_VERSION >= 11) {
-		print '<input type="hidden" name="token" value="' . newToken() . '">';
-	} else {
-		print '<input type="hidden" name="token" value="' . $_SESSION['newtoken'] . '">';
-	}
+	// Dolibarr 11 replaced the session token with newToken(); the module
+	// requires Dolibarr 20 or newer, so the old fallback is dead code.
+	print '<input type="hidden" name="token" value="' . newToken() . '">';
 	print '<input type="hidden" name="from" value="' . dol_escape_htmltag(GETPOST('from', 'alpha')) . '">';
 
 	// List of available record in database
@@ -579,7 +567,7 @@ if ($id) {
 
 		// There is several pages
 		if ($num > $listlimit || $page) {
-			print_fleche_navigation($page, $_SERVER["PHP_SELF"], $paramwithsearch, ($num > $listlimit), '<li class="pagination"><span>' . $langs->trans("Page") . ' ' . ($page + 1) . '</span></li>');
+			print_fleche_navigation($page, $_SERVER["PHP_SELF"], $paramwithsearch, ((int) ($num > $listlimit)), '<li class="pagination"><span>' . $langs->trans("Page") . ' ' . ($page + 1) . '</span></li>');
 			print '<div class="clearboth"></div>';
 		}
 
@@ -597,7 +585,6 @@ if ($id) {
 
 			// Determine le nom du champ par rapport aux noms possibles
 			// dans les dictionnaires de donnees
-			$showfield = 1;                                  // By defaut
 			$align = "left";
 			$sortable = 1;
 			$valuetoshow = '';
@@ -619,9 +606,7 @@ if ($id) {
 				$valuetoshow = $langs->trans("Label");
 			}
 			// Affiche nom du champ
-			if ($showfield && $fieldlist[$field] != 'code') {
-				print getTitleFieldOfList($valuetoshow, 0, $_SERVER["PHP_SELF"], ($sortable ? $fieldlist[$field] : ''), ($page ? 'page=' . $page . '&' : ''), $param, "align=" . $align, $sortfield, $sortorder);
-			}
+			print getTitleFieldOfList($valuetoshow, 0, $_SERVER["PHP_SELF"], ($sortable ? $fieldlist[$field] : ''), ($page ? 'page=' . $page . '&' : ''), $param, "align=" . $align, $sortfield, $sortorder);
 		}
 
 		print getTitleFieldOfList($langs->trans("Status"), 0, $_SERVER["PHP_SELF"], "active", ($page ? 'page=' . $page . '&' : ''), $param, 'align="center"', $sortfield, $sortorder);
@@ -633,6 +618,7 @@ if ($id) {
 			// Lines with values
 			while ($i < $num) {
 				$obj = $db->fetch_object($resql);
+				$withentity = (isset($obj->entity) ? (int) $obj->entity : null);
 				//print_r($obj);
 				print '<tr class="oddeven row-selectable" id="rowid-' . $obj->rowid . '">';
 				if ($action == 'edit' && ($rowid == (!empty($obj->rowid) ? $obj->rowid : $obj->code))) {
@@ -668,7 +654,6 @@ if ($id) {
 						$withentity = null;
 
 						foreach ($fieldlist as $field => $value) {
-							$showfield = 1;
 							$align = "left";
 							$valuetoshow = $obj->{$fieldlist[$field]};
 
@@ -707,9 +692,7 @@ if ($id) {
 								$class .= ' nowrap';
 							}
 							// Show value for field
-							if ($showfield && $fieldlist[$field] != 'code') {
-								print '<!-- ' . $fieldlist[$field] . ' --><td align="' . $align . '" class="' . $class . '">' . $valuetoshow . '</td>';
-							}
+							print '<!-- ' . $fieldlist[$field] . ' --><td align="' . $align . '" class="' . $class . '">' . $valuetoshow . '</td>';
 						}
 					}
 
@@ -733,12 +716,12 @@ if ($id) {
 					if (isset($obj->type) && in_array($obj->type, array('system', 'systemauto'))) {
 						$iserasable = 0;
 					}
-					if (in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO')) || in_array($obj->type, array('systemauto'))) {
+					if ((isset($obj->code) && in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO'))) || (isset($obj->type) && in_array($obj->type, array('systemauto')))) {
 						$canbedisabled = 0;
 						$canbedisabled = 0;
 					}
 					$canbemodified = $iserasable;
-					if ($obj->code == 'RECEP') {
+					if (isset($obj->code) && $obj->code == 'RECEP') {
 						$canbemodified = 1;
 					}
 					if ($tabname[$id] == MAIN_DB_PREFIX . "c_actioncomm") {
@@ -762,10 +745,10 @@ if ($id) {
 
 					// Active
 					print '<td align="center" class="nowrap">';
-					if ($canbedisabled) {
-						print '<a href="' . $url . 'action=' . $acts[$obj->active] . '">' . $actl[$obj->active] . '</a>';
+					if ($canbedisabled && isset($obj->active)) {
+						print '<a href="' . $url . 'action=' . $acts[$obj->active] . '&token=' . newToken() . '">' . $actl[$obj->active] . '</a>';
 					} else {
-						if (in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO'))) {
+						if (isset($obj->code) && in_array($obj->code, array('AC_OTH', 'AC_OTH_AUTO'))) {
 							print $langs->trans("AlwaysActive");
 						} else if (isset($obj->type) && in_array($obj->type, array('systemauto')) && empty($obj->active)) {
 							print $langs->trans("Deprecated");
@@ -779,7 +762,7 @@ if ($id) {
 
 					// Modify link
 					if ($canbemodified) {
-						print '<td align="center"><a class="reposition" href="' . $url . 'action=edit">' . img_edit() . '</a></td>';
+						print '<td align="center"><a class="reposition" href="' . $url . 'action=edit&token=' . newToken() . '">' . img_edit() . '</a></td>';
 					} else {
 						print '<td>&nbsp;</td>';
 					}
@@ -787,8 +770,8 @@ if ($id) {
 					// Delete link
 					if ($iserasable) {
 						print '<td align="center">';
-						if ($user->rights->gestionparc->dict) {
-							print '<a href="' . $url . 'action=delete">' . img_delete() . '</a>';
+						if ($user->admin) {
+							print '<a href="' . $url . 'action=delete&token=' . newToken() . '">' . img_delete() . '</a>';
 						}
 						//else print '<a href="#">'.img_delete().'</a>';    // Some dictionary can be edited by other profile than admin
 						print '</td>';
@@ -875,18 +858,18 @@ $db->close();
 /**
  *    Show fields in insert/edit mode
  *
- * @param array $fieldlist Array of fields
- * @param Object $obj If we show a particular record, obj is filled with record fields
+ * @param array<int|string, mixed> $fieldlist Array of fields
+ * @param object|null $obj If we show a particular record, obj is filled with record fields
  * @param string $tabname Name of SQL table
  * @param string $context 'add'=Output field for the "add form", 'edit'=Output field for the "edit form", 'hide'=Output field for the "add form" but we dont want it to be rendered
  * @return string                        '' or value of entity into table
  */
-function fieldList($fieldlist, $obj = '', $tabname = '', $context = '')
+function fieldList($fieldlist, $obj = null, $tabname = '', $context = '')
 {
 	global $conf, $langs, $db, $mysoc;
 	global $form;
 	global $region_id;
-	global $elementList, $sourceList, $localtax_typeList;
+	global $elementList, $sourceList;
 	global $bc;
 
 	$formadmin = new FormAdmin($db);
@@ -913,7 +896,6 @@ function fieldList($fieldlist, $obj = '', $tabname = '', $context = '')
 			//    if ($fieldlist[$field]=='sortorder') $fieldlist[$field]='position';
 
 			$classtd = '';
-			$class = '';
 			if ($fieldlist[$field] == 'libelle' || $fieldlist[$field] == 'label') {
 				$classtd = 'centpercent';
 			}
@@ -930,8 +912,8 @@ function fieldList($fieldlist, $obj = '', $tabname = '', $context = '')
 
 			if ($fieldlist[$field] == 'date_start' || $fieldlist[$field] == 'date_end') {
 				print $form->selectDate((isset($obj->{$fieldlist[$field]}) ? $obj->{$fieldlist[$field]} : ''), $fieldlist[$field].'_'.$context,0,0,1);
-			} elseif (!$transfound && $fieldlist[$field] != 'code') {
-				print '<input type="text" class="flat' . ($class ? ' ' . $class : '') . '" value="' . (isset($obj->{$fieldlist[$field]}) ? $obj->{$fieldlist[$field]} : '') . '" name="' . $fieldlist[$field] . '" required="required">';
+			} elseif (!$transfound) {
+				print '<input type="text" class="flat" value="' . (isset($obj->{$fieldlist[$field]}) ? $obj->{$fieldlist[$field]} : '') . '" name="' . $fieldlist[$field] . '" required="required">';
 			}
 			print '</td>';
 		}
@@ -943,18 +925,18 @@ function fieldList($fieldlist, $obj = '', $tabname = '', $context = '')
 /**
  *  Add external modules to list of dictionaries
  *
- * @param array $taborder Taborder
- * @param array $tabname Tabname
- * @param array $tablib Tablib
- * @param array $tabsql Tabsql
- * @param array $tabsqlsort Tabsqlsort
- * @param array $tabfield Tabfield
- * @param array $tabfieldvalue Tabfieldvalue
- * @param array $tabfieldinsert Tabfieldinsert
- * @param array $tabrowid Tabrowid
- * @param array $tabcond Tabcond
- * @param array $tabhelp Tabhelp
- * @param array $tabfieldcheck Tabfieldcheck
+ * @param array<int|string, mixed> $taborder Taborder
+ * @param array<int|string, mixed> $tabname Tabname
+ * @param array<int|string, mixed> $tablib Tablib
+ * @param array<int|string, mixed> $tabsql Tabsql
+ * @param array<int|string, mixed> $tabsqlsort Tabsqlsort
+ * @param array<int|string, mixed> $tabfield Tabfield
+ * @param array<int|string, mixed> $tabfieldvalue Tabfieldvalue
+ * @param array<int|string, mixed> $tabfieldinsert Tabfieldinsert
+ * @param array<int|string, mixed> $tabrowid Tabrowid
+ * @param array<int|string, mixed> $tabcond Tabcond
+ * @param array<int|string, mixed> $tabhelp Tabhelp
+ * @param array<int|string, mixed> $tabfieldcheck Tabfieldcheck
  * @return int            1
  */
 function complete_dictionary_with_ultimateimmo(&$taborder, &$tabname, &$tablib, &$tabsql, &$tabsqlsort, &$tabfield, &$tabfieldvalue, &$tabfieldinsert, &$tabrowid, &$tabcond, &$tabhelp, &$tabfieldcheck)
@@ -990,10 +972,10 @@ function complete_dictionary_with_ultimateimmo(&$taborder, &$tabname, &$tablib, 
 
 					// We discard modules according to features level (PS: if module is activated we always show it)
 					$const_name = 'MAIN_MODULE_' . strtoupper(preg_replace('/^mod/i', '', get_class($objMod)));
-					if ($objMod->version == 'development' && $conf->global->MAIN_FEATURES_LEVEL < 2 && !$conf->global->$const_name) {
+					if ($objMod->version == 'development' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 2 && !getDolGlobalInt($const_name)) {
 						$modulequalified = 0;
 					}
-					if ($objMod->version == 'experimental' && $conf->global->MAIN_FEATURES_LEVEL < 1 && !$conf->global->$const_name) {
+					if ($objMod->version == 'experimental' && getDolGlobalInt('MAIN_FEATURES_LEVEL') < 1 && !getDolGlobalInt($const_name)) {
 						$modulequalified = 0;
 					}
 					//If module is not activated disqualified

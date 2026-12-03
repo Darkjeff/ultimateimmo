@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2015       Alexandre Spangaro      <aspangaro@open-dsi.fr>
  * Copyright (C) 2018-2020  Philippe GRAND  		<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,20 +23,8 @@
  *		\brief      Tab payment of a receipt
  */
 
-// Load Dolibarr environment
-$res=0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (! $res && ! empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res=@include($_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp=empty($_SERVER['SCRIPT_FILENAME'])?'':$_SERVER['SCRIPT_FILENAME'];$tmp2=realpath(__FILE__); $i=strlen($tmp)-1; $j=strlen($tmp2)-1;
-while($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i]==$tmp2[$j]) { $i--; $j--; }
-if (! $res && $i > 0 && file_exists(substr($tmp, 0, ($i+1))."/main.inc.php")) $res=@include(substr($tmp, 0, ($i+1))."/main.inc.php");
-if (! $res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php")) $res=@include(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php");
-// Try main.inc.php using relative path
-if (! $res && file_exists("../main.inc.php")) $res=@include("../main.inc.php");
-if (! $res && file_exists("../../main.inc.php")) $res=@include("../../main.inc.php");
-if (! $res && file_exists("../../../main.inc.php")) $res=@include("../../../main.inc.php");
-if (! $res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../../core/bootstrap.php';
 
 dol_include_once('/ultimateimmo/class/immopayment.class.php');
 dol_include_once('/ultimateimmo/class/immoreceipt.class.php');
@@ -52,10 +41,10 @@ require_once DOL_DOCUMENT_ROOT.'/societe/class/societe.class.php';
 $langs->loadLangs(array("bills","banks","companies"));
 
 // Security check
-$id=GETPOST('rowid')?GETPOST('rowid', 'int'):GETPOST('id', 'int');
+$id=GETPOSTINT('rowid')?GETPOSTINT('rowid'):GETPOSTINT('id');
 $action=GETPOST('action', 'aZ09');
-$confirm=GETPOST('confirm');
-if ($user->societe_id) $socid=$user->societe_id;
+$confirm=GETPOST('confirm', 'alpha');
+if ($user->socid > 0) $socid = $user->socid;
 // TODO Add rule to restrict access payment
 //$result = restrictedArea($user, 'facture', $id,'');
 
@@ -139,7 +128,7 @@ if ($action == 'confirm_valide' && $confirm == 'yes' && $usercancreate)
 
 if ($action == 'addall')
 {
-	$date_payment = @dol_mktime(0, 0, 0, GETPOST("remonth"), GETPOST("reday"), GETPOST("reyear"));
+	$date_payment = @dol_mktime(0, 0, 0, GETPOSTINT("remonth"), GETPOSTINT("reday"), GETPOSTINT("reyear") );
 	if (! $date_payment)
 	{
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("Datepaie"));
@@ -157,22 +146,22 @@ if ($action == 'addall')
 
 				if (count($tmp_array) > 0) {
 					$reference = $tmp_array[1];
-					$amount= GETPOST('incomeprice_'.$reference);
+					$amount= GETPOST('incomeprice_'.$reference, 'alpha');
 
 					if (! empty($reference) && !empty($amount))
 					{
-						$payment = new Immopayment($db);
+						$payment = new ImmoPayment($db);
 
-						$payment->fk_rent			= GETPOST('fk_rent'.$reference);
-						$payment->fk_property		= GETPOST('fk_property_'.$reference);
-						$payment->fk_renter			= GETPOST('fk_renter_'.$reference);
+						$payment->fk_rent			= GETPOSTINT('fk_rent'.$reference);
+						$payment->fk_property		= GETPOSTINT('fk_property_'.$reference);
+						$payment->fk_renter			= GETPOSTINT('fk_renter_'.$reference);
 						$payment->amount			= price2num($amount);
-						$payment->note_public		= GETPOST('note_public');
+						$payment->note_public		= GETPOST('note_public', 'restricthtml');
 						$payment->date_payment		= $date_payment;
-						$payment->fk_receipt		= GETPOST('receipt_'.$reference);
-						$payment->fk_bank			= GETPOST("accountid");
-						$payment->fk_mode_reglement	= GETPOST("fk_mode_reglement");
-						$payment->num_payment		= GETPOST("num_payment");
+						$payment->fk_receipt		= GETPOSTINT('receipt_'.$reference);
+						$payment->fk_bank			= GETPOSTINT("accountid");
+						$payment->fk_mode_reglement	= GETPOSTINT("fk_mode_reglement");
+						$payment->num_payment		= GETPOST("num_payment", 'alpha');
 						$payment->fk_owner			= $user->id;
 
 						$result = $payment->create ($user);
@@ -204,7 +193,7 @@ $head[$h][1] = $langs->trans("Card");
 $hselected = $h;
 $h++;
 
-print dol_get_fiche_head($head, $hselected, $langs->trans("CustomerReceiptPayment"), -1, 'payment');
+print dol_get_fiche_head($head, (string) $hselected, $langs->trans("CustomerReceiptPayment"), -1, 'payment');
 
 /*
  * Confirm deleting of the payment
@@ -219,7 +208,7 @@ if ($action == 'delete')
  */
 if ($action == 'valide')
 {
-	$recid = GETPOST('recid', 'int');
+	$recid = GETPOSTINT('recid');
 	print $form->formconfirm('card.php?id='.$object->id.'&amp;receipt='.$recid, $langs->trans("ValidatePayment"), $langs->trans("ConfirmValidatePayment"), 'confirm_valide', '', 0, 2);
 }
 
@@ -235,23 +224,26 @@ print '<table class="border" width="100%">';
 print '<tr><td class="titlefield">'.$langs->trans('Date').'</td><td>'.dol_print_date($object->date_payment, 'day').'</td></tr>';
 
 // Mode reglement
+$fk_mode_reglement = '';
 $sql = "SELECT p.rowid, p.date_payment as dp, p.fk_mode_reglement, c.code as type_code, c.libelle as mode_reglement_label";
 $sql .= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immopayment as p";
 $sql .= " LEFT JOIN " . MAIN_DB_PREFIX . "c_paiement as c ON p.fk_mode_reglement = c.id";
-$sql .= " WHERE p.rowid = ".$id;
+$sql .= " WHERE p.rowid = ".(int) $id;
 $sql .= " AND p.entity IN (" . getEntity($object->element).")";
 $sql .= ' ORDER BY dp';
 $resql = $db->query($sql);
 if ($resql)
 {
 	$obj=$db->fetch_object($resql);
-	$fk_mode_reglement = $obj->mode_reglement_label;
+	if ($obj) {
+		$fk_mode_reglement = $obj->mode_reglement_label;
+	}
 	$db->free();
 }
 print '<tr><td>'.$langs->trans('Mode').'</td><td>'.$fk_mode_reglement.'</td></tr>';
 
 // Amount
-print '<tr><td>'.$langs->trans('Amount').'</td><td>'.price($object->amount, 0, $outputlangs, 1, -1, -1, $conf->currency).'</td></tr>';
+print '<tr><td>'.$langs->trans('Amount').'</td><td>'.price($object->amount, 0, $langs, 1, -1, -1, $conf->currency).'</td></tr>';
 
 // Note
 print '<tr><td>'.$langs->trans('Note').'</td><td>'.nl2br($object->note_public).'</td></tr>';
@@ -313,20 +305,20 @@ if ($action == 'createall')
 	print '</td>';
 
 	// Comment
-	print '<td><input name="comment" size="30" value="' . GETPOST('note_public') . '"</td>';
+	print '<td><input name="comment" size="30" value="' . GETPOST('note_public', 'alpha') . '"</td>';
 
 	// Payment mode
 	print '<td align="center">';
-	print $form->select_types_paiements(GETPOST('fk_mode_reglement','int')?GETPOST('fk_mode_reglement','int'):$payment->fk_mode_reglement, "fk_mode_reglement");
+	print $form->select_types_paiements(GETPOSTINT('fk_mode_reglement'), "fk_mode_reglement");
 	print '</td>';
 
 	// AccountToCredit
 	print '<td align="center">';
-	print $form->select_comptes(isset($_POST["accountid"])?$_POST["accountid"]:$payment->accountid, "accountid", 0, '',1);  // Show open bank account list
+	print $form->select_comptes(GETPOSTINT('accountid'), "accountid", 0, '',1);  // Show open bank account list
 	print '</td>';
 
 	// num_payment
-	print '<td><input name="num_payment" size="30" value="' . GETPOST('num_payment') . '"</td>';
+	print '<td><input name="num_payment" size="30" value="' . GETPOST('num_payment', 'alpha') . '"</td>';
 
 
 	print "</tr>\n";
@@ -414,7 +406,7 @@ $sql = 'SELECT d.rowid as recid, d.paye, d.total_amount as d_amount, pd.amount, 
 $sql.= ' FROM '.MAIN_DB_PREFIX.'ultimateimmo_immopayment as pd,'.MAIN_DB_PREFIX.'ultimateimmo_immoreceipt as d';
 $sql.= ' WHERE pd.fk_receipt = d.rowid';
 $sql.= ' AND d.entity = '.$conf->entity;
-$sql.= ' AND pd.rowid = '.$id;
+$sql.= ' AND pd.rowid = '.(int) $id;
 
 dol_syslog("dol_buildpath('/ultimateimmo/receipt/payment/card.php',1)", LOG_DEBUG);
 $resql=$db->query($sql);
@@ -493,13 +485,13 @@ if (! empty($conf->global->BILL_ADD_PAYMENT_VALIDATION))
 }
 */
 
-if ($_GET['action'] == '')
+if (GETPOST('action', 'aZ09') == '')
 {
 	if ($usercandelete)
 	{
 		if (! $disable_delete)
 		{
-			print '<a class="butActionDelete" href="card.php?id='.$_GET['id'].'&amp;action=delete">'.$langs->trans('Delete').'</a>';
+			print '<a class="butActionDelete" href="card.php?id='.GETPOSTINT('id').'&amp;action=delete">'.$langs->trans('Delete').'</a>';
 		}
 		else
 		{

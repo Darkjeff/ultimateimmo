@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017  Laurent Destailleur <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe GRAND  <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -53,12 +54,12 @@ class ImmoReceipt extends CommonObject
 	public $lines = array();
 
 	/**
-	 * @var int  Does immoreceipt support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immoreceipt support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 
 	/**
-	 * @var int  Does immoreceipt support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immoreceipt support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 
@@ -113,7 +114,7 @@ class ImmoReceipt extends CommonObject
 
 	// BEGIN MODULEBUILDER PROPERTIES
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string,array{type:string,label:string,enabled:int<0,2>|string,position:int,visible:int<-6,6>|string,langfile?:string,notnull?:int<-1,1>,noteditable?:int<0,1>,alwayseditable?:int<0,1>|string,default?:string|int,index?:int<0,1>,foreignkey?:string,searchall?:int<0,1>,isameasure?:int<0,1>,css?:string,cssview?:string,csslist?:string,help?:string,helplist?:string,showoncombobox?:int<0,4>|string,disabled?:int<0,1>|string,arrayofkeyval?:array<int|string,string>,autofocusoncreate?:int<0,1>,comment?:string,copytoclipboard?:int<1,2>,validate?:int<0,1>|string,showonheader?:int<0,1>,searchmulti?:int<0,1>,picto?:string,required?:int<0,1>,placeholder?:string}>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields = array(
 		'rowid'         => array('type' => 'integer', 'label' => 'TechnicalID', 'enabled' => 1, 'visible' => -2, 'noteditable' => 1, 'notnull' => 1, 'index' => 1, 'position' => 1, 'comment' => 'Id'),
@@ -133,14 +134,14 @@ class ImmoReceipt extends CommonObject
 		'date_creation' => array('type' => 'datetime', 'label' => 'DateCreation', 'enabled' => 1, 'visible' => -2, 'position' => 59, 'notnull' => -1),
 		'date_validation'  => array('type' => 'datetime', 'label' => 'DateValidation', 'enabled' => 1, 'visible' => -2, 'position' => 60, 'notnull' => -1),
 		'label'         => array('type' => 'varchar(255)', 'label' => 'Label', 'enabled' => 1, 'visible' => 1, 'position' => 30, 'searchall' => 1, 'css' => 'minwidth200', 'help' => 'ImmoPaymentLabelInfo', 'showoncombobox' => 1),
-		'rentamount'    => array('type' => 'price', 'label' => 'RentAmount', 'enabled' => 1, 'visible' => 1, 'position' => 65, 'notnull' => -1, 'isameasure' => '1', 'help' => 'ImmoPaymentRentAmountInfo'),
-		'chargesamount' => array('type' => 'price', 'label' => 'ChargesAmount', 'enabled' => 1, 'visible' => 1, 'position' => 70, 'notnull' => -1, 'isameasure' => '1', 'help' => 'ImmoPaymentChargeAmountInfo'),
+		'rentamount'    => array('type' => 'price', 'label' => 'RentAmount', 'enabled' => 1, 'visible' => 1, 'position' => 65, 'notnull' => -1, 'isameasure' => 1, 'help' => 'ImmoPaymentRentAmountInfo'),
+		'chargesamount' => array('type' => 'price', 'label' => 'ChargesAmount', 'enabled' => 1, 'visible' => 1, 'position' => 70, 'notnull' => -1, 'isameasure' => 1, 'help' => 'ImmoPaymentChargeAmountInfo'),
 		'total_amount'  => array('type' => 'price', 'label' => 'TotalAmount', 'enabled' => 1, 'visible' => 5, 'default' => 'null', 'position' => 75, 'searchall' => 0, 'isameasure' => 1, 'help' => 'ImmoPaymentTotalAmountInfo'),
 		'partial_payment' => array('type' => 'price', 'label' => 'PartialPayment', 'enabled' => 1, 'visible' => 5, 'position' => 80, 'notnull' => -1, 'default' => 'null', 'isameasure' => 1, 'help' => "Help text for partial payment"),
 		'balance'       => array('type' => 'price', 'label' => 'Balance', 'enabled' => 1, 'visible' => 5, 'position' => 85, 'notnull' => -1, 'default' => 'null', 'isameasure' => 1, 'help' => "Help text"),
 		'paye'          => array('type' => 'integer', 'label' => 'Paye', 'enabled' => 1, 'visible' => 1, 'position' => 90, 'notnull' => 1, 'arrayofkeyval' => array('0' => 'UnPaidReceipt', '1' => 'PaidReceipt', '2' => 'PartiallyPaidReceipt')),
 		'vat_amount'    => array('type' => 'price', 'label' => 'VatAmount', 'enabled' => 1, 'visible' => 1, 'position' => 95, 'notnull' => -1,),
-		'vat_tx'        => array('type' => 'integer', 'label' => 'VatTx', 'enabled' => 1, 'visible' => 1, 'position' => 96, 'notnull' => -1),
+		'vat_tx'        => array('type' => 'double', 'label' => 'VatTx', 'enabled' => 1, 'visible' => 1, 'position' => 96, 'notnull' => -1),
 		'tms'           => array('type' => 'timestamp', 'label' => 'DateModification', 'enabled' => 1, 'visible' => -2, 'position' => 501, 'notnull' => 1),
 		//'fk_statut' => array('type'=>'integer', 'label'=>'Status', 'enabled'=>1, 'visible'=>-2, 'position'=>509, 'notnull'=>-1,),
 		'fk_user_creat' => array('type' => 'integer:User:user/class/user.class.php', 'label' => 'UserAuthor', 'enabled' => 1, 'visible' => -2, 'position' => 510, 'notnull' => 1, 'foreignkey' => 'llx_user.rowid'),
@@ -177,14 +178,29 @@ class ImmoReceipt extends CommonObject
 	 */
 	public $entity;
 
+	/**
+	 * @var int Rent ID
+	 */
 	public $fk_rent;
 
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
 
+	/**
+	 * @var int Renter ID
+	 */
 	public $fk_renter;
 
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
 
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
 
 	public $note_public;
@@ -207,33 +223,60 @@ class ImmoReceipt extends CommonObject
 	public $date_end;
 
 	/**
-     * @var integer|string date_creation
+     * @var integer|''|null date_creation
      */
 	public $date_creation;
 
 	/**
-     * @var integer|string date_validation
+     * @var integer|''|null date_validation
      */
 	public $date_validation;
 
+	/**
+	 * @var string Label
+	 */
 	public $label;
 
+	/**
+	 * @var string Rent amount
+	 */
 	public $rentamount;
 
+	/**
+	 * @var string Charges amount
+	 */
 	public $chargesamount;
 
+	/**
+	 * @var string Total amount
+	 */
 	public $total_amount;
 
+	/**
+	 * @var string Partial payment
+	 */
 	public $partial_payment;
 
+	/**
+	 * @var string Balance
+	 */
 	public $balance;
 
 	//public $fk_payment;
 
+	/**
+	 * @var int|string Payment status (int in database, string when the card views reuse it to carry the translated status label)
+	 */
 	public $paye;
 
+	/**
+	 * @var string VAT amount
+	 */
 	public $vat_amount;
 
+	/**
+	 * @var float VAT rate
+	 */
 	public $vat_tx;
 
 	public $tms;
@@ -265,7 +308,7 @@ class ImmoReceipt extends CommonObject
 	public $last_main_doc;
 
 	/**
-	 * @var int Status
+	 * @var int|null Status
 	 */
 	public $status;
 	// END MODULEBUILDER PROPERTIES
@@ -275,27 +318,27 @@ class ImmoReceipt extends CommonObject
 	// If this object has a subtable with lines
 
 	/**
-	 * @var int    Name of subtable line
+	 * ~var int    Name of subtable line
 	 */
 	//public $table_element_line = 'immoreceiptdet';
 
 	/**
-	 * @var int    Field with ID of parent key if this field has a parent
+	 * ~var int    Field with ID of parent key if this field has a parent
 	 */
 	//public $fk_element = 'fk_immoreceipt';
 
 	/**
-	 * @var int    Name of subtable class that manage subtable lines
+	 * ~var int    Name of subtable class that manage subtable lines
 	 */
 	//public $class_element_line = 'ImmoReceiptline';
 
 	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
 	 */
 	//protected $childtables=array('immoreceiptdet');
 
 	/**
-	 * @var ImmoReceiptLine[]     Array of subtable lines
+	 * ~var ImmoReceiptLine[]     Array of subtable lines
 	 */
 	//public $lines = array();
 
@@ -341,10 +384,10 @@ class ImmoReceipt extends CommonObject
 	 * Create object into database
 	 *
 	 * @param  User $user      User that creates
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
-	public function createCommon(User $user, $notrigger = false)
+	public function createCommon(User $user, $notrigger = 0)
 	{
 		global $langs, $conf;
 
@@ -486,13 +529,80 @@ class ImmoReceipt extends CommonObject
 	 * Create object into database
 	 *
 	 * @param  User $user      User that creates
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
-	public function create(User $user, $notrigger = false)
+	public function create(User $user, $notrigger = 0)
 	{
-		$this->total_amount = (float)$this->rentamount + (float)$this->chargesamount;
+		$this->total_amount = price2num((float) $this->rentamount + (float) $this->chargesamount);
 		return $this->createCommon($user, $notrigger);
+	}
+
+	/**
+	 * Create one draft receipt per rent of a set, the loop the receipt
+	 * card runs on its addall screen: the amounts and the vat are read
+	 * back from the rent row, the owner and its thirdparty from the
+	 * fk_owner and fk_soc of the rent row.
+	 *
+	 * @param  User    $user           User creating the receipts
+	 * @param  int[]   $rentids        Ids of the rents to create a receipt of
+	 * @param  string  $label          Label shared by every receipt
+	 * @param  int     $date_echeance  Due date, a dol_mktime timestamp
+	 * @param  int     $date_start     Start of the period, a dol_mktime timestamp
+	 * @param  int     $date_end       End of the period, a dol_mktime timestamp
+	 * @return int[]                   Ids of the created receipts, an empty array when none was created
+	 */
+	public function createAll(User $user, array $rentids, $label, $date_echeance, $date_start, $date_end)
+	{
+		dol_include_once('/ultimateimmo/class/immorent.class.php');
+
+		$ids = array();
+
+		foreach ($rentids as $rentid) {
+			$rentid = (int) $rentid;
+
+			$rent = new ImmoRent($this->db);
+			if ($rent->fetch($rentid) <= 0) {
+				$this->error = 'ImmoRent id=' . $rentid . ' not found';
+				$this->errors[] = $this->error;
+				continue;
+			}
+
+			$receipt = new self($this->db);
+			$receipt->ref = '(PROV)';
+			$receipt->label = $label;
+			$receipt->date_echeance = $date_echeance;
+			$receipt->date_start = $date_start;
+			$receipt->date_end = $date_end;
+			$receipt->fk_rent = $rentid;
+			$receipt->fk_property = $rent->fk_property;
+			$receipt->fk_renter = $rent->fk_renter;
+			$receipt->fk_owner = $rent->fk_owner;
+			$receipt->fk_soc = $rent->fk_soc;
+			$receipt->rentamount = $rent->rentamount;
+			$receipt->chargesamount = $rent->chargesamount;
+
+			// The rent row stores the vat flag as the Oui/Non string of
+			// the card lists; create() recomputes the total from the
+			// two amounts.
+			if ($rent->vat == 'Oui') {
+				$receipt->vat_amount = price2num((float) $rent->totalamount * 0.2);
+			} else {
+				$receipt->vat_amount = '0';
+			}
+
+			$receipt->status = 0;
+			$receipt->paye = 0;
+
+			if ($receipt->create($user) > 0) {
+				$ids[] = $receipt->id;
+			} else {
+				$this->error = $receipt->error;
+				$this->errors[] = $receipt->error;
+			}
+		}
+
+		return $ids;
 	}
 
 	/**
@@ -518,17 +628,6 @@ class ImmoReceipt extends CommonObject
 		$result = $object->fetchCommon($fromid);
 		if ($result > 0 && !empty($object->table_element_line)) $object->fetchLines();
 
-		$objsoc = new Societe($this->db);
-
-		// Change socid if needed
-		if (!empty($socid) && $socid != $object->socid) {
-			if ($objsoc->fetch($socid) > 0) {
-				$object->socid = $objsoc->id;
-			}
-		} else {
-			$objsoc->fetch($object->socid);
-		}
-
 		// Reset some properties
 		unset($object->id);
 		unset($object->fk_user_creat);
@@ -536,7 +635,7 @@ class ImmoReceipt extends CommonObject
 
 		// Clear fields
 		$object->ref = empty($this->fields['ref']['default']) ? "copy_of_" . $object->ref : $this->fields['ref']['default'];
-		$object->label = empty($this->fields['label']['default']) ? $langs->trans("CopyOf") . " " . $object->label : $this->fields['label']['default'];
+		$object->label = empty($this->fields['label']['default'] ?? '') ? $langs->trans("CopyOf") . " " . $object->label : ($this->fields['label']['default'] ?? '');
 		$object->status = self::STATUS_DRAFT;
 		// ...
 		// Clear extrafields that are unique
@@ -569,7 +668,7 @@ class ImmoReceipt extends CommonObject
 
 		if (!$error) {
 			// copy external contacts if same company
-			if (property_exists($this, 'socid') && $this->socid == $object->socid) {
+			if (!empty($object->fk_soc) && $this->fk_soc == $object->fk_soc) {
 				if ($this->copy_linked_contact($object, 'external') < 0)
 					$error++;
 			}
@@ -612,6 +711,7 @@ class ImmoReceipt extends CommonObject
 	 * Function to load data into current object this
 	 *
 	 * @param   stdClass    $obj    Contain data of object from database
+	  * @return void
 	 */
 	private function set_vars_by_db(&$obj)
 	{
@@ -643,13 +743,13 @@ class ImmoReceipt extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param	int    $id				Id object
-	 * @param	string $ref				Ref
+	 * @param	string|null $ref				Ref
 	 * @param	string	$morewhere		More SQL filters (' AND ...')
-	 * @return 	int         			<0 if KO, 0 if not found, >0 if OK
+	 * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
-		if (empty($id) && empty($ref)) return false;
+		if (empty($id) && empty($ref)) return 0;
 
 		global $langs;
 
@@ -671,7 +771,7 @@ class ImmoReceipt extends CommonObject
 		$sql .= ' LEFT JOIN ' . MAIN_DB_PREFIX . 'c_paiement as cp ON pm.fk_mode_reglement = cp.id';
 
 		if (!empty($id)) $sql .= ' WHERE t.rowid = ' . $id;
-		else $sql .= ' WHERE t.ref = ' . $this->quote($ref, $this->fields['ref']);
+		else $sql .= ' WHERE t.ref = ' . $this->quote((string) $ref, $this->fields['ref']);
 
 		dol_syslog(get_class($this) . "::fetch", LOG_DEBUG);
 		$res = $this->db->query($sql);
@@ -718,7 +818,7 @@ class ImmoReceipt extends CommonObject
 	 *
 	 * @param int    $id   Id object
 	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -730,7 +830,7 @@ class ImmoReceipt extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	/*public function fetchLines()
 	{
@@ -748,9 +848,9 @@ class ImmoReceipt extends CommonObject
 	 * @param  string      $sortfield    Sort field
 	 * @param  int         $limit        limit
 	 * @param  int         $offset       Offset
-	 * @param  array       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
+	 * @param  array<string, mixed>       $filter       Filter array. Example array('field'=>'valueforlike', 'customurl'=>...)
 	 * @param  string      $filtermode   Filter mode (AND or OR)
-	 * @return array|int                 int <0 if KO, array of pages if OK
+	 * @return array<int|string, mixed>|int                 int <0 if KO, array of pages if OK
 	 */
 	public function fetchAll($sortorder = '', $sortfield = '', $limit = 0, $offset = 0, array $filter = array(), $filtermode = 'AND')
 	{
@@ -820,9 +920,11 @@ class ImmoReceipt extends CommonObject
 	}
 
 	/**
+	 * Load all receipts of a property from the database into $this->lines
 	 *
-	 * @param unknown $id
-	 * @param array $filter
+	 * @param   int     $id         Id of the property (llxfk_property)
+	 * @param   array<string, mixed>   $filter     Optional filter array (insidedaterenter date)
+	 * @return  int                 Number of rows loaded, -1 on error
 	 */
 	public function fetchByLocalId($id, $filter=array())
 	{
@@ -856,7 +958,7 @@ class ImmoReceipt extends CommonObject
 
 			while ($obj = $this->db->fetch_object($resql))
 			{
-				$line = new immoreceiptLine();
+				$line = new ImmoreceiptLine($this->db);
 
 				$line->id = $obj->reference;
 				$line->ref = $obj->reference;
@@ -897,12 +999,12 @@ class ImmoReceipt extends CommonObject
 	 * Update object into database
 	 *
 	 * @param  User $user      User that modifies
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function update(User $user, $notrigger = false)
+	public function update(User $user, $notrigger = 0)
 	{
-		$this->total_amount = (float)$this->rentamount + (float)$this->chargesamount;
+		$this->total_amount = price2num((float) $this->rentamount + (float) $this->chargesamount);
 		return $this->updateCommon($user, $notrigger);
 	}
 
@@ -910,10 +1012,10 @@ class ImmoReceipt extends CommonObject
 	 * Delete object in database
 	 *
 	 * @param User $user       User that deletes
-	 * @param bool $notrigger  false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function delete(User $user, $notrigger = false)
+	public function delete(User $user, $notrigger = 0)
 	{
 		return $this->deleteCommon($user, $notrigger);
 		//return $this->deleteCommon($user, $notrigger, 1);
@@ -948,12 +1050,12 @@ class ImmoReceipt extends CommonObject
 				$dir = dol_buildpath($reldir."ultimateimmo/core/modules/ultimateimmo/");
 
 				// Load file with numbering class (if found)
-				$mybool |= @include_once $dir.$file;
+				$mybool = ((bool) @include_once $dir.$file) || $mybool;
 			}
 
-			if ($mybool === false)
+			if (!$mybool)
 			{
-				dol_print_error('', "Failed to include file ".$file);
+				dol_print_error(null, "Failed to include file ".$file);
 				return '';
 			}
 
@@ -969,14 +1071,14 @@ class ImmoReceipt extends CommonObject
 				$this->error = $obj->error;
 				$this->errors = array_merge($this->errors,$obj->errors);
 				//dol_print_error($this->db,get_class($this)."::getNextNumRef ".$obj->error);
-				return -1;
+				return '-1';
 			}
 		}
 		else
 		{
 			$this->error = $langs->trans("Error")." ".$langs->trans("Error_ULTIMATEIMMO_ADDON_NUMBER_NotDefined");
 			$this->errors[] = $langs->trans("Error")." ".$langs->trans("Error_ULTIMATEIMMO_ADDON_NUMBER_NotDefined");
-			return -1;
+			return '-1';
 		}
 	}
 
@@ -985,7 +1087,7 @@ class ImmoReceipt extends CommonObject
 	 *
 	 *	@param		User	$user     		User making status change
 	 *  @param		int		$notrigger		1=Does not execute triggers, 0= execute triggers
-	 *	@return  	int						<=0 if OK, 0=Nothing done, >0 if KO
+	 *	@return  	int						Return <=0 if OK, 0=Nothing done, >0 if KO
 	 */
 	public function validate($user, $notrigger = 0)
 	{
@@ -1047,9 +1149,9 @@ class ImmoReceipt extends CommonObject
 		if (!$error && !$notrigger) {
 			// Call trigger
 			//$result = $this->call_trigger('IMMORECEIPT_VALIDATE', $user);
-			if ($result < 0) {
-				$error++;
-			}
+			//if ($result < 0) {
+			//	$error++;
+			//}
 			// End call triggers
 		}
 
@@ -1182,7 +1284,7 @@ class ImmoReceipt extends CommonObject
 	 *  @param      int			$hidedetails    Hide details of lines
 	 *  @param      int			$hidedesc       Hide description
 	 *  @param      int			$hideref        Hide ref
-	 *  @param      null|array  $moreparams     Array to provide more information
+	 *  @param      null|array<string, mixed>  $moreparams     Array to provide more information
 	 *  @return     int         				0 if KO, 1 if OK
 	 */
 	public function generateDocument($modele, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0, $moreparams = null)
@@ -1215,7 +1317,7 @@ class ImmoReceipt extends CommonObject
 	 */
 	public function getLibStatut($mode = 0)
 	{
-		return $this->LibStatut($this->status, $mode);
+		return $this->LibStatut((int) $this->status, $mode);
 	}
 
     /**
@@ -1227,6 +1329,7 @@ class ImmoReceipt extends CommonObject
 	 */
 	public function LibStatut($status, $mode = 0)
 	{
+		$status = (int) $status;
 		// phpcs:enable
 		if (empty($this->labelStatus) || empty($this->labelStatusShort)) {
 			global $langs;
@@ -1329,7 +1432,7 @@ class ImmoReceipt extends CommonObject
 		$this->date_creation = $now;
 		$this->date_start = $now;
 		$this->date_end = $now + (3600 * 24 * 365);
-		$this->rentamount = 1000;
+		$this->rentamount = '1000';
 		$this->note_public = 'This is a comment';
 
 		// Lines
@@ -1337,21 +1440,21 @@ class ImmoReceipt extends CommonObject
 		$xnbp = 0;
 		while ($xnbp < $nbp) {
 
-			$line = new immoreceiptLine();
+			$line = new ImmoreceiptLine($this->db);
 
 			$line->nomlocal = 'nomlocal';
 			$line->label = 'nomrenter';
 			$line->nomlocataire = 'M & Mme Locator';
-			$line->total_amount = 1000;
-			$line->rentamount = 800;
-			$line->chargesamount = 200;
+			$line->total_amount = '1000';
+			$line->rentamount = '800';
+			$line->chargesamount = '200';
 			$line->date_echeance = $this->db->jdate($now);
 			$line->note_public = 'blablabla';
 			$line->date_start = $this->db->jdate($now);
 			$line->date_end = $this->db->jdate($now);
 			$line->encours = 2500;
 			$line->regul = 1500;
-			$line->partial_payment = 500;
+			$line->partial_payment = '500';
 
 			if ($num_rents > 0) {
 				$rentid = mt_rand(1, $num_rents);
@@ -1395,8 +1498,8 @@ class ImmoReceipt extends CommonObject
 	}
 
 	/**
-	 * @param unknown $user
-	 * @return number
+	 * @param User $user
+	 * @return int
 	 */
 	public function set_paid($user)
 	{
@@ -1413,7 +1516,6 @@ class ImmoReceipt extends CommonObject
 
 	/**
 	 * 	Return amount of payments already done
-	 *  @param 		int 	$multicurrency 	Return multicurrency_amount instead of amount
 	 *	@return		int						Amount of payment already done, <0 if KO
 	 */
 	function getSommePaiement()
@@ -1442,37 +1544,112 @@ class ImmoReceipt extends CommonObject
 /**
  * Class ImmoreceiptLine
  */
-class ImmoreceiptLine
+class ImmoreceiptLine extends CommonObjectLine
 {
 	/**
 	 * @var int ID
 	 */
 	public $id;
 	/**
-	 * @var mixed Sample line property 1
+	 * @var int fk_rent
 	 */
-
 	public $fk_rent;
+	/**
+	 * @var int fk_property
+	 */
 	public $fk_property;
+	/**
+	 * @var string label
+	 */
 	public $label;
+	/**
+	 * @var int fk_renter
+	 */
 	public $fk_renter;
+	/**
+	 * @var string total_amount
+	 */
 	public $total_amount;
+	/**
+	 * @var string rentamount
+	 */
 	public $rentamount;
+	/**
+	 * @var string balance
+	 */
 	public $balance;
+	/**
+	 * @var string partial_payment
+	 */
 	public $partial_payment;
+	/**
+	 * @var int fk_payment
+	 */
 	public $fk_payment;
+	/**
+	 * @var string chargesamount
+	 */
 	public $chargesamount;
+	/**
+	 * @var string vat_amount
+	 */
 	public $vat_amount;
+	/**
+	 * @var int|string date_echeance
+	 */
 	public $date_echeance = '';
+	/**
+	 * @var ?string note_public
+	 */
 	public $note_public;
+	/**
+	 * @var int status
+	 */
 	public $status;
+	/**
+	 * @var int|string date_rent
+	 */
 	public $date_rent = '';
+	/**
+	 * @var int|string date_start
+	 */
 	public $date_start = '';
+	/**
+	 * @var int|string date_end
+	 */
 	public $date_end = '';
+	/**
+	 * @var int fk_owner
+	 */
 	public $fk_owner;
+	/**
+	 * @var int paye
+	 */
 	public $paye;
+	/**
+	 * @var int renter_id
+	 */
 	public $renter_id;
+	/**
+	 * @var string nomlocataire
+	 */
 	public $nomlocataire;
+	/**
+	 * @var string nomlocal
+	 */
 	public $nomlocal;
+	/**
+	 * @var int property_id
+	 */
 	public $property_id;
+
+	/**
+	 * Constructor
+	 *
+	 * @param DoliDb $db Database handler
+	 */
+	public function __construct(DoliDB $db)
+	{
+		$this->db = $db;
+	}
 }

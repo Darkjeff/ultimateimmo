@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017  Laurent Destailleur <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe GRAND 	<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -49,11 +50,11 @@ class ImmoRenter extends CommonObject
 	 */
 	public $fk_element='fk_renter';
 	/**
-	 * @var int  Does immorenter support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immorenter support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immorenter support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immorenter support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -92,11 +93,11 @@ class ImmoRenter extends CommonObject
 	 */
 
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string,array{type:string,label:string,enabled:int<0,2>|string,position:int,visible:int<-6,6>|string,langfile?:string,notnull?:int<-1,1>,noteditable?:int<0,1>,alwayseditable?:int<0,1>|string,default?:string|int,index?:int<0,1>,foreignkey?:string,searchall?:int<0,1>,isameasure?:int<0,1>,css?:string,cssview?:string,csslist?:string,help?:string,helplist?:string,showoncombobox?:int<0,4>|string,disabled?:int<0,1>|string,arrayofkeyval?:array<int|string,string>,autofocusoncreate?:int<0,1>,comment?:string,copytoclipboard?:int<1,2>,validate?:int<0,1>|string,showonheader?:int<0,1>,searchmulti?:int<0,1>,picto?:string,required?:int<0,1>,placeholder?:string}>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields = array(
 		'rowid'         => array('type' => 'integer', 'label' => 'TechnicalID', 'enabled' => 1, 'visible' => -1, 'noteditable' => 1, 'notnull' => 1, 'index' => 1, 'position' => 1, 'comment' => 'Id'),
-		'ref'           => array('type' => 'varchar(128)', 'label' => 'Ref', 'enabled' => 1, 'visible' => 1, 'noteditable' => 0, 'default' => '', 'notnull' => 1,  'default'=>'(PROV)', 'index' => 1, 'position' => 10, 'searchall' => 1, 'comment' => 'Reference of object'),
+		'ref'           => array('type' => 'varchar(128)', 'label' => 'Ref', 'enabled' => 1, 'visible' => 1, 'noteditable' => 0, 'notnull' => 1,  'default'=>'(PROV)', 'index' => 1, 'position' => 10, 'searchall' => 1, 'comment' => 'Reference of object'),
 		'entity'        => array('type' => 'integer', 'label' => 'Entity', 'enabled' => 1, 'visible' => 0, 'notnull' => 1, 'default' => 1, 'index' => 1, 'position' => 20),
 		'fk_rent' => array('type' => 'integer:ImmoRent:ultimateimmo/class/immorent.class.php', 'label' => 'ImmoRent', 'visible' => 0, 'enabled' => 0, 'position' => 25, 'notnull' => -1, 'index' => 1, 'foreignkey' => 'ultimateimmo_immorent.rowid', 'searchall' => 1, 'help' => "LinkToRent",),
 		'fk_owner' => array('type' => 'integer:ImmoOwner:ultimateimmo/class/immoowner.class.php', 'label' => 'Owner', 'enabled' => 0, 'visible' => 0, 'position' => 30, 'notnull' => -1, 'index' => 1, 'foreignkey'=>'ultimateimmo_immoowner.fk_owner', 'help' => "LinkToOwner",),
@@ -137,12 +138,24 @@ class ImmoRenter extends CommonObject
 	 */
 	public $entity;
 
+	/**
+	 * @var int Rent ID
+	 */
 	public $fk_rent;
 
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
 
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
 
+	/**
+	 * @var string Company
+	 */
 	public $societe;
 
 	public $note_public;
@@ -151,24 +164,39 @@ class ImmoRenter extends CommonObject
 
 	public $civility_id;
 	public $civility_code;
+	/**
+	 * @var string Civility
+	 */
 	public $civility;
 
 	public $firstname;
 
 	public $lastname;
 
+	/**
+	 * @var string Email
+	 */
 	public $email;
 
+	/**
+	 * @var int|string Date of birth
+	 */
 	public $birth;
 
 	public $country_id;
 
+	/**
+	 * @var string Phone
+	 */
 	public $phone;
 
+	/**
+	 * @var string Mobile phone
+	 */
 	public $phone_mobile;
 
 	/**
-     * @var integer|string date_creation
+     * @var integer|''|null date_creation
      */
 	public $date_creation;
 
@@ -193,7 +221,7 @@ class ImmoRenter extends CommonObject
 	public $import_key;
 
 	/**
-	 * @var int Status
+	 * @var int|null Status
 	 */
 	public $status;
 
@@ -201,23 +229,23 @@ class ImmoRenter extends CommonObject
 	// If this object has a subtable with lines
 
 	/**
-	 * @var int    Name of subtable line
+	 * ~var int    Name of subtable line
 	 */
 	//public $table_element_line = 'immorenterdet';
 	/**
-	 * @var int    Field with ID of parent key if this field has a parent
+	 * ~var int    Field with ID of parent key if this field has a parent
 	 */
 	//public $fk_element = 'fk_immorenter';
 	/**
-	 * @var int    Name of subtable class that manage subtable lines
+	 * ~var int    Name of subtable class that manage subtable lines
 	 */
 	//public $class_element_line = 'ImmoRenterline';
 	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
 	 */
 	//protected $childtables=array('immorenterdet');
 	/**
-	 * @var ImmoRenterLine[]     Array of subtable lines
+	 * ~var ImmoRenterLine[]     Array of subtable lines
 	 */
 	//public $lines = array();
 
@@ -264,10 +292,10 @@ class ImmoRenter extends CommonObject
 	 * Create object into database
 	 *
 	 * @param  User $user      User that creates
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
-	public function createCommon(User $user, $notrigger = false)
+	public function createCommon(User $user, $notrigger = 0)
 	{
 		global $langs;
 		dol_syslog(get_class($this) . "::createCommon create", LOG_DEBUG);
@@ -330,7 +358,6 @@ class ImmoRenter extends CommonObject
 
 		if (!$error) {
 			$this->id = $this->db->last_insert_id(MAIN_DB_PREFIX . $this->table_element);
-			$this->birth = $this->db->jdate($res->birth);
 		}
 
 		// If we have a field ref with a default value of (PROV)
@@ -400,10 +427,10 @@ class ImmoRenter extends CommonObject
 	 * Create object into database
 	 *
 	 * @param  User $user      User that creates
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
-	public function create(User $user, $notrigger = false)
+	public function create(User $user, $notrigger = 0)
 	{
 		return $this->createCommon($user, $notrigger);
 	}
@@ -510,6 +537,7 @@ class ImmoRenter extends CommonObject
 	 * Function to load data into current object this
 	 *
 	 * @param   stdClass    $obj    Contain data of object from database
+	  * @return void
 	 */
 	private function set_vars_by_db(&$obj)
 	{
@@ -541,9 +569,9 @@ class ImmoRenter extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param	int    $id				Id object
-	 * @param	string $ref				Ref
+	 * @param	string|null $ref				Ref
 	 * @param	string	$morewhere		More SQL filters (' AND ...')
-	 * @return 	int         			<0 if KO, 0 if not found, >0 if OK
+	 * @return 	int         			Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
@@ -622,7 +650,7 @@ class ImmoRenter extends CommonObject
 	 *
 	 * @param int    $id   Id object
 	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -634,7 +662,7 @@ class ImmoRenter extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchLines()
 	{
@@ -648,10 +676,10 @@ class ImmoRenter extends CommonObject
 	 * Update object into database
 	 *
 	 * @param  User $user      	User that modifies
-	 * @param  bool $notrigger 	false=launch triggers after, true=disable triggers
-	 * @return int             	<0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             	Return <0 if KO, >0 if OK
 	 */
-	public function updateCommon(User $user, $notrigger = false)
+	public function updateCommon(User $user, $notrigger = 0)
 	{
 		global $conf, $langs, $object;
 		dol_syslog(get_class($this) . "::updateCommon update", LOG_DEBUG);
@@ -735,10 +763,10 @@ class ImmoRenter extends CommonObject
 	 * Update object into database
 	 *
 	 * @param  User $user      User that modifies
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function update(User $user, $notrigger = false)
+	public function update(User $user, $notrigger = 0)
 	{
 		return $this->updateCommon($user, $notrigger);
 	}
@@ -747,10 +775,10 @@ class ImmoRenter extends CommonObject
 	 * Delete object in database
 	 *
 	 * @param User $user       User that deletes
-	 * @param bool $notrigger  false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function delete(User $user, $notrigger = false)
+	public function delete(User $user, $notrigger = 0)
 	{
 		return $this->deleteCommon($user, $notrigger);
 	}
@@ -797,7 +825,7 @@ class ImmoRenter extends CommonObject
 	 *
 	 *	@param		User	$user     		User making status change
 	 *  @param		int		$notrigger		1=Does not execute triggers, 0= execute triggers
-	 *	@return  	int						<=0 if OK, 0=Nothing done, >0 if KO
+	 *	@return  	int						Return <=0 if OK, 0=Nothing done, >0 if KO
 	 */
 	public function validate($user, $notrigger = 0)
 	{
@@ -919,7 +947,7 @@ class ImmoRenter extends CommonObject
 	 *
 	 *	@param	User	$user			Object user that modify
 	 *  @param	int		$notrigger		1=Does not execute triggers, 0=Execute triggers
-	 *	@return	int						<0 if KO, >0 if OK
+	 *	@return	int						Return <0 if KO, >0 if OK
 	 */
 	public function setDraft($user, $notrigger = 0)
 	{
@@ -943,7 +971,7 @@ class ImmoRenter extends CommonObject
 	 *
 	 *	@param	User	$user			Object user that modify
 	 *  @param	int		$notrigger		1=Does not execute triggers, 0=Execute triggers
-	 *	@return	int						<0 if KO, 0=Nothing done, >0 if OK
+	 *	@return	int						Return <0 if KO, 0=Nothing done, >0 if OK
 	 */
 	public function cancel($user, $notrigger = 0)
 	{
@@ -968,7 +996,7 @@ class ImmoRenter extends CommonObject
 	 *
 	 *	@param	User	$user			Object user that modify
 	 *  @param	int		$notrigger		1=Does not execute triggers, 0=Execute triggers
-	 *	@return	int						<0 if KO, 0=Nothing done, >0 if OK
+	 *	@return	int						Return <0 if KO, 0=Nothing done, >0 if OK
 	 */
 	public function reopen($user, $notrigger = 0)
 	{
@@ -1064,7 +1092,7 @@ class ImmoRenter extends CommonObject
 	 */
 	function getLibStatut($mode = 0)
 	{
-		return $this->LibStatut($this->status, $mode);
+		return $this->LibStatut((int) $this->status, $mode);
 	}
 
 	/**
@@ -1107,6 +1135,7 @@ class ImmoRenter extends CommonObject
 			if ($status == 1) return $langs->trans('Enabled') . ' ' . img_picto($langs->trans('Enabled'), 'statut4');
 			if ($status == 0) return $langs->trans('Disabled') . ' ' . img_picto($langs->trans('Disabled'), 'statut5');
 		}
+		return '';
 	}
 
 	/**
@@ -1196,13 +1225,13 @@ class ImmoRenter extends CommonObject
 	 *    										'2'=Return code from id,
 	 *    										'3'=Return id from code,
 	 * 	   										'all'=Return array('id'=>,'code'=>,'label'=>)
-	 *    @param      DoliDB	$dbtouse       	Database handler (using in global way may fail because of conflicts with some autoload features)
-	 *    @param      Translate	$outputlangs	Langs object for output translation
+	 *    @param      DoliDB|null	$dbtouse       	Database handler (using in global way may fail because of conflicts with some autoload features)
+	 *    @param      Translate|null	$outputlangs	Langs object for output translation
 	 *    @param      int		$entconv       	0=Return value without entities and not converted to output charset, 1=Ready for html output
-	 *    @param      int		$searchlabel    Label of country to search (warning: searching on label is not reliable)
+	 *    @param      string		$searchlabel    Label of country to search (warning: searching on label is not reliable)
 	 *    @return     mixed       				String with country code or translated country name or Array('id','code','label')
 	 */
-	function getCountry($searchkey, $withcode = '', $dbtouse = 0, $outputlangs = '', $entconv = 1, $searchlabel = '')
+	function getCountry($searchkey, $withcode = '', $dbtouse = null, $outputlangs = null, $entconv = 1, $searchlabel = '')
 	{
 		global $db, $langs;
 
@@ -1254,13 +1283,13 @@ class ImmoRenter extends CommonObject
 	 *    										'2'=Return code from id,
 	 *    										'3'=Return id from code,
 	 * 	   										'all'=Return array('id'=>,'code'=>,'label'=>)
-	 *    @param      DoliDB	$dbtouse       	Database handler (using in global way may fail because of conflicts with some autoload features)
-	 *    @param      Translate	$outputlangs	Langs object for output translation
+	 *    @param      DoliDB|null	$dbtouse       	Database handler (using in global way may fail because of conflicts with some autoload features)
+	 *    @param      Translate|null	$outputlangs	Langs object for output translation
 	 *    @param      int		$entconv       	0=Return value without entities and not converted to output charset, 1=Ready for html output
-	 *    @param      int		$searchlabel    Label of civility to search (warning: searching on label is not reliable)
+	 *    @param      string		$searchlabel    Label of civility to search (warning: searching on label is not reliable)
 	 *    @return     mixed       				String with civility code or translated civility name or Array('id','code','label')
 	 */
-	public function getCivilityLabel($searchkey, $withcode = '', $dbtouse = 0, $outputlangs = '', $entconv = 1, $searchlabel = '')
+	public function getCivilityLabel($searchkey, $withcode = '', $dbtouse = null, $outputlangs = null, $entconv = 1, $searchlabel = '')
 	{
 		global $db, $langs;
 
@@ -1322,6 +1351,7 @@ class ImmoRenter extends CommonObject
 
 		$out = '';
 		$civilityArray = array();
+		$label = array();
 
 		$sql = "SELECT rowid, code, label, active FROM " . MAIN_DB_PREFIX . "c_civility";
 		$sql .= " WHERE active = 1";

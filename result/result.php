@@ -4,6 +4,7 @@
  * Copyright (C) 2013      Olivier Geffroy      <jeff@jeffinfo.com>
  * Copyright (C) 2018-2019 Philippe GRAND 		<philippe.grand@atoo-net.com>
  * Copyright (C) 2020      Thomas OURSEL         <contact@ogest.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,40 +28,8 @@
  * \brief Page accueil ventilation
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) {
-	$res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php";
-}
-// Try main.inc.php into web root detected using web root calculated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) {
-	$res = @include substr($tmp, 0, ($i + 1)) . "/main.inc.php";
-}
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) {
-	$res = @include dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php";
-}
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) {
-	$res = @include "../main.inc.php";
-}
-if (!$res && file_exists("../../main.inc.php")) {
-	$res = @include "../../main.inc.php";
-}
-if (!$res && file_exists("../../../main.inc.php")) {
-	$res = @include "../../../main.inc.php";
-}
-if (!$res) {
-	die("Include of main fails");
-}
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 
 // Class
@@ -68,7 +37,7 @@ require_once DOL_DOCUMENT_ROOT . "/core/lib/date.lib.php";
 dol_include_once('/ultimateimmo/class/immoowner.class.php');
 dol_include_once('/ultimateimmo/class/immobuilding.class.php');
 
-$search_owner=GETPOST('search_owner','int');
+$search_owner=GETPOSTINT('search_owner');
 if ($search_owner==-1) $search_owner='';
 
 // Load traductions files requiredby by page
@@ -80,7 +49,7 @@ if (GETPOST('button_removefilter_x', 'alpha') || GETPOST('button_removefilter.x'
 
 
 // Filter
-$year = GETPOST('year', 'int');
+$year = GETPOSTINT('year');
 if ($year == 0) {
 	$year_current = (int) date('Y');
 	$year_start = $year_current;
@@ -345,7 +314,6 @@ foreach ($value_array as $key => $val) {
 	}
 	print '<td align="right"><b>' . price($total) . '</b></td>';
 	print '</tr>';
-	$i++;
 }
 //Total Ligne
 $total=0;
@@ -377,12 +345,12 @@ foreach ($months_list as $month_num => $month_name) {
 	$sql .= ', ROUND(SUM(case when MONTH(ic.date_start)=' . $month_num . ' then ic.amount else 0 end),2) AS month_' . $month_num;
 }
 $sql .= ", ROUND(SUM(ic.amount),2) as Total";
-$sql .= " FROM llx_ultimateimmo_immoproperty as ip
-        INNER JOIN llx_ultimateimmo_immocost as ic ON ic.fk_property = ip.rowid AND ic.date_start >= '" . $db->idate(dol_get_first_day($y, 1, false)) . "' AND
+$sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoproperty as ip
+        INNER JOIN " . MAIN_DB_PREFIX . "ultimateimmo_immocost as ic ON ic.fk_property = ip.rowid AND ic.date_start >= '" . $db->idate(dol_get_first_day($y, 1, false)) . "' AND
 				ic.date_start <= '" . $db->idate(dol_get_last_day($y, 12, false)) . "'
-         INNER JOIN llx_ultimateimmo_immocost_type as it
+         INNER JOIN " . MAIN_DB_PREFIX . "ultimateimmo_immocost_type as it
                    ON ic.fk_cost_type = it.rowid AND it.famille = 'Charge déductible'
-         INNER JOIN llx_ultimateimmo_building as ib
+         INNER JOIN " . MAIN_DB_PREFIX . "ultimateimmo_building as ib
                     ON ib.fk_property = ip.fk_property ";
 if (!empty($search_owner)) {
 	$sql .= ' WHERE ip.fk_owner='.(int)$search_owner;
@@ -485,7 +453,6 @@ foreach ($dataRevenueFiscal as $key => $val) {
 	}
 	print '<td align="right"><b>' . price($total) . '</b></td>';
 	print '</tr>';
-	$i++;
 }
 //Total Ligne
 $total=0;
@@ -617,7 +584,6 @@ foreach ($dataRevenueNet as $key => $val) {
 	}
 	print '<td align="right"><b>' . price($total) . '</b></td>';
 	print '</tr>';
-	$i++;
 }
 //Total Ligne
 $total=0;

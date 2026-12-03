@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe GRAND  <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,26 +23,8 @@
  *        \brief      Page to create/edit/view immoreceipt
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php";
-// Try main.inc.php into web root detected using web root calculated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include substr($tmp, 0, ($i + 1)) . "/main.inc.php";
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php";
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) $res = @include "../main.inc.php";
-if (!$res && file_exists("../../main.inc.php")) $res = @include "../../main.inc.php";
-if (!$res && file_exists("../../../main.inc.php")) $res = @include "../../../main.inc.php";
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 include_once(DOL_DOCUMENT_ROOT . '/core/class/html.formcompany.class.php');
 include_once(DOL_DOCUMENT_ROOT . '/core/class/html.formfile.class.php');
@@ -65,26 +48,29 @@ dol_include_once('/ultimateimmo/class/immopayment.class.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other", "compta", "bills", "contracts"));
 
 // Get parameters
-$id = (GETPOST('id', 'int') ? GETPOST('id', 'int') : GETPOST('recid', 'int'));
-$rowid = GETPOST('rowid', 'int');
+$id = (GETPOSTINT('id') ? GETPOSTINT('id') : GETPOSTINT('recid'));
+$rowid = GETPOSTINT('rowid');
 $ref = GETPOST('ref', 'alpha');
 $action = GETPOST('action', 'aZ09');
 $massaction = GETPOST('massaction', 'alpha');
-$lineid = GETPOST('lineid', 'int');
+$lineid = GETPOSTINT('lineid');
 $confirm = GETPOST('confirm', 'alpha');
 $toselect = GETPOST('toselect', 'array');
 $cancel = GETPOST('cancel', 'aZ09');
 $contextpage = GETPOST('contextpage', 'aZ') ? GETPOST('contextpage', 'aZ') : 'immoreceiptcard';   // To manage different context of search
 $optioncss = GETPOST('optioncss', 'alpha');
 $backtopage = GETPOST('backtopage', 'alpha');
+$backtopageforcancel = GETPOST('backtopageforcancel', 'alpha');
 $search_fk_soc = GETPOST('search_fk_soc', 'alpha');
+$socid = GETPOSTINT('socid');
+if ($user->socid > 0) $socid = $user->socid;
 
-$limit = GETPOST('limit', 'int') ? GETPOST('limit', 'int') : $conf->liste_limit;
+$limit = GETPOSTINT('limit') ? GETPOSTINT('limit') : $conf->liste_limit;
 $sortfield = GETPOST('sortfield', 'alpha');
 $sortorder = GETPOST('sortorder', 'alpha');
-$page = GETPOSTISSET('pageplusone') ? (GETPOST('pageplusone') - 1) : GETPOST("page", 'int');
-$userid = GETPOST('userid', 'int');
-$begin = GETPOST('begin');
+$page = GETPOSTISSET('pageplusone') ? (GETPOSTINT('pageplusone') - 1) : GETPOSTINT("page");
+$userid = GETPOSTINT('userid');
+$begin = GETPOSTINT('begin');
 if (!$sortorder) $sortorder = "ASC";
 if (!$sortfield) $sortfield = "own.lastname";
 if (empty($page) || $page < 0 || GETPOST('button_search', 'alpha') || GETPOST('button_removefilter', 'alpha')) {
@@ -111,7 +97,12 @@ foreach ($object->fields as $key => $val) {
 	if (GETPOST('search_' . $key, 'alpha')) $search[$key] = GETPOST('search_' . $key, 'alpha');
 }
 
-if (empty($action) && empty($id) && empty($ref)) $action = 'view';
+// The "Generate receipts" menu entry and the addall error redirects
+// call this page with no action parameter: a menu GET that carries a
+// non-whitelisted action is refused by the CSRF protection of a
+// hardened setup (MAIN_SECURITY_CSRF_WITH_TOKEN 3), so the card picks
+// the display the menu stands for itself when nothing else was asked.
+if (empty($action) && empty($id) && empty($ref)) $action = 'createall';
 
 // Load object
 include DOL_DOCUMENT_ROOT . '/core/actions_fetchobject.inc.php';  // Must be include, not include_once  // Must be include, not include_once. Include fetch and fetch_thirdparty but not fetch_optionals
@@ -122,6 +113,11 @@ $permissiontodelete = $user->rights->ultimateimmo->delete || ($permissiontoadd &
 $permissionnote = $user->rights->ultimateimmo->write; // Used by the include of actions_setnotes.inc.php
 $permissiondellink = $user->rights->ultimateimmo->write; // Used by the include of actions_dellink.inc.php
 $upload_dir = $conf->ultimateimmo->multidir_output[isset($object->entity) ? $object->entity : 1];
+
+// PDF
+$hidedetails = (GETPOSTINT('hidedetails') ? GETPOSTINT('hidedetails') : (getDolGlobalString('MAIN_GENERATE_DOCUMENTS_HIDE_DETAILS') ? 1 : 0));
+$hidedesc = (GETPOSTINT('hidedesc') ? GETPOSTINT('hidedesc') : (getDolGlobalString('MAIN_GENERATE_DOCUMENTS_HIDE_DESC') ? 1 : 0));
+$hideref = (GETPOSTINT('hideref') ? GETPOSTINT('hideref') : (getDolGlobalString('MAIN_GENERATE_DOCUMENTS_HIDE_REF') ? 1 : 0));
 
 
 /**
@@ -135,12 +131,12 @@ if ($reshook < 0) setEventMessages($hookmanager->error, $hookmanager->errors, 'e
 
 if (empty($reshook)) {
 
-	if ($action == 'regulcharge_confirm') {
-		//$dt_start = dol_mktime(0, 0, 0, GETPOST('dt_startmonth', 'int'), GETPOST('dt_startday', 'int'), GETPOST('dt_startyear', 'int'));
-		$dt_start =GETPOST('dt_start','int');
-		//$dt_end = dol_mktime(23, 59, 59, GETPOST('dt_endmonth', 'int'), GETPOST('dt_endday', 'int'), GETPOST('dt_endyear', 'int'));
-		$dt_end =GETPOST('dt_end','int');
-		$chargeAmount = GETPOST('total_charge', 'int');
+	if ($action == 'regulcharge_confirm' && $_SERVER['REQUEST_METHOD'] == 'POST') {
+		//$dt_start = dol_mktime(0, 0, 0, GETPOSTINT('dt_startmonth'), GETPOSTINT('dt_startday'), GETPOSTINT('dt_startyear'));
+		$dt_start =GETPOSTINT('dt_start');
+		//$dt_end = dol_mktime(23, 59, 59, GETPOSTINT('dt_endmonth'), GETPOSTINT('dt_endday'), GETPOSTINT('dt_endyear'));
+		$dt_end =GETPOSTINT('dt_end');
+		$chargeAmount = GETPOSTFLOAT('total_charge');
 		$receipt = new ImmoReceipt($db);
 		$resultData = $receipt->fetchAll('', '', 0, 0, array('t.fk_rent' => $object->fk_rent, 'finddate' => array('dtstart' => $dt_start, 'dtend' => $dt_end)));
 		$totalChargeAllocated = 0;
@@ -154,11 +150,11 @@ if (empty($reshook)) {
 			}
 		}
 		$newCharge = price2num($chargeAmount) - $totalChargeAllocated;
-		$object->chargesamount = $newCharge;
+		$object->chargesamount = price2num($newCharge);
 		$object->note_private = $langs->trans('NoteRegulCharge', dol_print_date($dt_start), dol_print_date($dt_end), price($totalChargeAllocated) . ' €');
 		$object->note_private = dol_concatdesc($object->note_private, $langs->trans('NoteRegulTotalCharge', $chargeAmount) . ' €');
 		$object->note_private = dol_concatdesc($object->note_private, $langs->trans('NoteRegulLetToPaid', $newCharge) . ' €');
-		$object->note_private = dol_concatdesc($object->note_private, $langs->trans('RegulChargeStepDesc', GETPOST('first_qty'),GETPOST('end_qty')) . ' €');
+		$object->note_private = dol_concatdesc($object->note_private, $langs->trans('RegulChargeStepDesc', GETPOST('first_qty', 'alpha'),GETPOST('end_qty', 'alpha')) . ' €');
 		$result = $object->update($user);
 
 		if ($result < 0) {
@@ -182,17 +178,17 @@ if (empty($reshook)) {
 	/**
 	 *    Classify paid
 	 */
-	if ($action == 'paid') {
+	if ($action == 'paid' && $_SERVER['REQUEST_METHOD'] == 'POST' && $permissiontoadd) {
 		$receipt = new ImmoReceipt($db);
 		$receipt->fetch($id);
 		$result = $receipt->set_paid($user);
-		Header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
+		header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
 	}
 
 	/**
 	 *    Delete rental
 	 */
-	if ($action == 'confirm_delete' && $_REQUEST["confirm"] == 'yes' && $permissiontodelete) {
+	if ($action == 'confirm_delete' && $_SERVER['REQUEST_METHOD'] == 'POST' && $_REQUEST["confirm"] == 'yes' && $permissiontodelete) {
 		$receipt = new ImmoReceipt($db);
 		$receipt->fetch($id);
 		$result = $receipt->delete($user);
@@ -204,11 +200,12 @@ if (empty($reshook)) {
 			setEventMessages(null, $receipt->errors, 'errors');
 		}
 	} // Delete payment
-	elseif ($action == 'confirm_delete_paiement' && $confirm == 'yes' && $permissiontodelete) {
+	elseif ($action == 'confirm_delete_paiement' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontodelete) {
+		$receipt = new ImmoReceipt($db);
 		$receipt->fetch($id);
 		if ($receipt->status == ImmoReceipt::STATUS_VALIDATED && $receipt->paye == 0) {
 			$paiement = new ImmoPayment($db);
-			$result = $paiement->fetch(GETPOST('paiement_id'));
+			$result = $paiement->fetch(GETPOSTINT('paiement_id'));
 			if ($result > 0) {
 				$result = $paiement->delete($user); // If fetch ok and found
 				header("Location: " . $_SERVER['PHP_SELF'] . "?id=" . $id);
@@ -220,7 +217,7 @@ if (empty($reshook)) {
 	}
 
 	// Validation
-	if ($action == 'confirm_validate' && $confirm == 'yes' && $permissiontoadd) {
+	if ($action == 'confirm_validate' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontoadd) {
 		$result = $object->validate($user);
 
 		if ($result >= 0) {
@@ -254,12 +251,12 @@ if (empty($reshook)) {
 
 		$file = 'quittance_' . $id . '.pdf';
 
-		$result = ultimateimmo_pdf_create($db, $id, '', 'quittance', $outputlangs, $file);
+		$result = ultimateimmo_pdf_create($db, (int) $id, '', 'quittance', $outputlangs, $file);
 
 		//$result = generateDocument( 'quittance', $outputlangs,0,0,0,null);
 
 		if ($result > 0) {
-			Header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
+			header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
 			exit();
 		} else {
 			setEventMessages($langs->trans("ErrorFieldRequired"), null, 'errors');
@@ -275,10 +272,10 @@ if (empty($reshook)) {
 
 		$file = 'chargeloc_' . $id . '.pdf';
 
-		$result = ultimateimmo_pdf_create($db, $id, '', 'chargeloc', $outputlangs, $file);
+		$result = ultimateimmo_pdf_create($db, (int) $id, '', 'chargeloc', $outputlangs, $file);
 
 		if ($result > 0) {
-			Header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
+			header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
 			exit();
 		} else {
 			setEventMessages($langs->trans("ErrorFieldRequired"), null, 'errors');
@@ -307,9 +304,9 @@ if (empty($reshook)) {
 	include DOL_DOCUMENT_ROOT . '/core/actions_printing.inc.php';
 
 	// Action clone object
-	if ($action == 'confirm_clone' && $confirm == 'yes' && $permissiontoadd) {
+	if ($action == 'confirm_clone' && $_SERVER['REQUEST_METHOD'] == 'POST' && $confirm == 'yes' && $permissiontoadd) {
 		$objectutil = dol_clone($object, 1);   // To avoid to denaturate loaded object when setting some properties for clone. We use native clone to keep this->db valid.
-		$objectutil->date = dol_mktime(12, 0, 0, GETPOST('newdatemonth', 'int'), GETPOST('newdateday', 'int'), GETPOST('newdateyear', 'int'));
+		$objectutil->date = dol_mktime(12, 0, 0, GETPOSTINT('newdatemonth'), GETPOSTINT('newdateday'), GETPOSTINT('newdateyear'));
 		$objectutil->socid = $socid;
 
 		$result = $objectutil->createFromClone($user, $id);
@@ -329,39 +326,37 @@ if (empty($reshook)) {
 	if ($action == 'add' && !$cancel) {
 		$error = 0;
 
-		$date_echeance = dol_mktime(12, 0, 0, GETPOST("date_echeancemonth"), GETPOST("date_echeanceday"), GETPOST("date_echeanceyear"));
-		$date_start = dol_mktime(12, 0, 0, GETPOST("date_startmonth"), GETPOST("date_startday"), GETPOST("date_startyear"));
-		$date_end = dol_mktime(12, 0, 0, GETPOST("date_endmonth"), GETPOST("date_endday"), GETPOST("date_endyear"));
+		$date_echeance = dol_mktime(12, 0, 0, GETPOSTINT("date_echeancemonth"), GETPOSTINT("date_echeanceday"), GETPOSTINT("date_echeanceyear"));
+		$date_start = dol_mktime(12, 0, 0, GETPOSTINT("date_startmonth"), GETPOSTINT("date_startday"), GETPOSTINT("date_startyear"));
+		$date_end = dol_mktime(12, 0, 0, GETPOSTINT("date_endmonth"), GETPOSTINT("date_endday"), GETPOSTINT("date_endyear"));
 
 		$object->ref = '(PROV)';
-		$object->label = GETPOST("label");
+		$object->label = GETPOST("label", 'alpha');
 		$object->date_start = $date_start;
 		$object->date_end = $date_end;
 		$object->date_echeance = $date_echeance;
-		$object->fk_rent = GETPOST("fk_rent");
-		$object->fk_property = GETPOST("fk_property");
-		$object->fk_renter = GETPOST("fk_renter");
-		$object->fk_owner = GETPOST("fk_owner");
-		$object->fk_soc = GETPOST("fk_soc");
-		$object->fk_owner = GETPOST("fk_owner");
-		$object->note_public = GETPOST("note_public");
-		$object->note_private = GETPOST("note_private");
-		$object->date_creation = GETPOST("date_creation");
-		$object->date_validation = GETPOST("date_validation");
-		$object->rentamount = GETPOST("rentamount");
-		$object->chargesamount = GETPOST("chargesamount");
-		$object->partial_payment = GETPOST("partial_payment");
-		$object->fk_payment = GETPOST("fk_payment");
-		$object->paye = GETPOST("paye");
-		$object->vat_amount = GETPOST("vat_amount");
-		$object->vat_tx = GETPOST("vat_tx");
-		//$object->fk_statut = GETPOST("fk_statut");
-		$object->fk_user_creat = GETPOST("fk_user_creat");
-		$object->fk_user_modif = GETPOST("fk_user_modif");
-		$object->fk_user_valid = GETPOST("fk_user_valid");
-		$object->model_pdf = GETPOST("modelpdf");
-		$object->last_main_doc = GETPOST("last_main_doc");
-		$object->status = GETPOST("status");
+		$object->fk_rent = GETPOSTINT("fk_rent");
+		$object->fk_property = GETPOSTINT("fk_property");
+		$object->fk_renter = GETPOSTINT("fk_renter");
+		$object->fk_owner = GETPOSTINT("fk_owner");
+		$object->fk_soc = GETPOSTINT("fk_soc");
+		$object->fk_owner = GETPOSTINT("fk_owner");
+		$object->note_public = GETPOST("note_public", 'restricthtml');
+		$object->note_private = GETPOST("note_private", 'restricthtml');
+		$object->rentamount = GETPOST("rentamount", 'alpha');
+		$object->chargesamount = GETPOST("chargesamount", 'alpha');
+		$object->partial_payment = GETPOST("partial_payment", 'alpha');
+		$object->fk_payment = GETPOSTINT("fk_payment");
+		$object->paye = GETPOSTINT("paye");
+		$object->vat_amount = GETPOST("vat_amount", 'alpha');
+		$object->vat_tx = (float) price2num(GETPOST("vat_tx", 'alpha'));
+		//$object->fk_statut = GETPOSTINT("fk_statut");
+		$object->fk_user_creat = GETPOSTINT("fk_user_creat");
+		$object->fk_user_modif = GETPOSTINT("fk_user_modif");
+		$object->fk_user_valid = GETPOSTINT("fk_user_valid");
+		$object->model_pdf = GETPOST("modelpdf", 'alpha');
+		$object->last_main_doc = GETPOST("last_main_doc", 'alpha');
+		$object->status = GETPOSTINT("status");
 
 		if ($date_echeance == '' || $date_start == '' || $date_end == '') {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentitiesnoconv("Date")), null, 'errors');
@@ -390,77 +385,48 @@ if (empty($reshook)) {
 	 * Add all rental
 	 */
 
-	if ($action == 'addall') {
+	if ($action == 'addall' && $_SERVER['REQUEST_METHOD'] == 'POST' && $permissiontoadd) {
 		$error = 0;
-		$date_echeance = dol_mktime(12, 0, 0, GETPOST('echmonth', 'int'), GETPOST('echday', 'int'), GETPOST('echyear', 'int'));
+		$date_echeance = dol_mktime(12, 0, 0, GETPOSTINT('echmonth'), GETPOSTINT('echday'), GETPOSTINT('echyear'));
 
-		$dateperiod = dol_mktime(12, 0, 0, GETPOST('periodmonth', 'int'), GETPOST('periodday', 'int'), GETPOST('periodyear', 'int'));
+		$dateperiod = dol_mktime(12, 0, 0, GETPOSTINT('periodmonth'), GETPOSTINT('periodday'), GETPOSTINT('periodyear'));
 
-		$dateperiodend = dol_mktime(12, 0, 0, GETPOST('periodendmonth', 'int'), GETPOST('periodendday', 'int'), GETPOST('periodendyear', 'int'));
+		$dateperiodend = dol_mktime(12, 0, 0, GETPOSTINT('periodendmonth'), GETPOSTINT('periodendday'), GETPOSTINT('periodendyear'));
 
 		if (empty($date_echeance)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("DateDue")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"] . "?action=createall");
+			header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} elseif (empty($dateperiod)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("Periode_du")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"] . "?action=createall");
+			header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} elseif (empty($dateperiodend)) {
 			setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("Periode_au")), null, 'errors');
-			Header("Location: " . $_SERVER["PHP_SELF"] . "?action=createall");
+			header("Location: " . $_SERVER["PHP_SELF"]);
 			exit;
 			$error++;
 		} else {
-			$mesLignesCochees = GETPOST('mesCasesCochees');
-			if (!empty($mesLignesCochees)) {
+			$mesLignesCochees = GETPOST('mesCasesCochees', 'array:alpha');
+			if (is_array($mesLignesCochees) && !empty($mesLignesCochees)) {
+				// The checkbox value is the rent rowid followed by the
+				// columns of the list; the amounts and the vat are read
+				// back from the rent row in ImmoReceipt::createAll().
+				$rentids = array();
 				foreach ($mesLignesCochees as $maLigneCochee) {
-					$receipt = new ImmoReceipt($db);
-
-					$maLigneCourante = preg_split("/[\_,]/", $maLigneCochee);
-
-					$monId = $maLigneCourante[0];
-					$monLocal = $maLigneCourante[1];
-					$monLocataire = $maLigneCourante[2];
-					$monMontant = $maLigneCourante[3];
-					$monLoyer = $maLigneCourante[4];
-					$mesCharges = $maLigneCourante[5];
-					$maTVA = $maLigneCourante[6];
-					$monProprio = $maLigneCourante[7];
-					$socProprio = $maLigneCourante[8];
-
-					// main info rent
-					$receipt->label = GETPOST('label', 'alpha');
-					$receipt->date_echeance = $date_echeance;
-					$receipt->date_start = $dateperiod;
-					$receipt->date_end = $dateperiodend;
-
-					// main info contract
-					$receipt->ref = '(PROV)';
-					$receipt->fk_rent = $monId;
-					$receipt->fk_property = $monLocal;
-					$receipt->fk_renter = $monLocataire;
-
-					if ($maTVA == 'Oui') {
-						$receipt->total_amount = $monMontant * 1.2;
-						$receipt->vat_amount = $monMontant * 0.2;
-					} else {
-						$receipt->total_amount = $monMontant;
-						$receipt->vat_amount = 0;
+					$maLigneCourante = preg_split("/[\_,]/", (string) $maLigneCochee);
+					if (!empty($maLigneCourante)) {
+						$rentids[] = (int) $maLigneCourante[0];
 					}
+				}
 
-					$receipt->rentamount = $monLoyer;
-					$receipt->chargesamount = $mesCharges;
-					$receipt->fk_owner = $monProprio;
-					$receipt->fk_soc = $socProprio;
-					$receipt->status = 0;
-					$receipt->paye = 0;
-					$result = $receipt->create($user);
-
-					if ($result < 0) {
-						setEventMessages(null, $receipt->errors, 'errors');
+				if (!empty($rentids)) {
+					$generator = new ImmoReceipt($db);
+					$created = $generator->createAll($user, $rentids, GETPOST('label', 'alpha'), $date_echeance, $dateperiod, $dateperiodend);
+					if (count($created) < count($rentids)) {
+						setEventMessages($generator->error, $generator->errors, 'errors');
 						$action = 'createall';
 						$error++;
 					}
@@ -470,7 +436,7 @@ if (empty($reshook)) {
 
 		if (empty($error)) {
 			setEventMessages($langs->trans("ReceiptPaymentsAdded"), null, 'mesgs');
-			Header("Location: " . dol_buildpath('/ultimateimmo/receipt/immoreceipt_list.php', 1));
+			header("Location: " . dol_buildpath('/ultimateimmo/receipt/immoreceipt_list.php', 1));
 			exit();
 		}
 	}
@@ -480,44 +446,44 @@ if (empty($reshook)) {
 	 */
 
 	if ($action == 'update') {
-		$date_echeance = dol_mktime(12, 0, 0, GETPOST("date_echeancemonth", 'int'), GETPOST("date_echeanceday", 'int'), GETPOST("date_echeanceyear", 'int'));
-		$date_start = dol_mktime(12, 0, 0, GETPOST("date_startmonth", 'int'), GETPOST("date_startday", 'int'), GETPOST("date_startyear", 'int'));
-		$date_end = dol_mktime(12, 0, 0, GETPOST("date_endmonth", 'int'), GETPOST("date_endday", 'int'), GETPOST("date_endyear", 'int'));
+		$date_echeance = dol_mktime(12, 0, 0, GETPOSTINT("date_echeancemonth"), GETPOSTINT("date_echeanceday"), GETPOSTINT("date_echeanceyear"));
+		$date_start = dol_mktime(12, 0, 0, GETPOSTINT("date_startmonth"), GETPOSTINT("date_startday"), GETPOSTINT("date_startyear"));
+		$date_end = dol_mktime(12, 0, 0, GETPOSTINT("date_endmonth"), GETPOSTINT("date_endday"), GETPOSTINT("date_endyear"));
 
 		$receipt = new ImmoReceipt($db);
 		$result = $receipt->fetch($id);
 
-		$receipt->label = GETPOST('label');
+		$receipt->label = GETPOST('label', 'alpha');
 		if ($receipt->vat_tx != 0) {
-			$rentamount = price2num(GETPOST("rentamount"));
-			$chargesamount = price2num(GETPOST("chargesamount"));
-			$receipt->total_amount = ($rentamount + $chargesamount) * 1.2;
+			$rentamount = price2num(GETPOST("rentamount", 'alpha'));
+			$chargesamount = price2num(GETPOST("chargesamount", 'alpha'));
+			$receipt->total_amount = price2num(((float) $rentamount + (float) $chargesamount) * 1.2);
 		} else {
-			$rentamount = price2num(GETPOST("rentamount"));
-			$chargesamount = price2num(GETPOST("chargesamount"));
-			$receipt->total_amount = $rentamount + $chargesamount;
+			$rentamount = price2num(GETPOST("rentamount", 'alpha'));
+			$chargesamount = price2num(GETPOST("chargesamount", 'alpha'));
+			$receipt->total_amount = price2num((float) $rentamount + (float) $chargesamount);
 		}
-		$receipt->rentamount = GETPOST("rentamount");
-		$receipt->chargesamount = GETPOST("chargesamount");
+		$receipt->rentamount = GETPOST("rentamount", 'alpha');
+		$receipt->chargesamount = GETPOST("chargesamount", 'alpha');
 		if ($receipt->vat_tx != 0) {
-			$rentamount = price2num(GETPOST("rentamount"));
-			$chargesamount = price2num(GETPOST("chargesamount"));
-			$receipt->vat_amount = ($rentamount + $chargesamount) * 0.2;
+			$rentamount = price2num(GETPOST("rentamount", 'alpha'));
+			$chargesamount = price2num(GETPOST("chargesamount", 'alpha'));
+			$receipt->vat_amount = price2num(((float) $rentamount + (float) $chargesamount) * 0.2);
 		} else {
-			$receipt->vat_amount = 0;
+			$receipt->vat_amount = '0';
 		}
 
-		$receipt->fk_rent = GETPOST("fk_rent");
-		$receipt->fk_property = GETPOST("fk_property");
-		$receipt->fk_renter = GETPOST("fk_renter");
-		$receipt->fk_soc = GETPOST("fk_soc");
-		$receipt->fk_owner = GETPOST("fk_owner");
-		$receipt->fk_mode_reglement = GETPOST("fk_mode_reglement");
-		$receipt->mode_code = GETPOST("mode_code");
-		$receipt->mode_payment = GETPOST("mode_payment");
+		$receipt->fk_rent = GETPOSTINT("fk_rent");
+		$receipt->fk_property = GETPOSTINT("fk_property");
+		$receipt->fk_renter = GETPOSTINT("fk_renter");
+		$receipt->fk_soc = GETPOSTINT("fk_soc");
+		$receipt->fk_owner = GETPOSTINT("fk_owner");
+		$receipt->fk_mode_reglement = GETPOSTINT("fk_mode_reglement");
+		$receipt->mode_code = GETPOST("mode_code", 'alpha');
+		$receipt->mode_payment = GETPOST("mode_payment", 'alpha');
 		$receipt->date_echeance = $date_echeance;
-		$receipt->note_public = GETPOST("note_public");
-		$receipt->status = GETPOST("status");
+		$receipt->note_public = GETPOST("note_public", 'restricthtml');
+		$receipt->status = GETPOSTINT("status");
 		$receipt->date_start = $date_start;
 		$receipt->date_end = $date_end;
 
@@ -536,7 +502,7 @@ if (empty($reshook)) {
 	// Build doc
 	if ($action == 'builddoc' && $permissiontoadd) {
 		// Save last template used to generate document
-		if (GETPOST('model')) $object->setDocModel($user, GETPOST('model', 'alpha'));
+		if (GETPOST('model', 'alpha')) $object->setDocModel($user, GETPOST('model', 'alpha'));
 
 		$outputlangs = $langs;
 		if (GETPOST('lang_id', 'aZ09')) {
@@ -551,10 +517,10 @@ if (empty($reshook)) {
 	}
 
 	if ($action == 'set_thirdparty' && $permissiontoadd) {
-		$object->setValueFrom('fk_soc', GETPOST('fk_soc', 'int'), '', '', 'date', '', $user, 'IMMORECEIPT_MODIFY');
+		$object->setValueFrom('fk_soc', GETPOSTINT('fk_soc'), '', '', 'date', '', $user, 'IMMORECEIPT_MODIFY');
 	}
 	if ($action == 'classin' && $permissiontoadd) {
-		$object->setProject(GETPOST('projectid', 'int'));
+		$object->setProject(GETPOSTINT('projectid'));
 	}
 
 	// Actions to send emails
@@ -593,8 +559,8 @@ if ($result >= 0) {
 if ($action == 'create') {
 	print load_fiche_titre($langs->transnoentitiesnoconv("MenuNewImmoReceipt"), '', 'object_' . $object->picto);
 
-	$year_current = strftime("%Y", dol_now());
-	$pastmonth = strftime("%m", dol_now());
+	$year_current = date("Y", dol_now());
+	$pastmonth = date("m", dol_now());
 	$pastmonthyear = $year_current;
 	if ($pastmonth == 0) {
 		$pastmonth = 12;
@@ -623,7 +589,7 @@ if ($action == 'create') {
 		print '<tr id="field_' . $key . '">';
 		print '<td';
 		print ' class="titlefieldcreate';
-		if ($val['notnull'] > 0) print ' fieldrequired';
+		if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '"';
 		print '>';
@@ -635,10 +601,11 @@ if ($action == 'create') {
 		if ($val['label'] == 'Ref'
 		) {
 			// Reference
+			$tmpcode = '';
 			if (!empty($modCodeReceipt->code_auto)) {
 				$tmpcode = "(PROV)";
 			} else {
-				$tmpcode = '<input name="ref" class="maxwidth100" maxlength="128" value="' . dol_escape_htmltag(GETPOST('ref') ? GETPOST('ref') : $tmpcode) . '">';
+				$tmpcode = '<input name="ref" class="maxwidth100" maxlength="128" value="' . dol_escape_htmltag(GETPOST('ref', 'alpha') ? GETPOST('ref', 'alpha') : $tmpcode) . '">';
 			}
 			print $tmpcode;
 		} elseif ($val['label'] == 'DateCreation') {
@@ -655,7 +622,7 @@ if ($action == 'create') {
 			print $form->selectDate(($object->date_echeance ? $object->date_echeance : -1),
 				"date_echeance", 0, 0, 0, "", 1, 1, 1);
 		} else {
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOST($key, 'int');
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTINT($key);
 
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOST($key, 'none');
 			else $value = GETPOST($key, 'alpha');
@@ -695,7 +662,7 @@ $arrayofmassactions = array(
 	//'presend'=>$langs->trans("SendByMail"),
 );
 if ($permissiontodelete) $arrayofmassactions['predelete'] = '<span class="fa fa-trash paddingrightonly"></span>' . $langs->trans("Delete");
-if (GETPOST('nomassaction', 'int') || in_array($massaction, array('presend', 'predelete'))) $arrayofmassactions = array();
+if (GETPOSTINT('nomassaction') || in_array($massaction, array('presend', 'predelete'))) $arrayofmassactions = array();
 $massactionbutton = $form->selectMassAction('', $arrayofmassactions);
 
 if ($action == 'createall') {
@@ -706,13 +673,13 @@ if ($action == 'createall') {
 	print '<input type="hidden" name="sortfield" value="' . $sortfield . '">';
 	print '<input type="hidden" name="sortorder" value="' . $sortorder . '">';
 
-	print dol_get_fiche_head(null);
+	print dol_get_fiche_head(array());
 
 	print '<table class="border centpercent">';
 
 	print '<tr><td class="fieldrequired titlefieldcreate">' . $langs->trans('NomLoyer') . '</td><td>';
 	//Rent name
-	print '<input name="label" size="30" value="' . GETPOST('label') . '"';
+	print '<input name="label" size="30" value="' . GETPOST('label', 'alpha') . '"';
 	print '</td></tr>';
 	print '<tr><td class="fieldrequired">' . $langs->trans('Echeance') . '</td><td>';
 	print $form->selectDate(!empty($date_echeance) ? $date_echeance : '-1', 'ech', '', '', 0, "fiche_loyer", 1, 1, 0, '', '', $object->date);
@@ -860,7 +827,7 @@ if (($id || $ref) && $action == 'edit') {
 
 		print '<tr><td';
 		print ' class="titlefieldcreate';
-		if ($val['notnull'] > 0) print ' fieldrequired';
+		if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '">';
 		if (!empty($val['help'])) print $form->textwithpicto($langs->trans($val['label']), $langs->trans($val['help']));
@@ -870,16 +837,18 @@ if (($id || $ref) && $action == 'edit') {
 
 		if ($val['label'] == 'PartialPayment') {
 			if ($object->getSommePaiement()) {
-				$totalpaye = price($object->getSommePaiement(), 0, $outputlangs, 1, -1, -1, $conf->currency);
+				$totalpaye = price($object->getSommePaiement(), 0, $langs, 1, -1, -1, $conf->currency);
 				print '<input name="partial_payment" class="flat" size="8" value="' . $totalpaye . '">';
 			}
 		} elseif ($val['label'] == 'Balance') {
 			$balance = $object->total_amount - $object->getSommePaiement();
 			if ($balance >= 0) {
-				$balance = price($balance, 0, $outputlangs, 1, -1, -1, $conf->currency);
+				$balance = price($balance, 0, $langs, 1, -1, -1, $conf->currency);
 				print '<input name="balance" class="flat" size="8" value="' . $balance . '">';
 			}
 		} elseif ($val['label'] == 'Paye') {
+			$totalpaye = $object->getSommePaiement();
+			$balance = $object->total_amount - $totalpaye;
 			if ($totalpaye == 0) {
 				$object->paye = $langs->trans('UnPaidReceipt');
 				print '<input name="unpaidreceipt" class="flat" size="25" value="' . $object->paye . '">';
@@ -891,7 +860,7 @@ if (($id || $ref) && $action == 'edit') {
 				print '<input name="partiallypaidreceipt" class="flat" size="25" value="' . $object->paye . '">';
 			}
 		} else {
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOST($key, 'int') : $object->$key;
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOSTINT($key) : $object->$key;
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOSTISSET($key) ? GETPOST($key, 'none') : $object->$key;
 			else $value = GETPOSTISSET($key) ? GETPOST($key, 'alpha') : $object->$key;
 			//var_dump($val.' '.$key.' '.$value);
@@ -975,7 +944,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		if (!$error)
-			$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?recid=' . $object->id, $langs->trans('ValidateReceipt'), $text, 'confirm_validate', $formquestion, 0, 1, 220);
+			$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?recid=' . $object->id, $langs->trans('ValidateReceipt'), $text, 'confirm_validate', '', 0, 1, 220);
 	}
 
 	if ($action == 'regulcharge') {
@@ -1018,7 +987,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 						array('type' => 'select', 'label' => $langs->trans("CostCpt"), 'name' => 'cost_cpt', 'values' => $cost_cpt),
 					);
 
-					$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('RegulCharge'), $text, 'regulcharge_step2', $formquestion, 0, 1, 250, 650);
+					$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('RegulCharge'), '', 'regulcharge_step2', $formquestion, 0, 1, 250, 650);
 				}
 			}
 		}
@@ -1031,8 +1000,8 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		if ($result < 0) {
 			setEventMessages($rent->error, $rent->errors, 'errors');
 		} else {
-			$dtStart = GETPOST('dt_start');
-			$dtEnd = GETPOST('dt_end');
+			$dtStart = GETPOSTINT('dt_start');
+			$dtEnd = GETPOSTINT('dt_end');
 			//Calcul Total Charge
 			$sql = "SELECT qty FROM " . MAIN_DB_PREFIX . "ultimateimmo_immocompteur WHERE fk_immoproperty=" . (int)$rent->fk_property;
 			$sql .= " AND date_relever='" . $db->idate($dtStart) . "'";
@@ -1060,13 +1029,13 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 			dol_include_once('/ultimateimmo/class/immocompteur_cost.class.php');
 			$cptCost = new ImmoCompteur_Cost($db);
-			$result = $cptCost->fetch(GETPOST('cost_cpt','int'));
+			$result = $cptCost->fetch(GETPOSTINT('cost_cpt'));
 			if ($result < 0) {
 				setEventMessages($cptCost->error, $cptCost->errors, 'errors');
 			}
 			$estimatedCost =0;
 			if (!empty($cptCost->amount)) {
-				$estimatedCost = $diffCpt*$cptCost->amount;
+				$estimatedCost = $diffCpt * (float) $cptCost->amount;
 			}
 
 
@@ -1080,7 +1049,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 				array('type' => 'hidden', 'name' => 'dt_end', 'value' => $dtEnd),
 			);
 
-			$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('RegulCharge'), $text, 'regulcharge_confirm', $formquestion, 0, 1, 250, 650);
+			$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('RegulCharge'), '', 'regulcharge_confirm', $formquestion, 0, 1, 250, 650);
 		}
 	}
 
@@ -1109,7 +1078,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	$morehtmlref .= $form->editfieldval("RefCustomer", 'ref_client', $staticImmorenter->ref . ' - ' . $staticImmorenter->getFullName($langs), $object, $permissiontoadd, 'string', '', null, null, '', 1);
 	// Thirdparty
 	$morehtmlref .= '<br>' . $langs->trans('ThirdParty') . ' : ' . $object->thirdparty->getNomUrl(1, 'renter');
-	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $object->thirdparty->id > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/receipt/immoreceipt_list.php', 1) . '?socid=' . $object->thirdparty->id . '&search_fk_soc=' . urlencode($object->thirdparty->id) . '">' . $langs->trans("OtherReceipts") . '</a>)';
+	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $object->thirdparty->id > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/receipt/immoreceipt_list.php', 1) . '?socid=' . $object->thirdparty->id . '&search_fk_soc=' . urlencode((string) $object->thirdparty->id) . '">' . $langs->trans("OtherReceipts") . '</a>)';
 	$morehtmlref .= '</div>';
 
 	$object->totalpaye = $totalpaye;   // To give a chance to dol_banner_tab to use already paid amount to show correct status
@@ -1137,7 +1106,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 		print '<tr><td';
 		print ' class="titlefield fieldname_' . $key;
-		//if ($val['notnull'] > 0) print ' fieldrequired';     // No fieldrequired on the view output
+		//if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';     // No fieldrequired on the view output
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '">';
 		if (!empty($val['help'])) print $form->textwithpicto($langs->trans($val['label']), $langs->trans($val['help']));
@@ -1208,19 +1177,21 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 		print '<tr><td';
 		print ' class="titlefield fieldname_' . $key;
-		//if ($val['notnull'] > 0) print ' fieldrequired';		// No fieldrequired in the view output
+		//if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';		// No fieldrequired in the view output
 
 		if ($val['label'] == 'PartialPayment') {
 			if ($object->getSommePaiement()) {
-				$totalpaye = price($object->getSommePaiement(), 0, $outputlangs, 1, -1, -1, $conf->currency);
+				$totalpaye = price($object->getSommePaiement(), 0, $langs, 1, -1, -1, $conf->currency);
 				print $totalpaye;
 			}
 		} elseif ($val['label'] == 'Balance') {
 			$balance = $object->total_amount - $object->getSommePaiement();
 			if ($balance >= 0) {
-				print price($balance, 0, $outputlangs, 1, -1, -1, $conf->currency);
+				print price($balance, 0, $langs, 1, -1, -1, $conf->currency);
 			}
 		} elseif ($val['label'] == 'Paye') {
+			$totalpaye = $object->getSommePaiement();
+			$balance = $object->total_amount - $totalpaye;
 			if ($totalpaye == 0) {
 				print $object->paye = $langs->trans('UnPaidReceipt');
 			} elseif ($balance == 0) {
@@ -1326,7 +1297,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 					print $bankaccountstatic->getNomUrl(1, 'transactions');
 				print '</td>';
 			}
-			print '<td class="right">' . $cursymbolbefore . price($objp->amount, 0, $outputlangs) . ' ' . $cursymbolafter . "</td>\n";
+			print '<td class="right">' . $cursymbolbefore . price($objp->amount, 0, $langs) . ' ' . $cursymbolafter . "</td>\n";
 
 			print '<td class="right">';
 			if ($user->admin) {
@@ -1342,13 +1313,13 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		if ($object->paye == 0) {
-			print '<tr><td colspan="4" class="right">' . $langs->trans("AlreadyPaid") . ' :</td><td class="right"><b>' . $cursymbolbefore . price($totalpaye, 0, $outputlangs) . ' ' . $cursymbolafter . '</b>' . "</td><td>&nbsp;</td></tr>\n";
-			print '<tr><td colspan="4" class="right">' . $langs->trans("AmountExpected") . ' :</td><td class="right">' . $cursymbolbefore . price($object->total_amount, 0, $outputlangs) . ' ' . $cursymbolafter . "</td><td>&nbsp;</td></tr>\n";
+			print '<tr><td colspan="4" class="right">' . $langs->trans("AlreadyPaid") . ' :</td><td class="right"><b>' . $cursymbolbefore . price($totalpaye, 0, $langs) . ' ' . $cursymbolafter . '</b>' . "</td><td>&nbsp;</td></tr>\n";
+			print '<tr><td colspan="4" class="right">' . $langs->trans("AmountExpected") . ' :</td><td class="right">' . $cursymbolbefore . price($object->total_amount, 0, $langs) . ' ' . $cursymbolafter . "</td><td>&nbsp;</td></tr>\n";
 
 			$remaintopay = $object->total_amount - $object->getSommePaiement();
 
 			print '<tr><td colspan="4" class="right">' . $langs->trans("RemainderToPay") . ' :</td>';
-			print '<td class="right"' . ($remaintopay ? ' class="amountremaintopay"' : '') . '>' . $cursymbolbefore . price($remaintopay, 0, $outputlangs) . ' ' . $cursymbolafter . "</td><td>&nbsp;</td></tr>\n";
+			print '<td class="right"' . ($remaintopay ? ' class="amountremaintopay"' : '') . '>' . $cursymbolbefore . price($remaintopay, 0, $langs) . ' ' . $cursymbolafter . "</td><td>&nbsp;</td></tr>\n";
 		}
 		print '</table>';
 		$db->free($resql);
@@ -1372,7 +1343,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 		// Show object lines
 		$result = $object->getLinesArray();
 
-		print '	<form name="addproduct" id="addproduct" action="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . (($action != 'editline') ? '#addline' : '#line_' . GETPOST('lineid', 'int')) . '" method="POST">
+		print '	<form name="addproduct" id="addproduct" action="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . (($action != 'editline') ? '#addline' : '#line_' . GETPOSTINT('lineid')) . '" method="POST">
 			<input type="hidden" name="token" value="' . $_SESSION['newtoken'] . '">
 			<input type="hidden" name="action" value="' . (($action != 'editline') ? 'addline' : 'updateline') . '">
 			<input type="hidden" name="mode" value="">
@@ -1389,7 +1360,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 		}
 
 		if (!empty($object->lines)) {
-			$object->printObjectLines($action, $mysoc, null, GETPOST('lineid', 'int'), 1);
+			$object->printObjectLines($action, $mysoc, null, GETPOSTINT('lineid'), 1);
 		}
 
 		// Form to add new line
@@ -1434,7 +1405,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 
 		if (empty($reshook)) {
 			//Regul charge
-			if ($receipt->paye == 0 && $permissiontoadd) {
+			if ($object->paye == 0 && $permissiontoadd) {
 				print '<a class="butAction" href="' . $_SERVER["PHP_SELF"] . '?id=' . $id . '&action=regulcharge">' . $langs->trans('RegulCharge') . '</a>' . "\n";
 			}
 
@@ -1461,7 +1432,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 			print '<div class="inline-block divButAction"><a class="butAction" href="' . $_SERVER['PHP_SELF'] . '?action=builddoc&id=' . $id . '">' . $langs->trans('Quittance') . '</a></div>';
 
 			// Create payment
-			if ($receipt->paye == 0 && $permissiontoadd) {
+			if ($object->paye == 0 && $permissiontoadd) {
 				if ($remaintopay == 0) {
 					print '<div class="inline-block divButAction"><span class="butActionRefused" title="' . $langs->trans("DisabledBecauseRemainderToPayIsZero") . '">' . $langs->trans('DoPayment') . '</span></div>';
 				} else {
@@ -1470,8 +1441,14 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 			}
 
 			// Classify 'paid'
-			if ($receipt->paye == 0 && round($remaintopay) <= 0) {
-				print '<div class="inline-block divButAction"><a class="butAction" href="' . $_SERVER['PHP_SELF'] . '?action=paid&id=' . $id . '">' . $langs->trans('ClassifyPaid') . '</a></div>';
+			if ($object->paye == 0 && round($remaintopay) <= 0) {
+				print '<div class="inline-block divButAction">';
+			print '<form method="post" action="' . $_SERVER['PHP_SELF'] . '?id=' . $id . '">';
+			print '<input type="hidden" name="token" value="' . newToken() . '">';
+			print '<input type="hidden" name="action" value="paid">';
+			print '<button type="submit" class="butAction">' . $langs->trans('ClassifyPaid') . '</button>';
+			print '</form>';
+			print '</div>';
 			}
 
 			// Clone
@@ -1489,7 +1466,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 	}
 
 	// Select mail models is same action as presend
-	if (GETPOST('modelselected')) {
+	if (GETPOST('modelselected', 'alpha')) {
 		$action = 'presend';
 	}
 
@@ -1527,7 +1504,7 @@ $remaintopay = $object->total_amount - $object->getSommePaiement();
 	}
 
 	//Select mail models is same action as presend
-	if (GETPOST('modelselected')) $action = 'presend';
+	if (GETPOST('modelselected', 'alpha')) $action = 'presend';
 
 	// Presend form
 	$modelmail = 'immoreceipt';

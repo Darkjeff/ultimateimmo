@@ -2,6 +2,7 @@
 /* Copyright (C) 2013-2016	Olivier Geffroy    <jeff@jeffinfo.com>
  * Copyright (C) 2015-2016  Alexandre Spangaro <aspangaro@zendsi.com>
  * Copyright (C) 2018-2019  Philippe GRAND 	   <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -36,8 +37,8 @@ abstract class ModelePDFUltimateimmo extends CommonDocGenerator
 	 * Return list of active generation modules
 	 *
 	 * @param DoliDB $db handler
-	 * @param string $maxfilenamelength length of value to show
-	 * @return array of templates
+	 * @param int $maxfilenamelength length of value to show
+	 * @return array<int|string, mixed> of templates
 	 */
 	static function liste_modeles($db, $maxfilenamelength = 0)
 	{
@@ -54,11 +55,15 @@ abstract class ModelePDFUltimateimmo extends CommonDocGenerator
 }
 
 /**
- * \brief Crée un document PDF
- * \param db objet base de donnee
- * \param modele modele à utiliser
- * \param		outputlangs		objet lang a utiliser pour traduction
- * \return int <0 if KO, >0 if OK
+ * Create a PDF document
+ *
+ * @param   DoliDB      $db         Database handler
+ * @param   int         $id         Id of the object
+ * @param   string      $message    Message to display on document
+ * @param   string      $typeModele Model to use
+ * @param   Translate   $outputlangs Output lang object to use for translation
+ * @param   string      $file       File name
+ * @return  int                     Return <0 if KO, >0 if OK
  */
 function ultimateimmo_pdf_create($db, $id, $message, $typeModele, $outputlangs, $file) {
 	global $conf, $langs;
@@ -78,7 +83,7 @@ function ultimateimmo_pdf_create($db, $id, $message, $typeModele, $outputlangs, 
 		// We save charset_output to restore it because write_file can change it if needed for
 		// output format that does not support UTF8.
 		$sav_charset_output = $outputlangs->charset_output;
-		if ($obj->write_file ( $id, $outputlangs, $file, $socid, $courrier ) > 0) {
+		if ($obj->write_file( $id, $outputlangs, $file ) > 0) {
 			$outputlangs->charset_output = $sav_charset_output;
 			return 1;
 		} else {
@@ -87,7 +92,7 @@ function ultimateimmo_pdf_create($db, $id, $message, $typeModele, $outputlangs, 
 			return - 1;
 		}
 	} else {
-		dol_print_error ( '', $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
+		dol_print_error(null, $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
 		return - 1;
 	}
 }
@@ -102,6 +107,12 @@ abstract class ModeleNumRefUltimateimmo
 	 * @var string Error code (or message)
 	 */
 	public $error='';
+
+	/**
+	 * Dolibarr version of the numbering model ('development', 'experimental', 'dolibarr')
+	 * @var string
+	 */
+	public $version = 'dolibarr';
 
 	/**
 	 *  Return if a model can be used or not
@@ -151,8 +162,7 @@ abstract class ModeleNumRefUltimateimmo
 	/**
 	 *  Renvoi prochaine valeur attribuee
 	 *
-	 *	@param	Societe		$objsoc		Object third party
-	 *	@param	Receipt		$object		Object receipt
+	 *	@param	CommonObject		$object		Object receipt
 	 *	@return	string					Valeur
 	 */
 	function getNextValue($object)
@@ -282,11 +292,15 @@ function ultimateimmo_create($db, $object, $modele, $outputlangs, $hidedetails=0
 }*/
 
 /**
- * \brief Crée un document PDF
- * \param db objet base de donnees
- * \param modele modele à utiliser
- * \param		outputlangs		objet lang a utiliser pour traduction
- * \return int <0 if KO, >0 if OK
+ * Create a quittance (receipt) PDF document
+ *
+ * @param   DoliDB      $db         Database handler
+ * @param   int         $id         Id of the receipt
+ * @param   string      $message    Message to display on document
+ * @param   string      $typeModele Model to use
+ * @param   Translate   $outputlangs Output lang object to use for translation
+ * @param   string      $file       File name
+ * @return  int                     Return <0 if KO, >0 if OK
  */
 function quittance_pdf_create($db, $id, $message, $typeModele, $outputlangs, $file)
 {
@@ -307,7 +321,7 @@ function quittance_pdf_create($db, $id, $message, $typeModele, $outputlangs, $fi
 		// We save charset_output to restore it because write_file can change it if needed for
 		// output format that does not support UTF8.
 		$sav_charset_output = $outputlangs->charset_output;
-		if ($obj->write_file ( $id, $outputlangs, $file, $socid, $courrier ) > 0) {
+		if ($obj->write_file( $id, $outputlangs, $file ) > 0) {
 			$outputlangs->charset_output = $sav_charset_output;
 			return 1;
 		} else {
@@ -316,17 +330,21 @@ function quittance_pdf_create($db, $id, $message, $typeModele, $outputlangs, $fi
 			return - 1;
 		}
 	} else {
-		dol_print_error ( '', $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
+		dol_print_error(null, $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
 		return - 1;
 	}
 }
 
 /**
- * \brief Crée un document PDF
- * \param db objet base de donnees
- * \param modele modele à utiliser
- * \param		outputlangs		objet lang a utiliser pour traduction
- * \return int <0 if KO, >0 if OK
+ * Create an empty lease (bail vide) PDF document
+ *
+ * @param   DoliDB      $db         Database handler
+ * @param   int         $year       Year of the lease
+ * @param   string      $typeModele Model to use
+ * @param   Translate   $outputlangs Output lang object to use for translation
+ * @param   string      $filedir    Directory of the file
+ * @param   string      $filename   File name
+ * @return  int                     Return <0 if KO, >0 if OK
  */
 function bail_vide_pdf_create($db, $year, $typeModele, $outputlangs, $filedir, $filename) {
 	global $conf, $langs;
@@ -341,7 +359,6 @@ function bail_vide_pdf_create($db, $year, $typeModele, $outputlangs, $filedir, $
 		$classname = "pdf_" . $typeModele;
 
 		$obj = new $classname ( $db );
-		$obj->message = $message;
 
 		// We save charset_output to restore it because write_file can change it if needed for
 		// output format that does not support UTF8.
@@ -355,7 +372,7 @@ function bail_vide_pdf_create($db, $year, $typeModele, $outputlangs, $filedir, $
 			return - 1;
 		}
 	} else {
-		dol_print_error ( '', $langs->trans ( "Error" ) . " " . $langs->trans ( "ErrorFileDoesNotExists", $file ) );
+		dol_print_error(null, $langs->trans ( "Error" ) . " " . $langs->trans("ErrorFileDoesNotExists", $nomModele) );
 		return - 1;
 	}
 }

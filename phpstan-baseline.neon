@@ -1,0 +1,902 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: building/immobuilding_card.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: building/immobuilding_list.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 3
+			path: class/actions_ultimateimmo.class.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 3
+			path: class/actions_ultimateimmo.class.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 14
+			path: class/actions_ultimateimmo.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''date_creation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''date_modification'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''label'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''ref'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoBuilding and ''status'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^Right side of \|\| is always true\.$#'
+			identifier: booleanOr.rightAlwaysTrue
+			count: 1
+			path: class/immobuilding.class.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immocompteur.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoCompteur_Cost and ''date_creation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoCompteur_Cost and ''date_modification'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoCompteur_Cost and ''ref'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoCompteur_Cost and ''status'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immocompteur_cost.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoIndice and ''date_creation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoIndice and ''date_modification'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoIndice and ''ref'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoIndice and ''status'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immoindice.class.php
+
+		-
+			message: '#^Variable \$url in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: class/immoindice.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immoowner.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immoowner_type.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immopayment.class.php
+
+		-
+			message: '#^Loose comparison using \=\= between class\-string\<\$this\(ImmoPayment\)\> and ''Fournisseur'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 2
+			path: class/immopayment.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immoproperty.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: class/immoreceipt.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immorent.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 3
+			path: class/immorenter.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''date_creation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''date_modification'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''ref'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Call to function property_exists\(\) with ImmoSpreadZone and ''status'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Variable \$url in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: class/immospreadzone.class.php
+
+		-
+			message: '#^Call to function is_object\(\) with object will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: class/ultimateimmo_modele_boxes.class.php
+
+		-
+			message: '#^Constructor of class UltimateImmoModeleBoxes has an unused parameter \$param\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: class/ultimateimmo_modele_boxes.class.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: class/ultimateimmo_modele_boxes.class.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: compteur/immocompteur_card.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: compteur/immocompteur_list.php
+
+		-
+			message: '#^Variable \$moreforfilter in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: compteur/stats_by_year.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: compteurcost/immocompteur_cost_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: compteurcost/immocompteur_cost_list.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''ImmoCompteur'' and ''ImmoCompteur'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: core/modules/modUltimateimmo.class.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: core/modules/modUltimateimmo.class.php
+
+		-
+			message: '#^Method pdf_bail_vide\:\:_tableau\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Method pdf_etatpaiement\:\:_tableau\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php
+
+		-
+			message: '#^Method pdf_quittance\:\:_pagefoot\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/doc/pdf_quittance.modules.php
+
+
+		-
+			message: '#^Method pdf_bail_vide\:\:_tableau\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php
+
+		-
+			message: '#^Method pdf_quittance\:\:_pagefoot\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: core/modules/ultimateimmo/pdf/pdf_quittance.modules.php
+
+		-
+			message: '#^Loose comparison using \=\= between 1 and 0 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: cost/immocost_card.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: cost/immocost_card.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 2
+			path: cost/immocost_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: cost/immocost_list.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 3
+			path: cost/immocost_type_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: cost/immocost_type_list.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Variable \$permissiontoadd in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: cost/immopreadcharges_card.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: cost/ventil_cost.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 4
+			path: cost_detail/immocost_detail_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: cost_detail/immocost_detail_list.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 3
+			path: cost_type/immocost_type_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: cost_type/immocost_type_list.php
+
+		-
+			message: '#^Offset ''url_add'' on array\{name\: string, color\: ''\#C19875'', icon\: ''fa\-money\-bill\-alt'', url\: mixed, right\: mixed, lines\: list\<array\{title\: mixed, value\: mixed, url\: non\-falsy\-string\}\>\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: dashboard.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: dashboard.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 4
+			path: dict.php
+
+		-
+			message: '#^Loose comparison using \!\= between mixed and \*NEVER\* will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^Variable \$param in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: dict.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 4
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^Variable \$permissiontoadd in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: indice/immoindice_card.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: indice/immoindice_list.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 4
+			path: lib/ultimateimmo.lib.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Property ImmoOwner\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: owner/immoowner_card.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: owner/immoowner_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: owner/immoowner_list.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 3
+			path: owner_type/immoowner_type_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: owner_type/immoowner_type_list.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$diroutputmassaction in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Variable \$newlang in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: payment/immopayment_card.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: payment/immopayment_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: payment/immopayment_list.php
+
+		-
+			message: '#^Property ImmoProperty\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: property/immoproperty_card.php
+
+		-
+			message: '#^Variable \$address in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: property/immoproperty_card.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: property/immoproperty_card.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: property/immoproperty_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: property/immoproperty_list.php
+
+		-
+			message: '#^Variable \$resultDataBilan in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/index.php
+
+		-
+			message: '#^Variable \$resultDataCompteur in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/index.php
+
+		-
+			message: '#^Property ImmoReceipt\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Variable \$newlang in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: receipt/immoreceipt_card.php
+
+		-
+			message: '#^Offset ''val'' on array\{nbfield\: int\<0, max\>, val\: array\<non\-falsy\-string, \(float\|int\)\>, pos\?\: non\-empty\-array\<int\<0, max\>, non\-falsy\-string\>\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: receipt/immoreceipt_list.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: receipt/immoreceipt_list.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: receipt/payment/card.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: receipt/payment/paiement.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: rent/immorent_card.php
+
+		-
+			message: '#^Variable \$upload_dir in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: rent/immorent_card.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: rent/immorent_list.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 2
+			path: rent/immorent_listx.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: rent/immorent_listx.php
+
+		-
+			message: '#^File begins with UTF\-8 BOM character\. This may cause problems when running the code in the web browser\.$#'
+			identifier: whitespace.bom
+			count: 1
+			path: renter/immorenter_bilan.php
+
+		-
+			message: '#^Property ImmoRenter\:\:\$entity \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: renter/immorenter_card.php
+
+		-
+			message: '#^Variable \$contextpage in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: renter/immorenter_list.php
+
+		-
+			message: '#^Variable \$keyforbreak in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: renter/location_card.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immocost.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immocost_detail.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immocost_type.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immoowner.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immopayment.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immoproperty.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immoreceipt.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immorent.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immorenter.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: scripts/immorenter_type.php

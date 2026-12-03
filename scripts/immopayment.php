@@ -2,6 +2,7 @@
 <?php
 /* Copyright (C) 2007-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2019 Philippe GRAND       <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -61,9 +62,9 @@ if (! $res) die("Include of master fails");
 $langs->load("main");				// To load language file for default language
 
 // Load user and its permissions
-$result=$user->fetch('','admin');	// Load user for login 'admin'. Comment line to run as anonymous user.
-if (! $result > 0) { dol_print_error('',$user->error); exit; }
-$user->getrights();
+$result=$user->fetch(0, 'admin');	// Load user for login 'admin'. Comment line to run as anonymous user.
+if (! $result > 0) { dol_print_error(null,$user->error); exit; }
+$user->loadRights();
 
 
 print "***** ".$script_file." (".$version.") pid=".dol_getmypid()." *****\n";

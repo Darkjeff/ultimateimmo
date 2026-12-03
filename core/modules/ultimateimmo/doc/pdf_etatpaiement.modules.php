@@ -2,6 +2,7 @@
 /**
  * Copyright (C) 2012-2013 Florian Henry  <florian.henry@open-concept.pro>
  * Copyright (C) 2018-2019 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -66,7 +67,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
     public $type;
 
 	/**
-     * @var array() Minimum version of PHP required by module.
+     * @var array{int, int} Minimum version of PHP required by module.
 	 * e.g.: PHP ≥ 5.4 = array(5, 4)
      */
 	public $phpmin = array(5, 4);
@@ -78,37 +79,37 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	public $version = 'dolibarr';
 
 	/**
-     * @var int page_largeur
+     * @var float page_largeur
      */
     public $page_largeur;
 
 	/**
-     * @var int page_hauteur
+     * @var float page_hauteur
      */
     public $page_hauteur;
 
 	/**
-     * @var array format
+     * @var array{0: float, 1: float} format
      */
     public $format;
 
 	/**
-     * @var int marge_gauche
+     * @var float marge_gauche
      */
 	public $marge_gauche;
 
 	/**
-     * @var int marge_droite
+     * @var float marge_droite
      */
 	public $marge_droite;
 
 	/**
-     * @var int marge_haute
+     * @var float marge_haute
      */
 	public $marge_haute;
 
 	/**
-     * @var int marge_basse
+     * @var float marge_basse
      */
 	public $marge_basse;
 
@@ -117,6 +118,26 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	 * @var Societe
 	 */
     public $emetteur;	// Objet societe qui emet
+    /**
+     * @var array<int|string, mixed> Border style of the frames drawn around the tables
+     */
+    public $border_style = array();
+
+    /**
+     * @var int Show product-service code
+     */
+    public $option_codeproduitservice = 0;
+
+    /**
+     * @var int Width of the receipt name boxes
+     */
+    public $widthrecbox = 39;
+
+    /**
+     * @var int Width of the receipt amount boxes
+     */
+    public $widthrecboxamount = 22;
+
 
 	/**
 	 *	Constructor
@@ -144,6 +165,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 		$this->marge_droite=isset($conf->global->MAIN_PDF_MARGIN_RIGHT)?$conf->global->MAIN_PDF_MARGIN_RIGHT:10;
 		$this->marge_haute =isset($conf->global->MAIN_PDF_MARGIN_TOP)?$conf->global->MAIN_PDF_MARGIN_TOP:10;
 		$this->marge_basse =isset($conf->global->MAIN_PDF_MARGIN_BOTTOM)?$conf->global->MAIN_PDF_MARGIN_BOTTOM:10;
+		$this->corner_radius = getDolGlobalInt('MAIN_PDF_FRAME_CORNER_RADIUS', 0);
 
 		$this->option_logo = 1;                    // Affiche logo
 		$this->option_tva = 0;                     // Gere option tva FACTURE_TVAOPTION
@@ -166,11 +188,12 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	}
 
 	/**
-	 * \brief Fonction generant le document sur le disque
-	 * \param agf Objet document a generer (ou id si ancienne methode)
-	 * outputlangs Lang object for output language
-	 * file Name of file to generate
-	 * \return int 1=ok, 0=ko
+	 * Function generating the document on the disk
+	 *
+	 * @param   object      $object      Object to generate the document for
+	 * @param   Translate   $outputlangs Lang object for output language
+	 * @param   string      $file        Name of the file to generate
+	 * @return  int                       1 if OK, 0 if KO
 	 */
 	function write_file($object, $outputlangs, $file='')
 	{
@@ -245,7 +268,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 			$pdf->Open();
 			$pagenb = 0;
 
-			if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+			if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 			$pdf->SetTitle($outputlangs->convToOutputCharset($object->label));
 			$pdf->SetSubject($outputlangs->transnoentities("etatpaiement"));
@@ -255,6 +278,8 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 			if (! empty($conf->global->MAIN_DISABLE_PDF_COMPRESSION)) $pdf->SetCompression(false);
 
 			$pdf->SetMargins($this->marge_gauche, $this->marge_haute, $this->marge_droite); // Left, Top, Right
+
+			$resql = null;
 
 			if (! empty($object->sqlquerymassgen))
 			{
@@ -315,9 +340,11 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 				}
 				// Pied de page
 				$this->_pagefoot($pdf,$object,$outputlangs);
-				if (method_exists($pdf,'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf,'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 			}
-			$this->db->free($resql);
+			if ($resql) {
+				$this->db->free($resql);
+			}
 
 			$pdf->Close();
 			$pdf->Output($file, 'F');
@@ -337,9 +364,9 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	/**
 	 *   Show table for lines
 	 *
-	 *   @param		PDF			$pdf     		Object PDF
+	 *   @param		TCPDF	$pdf     		Object PDF
 	 *   @param		string		$tab_top		Top position of table
-	 *   @param		string		$tab_height		Height of table (rectangle)
+	 *   @param		float		$tab_height		Height of table (rectangle)
 	 *   @param		int			$nexY			Y
 	 *   @param		Translate	$outputlangs	Langs object
 	 *   @param		int			$hidetop		Hide top bar of array
@@ -353,7 +380,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 		$default_font_size = pdf_getPDFFontSize($outputlangs);
 
 		//title line
-		$pdf->RoundedRect($this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height, $roundradius, $round_corner = '0110', 'S', $this->border_style, array());
+		$pdf->RoundedRect($this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height, $this->corner_radius, $round_corner = '0110', 'S', $this->border_style, array());
 
 		foreach ($this->cols as $colKey => $colDef)
 		{
@@ -376,17 +403,17 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 		    }
 		}
 		// Output Rect
-		$this->printRect($pdf, $this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height+1, 0, 0);	// Rect prend une longueur en 3eme param et 4eme param
+		$this->printRect($pdf, $this->marge_gauche, (float) $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height+1, 0, 0);	// Rect prend une longueur en 3eme param et 4eme param
 	}
 
 	/**
 	 *  Show top header of page.
 	 *
-	 *  @param	PDF			$pdf     		Object PDF
+	 *  @param	TCPDF	$pdf     		Object PDF
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
-	 *  @return	void
+	 *  @return	float						Return top shift of the page
 	 */
 	private function _pagehead(&$pdf, $object, $showaddress, $outputlangs)
 	{
@@ -473,17 +500,17 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 		$pdf->SetFont('', '', $default_font_size - 1);
 		$pdf->SetTextColor(0, 0, 0);
 
-		return $pdf->getY();
+		return (float) $pdf->getY();
 	}
 
 	/**
 	 *   	Show footer of page. Need this->emetteur object
      *
-	 *   	@param	PDF			$pdf     			PDF
+	 *   	@param	TCPDF	$pdf     			PDF
 	 * 		@param	Object		$object				Object to show
 	 *      @param	Translate	$outputlangs		Object lang for output
 	 *      @param	int			$hidefreetext		1=Hide free text
-	 *      @return	int								Return height of bottom margin including footer text
+	 *      @return	float								Return height of bottom margin including footer text
 	 */
 	private function _pagefoot(&$pdf, $object, $outputlangs, $hidefreetext = 0)
 	{
@@ -496,11 +523,11 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	 *  Define Array Column Field
 	 *
 	 *  @param	object			$object    		common object
-	 *  @param	outputlangs		$outputlangs    langs
+	 *  @param	Translate		$outputlangs    langs
      *  @param	int			   $hidedetails		Do not show line details
      *  @param	int			   $hidedesc		Do not show desc
      *  @param	int			   $hideref			Do not show ref
-     *  @return	null
+     *  @return	void
      */
     public function defineColumnField($object, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0)
     {
@@ -553,6 +580,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 	        ),
 	    );
 
+	    $parameters = array();
 	    $reshook=$hookmanager->executeHooks('defineColumnField', $parameters, $this);    // Note that $object may have been modified by hook
 	    if ($reshook < 0)
 	    {

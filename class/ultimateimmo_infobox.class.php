@@ -1,6 +1,7 @@
 <?php
 /*
  * Copyright (C) 2019-2020 Fabien Fernandes Alves   <fabien@code42.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,7 +25,7 @@ class UltimateImmoInfoBox
     /**
      * Name of positions 0=Home, 1=...
      *
-     * @return array with list of zones
+     * @return array<int|string, mixed> with list of zones
      */
     public function getListOfPagesForBoxes()
     {
@@ -38,9 +39,9 @@ class UltimateImmoInfoBox
      * @param string        $mode                   'available' or 'activated'
      * @param string        $zone                   Name or area (-1 for all, 0 for Homepage, 1 for xxx, ...)
      * @param User | null   $user                   Object user to filter
-     * @param array         $excludelist            Array of box id (box.box_id = boxes_def.rowid) to exclude
+     * @param array<int|string, mixed>         $excludelist            Array of box id (box.box_id = boxes_def.rowid) to exclude
      * @param int           $includehidden          Include also hidden boxes
-     * @return array of boxes
+     * @return array<int|string, mixed> of boxes
      */
     public static function listBoxes($db, $mode, $zone, $user = null, $excludelist = array(), $includehidden = 1)
     {
@@ -165,12 +166,12 @@ class UltimateImmoInfoBox
      * Save order of boxes for area and user.
      *
      * @param DoliDB    $db             Database handler
-     * @param string    $zone           Name of area (0 for Homepage, ...)
+     * @param int|string $zone          Name of area (0 for Homepage, ...)
      * @param string    $boxorder       List of boxes with correct order 'A:123,456,...-B:789,321...'
      * @param int       $userid         Id of user
-     * @return int <0 if KO, 0=Nothing done, > 0 if OK
+     * @return int Return <0 if KO, 0=Nothing done, > 0 if OK
      */
-    public function saveboxorder($db, $zone, $boxorder, $userid = 0)
+    public static function saveboxorder($db, $zone, $boxorder, $userid = 0)
     {
         global $conf;
 

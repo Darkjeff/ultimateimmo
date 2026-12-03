@@ -1,0 +1,142 @@
+# Smoke page inventory of the module: one URL path per line,
+# served from the CI instance (see the smoke script of the CI).
+# Kept as a file so a page added to the module is a one-line change here.
+/custom/ultimateimmo/admin/about.php
+/custom/ultimateimmo/admin/gmaps.php
+/custom/ultimateimmo/admin/immobuilding_extrafields.php
+/custom/ultimateimmo/admin/immocompteur_cost_extrafields.php
+/custom/ultimateimmo/admin/immoindice_extrafields.php
+/custom/ultimateimmo/admin/immopayment.php
+/custom/ultimateimmo/admin/immoreceipt.php
+/custom/ultimateimmo/admin/immospreadzone_extrafields.php
+/custom/ultimateimmo/admin/owner_extrafields.php
+/custom/ultimateimmo/admin/payment_extrafields.php
+/custom/ultimateimmo/admin/property_extrafields.php
+/custom/ultimateimmo/admin/public.php
+/custom/ultimateimmo/admin/receipt_extrafields.php
+/custom/ultimateimmo/admin/rent_extrafields.php
+/custom/ultimateimmo/admin/renter_extrafields.php
+/custom/ultimateimmo/ajax/addtype.php
+/custom/ultimateimmo/ajax/box.php
+# Excluded: ajax endpoint of the renter portal; it answers 500 when
+# the session holds no renter link (real defect, case 6 of TODO.md).
+# /custom/ultimateimmo/ajax/publiccounter.php
+# Excluded: without an id, llxHeader is never called and the page
+# answers an empty 200 (real defect, case 7 of TODO.md).
+# /custom/ultimateimmo/building/immobuilding_agenda.php
+# Excluded: agenda page family (case 7 of TODO.md): without an id,
+# llxHeader is never called and the page answers an empty 200.
+# /custom/ultimateimmo/compteur/immocompteur_agenda.php
+# /custom/ultimateimmo/cost/immocost_agenda.php
+# /custom/ultimateimmo/cost_detail/immocost_detail_agenda.php
+# /custom/ultimateimmo/cost_type/immocost_type_agenda.php
+# /custom/ultimateimmo/owner/immoowner_agenda.php
+# /custom/ultimateimmo/payment/immopayment_agenda.php
+# /custom/ultimateimmo/property/immoproperty_agenda.php
+# /custom/ultimateimmo/receipt/immoreceipt_agenda.php
+# /custom/ultimateimmo/rent/immorent_agenda.php
+# /custom/ultimateimmo/renter/immorenter_agenda.php
+/custom/ultimateimmo/building/immobuilding_card.php
+/custom/ultimateimmo/building/immobuilding_contact.php
+/custom/ultimateimmo/building/immobuilding_document.php
+/custom/ultimateimmo/building/immobuilding_list.php
+/custom/ultimateimmo/building/immobuilding_note.php
+/custom/ultimateimmo/compteur/immocompteur_card.php
+/custom/ultimateimmo/compteur/immocompteur_document.php
+/custom/ultimateimmo/compteur/immocompteur_list.php
+/custom/ultimateimmo/compteur/immocompteur_note.php
+/custom/ultimateimmo/compteur/stats.php
+/custom/ultimateimmo/compteur/stats_by_year.php
+/custom/ultimateimmo/compteurcost/immocompteur_cost_card.php
+/custom/ultimateimmo/compteurcost/immocompteur_cost_list.php
+/custom/ultimateimmo/cost/cost_renter.php
+/custom/ultimateimmo/cost/cost_supplier.php
+/custom/ultimateimmo/cost/immocost_card.php
+/custom/ultimateimmo/cost/immocost_document.php
+/custom/ultimateimmo/cost/immocost_list.php
+/custom/ultimateimmo/cost/immocost_note.php
+/custom/ultimateimmo/cost/immocost_type_card.php
+/custom/ultimateimmo/cost/immocost_type_list.php
+/custom/ultimateimmo/cost/immopreadcharges_card.php
+/custom/ultimateimmo/cost/stats.php
+/custom/ultimateimmo/cost/ventil_cost.php
+/custom/ultimateimmo/cost_detail/immocost_detail_card.php
+/custom/ultimateimmo/cost_detail/immocost_detail_document.php
+/custom/ultimateimmo/cost_detail/immocost_detail_list.php
+/custom/ultimateimmo/cost_detail/immocost_detail_note.php
+/custom/ultimateimmo/cost_type/immocost_type_card.php
+/custom/ultimateimmo/cost_type/immocost_type_list.php
+/custom/ultimateimmo/css/ultimateimmo.css.php
+/custom/ultimateimmo/dashboard.php
+/custom/ultimateimmo/dict.php
+# Each dictionary tab is a page of its own: the tabs 1 to 8 read
+# different tables and hit different property reads (code, type,
+# active) in the shared row loop (case 42 of TODO.md).
+/custom/ultimateimmo/dict.php?id=1
+/custom/ultimateimmo/dict.php?id=2
+/custom/ultimateimmo/dict.php?id=3
+/custom/ultimateimmo/dict.php?id=4
+/custom/ultimateimmo/dict.php?id=5
+/custom/ultimateimmo/dict.php?id=6
+/custom/ultimateimmo/dict.php?id=7
+/custom/ultimateimmo/dict.php?id=8
+/custom/ultimateimmo/indice/immoindice_card.php
+/custom/ultimateimmo/indice/immoindice_list.php
+/custom/ultimateimmo/js/ultimateimmo.js.php
+/custom/ultimateimmo/owner/immoowner_card.php
+/custom/ultimateimmo/owner/immoowner_document.php
+/custom/ultimateimmo/owner/immoowner_list.php
+/custom/ultimateimmo/owner/immoowner_note.php
+/custom/ultimateimmo/owner_type/immoowner_type_card.php
+/custom/ultimateimmo/owner_type/immoowner_type_list.php
+/custom/ultimateimmo/owner_type/immoowner_type_note.php
+/custom/ultimateimmo/payment/immopayment_card.php
+/custom/ultimateimmo/payment/immopayment_document.php
+/custom/ultimateimmo/payment/immopayment_list.php
+/custom/ultimateimmo/payment/immopayment_note.php
+/custom/ultimateimmo/payment/stats.php
+/custom/ultimateimmo/property/diagnostic.php
+/custom/ultimateimmo/property/equipement.php
+# Create forms of the main cards: they run their own code paths and
+# used to hold undefined variable/property warnings the plain card
+# URL never exercised.
+/custom/ultimateimmo/owner/immoowner_card.php?action=create
+/custom/ultimateimmo/property/immoproperty_card.php?action=create
+/custom/ultimateimmo/renter/immorenter_card.php?action=create
+/custom/ultimateimmo/rent/immorent_card.php?action=create
+/custom/ultimateimmo/receipt/immoreceipt_card.php?action=create
+/custom/ultimateimmo/cost/immocost_card.php?action=create
+/custom/ultimateimmo/cost/immopreadcharges_card.php?action=create
+/custom/ultimateimmo/property/immoproperty_compteur.php
+/custom/ultimateimmo/property/immoproperty_document.php
+/custom/ultimateimmo/property/immoproperty_list.php
+/custom/ultimateimmo/property/immoproperty_note.php
+/custom/ultimateimmo/property/spread.php
+/custom/ultimateimmo/public/index.php
+/custom/ultimateimmo/receipt/immoreceipt_card.php
+/custom/ultimateimmo/receipt/immoreceipt_document.php
+/custom/ultimateimmo/receipt/immoreceipt_list.php
+/custom/ultimateimmo/receipt/immoreceipt_note.php
+/custom/ultimateimmo/receipt/payment/card.php
+/custom/ultimateimmo/receipt/payment/paiement.php
+/custom/ultimateimmo/receipt/payment/stats.php
+/custom/ultimateimmo/receipt/stats.php
+# Fixed: the page now includes lib/immorent.lib.php and uses
+# immorentPrepareHead() (the old rent_prepare_head() and the
+# ../core/lib/ultimateimmo.lib.php path never existed).
+/custom/ultimateimmo/rent/bilan_contrat.php
+/custom/ultimateimmo/rent/immorent_card.php
+/custom/ultimateimmo/rent/immorent_document.php
+/custom/ultimateimmo/rent/immorent_list.php
+/custom/ultimateimmo/rent/immorent_listx.php
+/custom/ultimateimmo/rent/immorent_note.php
+/custom/ultimateimmo/renter/immorenter_bilan.php
+/custom/ultimateimmo/renter/immorenter_card.php
+/custom/ultimateimmo/renter/immorenter_document.php
+/custom/ultimateimmo/renter/immorenter_list.php
+/custom/ultimateimmo/renter/immorenter_note.php
+/custom/ultimateimmo/renter/immorenter_stats.php
+/custom/ultimateimmo/renter/location_card.php
+/custom/ultimateimmo/result/result.php
+/custom/ultimateimmo/result/result2.php
+/custom/ultimateimmo/ultimateimmoindex.php

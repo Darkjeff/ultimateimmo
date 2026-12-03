@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2013-2016	Jean-François FERRY <hello@librethic.io>
  * Copyright (C) 2018-2019  Philippe GRAND  	<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -41,33 +42,8 @@ if (!defined('NOREQUIREMENU')) {
   define("NOLOGIN", '1');
   } */
 // If this page is public (can be called outside logged session)
-// Load Dolibarr environment
-$res  = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"]))
-    $res  = @include($_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp  = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i    = strlen($tmp) - 1;
-$j    = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-    $i--;
-    $j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php"))
-    $res = @include(substr($tmp, 0, ($i + 1)) . "/main.inc.php");
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php"))
-    $res = @include(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php");
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php"))
-    $res = @include("../main.inc.php");
-if (!$res && file_exists("../../main.inc.php"))
-    $res = @include("../../main.inc.php");
-if (!$res && file_exists("../../../main.inc.php"))
-    $res = @include("../../../main.inc.php");
-if (!$res)
-    die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 require_once DOL_DOCUMENT_ROOT . '/core/lib/security.lib.php';
 require_once DOL_DOCUMENT_ROOT . '/core/lib/company.lib.php';
@@ -145,25 +121,28 @@ llxHeaderUltimateImmoPublic();
     });
 </script>
 <?php
-if (empty($user->id)) {
-    dol_include_once('/core/tpl/login.tpl.php');
-} else {
+// The main.inc.php of the bootstrap answers the unauthenticated
+// request with the standard Dolibarr login page itself (it exits
+// before reaching this code), so the page only runs for a logged
+// user: the tenant signs in with the Dolibarr account linked to
+// its contact row.
 
-    dol_include_once('/ultimateimmo/class/immorenter.class.php');
+dol_include_once('/ultimateimmo/class/immorenter.class.php');
     //var_dump($user);
     $renter = new ImmoRenter($db);
 
     $userLinkid = 0;
+    $renterId = 0;
 
     $sql   = 'SELECT renter.rowid as renterId FROM ' . MAIN_DB_PREFIX . 'socpeople as sp ';
     $sql   .= ' INNER JOIN ' . MAIN_DB_PREFIX . 'user as u ON u.fk_socpeople=sp.rowid';
     $sql   .= ' INNER JOIN ' . MAIN_DB_PREFIX . $renter->table_element . ' as renter ON renter.fk_soc=sp.fk_soc';
     $sql   .= ' WHERE sp.fk_soc=' . (int) $user->socid;
-    $sql   .= ' AND u.rowid="' . $user->id . '"';
-    $sql   .= ' AND sp.email="' . $user->email . '"';
-    $sql   .= ' AND sp.rowid="' . $user->contact_id . '"';
+    $sql   .= ' AND u.rowid=' . (int) $user->id;
+    $sql   .= " AND sp.email='" . $db->escape($user->email ?? '') . "'";
+    $sql   .= ' AND sp.rowid=' . (int) $user->contact_id;
     $resql = $db->query($sql);
-    if ($resql < 0) {
+    if (!$resql) {
         setEventMessages($db->lasterror, null, 'errors');
     } else {
         $num = $db->num_rows($resql);
@@ -189,7 +168,7 @@ if (empty($user->id)) {
     $datas              = [];
     $resultDataProperty = array();
     $totalBalance       = 0;
-    if ($resql < 0) {
+    if (!$resql) {
         setEventMessages($db->lasterror, null, 'errors');
     } else {
         $num = $db->num_rows($resql);
@@ -199,6 +178,7 @@ if (empty($user->id)) {
                 $objref       = dol_sanitizeFileName($objp->receiptref);
                 $relativepath = $objref . '/' . $objref . '.pdf';
                 $filedir      = $conf->ultimateimmo->dir_output . '/receipt' . '/' . $objref;
+                $urldlfile = '';
                 if (file_exists($filedir . '/' . $objref . '.pdf')) {
                     $urldlfile = dol_buildpath('/document.php', 2) . '?modulepart=ultimateimmo&file=receipt/' . $relativepath;
                 }
@@ -235,7 +215,7 @@ if (empty($user->id)) {
         $resultDataCompteur = array();
 
         $resql = $db->query($sql);
-        if ($resql < 0) {
+        if (!$resql) {
             setEventMessages($db->lasterror, null, 'errors');
         } else {
             $num = $db->num_rows($resql);
@@ -277,14 +257,14 @@ if (empty($user->id)) {
     $sqlBilan        .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
     $sqlBilan        .= " WHERE  l.fk_renter =" . (int) $renterId;
     $sqlBilan        .= ")";
-    $sqlBilan        .= "UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
+    $sqlBilan        .= " UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
     $sqlBilan        .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
     $sqlBilan        .= " WHERE p.fk_renter =" . (int) $renterId;
     $sqlBilan        .= ")";
     $sqlBilan        .= $db->order('date', 'DESC');
     $resultDataBilan = array();
     $resql           = $db->query($sqlBilan);
-    if ($resql < 0) {
+    if (!$resql) {
         setEventMessages($db->lasterror, null, 'errors');
     } else {
         $num = $db->num_rows($resql);
@@ -304,19 +284,19 @@ if (empty($user->id)) {
     $sql3 .= " WHERE p.fk_renter =" . (int) $renterId;
 
     $result2 = $db->query($sql2);
-    if ($result2 < 0) {
+    if (!$result2) {
         setEventMessages($db->lasterror, null, 'errors');
     }
     $result3 = $db->query($sql3);
-    if ($result3 < 0) {
+    if (!$result3) {
         setEventMessages($db->lasterror, null, 'errors');
     }
-    $objp2                    = $db->fetch_object($result2);
-    $objp3                    = $db->fetch_object($result3);
+    $objp2                    = $result2 ? $db->fetch_object($result2) : null;
+    $objp3                    = $result3 ? $db->fetch_object($result3) : null;
     $newObj                   = new stdClass();
-    $newObj->debit            = $objp2->debit;
-    $newObj->debit            = $objp3->credit;
-    $newObj->balance          = (float) $objp3->credit - (float) $objp2->debit;
+    $newObj->debit            = (float) ($objp2 ? $objp2->debit : 0);
+    $newObj->credit           = (float) ($objp3 ? $objp3->credit : 0);
+    $newObj->balance          = $newObj->credit - $newObj->debit;
     $resultDataBilan['total'] = $newObj;
 
     ?>
@@ -562,7 +542,6 @@ if (empty($user->id)) {
             </div>
     </main>
     <?php
-}
 
 // End of page
 llxFooter();

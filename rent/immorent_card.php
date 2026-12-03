@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe GRAND  <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,26 +23,8 @@
  *		\brief      Page to create/edit/view immorent
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php";
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include substr($tmp, 0, ($i + 1)) . "/main.inc.php";
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php";
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) $res = @include "../main.inc.php";
-if (!$res && file_exists("../../main.inc.php")) $res = @include "../../main.inc.php";
-if (!$res && file_exists("../../../main.inc.php")) $res = @include "../../../main.inc.php";
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 require_once DOL_DOCUMENT_ROOT . '/core/class/html.formcompany.class.php';
 require_once DOL_DOCUMENT_ROOT . '/core/class/html.formfile.class.php';
@@ -57,12 +40,13 @@ dol_include_once('/ultimateimmo/lib/immorent.lib.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "other"));
 
 // Get parameters
-$id = (GETPOST('socid', 'int') ? GETPOST('socid', 'int') : GETPOST('id', 'int'));
+$id = (GETPOSTINT('socid') ? GETPOSTINT('socid') : GETPOSTINT('id'));
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $confirm    = GETPOST('confirm', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
-$accountid = GETPOST("accountid") > 0 ? GETPOST("accountid", "int") : 0;
+$lineid    = GETPOSTINT('lineid');
+$accountid = GETPOSTINT("accountid") > 0 ? GETPOSTINT("accountid") : 0;
 $contextpage = GETPOST('contextpage', 'aZ') ? GETPOST('contextpage', 'aZ') : 'myobjectcard'; // To manage different context of search
 $backtopage = GETPOST('backtopage', 'alpha');
 $backtopageforcancel = GETPOST('backtopageforcancel', 'alpha');
@@ -72,6 +56,7 @@ $object = new ImmoRent($db);
 $extrafields = new ExtraFields($db);
 $diroutputmassaction = $conf->ultimateimmo->dir_output . '/temp/massgeneration/'.$user->id;
 $hookmanager->initHooks(array('immorentcard', 'globalcard'));     // Note that conf->hooks_modules contains array
+$soc = null;
 
 // Fetch optionals attributes and labels
 $extralabels = $extrafields->fetch_name_optionals_label($object->table_element);
@@ -124,10 +109,10 @@ if (empty($reshook)) {
 
 		$file = 'bail_vide_' . $id . '.pdf';
 
-		$result = bail_vide_pdf_create($db, $id, '', 'bail_vide', $outputlangs, $file);
+		$result = ultimateimmo_pdf_create($db, (int) $id, '', 'bail_vide', $outputlangs, $file);
 
 		if ($result > 0) {
-			Header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
+			header("Location: " . $_SERVER['PHP_SELF'] . '?id=' . $id);
 			exit();
 		} else {
 			setEventMessages($langs->trans("ErrorFieldRequired"), null, 'errors');
@@ -162,7 +147,7 @@ if (empty($reshook)) {
 	// Build doc
 	if ($action == 'builddoc' && $permissiontoadd) {
 		// Save last template used to generate document
-		if (GETPOST('model')) $object->setDocModel($user, GETPOST('model', 'alpha'));
+		if (GETPOST('model', 'alpha')) $object->setDocModel($user, GETPOST('model', 'alpha'));
 
 		$outputlangs = $langs;
 		if (GETPOST('lang_id', 'aZ09')) {
@@ -222,8 +207,8 @@ if (empty($reshook)) {
 
 	if ($action=='confirm_revalindice' && $confirm=='yes') {
 		dol_include_once('/ultimateimmo/class/immoindice.class.php');
-		$indice1=GETPOST('indice1','int');
-		$indice2=GETPOST('indice2','int');
+		$indice1=GETPOSTINT('indice1');
+		$indice2=GETPOSTINT('indice2');
 		$indice_array=array();
 		$indice = new ImmoIndice($db);
 		$indice1Val=1;
@@ -231,7 +216,7 @@ if (empty($reshook)) {
 		if (!empty($indice1) && $indice1!==-1) {
 			$resultFetch = $indice->fetch($indice1);
 			if ($resultFetch<0) {
-				setEventMessages($indice->errors,$indice->error,'errors');
+				setEventMessages($indice->error,$indice->errors,'errors');
 			} else {
 				$indice1Val=(float)$indice->amount;
 			}
@@ -239,16 +224,16 @@ if (empty($reshook)) {
 		if (!empty($indice2) && $indice2!==-1) {
 			$resultFetch = $indice->fetch($indice2);
 			if ($resultFetch<0) {
-				setEventMessages($indice->errors,$indice->error,'errors');
+				setEventMessages($indice->error,$indice->errors,'errors');
 			} else {
 				$indice2Val=(float)$indice->amount;
 			}
 		}
-		$object->rentamount = ($object->rentamount * $indice1Val) / $indice2Val;
+		$object->rentamount = price2num(((float) $object->rentamount * $indice1Val) / $indice2Val);
 		$object->date_last_regul=dol_now();
 		$resultUpd = $object->update($user);
 		if ($resultUpd<0) {
-			setEventMessages($object->errors,$object->error,'errors');
+			setEventMessages($object->error,$object->errors,'errors');
 		}else {
 			$object->fetch($object->id);
 		}
@@ -334,7 +319,7 @@ if (($id || $ref) && $action == 'edit') {
 
 		print '<tr><td';
 		print ' class="titlefieldcreate';
-		if ($val['notnull'] > 0
+		if (!empty($val['notnull']) && $val['notnull'] > 0
 		) print ' fieldrequired';
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '">';
@@ -346,10 +331,10 @@ if (($id || $ref) && $action == 'edit') {
 		/*if ($val['label'] == 'BankAccount') {
 			$accountstatic = new Account($db);
 			$result = $accountstatic->fetch($object->fk_account);
-			print $form->select_comptes(GETPOSTISSET('accountid', 'int') ? GETPOST('accountid', 'int') : $accountstatic->fk_account, "accountid", 0, '', 1);  // Show open bank account list
+			print $form->select_comptes(GETPOSTISSET('accountid', 'int') ? GETPOSTINT('accountid') : $accountstatic->fk_account, "accountid", 0, '', 1);  // Show open bank account list
 		} else {*/
 		if (in_array($val['type'], array('int', 'integer'
-		))) $value = GETPOSTISSET($key) ? GETPOST($key, 'int') : $object->$key;
+		))) $value = GETPOSTISSET($key) ? GETPOSTINT($key) : $object->$key;
 		elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOSTISSET($key) ? GETPOST($key, 'none') : $object->$key;
 		else $value = GETPOSTISSET($key) ? GETPOST($key, 'alpha') : $object->$key;
 		//var_dump($val.' '.$key.' '.$value);
@@ -406,7 +391,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		$indice = new ImmoIndice($db);
 		$indiceFetch = $indice->fetchAll('','type_indice',0,0,array('t.active'=>1));
 		if (!is_array($indiceFetch) && $indiceFetch<0) {
-			setEventMessages($indice->errors,$indice->error,'errors');
+			setEventMessages($indice->error,$indice->errors,'errors');
 		}elseif (!empty($indiceFetch)) {
 			foreach($indiceFetch as $id=>$data) {
 				$indice_array[$data->id]=dol_print_date($data->date_start).' - '.dol_print_date($data->date_end). ' '. $data->type_indice."=".$data->amount;
@@ -430,19 +415,6 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		'default' => ''
 		);
 		$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"].'?id='.$object->id, $langs->trans('UICalcIndice'), $langs->trans('UICalcIndice', $object->ref), 'confirm_revalindice', $formquestion, 'yes', 1);
-	}
-
-	// Confirmation of action xxxx
-	if ($action == 'xxx') {
-		$formquestion = array();
-		/*
-			$formquestion = array(
-				// 'text' => $langs->trans("ConfirmClone"),
-				// array('type' => 'checkbox', 'name' => 'clone_content', 'label' => $langs->trans("CloneMainAttributes"), 'value' => 1),
-				// array('type' => 'checkbox', 'name' => 'update_prices', 'label' => $langs->trans("PuttingPricesUpToDate"), 'value' => 1),
-				// array('type' => 'other',    'name' => 'idwarehouse',   'label' => $langs->trans("SelectWarehouseForStockDecrease"), 'value' => $formproduct->selectWarehouses(GETPOST('idwarehouse')?GETPOST('idwarehouse'):'ifone', 'idwarehouse', '', 1)));*/
-
-		$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('XXX'), $text, 'confirm_xxx', $formquestion, 0, 1, 220);
 	}
 
 	// Call Hook formConfirm
@@ -471,7 +443,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		$result = $company->fetch($object->fk_soc);
 	}
 	$morehtmlref .= '<br>' . $langs->trans('ThirdParty') . ' : ' . $company->getNomUrl(1, 'renter');*/
-	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $staticImmorenter->fk_soc > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/rent/immorent_list.php', 1) . '?socid=' . $staticImmorenter->fk_soc . '&search_fk_soc=' . urlencode($staticImmorenter->fk_soc) . '">' . $langs->trans("OtherRents") . '</a>)';
+	if (empty($conf->global->MAIN_DISABLE_OTHER_LINK) && $staticImmorenter->fk_soc > 0) $morehtmlref .= ' (<a href="' . dol_buildpath('/ultimateimmo/rent/immorent_list.php', 1) . '?socid=' . $staticImmorenter->fk_soc . '&search_fk_soc=' . urlencode((string) $staticImmorenter->fk_soc) . '">' . $langs->trans("OtherRents") . '</a>)';
 	$morehtmlref .= '</div>';
 
 	dol_banner_tab($object, 'ref', $linkback, 1, 'ref', 'ref', $morehtmlref);
@@ -498,7 +470,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 		print '<tr><td';
 		print ' class="titlefield fieldname_' . $key;
-		//if ($val['notnull'] > 0) print ' fieldrequired';     // No fieldrequired on the view output
+		//if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';     // No fieldrequired on the view output
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '">';
 		if (!empty($val['help'])) print $form->textwithpicto($langs->trans($val['label']), $langs->trans($val['help']));
@@ -576,7 +548,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 		print '<tr><td';
 		print ' class="titlefield fieldname_' . $key;
-		//if ($val['notnull'] > 0) print ' fieldrequired';		// No fieldrequired in the view output
+		//if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';		// No fieldrequired in the view output
 
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '">';
@@ -610,7 +582,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		// Show object lines
 		$result = $object->getLinesArray();
 
-		print '	<form name="addproduct" id="addproduct" action="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . (($action != 'editline') ? '#addline' : '#line_' . GETPOST('lineid', 'int')) . '" method="POST">
+		print '	<form name="addproduct" id="addproduct" action="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . (($action != 'editline') ? '#addline' : '#line_' . GETPOSTINT('lineid')) . '" method="POST">
     	<input type="hidden" name="token" value="' . newToken() . '">
     	<input type="hidden" name="action" value="' . (($action != 'editline') ? 'addline' : 'updateline') . '">
     	<input type="hidden" name="mode" value="">
@@ -627,7 +599,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		if (!empty($object->lines)) {
-			$object->printObjectLines($action, $mysoc, null, GETPOST('lineid', 'int'), 1);
+			$object->printObjectLines($action, $mysoc, null, GETPOSTINT('lineid'), 1);
 		}
 
 		// Form to add new line
@@ -700,7 +672,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	}
 
 	// Select mail models is same action as presend
-	if (GETPOST('modelselected')) {
+	if (GETPOST('modelselected', 'alpha')) {
 		$action = 'presend';
 	}
 
@@ -709,6 +681,8 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		print '<a name="builddoc"></a>'; // ancre
 
 		// Documents
+		$soc = new Societe($db);
+		$result = $soc->fetch($object->fk_soc);
 		$relativepath = '/rent/' . dol_sanitizeFileName($object->ref);
 		//$upload_dir = $conf->ultimateimmo->multidir_output[isset($object->entity) ? $object->entity : 1].'/rent';
 		$filedir = $conf->ultimateimmo->multidir_output[isset($object->entity) ? $object->entity : 1] . $relativepath;
@@ -740,7 +714,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 	//Select mail models is same action as presend
 
-	if (GETPOST('modelselected')) $action = 'presend';
+	if (GETPOST('modelselected', 'alpha')) $action = 'presend';
 
 	// Presend form
 	$modelmail = 'immorent';

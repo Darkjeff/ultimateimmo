@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2005-2012 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2019 Philippe GRAND 		<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This file is an example to follow to add your own email selector inside
  * the Dolibarr email tool.
@@ -22,12 +23,23 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	public $name='mailinglist_ultimateimmo_immorenter';
 	// CHANGE THIS: Put here a description of your selector module
 	public $desc='Contacts of renters';
-	// CHANGE THIS: Set to 1 if selector is available for admin users only
-	public $require_admin=0;              
+	/**
+	 * @var int Set this to 1 if selector is available for admin users only
+	 */
+	public $require_admin=0;
 	// Module mailing actif si modules require_module actifs
 
-	public $enabled=0;
+	/**
+	 * @var string Condition to enable module
+	 */
+	public $enabled = 'isModEnabled("ultimateimmo")';
+	/**
+	 * @var string[] List of modules this mailing selector depends on
+	 */
 	public $require_module=array("societe");
+	/**
+	 * @var string String with name of icon for the selector (filename without .png)
+	 */
 	public $picto='ultimateimmo@ultimateimmo';
 	public $db;
 
@@ -39,13 +51,7 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
      */
 	function __construct($db)
 	{
-		global $conf;
-
 		$this->db=$db;
-		if (is_array($conf->modules))
-		{
-			$this->enabled=in_array('ultimateimmo',$conf->modules)?1:0;
-		}
 	}
 
 
@@ -94,8 +100,8 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	 *  This is the main function that returns the array of emails
 	 *
 	 *  @param	int		$mailing_id    	Id of emailing
-	 *  @param	array	$filtersarray   Requete sql de selection des destinataires
-	 *  @return int           			<0 if error, number of emails added if ok
+	 *  @param	array<int|string, mixed>	$filtersarray   Requete sql de selection des destinataires
+	 *  @return int           			Return <0 if error, number of emails added if ok
 	 */
 	function add_to_target($mailing_id,$filtersarray=array())
 	{
@@ -126,13 +132,13 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 				if ($old <> $obj->email)
 				{
 					$cibles[$j] = array(
-						'email' => $obj->email,
-						'name' => $obj->lastname,
-						'id' => $obj->id,
-						'firstname' => $obj->firstname,
-						'source_url' => $this->url($obj->id),
-						'source_id' => $obj->id,
-						'source_type' => 'dolicloud'
+						'email' => (string) $obj->email,
+						'lastname' => (string) $obj->lastname,
+						'firstname' => (string) $obj->firstname,
+						'other' => '',
+						'source_url' => $this->url((int) $obj->id),
+						'source_id' => (int) $obj->id,
+						'source_type' => 'ultimateimmo_immorenter'
 					);
 					$old = $obj->email;
 					$j++;
@@ -157,7 +163,7 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 
 		// ----- Your code end here -----
 
-		return parent::add_to_target($mailing_id, $cibles);
+		return parent::addTargetsToDatabase($mailing_id, $cibles);
 	}
 
 
@@ -167,10 +173,12 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	 *	array of SQL request that returns two field:
 	 *	One called "label", One called "nb".
 	 *
-	 *	@return		array
+	 *	@return		array<int|string, mixed>
 	 */
 	function getSqlArrayForStats()
 	{
+		global $langs;
+
 		$langs->load("commercial");
 
 		$statssql=array();
@@ -195,7 +203,7 @@ class mailing_mailinglist_ultimateimmo_immorenter extends MailingTargets
 	 *	@param	string	$option		Options
 	 *	@return	int					Nb of recipients or -1 if KO
 	 */
-	function getNbOfRecipients($filter=1,$option='')
+	function getNbOfRecipients($filter='',$option='')
 	{
 		$a=parent::getNbOfRecipients("select count(distinct(email)) as nb from ".MAIN_DB_PREFIX."ultimateimmo_immorenter as p where email IS NOT NULL AND email != ''");
 

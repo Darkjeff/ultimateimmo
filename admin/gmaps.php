@@ -2,6 +2,7 @@
 /* Copyright (C) 2008-2011 	Laurent Destailleur	<eldy@users.sourceforge.net>
  * Copyright (C) 2016		Alexandre Spangaro	<aspangaro@zendsi.com>
  * Copyright (C) 2018-2021  Philippe GRAND  	<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,26 +26,8 @@
 
 define('NOCSRFCHECK',1);
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include($_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-    $i--;
-    $j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include(substr($tmp, 0, ($i + 1)) . "/main.inc.php");
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php");
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) $res = @include("../main.inc.php");
-if (!$res && file_exists("../../main.inc.php")) $res = @include("../../main.inc.php");
-if (!$res && file_exists("../../../main.inc.php")) $res = @include("../../../main.inc.php");
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 require_once(DOL_DOCUMENT_ROOT . "/core/lib/admin.lib.php");
 require_once(DOL_DOCUMENT_ROOT . "/core/lib/date.lib.php");
@@ -62,6 +45,7 @@ $def = array();
 $action = GETPOST('action', 'alpha');
 $actiontest = GETPOST('test', 'alpha');
 $actionsave = GETPOST('save', 'alpha');
+$backtopage = GETPOST('backtopage', 'alpha');
 
 /*
  * Actions
@@ -70,7 +54,7 @@ $actionsave = GETPOST('save', 'alpha');
 if (preg_match('/set_(.*)/', $action, $reg)) {
     $code = $reg[1];
     if (dolibarr_set_const($db, $code, 1, 'chaine', 0, '', $conf->entity) > 0) {
-        Header("Location: " . $_SERVER["PHP_SELF"]);
+        header("Location: " . $_SERVER["PHP_SELF"]);
         exit;
     } else {
         dol_print_error($db);
@@ -80,13 +64,14 @@ if (preg_match('/set_(.*)/', $action, $reg)) {
 if (preg_match('/del_(.*)/', $action, $reg)) {
     $code = $reg[1];
     if (dolibarr_del_const($db, $code, $conf->entity) > 0) {
-        Header("Location: " . $_SERVER["PHP_SELF"]);
+        header("Location: " . $_SERVER["PHP_SELF"]);
         exit;
     } else {
         dol_print_error($db);
     }
 }
 
+$mesg = '';
 if ($actionsave) {
     $db->begin();
 
@@ -143,9 +128,9 @@ print '<td align="center" width="100">';
 if ($conf->use_javascript_ajax) {
     print ajax_constantonoff('ULTIMATEIMMO_USE_GOOGLE');
 } else {
-    if ($conf->global->ULTIMATEIMMO_USE_GOOGLE == 0) {
+    if (getDolGlobalInt('ULTIMATEIMMO_USE_GOOGLE') == 0) {
         print '<a href="' . $_SERVER['PHP_SELF'] . '?action=set_ULTIMATEIMMO_USE_GOOGLE">' . img_picto($langs->trans("Disabled"), 'off') . '</a>';
-    } else if ($conf->global->ULTIMATEIMMO_USE_GOOGLE == 1) {
+    } else if (getDolGlobalInt('ULTIMATEIMMO_USE_GOOGLE') == 1) {
         print '<a href="' . $_SERVER['PHP_SELF'] . '?action=del_ULTIMATEIMMO_USE_GOOGLE">' . img_picto($langs->trans("Enabled"), 'on') . '</a>';
     }
 }
@@ -155,7 +140,7 @@ print '<tr class="oddeven">';
 print '<td>' . $langs->trans("GoogleZoomLevel") . '</td>';
 print '<td align="center" width="20">&nbsp;</td>';
 print '<td align="center" width="100">';
-print '<input class="flat" name="GOOGLE_GMAPS_ZOOM_LEVEL" id="GOOGLE_GMAPS_ZOOM_LEVEL" value="' . (isset($_POST["GOOGLE_GMAPS_ZOOM_LEVEL"]) ? $_POST["GOOGLE_GMAPS_ZOOM_LEVEL"] : $conf->global->GOOGLE_GMAPS_ZOOM_LEVEL) . '" size="2">';
+print '<input class="flat" name="GOOGLE_GMAPS_ZOOM_LEVEL" id="GOOGLE_GMAPS_ZOOM_LEVEL" value="' . (isset($_POST["GOOGLE_GMAPS_ZOOM_LEVEL"]) ? $_POST["GOOGLE_GMAPS_ZOOM_LEVEL"] : getDolGlobalString('GOOGLE_GMAPS_ZOOM_LEVEL')) . '" size="2">';
 print '</td></tr>';
 
 print '</table>';
@@ -173,7 +158,7 @@ print "</tr>";
 print '<tr class="oddeven">';
 print '<td>' . $langs->trans("GOOGLE_API_SERVERKEY") . "</td>";
 print "<td>";
-print '<input class="flat" type="text" size="64" name="GOOGLE_API_SERVERKEY" value="' . $conf->global->GOOGLE_API_SERVERKEY . '">';
+print '<input class="flat" type="text" size="64" name="GOOGLE_API_SERVERKEY" value="' . getDolGlobalString('GOOGLE_API_SERVERKEY') . '">';
 print '</td>';
 print '<td>';
 print $langs->trans("KeepEmptyYoUsePublicQuotaOfAPI", "Geocoding API") . '<br>';

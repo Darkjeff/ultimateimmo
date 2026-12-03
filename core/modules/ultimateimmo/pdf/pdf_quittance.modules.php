@@ -2,6 +2,7 @@
 /**
  * Copyright (C) 2012-2013 Florian Henry  <florian.henry@open-concept.pro>
  * Copyright (C) 2018-2019 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -29,6 +30,7 @@ dol_include_once('/ultimateimmo/class/immoproperty.class.php');
 dol_include_once('/ultimateimmo/class/immorent.class.php');
 dol_include_once('/ultimateimmo/class/immoowner.class.php');
 dol_include_once('/ultimateimmo/class/immopayment.class.php');
+dol_include_once('/ultimateimmo/lib/ultimateimmo.lib.php');
 require_once (DOL_DOCUMENT_ROOT.'/core/lib/company.lib.php');
 require_once (DOL_DOCUMENT_ROOT.'/core/lib/pdf.lib.php');
 require_once (DOL_DOCUMENT_ROOT.'/core/lib/date.lib.php');
@@ -37,7 +39,7 @@ require_once (DOL_DOCUMENT_ROOT.'/core/lib/functions2.lib.php');
 class pdf_quittance extends ModelePDFUltimateimmo
 {
 	 /**
-     * @var DoliDb Database handler
+     * @var DoliDB Database handler
      */
     public $db;
 
@@ -62,7 +64,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
     public $type;
 
 	/**
-     * @var array() Minimum version of PHP required by module.
+     * @var array{int, int} Minimum version of PHP required by module.
 	 * e.g.: PHP ≥ 5.4 = array(5, 4)
      */
 	public $phpmin = array(5, 4); 
@@ -74,37 +76,37 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	public $version = 'dolibarr';
 
 	/**
-     * @var int page_largeur
+     * @var float page_largeur
      */
     public $page_largeur;
 	
 	/**
-     * @var int page_hauteur
+     * @var float page_hauteur
      */
     public $page_hauteur;
 	
 	/**
-     * @var array format
+     * @var array{0: float, 1: float} format
      */
     public $format;
 	
 	/**
-     * @var int marge_gauche
+     * @var float marge_gauche
      */
 	public $marge_gauche;
 	
 	/**
-     * @var int marge_droite
+     * @var float marge_droite
      */
 	public $marge_droite;
 	
 	/**
-     * @var int marge_haute
+     * @var float marge_haute
      */
 	public $marge_haute;
 	
 	/**
-     * @var int marge_basse
+     * @var float marge_basse
      */
 	public $marge_basse;
 
@@ -113,6 +115,16 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	 * @var Societe
 	 */
     public $emetteur;	// Objet societe qui emet
+    /**
+     * @var int Show product-service code
+     */
+    public $option_codeproduitservice = 0;
+
+    /**
+     * @var int Situation invoice flag
+     */
+    public $situationinvoice = 0;
+
 
 	/**
 	 *	Constructor
@@ -159,11 +171,14 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	}
 
 	/**
-	 * \brief Fonction generant le document sur le disque
-	 * \param agf Objet document a generer (ou id si ancienne methode)
-	 * outputlangs Lang object for output language
-	 * file Name of file to generate
-	 * \return int 1=ok, 0=ko
+	 * Function generating the document on the disk
+	 *
+	 * @param   object      $object      Object to generate the document for
+	 * @param   Translate   $outputlangs Lang object for output language
+	 * @param   string      $file        Name of the file to generate
+	 * @param   int|null    $socid       Id of the third party
+	 * @param   string|null $courrier    Message
+	 * @return  int                       1 if OK, 0 if KO
 	 */
 	function write_file($object, $outputlangs, $file='', $socid=null, $courrier=null)
 	{
@@ -227,7 +242,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 			$default_font_size = pdf_getPDFFontSize($outputlangs);	// Must be after pdf_getInstance
 			$pdf->SetAutoPageBreak(1, 0);
 
-			$heightforinfotot = 50+(4*$nbpayments);	// Height reserved to output the info and total part and payment part
+			$heightforinfotot = 50;	// Height reserved to output the info and total part and payment part
 			$heightforfreetext= (isset($conf->global->MAIN_PDF_FREETEXT_HEIGHT)?$conf->global->MAIN_PDF_FREETEXT_HEIGHT:5);	// Height reserved to output the free text on last page
 			$heightforfooter = $this->marge_basse + (empty($conf->global->MAIN_GENERATE_DOCUMENTS_SHOW_FOOT_DETAILS)?12:22);	// Height reserved to output the footer (value include bottom margin)
 
@@ -268,8 +283,9 @@ class pdf_quittance extends ModelePDFUltimateimmo
 			$result = $property->fetch($object->fk_property);
 
 			$paiement = new ImmoPayment($this->db);
-			$result = $paiement->fetch_by_loyer($object->rowid);
+			$result = $paiement->fetch_by_loyer((int) $object->rowid);
 
+			$resql = null;
 			if (! empty($object->id))
 			{
 				// New page
@@ -286,6 +302,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 				$posX = $this->marge_gauche;			
 
 				
+					$text = '';
 				$text .= "\n";
 				$text .= 'Fait à ' . $owner->town . ' le ' . dol_print_date(dol_now(), 'daytext') . "\n";				
 				$pdf->SetFont(pdf_getPDFFont($outputlangs), '', 10);
@@ -375,6 +392,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 					$num = $this->db->num_rows($resql);
 					$i = 0;
 					$total = 0;
+					$totalpaye = 0;
 					$text .= '<tr>';
 					$text .= '<td align="left">' . $langs->trans("DatePayment") . '</td>';
 					//$text .= '<td align="left">' . $langs->trans("Commentaire") . '</td>';
@@ -403,7 +421,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 						$resteapayer = $object->total_amount - $totalpaye;
 
 						$text .= "<tr><td align=\"left\">" . $langs->trans("RemainderToPay") . " :</td>";
-						$text .= "<td align=\"right\">" . price($resteapayer, 2) . " " . $langs->trans("Currency" . $conf->currency) . "</td></tr>";
+						$text .= "<td align=\"right\">" . price($resteapayer, 0, '', 0, 2) . " " . $langs->trans("Currency" . $conf->currency) . "</td></tr>";
 					}
 
 					$this->db->free($resql);
@@ -601,7 +619,9 @@ class pdf_quittance extends ModelePDFUltimateimmo
 					}
 				}*/
 			}
-			$this->db->free($resql);
+			if ($resql) {
+				$this->db->free($resql);
+			}
 
 			$pdf->Close();
 
@@ -621,11 +641,11 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	/**
 	 *  Show top header of page.
 	 *
-	 *  @param	PDF			$pdf     		Object PDF
+	 *  @param	TCPDF	$pdf     		Object PDF
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
-	 *  @return	void
+	 *  @return	float						Return top shift of the page
 	 */
 	private function _pagehead(&$pdf, $object, $showaddress, $outputlangs)
 	{
@@ -748,7 +768,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 				$owner->country_code=$tmparray['code'];
 				$owner->country=$tmparray['label'];
 			}
-			$carac_emetteur = pdf_build_address($outputlangs, $owner, $object->thirdparty, '', 0, 'source', $object);
+			$carac_emetteur = pdf_build_address($outputlangs, ultimateimmo_owner_to_societe($this->db, $owner), $object->thirdparty, '', 0, 'source', $object);
 
 			// Show sender
 			$posy=!empty($conf->global->MAIN_PDF_USE_ISO_LOCATION) ? 40 : 42;
@@ -789,6 +809,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 			$result = $renter->fetch($object->fk_renter);
 			$carac_client_name= $outputlangs->convToOutputCharset($renter->getFullName($outputlangs));
 			
+			$carac_client = '';
 			$property = new ImmoProperty($this->db);
 			$result = $property->fetch($object->fk_property);
 			$carac_client .= $property->label . "\n";
@@ -827,13 +848,13 @@ class pdf_quittance extends ModelePDFUltimateimmo
 		}
 
 		$pdf->SetTextColor(0, 0, 0);
-		return $top_shift;
+		return (float) $top_shift;
 	}
 
 	/**
 	 *   	Show footer of page. Need this->emetteur object
      *
-	 *   	@param	PDF			$pdf     			PDF
+	 *   	@param	TCPDF	$pdf     			PDF
 	 * 		@param	Object		$object				Object to show
 	 *      @param	Translate	$outputlangs		Object lang for output
 	 *      @param	int			$hidefreetext		1=Hide free text
@@ -850,11 +871,11 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	 *  Define Array Column Field
 	 *
 	 *  @param	object			$object    		common object
-	 *  @param	outputlangs		$outputlangs    langs
+	 *  @param	Translate		$outputlangs    langs
      *  @param	int			   $hidedetails		Do not show line details
      *  @param	int			   $hidedesc		Do not show desc
      *  @param	int			   $hideref			Do not show ref
-     *  @return	null
+     *  @return	void
      */
     public function defineColumnField($object, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0)
     {
@@ -911,14 +932,14 @@ class pdf_quittance extends ModelePDFUltimateimmo
         $rank = $rank + 10;
         $this->cols['photo'] = array(
             'rank' => $rank,
-            'width' => (empty($conf->global->MAIN_DOCUMENTS_WITH_PICTURE_WIDTH)?20:$conf->global->MAIN_DOCUMENTS_WITH_PICTURE_WIDTH), // in mm
+            'width' => (float) (empty($conf->global->MAIN_DOCUMENTS_WITH_PICTURE_WIDTH) ? 20 : $conf->global->MAIN_DOCUMENTS_WITH_PICTURE_WIDTH), // in mm
             'status' => false,
             'title' => array(
                 'textkey' => 'Photo',
                 'label' => ' '
             ),
             'content' => array(
-                'padding' => array(0,0,0,0), // Like css 0 => top , 1 => right, 2 => bottom, 3 => left
+                'padding' => array(0.0, 0.0, 0.0, 0.0), // Like css 0 => top , 1 => right, 2 => bottom, 3 => left
             ),
             'border-left' => false, // remove left line separator
         );
@@ -933,7 +954,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $this->cols['vat'] = array(
 	        'rank' => $rank,
 	        'status' => false,
-	        'width' => 16, // in mm
+	        'width' => 16.0, // in mm
 	        'title' => array(
 	            'textkey' => 'VAT'
 	        ),
@@ -948,7 +969,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['subprice'] = array(
 	        'rank' => $rank,
-	        'width' => 19, // in mm
+	        'width' => 19.0, // in mm
 	        'status' => true,
 	        'title' => array(
 	            'textkey' => 'PriceUHT'
@@ -959,7 +980,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['qty'] = array(
 	        'rank' => $rank,
-	        'width' => 16, // in mm
+	        'width' => 16.0, // in mm
 	        'status' => true,
 	        'title' => array(
 	            'textkey' => 'Qty'
@@ -970,7 +991,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['progress'] = array(
 	        'rank' => $rank,
-	        'width' => 19, // in mm
+	        'width' => 19.0, // in mm
 	        'status' => false,
 	        'title' => array(
 	            'textkey' => 'Progress'
@@ -986,7 +1007,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['unit'] = array(
 	        'rank' => $rank,
-	        'width' => 11, // in mm
+	        'width' => 11.0, // in mm
 	        'status' => false,
 	        'title' => array(
 	            'textkey' => 'Unit'
@@ -1000,7 +1021,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['discount'] = array(
 	        'rank' => $rank,
-	        'width' => 13, // in mm
+	        'width' => 13.0, // in mm
 	        'status' => false,
 	        'title' => array(
 	            'textkey' => 'ReductionShort'
@@ -1014,7 +1035,7 @@ class pdf_quittance extends ModelePDFUltimateimmo
 	    $rank = $rank + 10;
 	    $this->cols['totalexcltax'] = array(
 	        'rank' => $rank,
-	        'width' => 26, // in mm
+	        'width' => 26.0, // in mm
 	        'status' => true,
 	        'title' => array(
 	            'textkey' => 'TotalHT'

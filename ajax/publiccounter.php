@@ -1,5 +1,6 @@
 <?php
 /* Copyright (C) 2022 Florian HENRY <florian.henry@scopen.fr>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -33,39 +34,18 @@ if (!defined('NOREQUIREAJAX')) {
 	define('NOREQUIREAJAX', '1');
 }
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) {
-	$res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php";
-}
-// Try main.inc.php into web root detected using web root calculated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) {
-	$res = @include substr($tmp, 0, ($i + 1)) . "/main.inc.php";
-}
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) {
-	$res = @include dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php";
-}
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) {
-	$res = @include "../main.inc.php";
-}
-if (!$res && file_exists("../../main.inc.php")) {
-	$res = @include "../../main.inc.php";
-}
-if (!$res && file_exists("../../../main.inc.php")) {
-	$res = @include "../../../main.inc.php";
-}
-if (!$res) {
-	die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
+
+// The counter input is part of the public interface: it stays
+// closed the same way public/index.php does when the public
+// interface is disabled.
+if (empty($conf->global->ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE)) {
+    $errors = array();
+    $errors[] = 'Public interface forbidden';
+    print json_encode($errors);
+    header('HTTP/1.1 403 Forbidden');
+    exit();
 }
 
 dol_include_once('/ultimateimmo/class/immocompteur.class.php');
@@ -74,8 +54,8 @@ dol_include_once('/ultimateimmo/class/immorenter.class.php');
 
 
 $action = GETPOST('action', 'aZ09');
-$immoProperty = GETPOST('immoProperty','int');
-$counterValue = GETPOST('counterValue','int');
+$immoProperty = GETPOSTINT('immoProperty');
+$counterValue = GETPOSTFLOAT('counterValue');
 
 $langs->load('ultimateimmo@ultimateimmo');
 
@@ -86,17 +66,18 @@ $errors = array();
 //print '<!-- Ajax page called with url '.dol_escape_htmltag($_SERVER["PHP_SELF"]).'?'.dol_escape_htmltag($_SERVER["QUERY_STRING"]).' -->'."\n";
 
 $renter = new ImmoRenter($db);
+$renterId = 0;
 
 
 $sql = 'SELECT renter.rowid as renterId FROM ' . MAIN_DB_PREFIX . 'socpeople as sp ';
 $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . 'user as u ON u.fk_socpeople=sp.rowid';
 $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . $renter->table_element . ' as renter ON renter.fk_soc=sp.fk_soc';
 $sql .= ' WHERE sp.fk_soc=' . (int)$user->socid;
-$sql .= ' AND u.rowid="' . $user->id . '"';
-$sql .= ' AND sp.email="' . $user->email . '"';
-$sql .= ' AND sp.rowid="' . $user->contact_id . '"';
+$sql .= ' AND u.rowid=' . (int)$user->id;
+$sql .= " AND sp.email='" . $db->escape($user->email ?? '') . "'";
+$sql .= ' AND sp.rowid=' . (int)$user->contact_id;
 $resql = $db->query($sql);
-if ($resql < 0) {
+if (!$resql) {
 	$errors[] = $db->lasterror;
 	dol_syslog(' Error=' . var_export($errors, true), LOG_ERR);
 	print json_encode($errors);
@@ -123,7 +104,7 @@ $sql .= " INNER JOIN " . MAIN_DB_PREFIX . "ultimateimmo_immoproperty as prop ON 
 $sql .= " INNER JOIN " . MAIN_DB_PREFIX . "ultimateimmo_immorent as rent ON rent.rowid = rec.fk_rent AND rent.preavis=1";
 $sql .= $db->order('rec.date_echeance', 'DESC');
 $resql = $db->query($sql);
-if ($resql < 0) {
+if (!$resql) {
 	$errors[] = $db->lasterror;
 	dol_syslog(' Error=' . var_export($errors, true), LOG_ERR);
 	print json_encode($errors);
@@ -145,8 +126,8 @@ if ($action == 'validCounterInput') {
 	$counter = new ImmoCompteur($db);
 	$counter->compteur_type_id=1;
 	$counter->date_relever=dol_now();
-	$counter->fk_immoproperty=$immoProperty;
-	$counter->qty=$counterValue;
+	$counter->fk_immoproperty=(int) $immoProperty;
+	$counter->qty = $counterValue;
 
 
 

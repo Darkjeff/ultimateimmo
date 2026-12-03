@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe GRAND  <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,26 +23,8 @@
  *		\brief      Page to create/edit/view immopayment
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include($_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include(substr($tmp, 0, ($i + 1)) . "/main.inc.php");
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php");
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) $res = @include("../main.inc.php");
-if (!$res && file_exists("../../main.inc.php")) $res = @include("../../main.inc.php");
-if (!$res && file_exists("../../../main.inc.php")) $res = @include("../../../main.inc.php");
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 include_once DOL_DOCUMENT_ROOT . '/core/class/html.formcompany.class.php';
 include_once DOL_DOCUMENT_ROOT . '/core/class/html.formfile.class.php';
@@ -62,16 +45,17 @@ if (!empty($conf->accounting->enabled)) {
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","other", "contracts", "bills"));
 
 // Get parameters
-$id			= GETPOST('id', 'int');
+$id			= GETPOSTINT('id');
 $ref        = GETPOST('ref', 'alpha');
 $action		= GETPOST('action', 'alpha');
 $actionlist		= GETPOST('actionlist', 'alpha');
 $cancel     = GETPOST('cancel', 'aZ09');
 $backtopage = GETPOST('backtopage', 'alpha');
-$socid 		= GETPOST('socid', 'int');
-$accountid	= GETPOST('accountid', 'int');
-$fk_mode_reglement	= GETPOST("fk_mode_reglement");
-$receipt_id = GETPOST('receipt', 'int');
+$socid 		= GETPOSTINT('socid');
+$accountid	= GETPOSTINT('accountid');
+$fk_mode_reglement	= GETPOSTINT("fk_mode_reglement");
+$receipt_id = GETPOSTINT('receipt');
+$confirm = GETPOST('confirm', 'alpha');
 
 $search_loyer = GETPOST('search_loyer', 'alpha');
 $search_local = GETPOST('search_local', 'alpha');
@@ -151,12 +135,12 @@ if (empty($reshook)) {
 
 		$langs->load("other");
 		$upload_dir = $conf->ultimateimmo->dir_output;
-		$file = $upload_dir.'/'.GETPOST('file');
+		$file = $upload_dir.'/'.GETPOST('file', 'alpha');
 		$ret = dol_delete_file($file);
 		if ($ret) {
-			setEventMessages($langs->trans("FileWasRemoved", GETPOST('file')), null, 'mesgs');
+			setEventMessages($langs->trans("FileWasRemoved", GETPOST('file', 'alpha')), null, 'mesgs');
 		} else {
-			setEventMessages($langs->trans("ErrorFailToDeleteFile", GETPOST('file')), null, 'errors');
+			setEventMessages($langs->trans("ErrorFailToDeleteFile", GETPOST('file', 'alpha')), null, 'errors');
 		}
 		$action = '';
 	}
@@ -173,7 +157,7 @@ if (empty($reshook)) {
 		$db->begin();
 
 		if (!$error) {
-			$result = $object->setPaymentTerms(GETPOST('cond_reglement_id', 'int'));
+			$result = $object->setPaymentTerms(GETPOSTINT('cond_reglement_id'));
 			if ($result < 0) {
 				$error++;
 				setEventMessages($object->error, $object->errors, 'errors');
@@ -199,41 +183,41 @@ if (empty($reshook)) {
 	// payment mode
 	elseif ($action == 'setmode' && $permissiontoadd)
 	{
-		$result = $object->setPaymentMethods(GETPOST('mode_reglement_id', 'int'));
+		$result = $object->setPaymentMethods(GETPOSTINT('mode_reglement_id'));
 	}
 
 	// bank account
 	elseif ($action == 'setbankaccount' && $permissiontoadd) {
-		$result = $object->setBankAccount(GETPOST('fk_account', 'int'));
+		$result = $object->setBankAccount(GETPOSTINT('fk_account'));
 	}
 
 	// Actions Create
 	elseif ($action == 'add') {
 
-		$date_payment = @dol_mktime(0, 0, 0, GETPOST("paymentmonth"), GETPOST("paymentday"), GETPOST("paymentyear"));
+		$date_payment = @dol_mktime(0, 0, 0, GETPOSTINT("paymentmonth"), GETPOSTINT("paymentday"), GETPOSTINT("paymentyear"));
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
 			$action = 'create';
 		} else {
 			$payment = new ImmoPayment($db);
 
-			$payment->fk_rent			= GETPOST("fk_rent");
-			$payment->fk_property		= GETPOST("fk_property");
-			$payment->fk_renter			= GETPOST("fk_renter");
-			$payment->amount			= GETPOST("amount");
-			$payment->note_public		= GETPOST("note_public");
+			$payment->fk_rent			= GETPOSTINT("fk_rent");
+			$payment->fk_property		= GETPOSTINT("fk_property");
+			$payment->fk_renter			= GETPOSTINT("fk_renter");
+			$payment->amount			= GETPOST("amount", 'alpha');
+			$payment->note_public		= GETPOST("note_public", 'restricthtml');
 			$payment->date_payment		= $date_payment;
-			$payment->fk_receipt		= GETPOST("fk_receipt");
-			$payment->fk_account		= GETPOST("accountid");
-			$payment->fk_mode_reglement = GETPOST("fk_mode_reglement");
-			$payment->num_payment		= GETPOST("num_payment");
+			$payment->fk_receipt		= GETPOSTINT("fk_receipt");
+			$payment->fk_account		= GETPOSTINT("accountid");
+			$payment->fk_mode_reglement = GETPOSTINT("fk_mode_reglement");
+			$payment->num_payment		= GETPOST("num_payment", 'alpha');
 			$payment->fk_owner			= $user->id;
 
 			$id = $payment->create($user);
 			header("Location: " . dol_buildpath('/ultimateimmo/receipt/immoreceipt_card.php', 1) . '?id=' . $payment->fk_receipt);
 			if ($id > 0) {
 				$label = '(CustomerReceiptPayment)';
-				if (GETPOST('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+				if (GETPOSTINT('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 				$result = $payment->addPaymentToBank($user, 'immopayment', $label, $payment->fk_bank, '', '');
 				if ($result <= 0) {
 					$errmsg = $payment->errors;
@@ -261,7 +245,7 @@ if (empty($reshook)) {
 
 	// Update
 	if ($action == 'maj') {
-		$date_payment = @dol_mktime(0, 0, 0, GETPOST("paymentmonth"), GETPOST("paymentday"), GETPOST("paymentyear"));
+		$date_payment = @dol_mktime(0, 0, 0, GETPOSTINT("paymentmonth"), GETPOSTINT("paymentday"), GETPOSTINT("paymentyear"));
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
 			$action = 'update';
@@ -270,8 +254,8 @@ if (empty($reshook)) {
 
 			$result = $payment->fetch($id);
 
-			$payment->amount		= GETPOST("amount");
-			$payment->note_public	= GETPOST("note_public");
+			$payment->amount		= GETPOST("amount", 'alpha');
+			$payment->note_public	= GETPOST("note_public", 'restricthtml');
 			$payment->date_payment	= $date_payment;
 
 			$result = $payment->update($user);
@@ -281,7 +265,7 @@ if (empty($reshook)) {
 
 	if ($action == 'addall' && empty($button_search_x) && empty($button_createpdf)) {
 		$error=0;
-		$date_payment = dol_mktime(12, 0, 0, GETPOST("paymentmonth"), GETPOST("paymentday"), GETPOST("paymentyear"));
+		$date_payment = dol_mktime(12, 0, 0, GETPOSTINT("paymentmonth"), GETPOSTINT("paymentday"), GETPOSTINT("paymentyear"));
 
 		if ($date_payment == '') {
 			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentities('Datepaie')), null, 'errors');
@@ -295,23 +279,23 @@ if (empty($reshook)) {
 
 					if (count($tmp_array) > 0) {
 						$reference = $tmp_array[1];
-						$amount = GETPOST('incomeprice_' . $reference);
+						$amount = GETPOST('incomeprice_' . $reference, 'alpha');
 
 						if (!empty($reference) && !empty($amount)) {
 							$payment = new ImmoPayment($db);
 
-							$payment->fk_rent			= GETPOST('fk_rent_' . $reference);
-							$payment->fk_property		= GETPOST('fk_property_' . $reference);
-							$payment->fk_renter			= GETPOST('fk_renter_' . $reference);
-							$payment->fk_owner			= GETPOST('fk_owner_' . $reference);
+							$payment->fk_rent			= GETPOSTINT('fk_rent_' . $reference);
+							$payment->fk_property		= GETPOSTINT('fk_property_' . $reference);
+							$payment->fk_renter			= GETPOSTINT('fk_renter_' . $reference);
+							$payment->fk_owner			= GETPOSTINT('fk_owner_' . $reference);
 							$payment->amount			= price2num($amount);
 							$payment->amounts			= array($payment->amount);
-							$payment->note_public		= GETPOST('note_public');
+							$payment->note_public		= GETPOST('note_public', 'restricthtml');
 							$payment->date_payment		= $date_payment;
-							$payment->fk_receipt		= GETPOST('receipt_' . $reference);
-							$payment->fk_account		= GETPOST("accountid");
-							$payment->fk_mode_reglement	= GETPOST("fk_mode_reglement");
-							$payment->num_payment		= GETPOST("num_payment");
+							$payment->fk_receipt		= GETPOSTINT('receipt_' . $reference);
+							$payment->fk_account		= GETPOSTINT("accountid");
+							$payment->fk_mode_reglement	= GETPOSTINT("fk_mode_reglement");
+							$payment->num_payment		= GETPOST("num_payment", 'alpha');
 
 							$result = $payment->create($user);
 
@@ -320,7 +304,7 @@ if (empty($reshook)) {
 								$error++;
 							} else {
 								$label = '(CustomerReceiptPayment)';
-								if (GETPOST('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+								if (GETPOSTINT('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 								$result = $payment->addPaymentToBank($user, 'immopayment', $label, $payment->fk_account, '', '');
 
 								if ($result <= 0) {
@@ -339,26 +323,28 @@ if (empty($reshook)) {
 	}
 
 	if ($action == 'update') {
-		$date_payment = dol_mktime(12, 0, 0, GETPOST("paymentmonth"), GETPOST("paymentday"), GETPOST("paymentyear"));
+		$date_payment = dol_mktime(12, 0, 0, GETPOSTINT("paymentmonth"), GETPOSTINT("paymentday"), GETPOSTINT("paymentyear"));
 
 		$payment = new ImmoPayment($db);
+		$date_echeance = dol_mktime(12, 0, 0, GETPOSTINT("date_echeancemonth"), GETPOSTINT("date_echeanceday"), GETPOSTINT("date_echeanceyear"));
+
 		$result = $payment->fetch($id);
 
 		$rent = new ImmoRent($db);
 		$rent->fetch($payment->fk_rent);
 
-		$payment->ref 		= GETPOST('ref');
+		$payment->ref 		= GETPOST('ref', 'alpha');
 
-		$payment->fk_rent 		= GETPOST("fk_rent");
-		$payment->fk_property 	= GETPOST("fk_property");
-		$payment->fk_renter 	= GETPOST("fk_renter");
-		$payment->fk_soc 		= GETPOST("fk_soc");
-		$payment->fk_owner 		= GETPOST("fk_owner");
+		$payment->fk_rent 		= GETPOSTINT("fk_rent");
+		$payment->fk_property 	= GETPOSTINT("fk_property");
+		$payment->fk_renter 	= GETPOSTINT("fk_renter");
+		$payment->fk_soc 		= GETPOSTINT("fk_soc");
+		$payment->fk_owner 		= GETPOSTINT("fk_owner");
 		$payment->date_echeance = $date_echeance;
-		$payment->note_public 	= GETPOST("note_public");
-		$payment->status 		= GETPOST("status");
+		$payment->note_public 	= GETPOST("note_public", 'restricthtml');
+		$payment->status 		= GETPOSTINT("status");
 		$payment->date_payment 	= $date_payment;
-		$payment->fk_mode_reglement = $fk_mode_reglement;
+		$payment->fk_mode_reglement = (int) $fk_mode_reglement;
 
 		$result = $payment->update($user);
 
@@ -404,7 +390,7 @@ $arrayofselected = is_array($toselect) ? $toselect : array();
 
 // Part to create
 if ($action == 'create') {
-	$receipt = new Immoreceipt($db);
+	$receipt = new ImmoReceipt($db);
 	$result = $receipt->fetch($id);
 
 	$total = $receipt->total_amount;
@@ -436,7 +422,7 @@ if ($action == 'create') {
 		print '<tr id="field_' . $key . '">';
 		print '<td';
 		print ' class="titlefieldcreate';
-		if ($val['notnull'] > 0) print ' fieldrequired';
+		if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '"';
 		print '>';
@@ -459,7 +445,7 @@ if ($action == 'create') {
 				$form->select_comptes($accountid, 'accountid', 0, '', 2);
 			}
 		} else {
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOST($key, 'int');
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTINT($key);
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOST($key, 'none');
 			else $value = GETPOST($key, 'alpha');
 			print $object->showInputField($val, $key, $value, '', '', '', 0);
@@ -507,7 +493,7 @@ if (($id || $ref) && $action == 'edit') {
 
 		print '<tr><td';
 		print ' class="titlefieldcreate';
-		if ($val['notnull'] > 0) print ' fieldrequired';
+		if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '">';
 		if (!empty($val['help'])) print $form->textwithpicto($langs->trans($val['label']), $langs->trans($val['help']));
@@ -527,7 +513,7 @@ if (($id || $ref) && $action == 'edit') {
 			else $selected = '';
 			$form->select_types_paiements($selected, 'fk_mode_reglement', 'CRDT', 0, 1);
 		} else {
-			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOST($key, 'int') : $object->$key;
+			if (in_array($val['type'], array('int', 'integer'))) $value = GETPOSTISSET($key) ? GETPOSTINT($key) : $object->$key;
 			elseif ($val['type'] == 'text' || $val['type'] == 'html') $value = GETPOSTISSET($key) ? GETPOST($key, 'none') : $object->$key;
 			else $value = GETPOSTISSET($key) ? GETPOST($key, 'alpha') : $object->$key;
 			//var_dump($val.' '.$key.' '.$value);
@@ -567,19 +553,6 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('DeleteImmoPayment'), $langs->trans('ConfirmDeleteImmoPayment'), 'confirm_delete', '', 0, 1);
 	}
 
-	// Confirmation of action xxxx
-	if ($action == 'xxx') {
-		$formquestion = array();
-		/*
-	        $formquestion = array(
-	            // 'text' => $langs->trans("ConfirmClone"),
-	            // array('type' => 'checkbox', 'name' => 'clone_content', 'label' => $langs->trans("CloneMainAttributes"), 'value' => 1),
-	            // array('type' => 'checkbox', 'name' => 'update_prices', 'label' => $langs->trans("PuttingPricesUpToDate"), 'value' => 1),
-	            // array('type' => 'other',    'name' => 'idwarehouse',   'label' => $langs->trans("SelectWarehouseForStockDecrease"), 'value' => $formproduct->selectWarehouses(GETPOST('idwarehouse')?GETPOST('idwarehouse'):'ifone', 'idwarehouse', '', 1)));
-	    }*/
-		$formconfirm = $form->formconfirm($_SERVER["PHP_SELF"] . '?id=' . $object->id, $langs->trans('XXX'), $text, 'confirm_xxx', $formquestion, 0, 1, 220);
-	}
-
 	if (!$formconfirm) {
 		$parameters = array('lineid' => '');
 		$reshook = $hookmanager->executeHooks('formConfirm', $parameters, $object, $action); // Note that $action and $object may have been modified by hook
@@ -606,6 +579,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	//$morehtmlleft = '<div class="floatleft inline-block valignmiddle divphotoref"><div class="photoref"><span class="fas fa-money-check-alt infobox-bank_account" style="" title="No photo"></span></div></div>';
 
 
+	$morehtmlleft = '';
 	dol_banner_tab($object, 'ref', $linkback, 1, 'ref', 'ref', $morehtmlref, '', 0, $morehtmlleft);
 
 
@@ -632,7 +606,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 		print '<tr><td';
 		print ' class="titlefield fieldname_' . $key;
-		//if ($val['notnull'] > 0) print ' fieldrequired';     // No fieldrequired on the view output
+		//if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';     // No fieldrequired on the view output
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
 		print '">';
 		if (!empty($val['help'])) print $form->textwithpicto($langs->trans($val['label']), $langs->trans($val['help']));
@@ -705,7 +679,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 		print '<tr><td';
 		print ' class="titlefield fieldname_' . $key;
-		//if ($val['notnull'] > 0) print ' fieldrequired';		// No fieldrequired in the view output
+		//if (!empty($val['notnull']) && $val['notnull'] > 0) print ' fieldrequired';		// No fieldrequired in the view output
 
 
 		if ($val['type'] == 'text' || $val['type'] == 'html') print ' tdtop';
@@ -717,11 +691,8 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		if ($val['label'] == 'TypePayment') {
 
 			if ($object->fk_mode_reglement) {
-
-				$tmparray = $object->setPaymentMethods($object->fk_mode_reglement, 'int');
-				$object->mode_code = $tmparray['code'];
-				$object->mode_payment = $tmparray['libelle'];
-				//var_dump($tmparray);exit;
+				// The payment mode code and label are already loaded by
+				// ImmoPayment::fetch() from the c_paiement join.
 			}
 			// Payment mode
 			print $object->mode_payment;
@@ -764,7 +735,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 			}
 
 			/*
-    		if ($user->rights->ultimateimmo->create)
+    		if ($user->rights->ultimateimmo->write)
     		{
     			if ($object->status == 1)
     		 	{
@@ -788,12 +759,12 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 
 	// Select mail models is same action as presend
-	if (GETPOST('modelselected')) {
+	if (GETPOST('modelselected', 'alpha')) {
 		$action = 'presend';
 	}
 
 	//Select mail models is same action as presend
-	if (GETPOST('modelselected')) $action = 'presend';
+	if (GETPOST('modelselected', 'alpha')) $action = 'presend';
 
 	// Presend form
 	$modelmail = 'immopayment';
@@ -927,20 +898,20 @@ if ($action == 'createall') {
 	print '</td>';
 
 	// note_public
-	print '<td><input name="note_public" size="30" value="' . GETPOST('note_public') . '"</td>';
+	print '<td><input name="note_public" size="30" value="' . GETPOST('note_public', 'alpha') . '"</td>';
 
 	// Payment mode
 	print '<td class="center">';
-	print $form->select_types_paiements(GETPOST('fk_mode_reglement', 'int') ? GETPOST('fk_mode_reglement', 'int') : $payment->fk_mode_reglement, "fk_mode_reglement");
+	print $form->select_types_paiements(GETPOSTINT('fk_mode_reglement') ? GETPOSTINT('fk_mode_reglement') : $payment->fk_mode_reglement, "fk_mode_reglement");
 	print '</td>';
 
 	// AccountToCredit
 	print '<td class="left">';
-	$form->select_comptes(GETPOSTISSET('accountid', 'int') ? GETPOST('accountid', 'int') : $payment->fk_bank, "accountid", 0, '', 1);  // Show open bank account list
+	$form->select_comptes(GETPOSTISSET('accountid') ? GETPOSTINT('accountid') : $payment->fk_bank, "accountid", 0, '', 1);  // Show open bank account list
 	print '</td>';
 	//var_dump($payment->fk_bank);exit;
 	// num_payment
-	print '<td><input name="num_payment" size="30" value="' . GETPOST('num_payment') . '"</td>';
+	print '<td><input name="num_payment" size="30" value="' . GETPOST('num_payment', 'alpha') . '"</td>';
 
 	print "</tr>\n";
 
@@ -1079,7 +1050,7 @@ if ($action == 'update') {
 	print '<form action="card.php" method="post">';
 	print '<input type="hidden" name="token" value="' . newToken() . '">';
 	print '<input type="hidden" name="action" value="maj">';
-	print '<input type="hidden" name="id" value="' . GETPOST("id") . '">' . "\n";
+	print '<input type="hidden" name="id" value="' . GETPOSTINT("id") . '">' . "\n";
 	print '<input type="hidden" name="receipt" value="' . $receipt_id . '">' . "\n";
 
 	print '<table class="border" width="100%">';
@@ -1096,7 +1067,7 @@ if ($action == 'update') {
 	print '<tr><td>' . $langs->trans("RefLoyer") . '</td><td>' . $receipt->name . '</td></tr>';
 
 	print '<tr><td>' . $langs->trans("Amount") . '</td>';
-	print '<td><input name="amount" size="30" value="' . round($payment->amount, 2) . '"</td></tr>';
+	print '<td><input name="amount" size="30" value="' . round((float) $payment->amount, 2) . '"</td></tr>';
 
 	print '<tr><td>' . $langs->trans("Comment") . '</td>';
 	print '<td><input name="comment" size="10" value="' . $payment->comment . '"</td></tr>';

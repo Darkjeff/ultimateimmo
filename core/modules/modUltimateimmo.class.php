@@ -3,6 +3,7 @@
  * Copyright (C) 2013-2016 Olivier Geffroy      <jeff@jeffinfo.com>
  * Copyright (C) 2015-2018 Alexandre Spangaro   <aspangaro@zendsi.com>
  * Copyright (C) 2018-2021 Philippe GRAND       <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -113,9 +114,13 @@ class modUltimateimmo extends DolibarrModules
 				'projectthirdparty',
 				'infothirdparty', 'thirdpartybancard', 'consumptionthirdparty',
 				'thirdpartynotification', 'thirdpartymargins',
-				'thirdpartycustomerprice', 'searchform', 'globalcard','elementproperties'),
+				'thirdpartycustomerprice', 'searchform', 'globalcard','elementproperties',
+				'aimcp'),
 				'entity' => '0')
 			// Set here all hooks context managed by module. To find available hook context, make a "grep -r '>initHooks(' *" on source code. You can also set hook context 'all'
+			// The 'aimcp' context is the addMcpTools hook of the integrated
+			// MCP server of the core ai module (Dolibarr 24 and newer),
+			// which registers class/ultimateimmomcptools.class.php on it.
 		);
 
 		// Data directories to create when module is enabled.
@@ -155,29 +160,11 @@ class modUltimateimmo extends DolibarrModules
 		// Example: $this->const=array(0=>array('ULTIMATEIMMO_MYNEWCONST1','chaine','myvalue','This is a constant to add',1),
 		//							   1=>array('ULTIMATEIMMO_MYNEWCONST2','chaine','myvalue','This is another constant to add',0, 'current', 1)
 		// );
-		$this->const = array();
-		$r = 0;
-
-		$this->const[$r][0] = "ULTIMATEIMMO_ADDON_PDF";
-		$this->const[$r][1] = "chaine";
-		$this->const[$r][2] = "quittance";
-		$this->const[$r][3] = 'Name of the ultimateimmo generation manager in PDF format';
-		$this->const[$r][4] = 0;
-		$r++;
-
-		$this->const[$r][0] = "ULTIMATEIMMO_ADDON_NUMBER";
-		$this->const[$r][1] = "chaine";
-		$this->const[$r][2] = "mod_ultimateimmo_standard";
-		$this->const[$r][3] = 'Name for numbering manager for ultimateimmo';
-		$this->const[$r][4] = 0;
-		$r++;
-
-		$this->const[$r][0] = "ULTIMATEIMMO_ADDON_PDF_ODT_PATH";
-		$this->const[$r][1] = "chaine";
-		$this->const[$r][2] = "DOL_DATA_ROOT/doctemplates/ultimateimmo";
-		$this->const[$r][3] = "";
-		$this->const[$r][4] = 0;
-		$r++;
+		$this->const = array(
+			0 => array("ULTIMATEIMMO_ADDON_PDF", "chaine", "quittance", "Name of the ultimateimmo generation manager in PDF format", 0),
+			1 => array("ULTIMATEIMMO_ADDON_NUMBER", "chaine", "mod_ultimateimmo_standard", "Name for numbering manager for ultimateimmo", 0),
+			2 => array("ULTIMATEIMMO_ADDON_PDF_ODT_PATH", "chaine", "DOL_DATA_ROOT/doctemplates/ultimateimmo", "", 0),
+		);
 
 		if (!isset($conf->ultimateimmo) || !isset($conf->ultimateimmo->enabled)) {
 			$conf->ultimateimmo = new stdClass();
@@ -263,14 +250,24 @@ class modUltimateimmo extends DolibarrModules
 				"rowid", "rowid", "rowid", "rowid", "rowid", "rowid", "rowid", "rowid"
 			),
 			'tabcond' => array(
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
-				$conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+				(bool) $conf->ultimateimmo->enabled,
+			),
+			'tabhelp' => array(
+				array(),
+				array(),
+				array(),
+				array(),
+				array(),
+				array(),
+				array(),
+				array(),
 			)
 		);
 
@@ -529,6 +526,72 @@ class modUltimateimmo extends DolibarrModules
 		$this->rights[$r][1] = 'Delete dict';    // Permission label
 		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
 		$this->rights[$r][4] = 'dict';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'delete';
+
+		// Permissions used by the building, indice and cost pages but
+		// never declared: reading them raised a PHP 8 warning and the
+		// checks were always false
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Read building';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immobuilding';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'read';                    // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Create/Update building';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immobuilding';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'write';                    // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Delete building';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immobuilding';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'delete';
+
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Read indice';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immoindice';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'read';                    // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Create/Update indice';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immoindice';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'write';                    // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Delete indice';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immoindice';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'delete';
+
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Read immocost';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immocost';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'read';                    // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Create/Update immocost';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immocost';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+		$this->rights[$r][5] = 'write';                    // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
+
+		$r++;
+		$this->rights[$r][0] = $this->numero + $r;    // Permission id (must not be already used)
+		$this->rights[$r][1] = 'Delete immocost';    // Permission label
+		$this->rights[$r][3] = 1;                    // Permission by default for new user (0/1)
+		$this->rights[$r][4] = 'immocost';                // In php code, permission will be checked by test if ($user->rights->ultimateimmo->level1->level2)
 		$this->rights[$r][5] = 'delete';
 
 		// Main menu entries
@@ -889,7 +952,7 @@ class modUltimateimmo extends DolibarrModules
 			'titre' => 'MenuAllReceiptperContract',
 			'mainmenu' => 'properties',
 			'leftmenu' => 'ultimateimmo_immoreceipt_createall',
-			'url' => '/ultimateimmo/receipt/immoreceipt_card.php?action=createall',
+			'url' => '/ultimateimmo/receipt/immoreceipt_card.php',
 			'langs' => 'ultimateimmo@ultimateimmo',
 			// Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position' => 1100 + $r,
@@ -908,7 +971,7 @@ class modUltimateimmo extends DolibarrModules
 			'titre' => 'MenuValidateReceipt',
 			'mainmenu' => 'properties',
 			'leftmenu' => 'ultimateimmo_immoreceipt_validaterent',
-			'url' => '/ultimateimmo/receipt/immoreceipt_list.php?action=validaterent',
+			'url' => '/ultimateimmo/receipt/immoreceipt_list.php',
 			'langs' => 'ultimateimmo@ultimateimmo',
 			// Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position' => 1100 + $r,
@@ -964,7 +1027,7 @@ class modUltimateimmo extends DolibarrModules
 			'titre' => 'MenuNewImmoPayment',
 			'mainmenu' => 'properties',
 			'leftmenu' => 'ultimateimmo_immopayment_new',
-			'url' => '/ultimateimmo/payment/immopayment_card.php?action=createall',
+			'url' => '/ultimateimmo/payment/immopayment_card.php?actionlist=createall',
 			'langs' => 'ultimateimmo@ultimateimmo',
 			// Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position' => 1100 + $r,
@@ -1178,7 +1241,7 @@ class modUltimateimmo extends DolibarrModules
 	 */
 	public function init($options = '')
 	{
-		global $langs;
+		global $conf, $langs, $mysoc;
 		$this->_load_tables('/ultimateimmo/sql/');
 
 		// Create extrafields
@@ -1196,6 +1259,162 @@ class modUltimateimmo extends DolibarrModules
 					(0, 'STATUS_DRAFT', '" . $langs->trans("Draft") . "', 1),
 					(1, 'STATUS_VALIDATED', '" . $langs->trans("Validate") . "', 1);"
 		);
+
+		// The diagnostics and rent-index dictionaries ship empty
+		// upstream. A company that declares France receives, on
+		// activation, the mandatory French real estate diagnostics
+		// and the quarterly IRL reference values (INSEE, base 100
+		// fourth quarter 1998) the annual rent revision divides;
+		// the rows come from the INSEE Informations rapides of
+		// 2026-01-15. Each table is filled only when it is still
+		// empty, so a reactivation never duplicates nor overwrites
+		// what the users recorded themselves, and nothing is
+		// inserted for another country (the dictionaries of the
+		// dict.php tabs stay the source of truth for every other
+		// case).
+		if (is_object($mysoc) && $mysoc->country_code == 'FR') {
+			$resql = $this->db->query("SELECT COUNT(*) AS nb FROM " . MAIN_DB_PREFIX . "c_ultimateimmo_diagnostic");
+			$nbdict = ($resql ? (int) $this->db->fetch_object($resql)->nb : 0);
+			if ($resql) {
+				$this->db->free($resql);
+			}
+			if ($nbdict == 0) {
+				$sql[] = "INSERT INTO " . MAIN_DB_PREFIX . "c_ultimateimmo_diagnostic (code, entity, label, active) VALUES
+					('DPE', " . (int) $conf->entity . ", 'Diagnostic de performance énergétique', 1),
+					('DAPP', " . (int) $conf->entity . ", 'Amiante : dossier amiante des parties privatives (DAPP)', 1),
+					('CREP', " . (int) $conf->entity . ", 'Plomb : constat de risque d''exposition au plomb (CREP)', 1),
+					('TER', " . (int) $conf->entity . ", 'Termites : état parasitaire', 1),
+					('ELE', " . (int) $conf->entity . ", 'État de l''installation intérieure d''électricité', 1),
+					('GAZ', " . (int) $conf->entity . ", 'État de l''installation intérieure de gaz', 1),
+					('ERP', " . (int) $conf->entity . ", 'État des risques naturels, miniers et technologiques', 1),
+					('CARREZ', " . (int) $conf->entity . ", 'Mesurage de superficie (loi Carrez)', 1),
+					('SPANC', " . (int) $conf->entity . ", 'Assainissement non collectif (SPANC)', 1),
+					('BRUIT', " . (int) $conf->entity . ", 'Nuisances sonores (aérodrome)', 1),
+					('PISCINE', " . (int) $conf->entity . ", 'Sécurité des piscines', 1);";
+			}
+
+			$resql = $this->db->query("SELECT COUNT(*) AS nb FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoindice");
+			$nbindice = ($resql ? (int) $this->db->fetch_object($resql)->nb : 0);
+			if ($resql) {
+				$this->db->free($resql);
+			}
+			if ($nbindice == 0) {
+				$sql[] = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immoindice (date_start, date_end, type_indice, amount, active) VALUES
+					('2022-01-01', '2022-03-31', 'IRL INSEE', 133.93, 1),
+					('2022-04-01', '2022-06-30', 'IRL INSEE', 135.84, 1),
+					('2022-07-01', '2022-09-30', 'IRL INSEE', 136.27, 1),
+					('2022-10-01', '2022-12-31', 'IRL INSEE', 137.26, 1),
+					('2023-01-01', '2023-03-31', 'IRL INSEE', 138.61, 1),
+					('2023-04-01', '2023-06-30', 'IRL INSEE', 140.59, 1),
+					('2023-07-01', '2023-09-30', 'IRL INSEE', 141.03, 1),
+					('2023-10-01', '2023-12-31', 'IRL INSEE', 142.06, 1),
+					('2024-01-01', '2024-03-31', 'IRL INSEE', 143.46, 1),
+					('2024-04-01', '2024-06-30', 'IRL INSEE', 145.17, 1),
+					('2024-07-01', '2024-09-30', 'IRL INSEE', 144.51, 1),
+					('2024-10-01', '2024-12-31', 'IRL INSEE', 144.64, 1),
+					('2025-01-01', '2025-03-31', 'IRL INSEE', 145.47, 1),
+					('2025-04-01', '2025-06-30', 'IRL INSEE', 146.68, 1),
+					('2025-07-01', '2025-09-30', 'IRL INSEE', 145.77, 1),
+					('2025-10-01', '2025-12-31', 'IRL INSEE', 145.78, 1);";
+			}
+		}
+
+		// The cost types the cost cards, the ventilation and the
+		// adjustment selectors read (fk_cost_type, the dict.php
+		// "ImmoCost_Type" tab) ship the same way: sql/data.sql lists
+		// eighteen of them, but _load_tables() only executes the
+		// llx_*.sql files, so the table stays empty on activation.
+		// The types that exist in every country are recorded for
+		// every country through the module lang files, the way the
+		// core dictionaries do (a language without a module file
+		// falls back to the English label); a French company also
+		// receives the types tied to the French rules, with their
+		// French labels like the diagnostics above. The table is
+		// filled only when it is still empty, so a reactivation
+		// never duplicates nor overwrites what the users recorded
+		// themselves.
+		$langs->load("ultimateimmo@ultimateimmo");
+		$resql = $this->db->query("SELECT COUNT(*) AS nb FROM " . MAIN_DB_PREFIX . "ultimateimmo_immocost_type");
+		$nbcosttype = ($resql ? (int) $this->db->fetch_object($resql)->nb : 0);
+		if ($resql) {
+			$this->db->free($resql);
+		}
+		if ($nbcosttype == 0) {
+			$famrecoverable = $this->transOrEnglish($langs, 'ImmoCostTypeFamilyRecoverable', 'Recoverable (tenant) charge');
+			$famdeductible = $this->transOrEnglish($langs, 'ImmoCostTypeFamilyDeductible', 'Deductible expense');
+			$famnondeductible = $this->transOrEnglish($langs, 'ImmoCostTypeFamilyNonDeductible', 'Non-deductible expense');
+			$famcoownership = $this->transOrEnglish($langs, 'ImmoCostTypeFamilyCoownership', 'Co-ownership management');
+
+			$costtypes = array(
+				// Universal types, refs kept from sql/data.sql
+				array('COSTTYPE001', 'ImmoCostTypeMaintenance', 'Building and equipment maintenance', $famrecoverable),
+				array('COSTTYPE002', 'ImmoCostTypeCommonConsumption', 'Common-area utilities', $famrecoverable),
+				array('COSTTYPE003', 'ImmoCostTypeIndividualConsumption', 'Individual utilities', $famrecoverable),
+				array('COSTTYPE005', 'ImmoCostTypeOther', 'Other', $famrecoverable),
+				array('COSTTYPE006', 'ImmoCostTypeAdminFees', 'Administration and management fees', $famdeductible),
+				array('COSTTYPE007', 'ImmoCostTypeInsurance', 'Insurance premiums', $famdeductible),
+				array('COSTTYPE008', 'ImmoCostTypeRepairs', 'Repair, upkeep and improvement works', $famdeductible),
+				array('COSTTYPE014', 'ImmoCostTypeLoanInterest', 'Loan interest', $famdeductible),
+			);
+
+			if (is_object($mysoc) && $mysoc->country_code == 'FR') {
+				// Types tied to the French rules (labels of sql/data.sql)
+				$costtypes[] = array('COSTTYPE004', null, "Taxe d'enlèvement des ordures ménagères", $famrecoverable);
+				$costtypes[] = array('COSTTYPE009', null, "Charges récupérables non récupérées au départ du locataire", $famdeductible);
+				$costtypes[] = array('COSTTYPE010', null, "Indemnités d'éviction, frais de relogement", $famdeductible);
+				$costtypes[] = array('COSTTYPE011', null, "Taxes foncières, taxes annexes", $famdeductible);
+				$costtypes[] = array('COSTTYPE012', null, "Autres", $famdeductible);
+				$costtypes[] = array('COSTTYPE013', null, "Charge non déductible", $famnondeductible);
+				$costtypes[] = array('COSTTYPE015', null, "Provision pour charge", $famcoownership);
+				$costtypes[] = array('COSTTYPE016', null, "Arrêté des comptes : Charges récupérables/locatives", $famcoownership);
+				$costtypes[] = array('COSTTYPE017', null, "Arrêté des comptes : Charges déductibles", $famcoownership);
+				$costtypes[] = array('COSTTYPE018', null, "Arrêté des comptes : Charges non déductibles", $famcoownership);
+			}
+
+			$sqlcosttype = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immocost_type (entity, ref, label, famille, fk_user_create, status, date_creation, tms) VALUES";
+			$i = 0;
+			foreach ($costtypes as $costtype) {
+				$label = (is_null($costtype[1]) ? $costtype[2] : $this->transOrEnglish($langs, $costtype[1], $costtype[2]));
+				$sqlcosttype .= ($i++ ? "," : "") . "\n(" . (int) $conf->entity . ", '" . $this->db->escape($costtype[0]) . "', '" . $this->db->escape($label) . "', '" . $this->db->escape($costtype[3]) . "', 1, 1, NOW(), NOW())";
+			}
+			$sql[] = $sqlcosttype . ";";
+		}
+
+		// The meter types answer the same question: the dictionary
+		// table stays empty on activation although every reading
+		// of the compteur card carries a compteur_type_id that is
+		// notnull, and the stats pages default their filter to the
+		// first active type, so an installation without types can
+		// neither record a meter reading nor read its own stats.
+		// The types exist in every country, so they are recorded
+		// through the module lang files like the universal cost
+		// types (English fallback for a language the module does
+		// not ship), and the table is filled only when still
+		// empty, so a reactivation never duplicates nor overwrites
+		// what the users recorded themselves.
+		$resql = $this->db->query("SELECT COUNT(*) AS nb FROM " . MAIN_DB_PREFIX . "c_ultimateimmo_immocompteur_type");
+		$nbcompteurtype = ($resql ? (int) $this->db->fetch_object($resql)->nb : 0);
+		if ($resql) {
+			$this->db->free($resql);
+		}
+		if ($nbcompteurtype == 0) {
+			$compteurtypes = array(
+				array('COLD_WATER', 'ImmoCompteurTypeColdWater', 'Cold water'),
+				array('HOT_WATER', 'ImmoCompteurTypeHotWater', 'Hot water'),
+				array('ELECTRICITY', 'ImmoCompteurTypeElectricity', 'Electricity'),
+				array('GAS', 'ImmoCompteurTypeGas', 'Gas'),
+				array('HEATING', 'ImmoCompteurTypeHeating', 'Heating'),
+				array('OTHER', 'ImmoCompteurTypeOther', 'Other'),
+			);
+
+			$sqlcompteurtype = "INSERT INTO " . MAIN_DB_PREFIX . "c_ultimateimmo_immocompteur_type (ref, entity, label, active) VALUES";
+			$i = 0;
+			foreach ($compteurtypes as $compteurtype) {
+				$label = $this->transOrEnglish($langs, $compteurtype[1], $compteurtype[2]);
+				$sqlcompteurtype .= ($i++ ? "," : "") . "\n('" . $this->db->escape($compteurtype[0]) . "', " . (int) $conf->entity . ", '" . $this->db->escape($label) . "', 1)";
+			}
+			$sql[] = $sqlcompteurtype . ";";
+		}
 
 		// Document templates
 		$moduledir = 'ultimateimmo';
@@ -1229,7 +1448,63 @@ class modUltimateimmo extends DolibarrModules
 			}
 		}
 
-		return $this->_init($sql, $options);
+		// The menu rows of an installation were inserted by the
+		// descriptor of the version it first activated, and Dolibarr
+		// never refreshes them: insert_menus() only creates, and an
+		// upgrade keeps the entries of the old descriptor, whose GET
+		// actions (createall on the receipt card, validaterent on the
+		// receipt list) the CSRF protection of a hardened user
+		// (MAIN_SECURITY_CSRF_WITH_TOKEN 3) refuses with 403. Deleting
+		// the module menu rows before _init() re-creates them rebuilds
+		// the menu from the descriptor of the running version at every
+		// activation and upgrade.
+		$this->delete_menus();
+
+		$result = $this->_init($sql, $options);
+
+		if ($result) {
+			// Permissions added by a version newer than the one an
+			// installation first activated are unknown to that
+			// installation: Dolibarr registers them in llx_rights_def
+			// on reactivation but grants them to nobody, so the checks
+			// of the building, indice and cost pages stay false for
+			// every existing user. Grant each of them to every user
+			// that already holds an older permission of the module.
+			// INSERT IGNORE keeps the migration idempotent
+			// (uk_user_rights on entity, fk_user, fk_id).
+			$newfamilies = array('immobuilding', 'immoindice', 'immocost');
+			foreach ($this->rights as $right) {
+				if (empty($right[4]) || !in_array($right[4], $newfamilies)) {
+					continue;
+				}
+				$sqlmig = "INSERT IGNORE INTO " . MAIN_DB_PREFIX . "user_rights (entity, fk_user, fk_id)";
+				$sqlmig .= " SELECT DISTINCT ur.entity, ur.fk_user, " . ((int) $right[0]);
+				$sqlmig .= " FROM " . MAIN_DB_PREFIX . "user_rights ur";
+				$sqlmig .= " JOIN " . MAIN_DB_PREFIX . "rights_def rd ON rd.id = ur.fk_id AND rd.entity = ur.entity";
+				$sqlmig .= " WHERE rd.module = '" . $this->db->escape($this->rights_class) . "'";
+				$this->db->query($sqlmig);
+			}
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Return the translation of a module key, or the English
+	 * fallback when the module ships no file for the loaded
+	 * language. The cost-type seed of init() stores the result
+	 * once at activation, so a language without a module lang
+	 * file must not record the raw key.
+	 *
+	 * @param  Translate	$langs		Translation object
+	 * @param  string		$key		Translation key of ultimateimmo@ultimateimmo
+	 * @param  string		$fallback	English label for the languages without a module file
+	 * @return string					Translated label, or the fallback
+	 */
+	private function transOrEnglish($langs, $key, $fallback)
+	{
+		$tmp = $langs->trans($key);
+		return ($tmp != $key && $tmp != '') ? $tmp : $fallback;
 	}
 
 	/**

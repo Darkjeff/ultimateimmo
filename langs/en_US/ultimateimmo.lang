@@ -375,3 +375,47 @@ MyPageName = My page name
 #
 MyWidget = My widget
 MyWidgetDescription = My widget description
+
+# Extrafields admin tabs and complementary object names
+ExtraFieldsProperty = Extra fields (Properties)
+ExtraFieldsRenter = Extra fields (Renters)
+ExtraFieldsOwner = Extra fields (Owners)
+ExtraFieldsPayment = Extra fields (Payments)
+ExtraFieldsReceipt = Extra fields (Receipts)
+ExtraFieldsRent = Extra fields (Rents)
+ImmoOwners = Owners
+ImmoProperties = Properties
+ImmoRenters = Renters
+ImmoReceipts = Receipts
+ImmoRents = Rents
+LinkToOwnerType = Linked to owner type
+
+# Target of a property (rent, sale, other)
+ImmoTargetRent = Rent
+ImmoTargetSale = Sale
+ImmoTargetOther = Other
+
+# Cost types for adjustment are not configured
+MissingTypeCostForAdjust = The cost types for adjustment are not configured. Set them in the module setup (TypeCostForAdjust).
+
+# Cost types seeded on activation (ultimateimmo_immocost_type)
+ImmoCostTypeMaintenance = Building and equipment maintenance
+ImmoCostTypeCommonConsumption = Common-area utilities
+ImmoCostTypeIndividualConsumption = Individual utilities
+ImmoCostTypeOther = Other
+ImmoCostTypeAdminFees = Administration and management fees
+ImmoCostTypeInsurance = Insurance premiums
+ImmoCostTypeRepairs = Repair, upkeep and improvement works
+ImmoCostTypeLoanInterest = Loan interest
+ImmoCostTypeFamilyRecoverable = Recoverable (tenant) charge
+ImmoCostTypeFamilyDeductible = Deductible expense
+ImmoCostTypeFamilyNonDeductible = Non-deductible expense
+ImmoCostTypeFamilyCoownership = Co-ownership management
+
+# Meter types seeded on activation (c_ultimateimmo_immocompteur_type)
+ImmoCompteurTypeColdWater = Cold water
+ImmoCompteurTypeHotWater = Hot water
+ImmoCompteurTypeElectricity = Electricity
+ImmoCompteurTypeGas = Gas
+ImmoCompteurTypeHeating = Heating
+ImmoCompteurTypeOther = Other

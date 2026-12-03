@@ -3,6 +3,7 @@
  * Copyright (c) 2005-2011 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2005-2009 Regis Houssin        <regis.houssin@capnetworks.com>
  * Copyright (C) 2018-2020 Philippe Grand       <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -39,7 +40,13 @@ class RenterStats extends Stats
 	 */
     public $table_element;
 
+    /**
+     * @var int Thirdparty ID
+     */
     public $socid;
+    /**
+     * @var int User ID
+     */
     public $userid;
 
     public $from;
@@ -84,9 +91,10 @@ class RenterStats extends Stats
 	 * Return the number of proposition by month for a given year
 	 *
      * @param   int		$year       Year
-     * @return	array				Array of nb each month
+     * @param   int		$format     0=Label of abscissa is a translated month, 1=Month number, 2=First letter of month
+     * @return	array<int|string, mixed>				Array of nb each month
 	 */
-	function getNbByMonth($year)
+	function getNbByMonth($year, $format = 0)
 	{
 		global $user;
 
@@ -98,13 +106,13 @@ class RenterStats extends Stats
 		$sql.= " GROUP BY dm";
         $sql.= $this->db->order('dm','DESC');
 
-		return $this->_getNbByMonth($year, $sql);
+		return $this->_getNbByMonth($year, $sql, $format);
 	}
 
 	/**
 	 * Return the number of subscriptions by year
 	 *
-     * @return	array				Array of nb each year
+     * @return	array<int|string, mixed>				Array of nb each year
 	 */
 	function getNbByYear()
 	{
@@ -124,9 +132,10 @@ class RenterStats extends Stats
 	 * Return the number of subscriptions by month for a given year 
 	 *
      * @param   int		$year       Year
-     * @return	array				Array of amount each month
+     * @param   int		$format     0=Label of abscissa is a translated month, 1=Month number, 2=First letter of month
+     * @return	array<int|string, mixed>				Array of amount each month
 	 */
-	function getAmountByMonth($year)
+	function getAmountByMonth($year, $format = 0)
 	{
 		global $user;
 
@@ -138,14 +147,14 @@ class RenterStats extends Stats
 		$sql.= " GROUP BY dm";
         $sql.= $this->db->order('dm','DESC');
 
-		return $this->_getAmountByMonth($year, $sql);
+		return $this->_getAmountByMonth($year, $sql, $format);
 	}
 
 	/**
 	 * Return average amount each month
 	 *
      * @param   int		$year       Year
-     * @return	array				Array of average each month
+     * @return	array<int|string, mixed>				Array of average each month
 	 */
 	function getAverageByMonth($year)
 	{
@@ -166,7 +175,7 @@ class RenterStats extends Stats
 	/**
 	 *	Return nb, total and average
 	 *
-	 * 	@return		array					Array with nb, total amount, average for each year
+	 * 	@return		array<int|string, mixed>					Array with nb, total amount, average for each year
 	 */
 	function getAllByYear()
 	{

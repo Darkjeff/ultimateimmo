@@ -1,5 +1,6 @@
 <?php
 /* Copyright (C) 2018-2019 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -40,12 +41,12 @@ class ActionsUltimateimmo
     public $error = '';
 
     /**
-     * @var array Errors
+     * @var array<int|string, mixed> Errors
      */
     public $errors = array();
 
     /**
-     * @var array Hook results. Propagated to $hookmanager->resArray for later reuse
+     * @var array<int|string, mixed> Hook results. Propagated to $hookmanager->resArray for later reuse
      */
     public $results = array();
 
@@ -66,6 +67,12 @@ class ActionsUltimateimmo
 
     /**
      * Precise information on classes of ultimate immo
+     *
+     * @param   array<string, mixed>       $parameters    Hook metadatas (context, elementType, elementProperties)
+     * @param   object      $object        The object to process
+     * @param   string      $action        Current action (if set). Generally create or edit or null
+     * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook
+     * @return  int                         1 if the element properties are set, 0 otherwise
      */
     function getElementProperties($parameters, &$object, &$action, $hookmanager)
     {
@@ -262,16 +269,18 @@ class ActionsUltimateimmo
                     break;
             }
         }
+
+        return 0;
     }
 
     /**
      * Overloading the doActions function : replacing the parent's function with the one below
      *
-     * @param   array()         $parameters     Hook metadatas (context, etc...)
+     * @param   array<string, mixed>          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-     * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+     * @return  int                             Return < 0 on error, 0 on success, 1 to replace standard code
      */
     public function doActions($parameters, &$object, &$action, $hookmanager)
     {
@@ -298,11 +307,11 @@ class ActionsUltimateimmo
     /**
      * Overloading the doActions function : replacing the parent's function with the one below
      *
-     * @param   array()         $parameters     Hook metadatas (context, etc...)
+     * @param   array<string, mixed>          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-     * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+     * @return  int                             Return < 0 on error, 0 on success, 1 to replace standard code
      */
     public function doMassActions($parameters, &$object, &$action, $hookmanager)
     {
@@ -330,11 +339,11 @@ class ActionsUltimateimmo
     /**
      * Overloading the addMoreMassActions function : replacing the parent's function with the one below
      *
-     * @param   array()         $parameters     Hook metadatas (context, etc...)
+     * @param   array<string, mixed>          $parameters     Hook metadatas (context, etc...)
      * @param   CommonObject    $object         The object to process (an invoice if you are in invoice module, a propale in propale's module, etc...)
      * @param   string          $action         Current action (if set). Generally create or edit or null
      * @param   HookManager     $hookmanager    Hook manager propagated to allow calling another hook
-     * @return  int                             < 0 on error, 0 on success, 1 to replace standard code
+     * @return  int                             Return < 0 on error, 0 on success, 1 to replace standard code
      */
     public function addMoreMassActions($parameters, &$object, &$action, $hookmanager)
     {
@@ -343,9 +352,6 @@ class ActionsUltimateimmo
         $error = 0; // Error counter
 
         /* print_r($parameters); print_r($object); echo "action: " . $action; */
-        if (in_array($parameters['currentcontext'], array('somecontext1', 'somecontext2'))) {  // do something only for the context 'somecontext1' or 'somecontext2'
-            $this->resprints = '<option value="0"' . ($disabled ? ' disabled="disabled"' : '') . '>' . $langs->trans("UltimateimmoMassAction") . '</option>';
-        }
 
         if (!$error) {
             return 0;                                    // or return 1 to replace standard code
@@ -358,10 +364,10 @@ class ActionsUltimateimmo
     /**
      * Execute action
      *
-     * @param	array	$parameters		Array of parameters
+     * @param	array<string, mixed>	$parameters		Array of parameters
      * @param   Object	$object		   	Object output on PDF
      * @param   string	$action     	'add', 'update', 'view'
-     * @return  int 		        	<0 if KO,
+     * @return  int 		        	Return <0 if KO,
      *                          		=0 if OK but we want to process standard actions too,
      *  	                            >0 if OK and we want to replace standard actions.
      */
@@ -386,10 +392,10 @@ class ActionsUltimateimmo
     /**
      * Execute action
      *
-     * @param	array	$parameters		Array of parameters
+     * @param	array<string, mixed>	$parameters		Array of parameters
      * @param   Object	$pdfhandler   	PDF builder handler
      * @param   string	$action     	'add', 'update', 'view'
-     * @return  int 		        	<0 if KO,
+     * @return  int 		        	Return <0 if KO,
      *                          		=0 if OK but we want to process standard actions too,
      *  	                            >0 if OK and we want to replace standard actions.
      */
@@ -412,6 +418,15 @@ class ActionsUltimateimmo
     }
     /* Add here any other hooked methods... */
 
+    /**
+     * Add the module entry to the landing page list
+     *
+     * @param   array<string, mixed>       $parameters    Hook metadatas (context, etc...)
+     * @param   object      $object        The object to process
+     * @param   string      $action        Current action (if set). Generally create or edit or null
+     * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook
+     * @return  int                         1 to add the module landing page, 0 otherwise
+     */
     function addToLandingPageList($parameters, &$object, &$action, $hookmanager)
     {
         if ($object->rights->ultimateimmo->read) {
@@ -419,13 +434,18 @@ class ActionsUltimateimmo
             $this->results                                                                                                  = $parameters;
             return 1;
         }
+
+        return 0;
     }
 
     /**
-     * Do something
+     * Add the module entries to the global search box
      *
-     * @param   int				$param				0=True url, 1=Url formated with colors
-     * @return	string								Url string
+     * @param   array<string, mixed>       $parameters    Hook metadatas (context, etc...)
+     * @param   object      $object        The object to process
+     * @param   string      $action        Current action (if set). Generally create or edit or null
+     * @param   HookManager $hookmanager   Hook manager propagated to allow calling another hook
+     * @return  void
      */
     function addSearchEntry($parameters, $object, $action, $hookmanager)
     {
@@ -449,5 +469,51 @@ class ActionsUltimateimmo
                 ];
             }
         }
+    }
+
+    /**
+     * Register the MCP tools of the module on the integrated MCP
+     * server of the core ai module (Dolibarr 24 and newer): the ai
+     * tool handler initializes the hook context 'aimcp' and runs this
+     * method, and every entry of the hook result array must be an
+     * array of McpTool instances. The releases without the ai module
+     * (20.0.x) never run the context, and the class_exists guard
+     * keeps the tool class load inert everywhere else.
+     *
+     * @param   array<string, mixed>  $parameters  Hook parameters: the db, user and conf of the ai tool handler
+     * @param   object|null           $object      The object of the hook caller
+     * @param   string                $action      The action of the caller page
+     * @param   HookManager           $hookmanager The hook manager
+     * @return  int                                0
+     */
+    function addMcpTools($parameters, &$object, &$action, $hookmanager)
+    {
+        if (!class_exists('McpTool')) {
+            // Dolibarr releases without the ai module carry no
+            // McpTool class to extend.
+            return 0;
+        }
+
+        dol_include_once('/ultimateimmo/class/ultimateimmomcptools.class.php');
+
+        // The ai tool handler always passes the service user and the
+        // conf in the hook parameters; the fallbacks keep the hook
+        // valid wherever a caller omits them.
+        if (isset($parameters['user']) && $parameters['user'] instanceof User) {
+            $mcpuser = $parameters['user'];
+        } else {
+            global $user;
+            $mcpuser = $user;
+        }
+        if (isset($parameters['conf']) && $parameters['conf'] instanceof Conf) {
+            $mcpconf = $parameters['conf'];
+        } else {
+            global $conf;
+            $mcpconf = $conf;
+        }
+
+        $this->results = array(array(new UltimateimmoMcpTools($this->db, $mcpuser, $mcpconf)));
+
+        return 0;
     }
 }

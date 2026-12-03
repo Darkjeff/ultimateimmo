@@ -4,6 +4,7 @@
  * Copyright (C) 2013      Olivier Geffroy      <jeff@jeffinfo.com>
  * Copyright (C) 2014      Florian Henry        <florian.henry@open-concept.pro>
  * Copyright (C) 2018-2019 Philippe GRAND 		<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,26 +26,8 @@
  * \brief Page fiche ventilation
  */
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include($_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include(substr($tmp, 0, ($i + 1)) . "/main.inc.php");
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php");
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) $res = @include("../main.inc.php");
-if (!$res && file_exists("../../main.inc.php")) $res = @include("../../main.inc.php");
-if (!$res && file_exists("../../../main.inc.php")) $res = @include("../../../main.inc.php");
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 dol_include_once("/ultimateimmo/class/immocost.class.php");
 dol_include_once("/ultimateimmo/class/immoproperty.class.php");
@@ -65,8 +48,8 @@ $langs->loadLangs(array("ultimateimmo@ultimateimmo", "bills", "compta"));
 
 // Get parameters
 $mesg = '';
-$id = GETPOST('id', 'int');
-$action = GETPOST('action');
+$id = GETPOSTINT('id');
+$action = GETPOST('action', 'alpha');
 
 
 $htmlimmo = new FormUltimateimmo($db);
@@ -81,7 +64,7 @@ $ChargeDet = new ImmoCost_Detail($db);
  */
 
 if ($action == 'ventil') {
-	$mesLignesCochees = GETPOST('mesCasesCochees');
+	$mesLignesCochees = GETPOST('mesCasesCochees', 'array:int');
 
 	$cpt = 0;
 	$error = 0;
@@ -92,10 +75,10 @@ if ($action == 'ventil') {
 		$ChargeDet = new ImmoCost_Detail($db);
 
 		// main info loyer
-		$ChargeDet->amount = GETPOST('amount_' . $localid);
-		$ChargeDet->fk_cost_type = GETPOST('typecharge');
-		$ChargeDet->fk_immocost = $id;
-		$ChargeDet->fk_property = $localid;
+		$ChargeDet->amount = GETPOST('amount_' . $localid, 'alpha');
+		$ChargeDet->fk_cost_type = GETPOSTINT('fk_cost_type');
+		$ChargeDet->fk_immocost = (int) $id;
+		$ChargeDet->fk_property = (int) $localid;
 
 		$result = $ChargeDet->create($user);
 
@@ -125,7 +108,7 @@ if ($action == 'ventil') {
 	if (empty($error)) {
 		$db->commit();
 		setEventMessages($langs->transnoentities("ReceiptPaymentsAdded"), null, 'mesgs');
-		Header("Location: " . dol_buildpath('/ultimateimmo/cost/immocost_card.php', 1) . "?id=" . $id);
+		header("Location: " . dol_buildpath('/ultimateimmo/cost/immocost_card.php', 1) . "?id=" . $id);
 	} else {
 		$db->rollback();
 	}
@@ -137,10 +120,10 @@ if ($action == 'ventil') {
  */
 
 $form = new Form($db);
-$loyer = new Immoreceipt($db);
+$loyer = new ImmoReceipt($db);
 
 $help_url = '';
-llxheader('', $langs->trans("newventilcharge"), $help_url);
+llxHeader('', $langs->trans("newventilcharge"), $help_url);
 
 $charge = new ImmoCost ($db);
 $result = $charge->fetch($id);
@@ -207,7 +190,7 @@ if ($id > 0) {
 		// Calcul amount par appartement
 		foreach ($local->lines as $local_line) {
 			// Trouve les loyer existant sur cee lieu pour cette période
-			$result = $loyer->fetchByLocalId($local_line->id, array(
+			$result = $loyer->fetchByLocalId((int) $local_line->id, array(
 				'insidedateloyer' => $charge->datec
 			));
 			if ($result < 0) {

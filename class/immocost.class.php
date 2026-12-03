@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017  Laurent Destailleur <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2020 Philippe GRAND 	<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -41,7 +42,7 @@ class ImmoCost extends CommonObject
 	 */
 	public $table_element = 'ultimateimmo_immocost';
 	/**
-	 * @var int    Field with ID of parent key if this field has a parent
+	 * @var string    Field with ID of parent key if this field has a parent
 	 */
 	public $fk_element = 'fk_immocost';
 	/**
@@ -49,17 +50,21 @@ class ImmoCost extends CommonObject
 	 */
 	public $lines = array();
 	/**
-	 * @var int  Does immocost support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immocost support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immocost support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immocost support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
 	 * @var string String with name of icon for immocost. Must be the part after the 'object_' into object_immocost.png
 	 */
 	public $picto = 'immocost@ultimateimmo';
+
+	const STATUS_DRAFT = 0;
+	const STATUS_VALIDATED = 1;
+	const STATUS_CANCELED = 9;
 
 
 	/**
@@ -82,7 +87,7 @@ class ImmoCost extends CommonObject
 
 	// BEGIN MODULEBUILDER PROPERTIES
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string,array{type:string,label:string,enabled:int<0,2>|string,position:int,visible:int<-6,6>|string,langfile?:string,notnull?:int<-1,1>,noteditable?:int<0,1>,alwayseditable?:int<0,1>|string,default?:string|int,index?:int<0,1>,foreignkey?:string,searchall?:int<0,1>,isameasure?:int<0,1>,css?:string,cssview?:string,csslist?:string,help?:string,helplist?:string,showoncombobox?:int<0,4>|string,disabled?:int<0,1>|string,arrayofkeyval?:array<int|string,string>,autofocusoncreate?:int<0,1>,comment?:string,copytoclipboard?:int<1,2>,validate?:int<0,1>|string,showonheader?:int<0,1>,searchmulti?:int<0,1>,picto?:string,required?:int<0,1>,placeholder?:string}>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields = array(
 		'rowid'         => array('type'     => 'integer', 'label' => 'TechnicalID', 'enabled' => 1, 'visible' => -1,
@@ -112,13 +117,13 @@ class ImmoCost extends CommonObject
 		'note_private'  => array('type'     => 'html', 'label' => 'NotePrivate', 'enabled' => 1, 'visible' => -1,
 								 'position' => 54, 'notnull' => -1,),
 		'amount'        => array('type'     => 'price', 'label' => 'Amount', 'enabled' => 1, 'visible' => 1,
-								 'position' => 60, 'notnull' => -1, 'default' => 'null', 'isameasure' => '1',
+								 'position' => 60, 'notnull' => -1, 'default' => 'null', 'isameasure' => 1,
 								 'help'     => 'ImmoCostAmountInfo',),
 		'amount_ht'     => array('type'     => 'price', 'label' => 'HtAmount', 'enabled' => 1, 'visible' => 1,
-								 'position' => 65, 'notnull' => -1, 'default' => 'null', 'isameasure' => '1',
+								 'position' => 65, 'notnull' => -1, 'default' => 'null', 'isameasure' => 1,
 								 'help'     => 'ImmoCostAmountExTaxInfo',),
 		'amount_vat'    => array('type'     => 'price', 'label' => 'VatAmount', 'enabled' => 1, 'visible' => 1,
-								 'position' => 68, 'notnull' => -1, 'default' => 'null', 'isameasure' => '1',
+								 'position' => 68, 'notnull' => -1, 'default' => 'null', 'isameasure' => 1,
 								 'help'     => 'ImmoCostAmountTaxInfo',),
 		'date_start'    => array('type'     => 'date', 'label' => 'DateStart', 'enabled' => 1, 'visible' => -1,
 								 'position' => 70, 'notnull' => 1,),
@@ -140,26 +145,62 @@ class ImmoCost extends CommonObject
 								 'position'      => 1000, 'notnull' => 1, 'index' => 1,
 								 'arrayofkeyval' => array('0' => 'ImmoCostStatusDisabled', '1' => 'ImmoCostStatusActive', '-2' => 'Cancel')),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
 	public $entity;
+	/**
+	 * @var string Label
+	 */
 	public $label;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
+	/**
+	 * @var int Owner ID
+	 */
 	public $fk_owner;
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
+	/**
+	 * @var int Cost type ID
+	 */
 	public $fk_cost_type;
 	public $note_public;
 	public $note_private;
+	/**
+	 * @var string Amount
+	 */
 	public $amount;
+	/**
+	 * @var string Amount HT
+	 */
 	public $amount_ht;
+	/**
+	 * @var string Amount VAT
+	 */
 	public $amount_vat;
+	/**
+	 * @var int|string Start date
+	 */
 	public $date_start;
+	/**
+	 * @var int|string End date
+	 */
 	public $date_end;
 	public $date_creation;
 	public $tms;
 	public $fk_user_creat;
 	public $fk_user_modif;
 	public $import_key;
+	/**
+	 * @var int Dispatch
+	 */
 	public $dispatch;
 	public $status;
 	// END MODULEBUILDER PROPERTIES
@@ -168,23 +209,23 @@ class ImmoCost extends CommonObject
 	// If this object has a subtable with lines
 
 	/**
-	 * @var int    Name of subtable line
+	 * ~var int    Name of subtable line
 	 */
 	//public $table_element_line = 'immocostdet';
 	/**
-	 * @var int    Field with ID of parent key if this field has a parent
+	 * ~var int    Field with ID of parent key if this field has a parent
 	 */
 	//public $fk_element = 'fk_immocost';
 	/**
-	 * @var int    Name of subtable class that manage subtable lines
+	 * ~var int    Name of subtable class that manage subtable lines
 	 */
 	//public $class_element_line = 'ImmoCostline';
 	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
 	 */
 	//protected $childtables=array('immocostdet');
 	/**
-	 * @var ImmoCostLine[]     Array of subtable lines
+	 * ~var ImmoCostLine[]     Array of subtable lines
 	 */
 	//public $lines = array();
 
@@ -226,10 +267,10 @@ class ImmoCost extends CommonObject
 	 * Create object into database
 	 *
 	 * @param User $user User that creates
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
-	public function create(User $user, $notrigger = false)
+	public function create(User $user, $notrigger = 0)
 	{
 		return $this->createCommon($user, $notrigger);
 	}
@@ -288,7 +329,7 @@ class ImmoCost extends CommonObject
 	 *
 	 * @param int $id Id object
 	 * @param string $ref Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -300,7 +341,7 @@ class ImmoCost extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	/*public function fetchLines()
 	{
@@ -315,10 +356,10 @@ class ImmoCost extends CommonObject
 	 * Update object into database
 	 *
 	 * @param User $user User that modifies
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function update(User $user, $notrigger = false)
+	public function update(User $user, $notrigger = 0)
 	{
 		return $this->updateCommon($user, $notrigger);
 	}
@@ -327,10 +368,10 @@ class ImmoCost extends CommonObject
 	 * Delete object in database
 	 *
 	 * @param User $user User that deletes
-	 * @param bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function delete(User $user, $notrigger = false)
+	public function delete(User $user, $notrigger = 0)
 	{
 		return $this->deleteCommon($user, $notrigger);
 	}
@@ -446,6 +487,7 @@ class ImmoCost extends CommonObject
 			if ($status == 1) return $langs->trans('Enabled') . ' ' . img_picto($langs->trans('Enabled'), 'statut4');
 			if ($status == 0) return $langs->trans('Disabled') . ' ' . img_picto($langs->trans('Disabled'), 'statut5');
 		}
+		return '';
 	}
 
 	/**

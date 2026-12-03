@@ -2,6 +2,7 @@
 /* Copyright (C) 2003-2006 Rodolphe Quiedeville <rodolphe@quiedeville.org>
  * Copyright (c) 2004-2016 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe Grand       <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,26 +26,8 @@
  */
 
 
-// Load Dolibarr environment
-$res = 0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include($_SERVER["CONTEXT_DOCUMENT_ROOT"] . "/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME'];
-$tmp2 = realpath(__FILE__);
-$i = strlen($tmp) - 1;
-$j = strlen($tmp2) - 1;
-while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) {
-	$i--;
-	$j--;
-}
-if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1)) . "/main.inc.php")) $res = @include(substr($tmp, 0, ($i + 1)) . "/main.inc.php");
-if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php")) $res = @include(dirname(substr($tmp, 0, ($i + 1))) . "/main.inc.php");
-// Try main.inc.php using relative path
-if (!$res && file_exists("../main.inc.php")) $res = @include("../main.inc.php");
-if (!$res && file_exists("../../main.inc.php")) $res = @include("../../main.inc.php");
-if (!$res && file_exists("../../../main.inc.php")) $res = @include("../../../main.inc.php");
-if (!$res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 // Classes
 include_once DOL_DOCUMENT_ROOT . '/core/class/dolgraph.class.php';
@@ -55,23 +38,24 @@ dol_include_once('/ultimateimmo/lib/immorenter.lib.php');
 //$WIDTH = DolGraph::getDefaultGraphSizeForStats('width', 500);
 //$HEIGHT = DolGraph::getDefaultGraphSizeForStats('height', 200);
 
-$userid = GETPOST('userid', 'int');
+$userid = GETPOSTINT('userid');
 if ($userid < 0) $userid = 0;
-$socid = GETPOST('socid', 'int');
+$socid = GETPOSTINT('socid');
 if ($socid < 0) $socid = 0;
+$id = GETPOSTINT('id');
 
 // Security check - Protection if external user
 //if ($user->societe_id > 0) access_forbidden();
-if ($user->societe_id > 0) $socid = $user->societe_id;
+if ($user->socid > 0) $socid = $user->socid;
 $result = restrictedArea($user, 'ultimateimmo', $id);
 
-$year = strftime("%Y", time());
+$year = date("Y");
 $startyear = $year - 2;
 $endyear = $year;
 
-$mode = GETPOST("mode") ? GETPOST("mode") : 'customer';
-$codageccam = GETPOST('codageccam');
-$typevisit = GETPOST('typevisit');
+$mode = GETPOST("mode", 'alpha') ? GETPOST("mode", 'alpha') : 'customer';
+$codageccam = GETPOST('codageccam', 'alpha');
+$typevisit = GETPOST('typevisit', 'alpha');
 
 if (empty($conf->ultimateimmo->enabled)) accessforbidden();
 
@@ -87,6 +71,7 @@ $form = new Form($db);
 llxHeader();
 
 $title = $langs->trans("Statistics");
+$mesg = '';
 $dir = $conf->ultimateimmo->dir_temp;
 
 print load_fiche_titre($title, $mesg);
@@ -94,7 +79,7 @@ print load_fiche_titre($title, $mesg);
 dol_mkdir($dir);
 
 $morefilter = '';
-$stats = new RenterStats($db, $socid, $mode, ($userid > 0 ? $userid : 0), $morefilter);
+$stats = new RenterStats($db, $socid, (int) ($userid > 0 ? $userid : 0));
 
 // Build graphic number of object
 // $data = array(array('Lib',val1,val2,val3),...)
@@ -108,6 +93,7 @@ $px1 = new DolGraph();
 $mesg = $px1->isGraphKo();
 if (!$mesg) {
 	$px1->SetData($data);
+	$legend = array();
 	$i = $startyear;
 	while ($i <= $endyear) {
 		$legend[] = $i;
@@ -138,6 +124,7 @@ $px2 = new DolGraph();
 $mesg = $px2->isGraphKo();
 if (!$mesg) {
 	$px2->SetData($data);
+	$legend = array();
 	$i = $startyear;
 	while ($i <= $endyear) {
 		$legend[] = $i;

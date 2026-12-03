@@ -1,6 +1,7 @@
 <?php
 /* Copyright (C) 2017  Laurent Destailleur <eldy@users.sourceforge.net>
  * Copyright (C) 2018-2021 Philippe GRAND  <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -46,15 +47,15 @@ class ImmoPayment extends CommonObject
 	 */
 	public $fk_element = 'fk_payment';
 	/**
-	 * @var ImmopaymentLine[] Lines
+	 * @var ImmoPaymentLine[] Lines
 	 */
 	public $lines = array();
 	/**
-	 * @var int  Does immopayment support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
+	 * @var int<0,1>|string|null  Does immopayment support multicompany module ? 0=No test on entity, 1=Test with field entity, 2=Test with link by societe
 	 */
 	public $ismultientitymanaged = 0;
 	/**
-	 * @var int  Does immopayment support extrafields ? 0=No, 1=Yes
+	 * @var int<0,1>  Does immopayment support extrafields ? 0=No, 1=Yes
 	 */
 	public $isextrafieldmanaged = 1;
 	/**
@@ -83,7 +84,7 @@ class ImmoPayment extends CommonObject
 
 	// BEGIN MODULEBUILDER PROPERTIES
 	/**
-	 * @var array  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
+	 * @var array<string,array{type:string,label:string,enabled:int<0,2>|string,position:int,visible:int<-6,6>|string,langfile?:string,notnull?:int<-1,1>,noteditable?:int<0,1>,alwayseditable?:int<0,1>|string,default?:string|int,index?:int<0,1>,foreignkey?:string,searchall?:int<0,1>,isameasure?:int<0,1>,css?:string,cssview?:string,csslist?:string,help?:string,helplist?:string,showoncombobox?:int<0,4>|string,disabled?:int<0,1>|string,arrayofkeyval?:array<int|string,string>,autofocusoncreate?:int<0,1>,comment?:string,copytoclipboard?:int<1,2>,validate?:int<0,1>|string,showonheader?:int<0,1>,searchmulti?:int<0,1>,picto?:string,required?:int<0,1>,placeholder?:string}>  Array with all fields and their property. Do not use it as a static var. It may be modified by constructor.
 	 */
 	public $fields = array(
 		'rowid' => array('type' => 'integer', 'label' => 'TechnicalID', 'enabled' => 1, 'visible' => -1, 'position' => 1, 'notnull' => 1, 'index' => 1, 'comment' => "Id",),
@@ -98,8 +99,8 @@ class ImmoPayment extends CommonObject
 		'fk_payment' => array('type' => 'integer', 'label' => 'Payment', 'visible' => 0, 'enabled' => 1, 'position' => 48, 'default' => 1, 'notnull' => 1, 'index' => 1,),
 		'note_public' => array('type' => 'html', 'label' => 'NotePublic', 'enabled' => 1, 'visible' => -1, 'position' => 50, 'notnull' => -1,),
 		'date_payment' => array('type' => 'date', 'label' => 'DatePayment', 'enabled' => 1, 'visible' => -1, 'position' => 70, 'notnull' => 1,),
-		'amount' => array('type' => 'price', 'label' => 'Amount', 'enabled' => 1, 'visible' => 1, 'position' => 72, 'notnull' => -1, 'default' => 'null', 'isameasure' => '1', 'help' => 'ImmoPaymentAmountInfo',),
-		'fk_mode_reglement' => array('type' => 'integer', 'label' => 'TypePayment', 'enabled' => 1, 'visible' => 1, 'position' => 75, 'notnull' => -1, 'index' => 1, 'help' => 'ImmoPaymentTypeInfo',),
+		'amount' => array('type' => 'price', 'label' => 'Amount', 'enabled' => 1, 'visible' => 1, 'position' => 72, 'notnull' => -1, 'default' => 'null', 'isameasure' => 1, 'help' => 'ImmoPaymentAmountInfo',),
+		'fk_mode_reglement' => array('type' => 'sellist:c_paiement:libelle:id', 'label' => 'TypePayment', 'enabled' => 1, 'visible' => 1, 'position' => 75, 'notnull' => -1, 'index' => 1, 'help' => 'ImmoPaymentTypeInfo',),
 		'fk_account' => array('type' => 'integer:Account:compta/bank/class/account.class.php', 'label' => 'BankAccount', 'enabled' => 1, 'visible' => 1, 'position' => 80, 'notnull' => -1, 'index' => 1, 'help' => "LinkToBank",),
 		'num_payment' => array('type' => 'varchar(50)', 'label' => 'NumPayment', 'enabled' => 1, 'visible' => -1, 'position' => 85, 'notnull' => -1,),
 		'check_transmitter' => array('type' => 'varchar(50)', 'label' => 'CheckTransmitter', 'enabled' => 1, 'visible' => -1, 'position' => 86, 'notnull' => -1,),
@@ -111,24 +112,69 @@ class ImmoPayment extends CommonObject
 		'import_key' => array('type' => 'varchar(14)', 'label' => 'ImportId', 'enabled' => 1, 'visible' => -2, 'position' => 1000, 'notnull' => -1,),
 		'status' => array('type' => 'integer', 'label' => 'Status', 'enabled' => 1, 'visible' => 1, 'position' => 1000, 'notnull' => 1, 'index' => 1, 'arrayofkeyval' => array('0' => 'ImmoPaymentStatusDisabled', '1' => 'ImmoPaymentStatusActive', '-1' => 'Cancel')),
 	);
+	/**
+	 * @var int ID
+	 */
 	public $rowid;
 	public $ref;
 	public $entity;
+	/**
+	 * @var int Rent ID
+	 */
 	public $fk_rent;
+	/**
+	 * @var int Receipt ID
+	 */
 	public $fk_receipt;
+	/**
+	 * @var int|null Owner ID
+	 */
 	public $fk_owner;
+	/**
+	 * @var int Thirdparty ID
+	 */
 	public $fk_soc;
+	/**
+	 * @var int Property ID
+	 */
 	public $fk_property;
+	/**
+	 * @var int Renter ID
+	 */
 	public $fk_renter;
 	public $note_public;
+	/**
+	 * @var string Total amount of payment
+	 */
 	public $amount;			    // Total amount of payment
+	/**
+	 * @var array<int|string, float|string|null> Array: receipt ID => amount for that receipt
+	 */
 	public $amounts=array();    // Array of amounts
+	/**
+	 * @var int Payment mode ID
+	 */
 	public $fk_mode_reglement;
 	public $fk_account;
+	/**
+	 * @var int Payment ID
+	 */
 	public $fk_payment;
+	/**
+	 * @var string Payment reference
+	 */
 	public $num_payment;
+	/**
+	 * @var string Check transmitter
+	 */
 	public $check_transmitter;
+	/**
+	 * @var string Cheque bank
+	 */
 	public $chequebank;
+	/**
+	 * @var int|string Payment date
+	 */
 	public $date_payment;
 	public $date_creation;
 	public $tms;
@@ -136,34 +182,46 @@ class ImmoPayment extends CommonObject
 	public $fk_user_modif;
 	public $import_key;
 	public $status;
+	/**
+	 * @var string Property name
+	 */
 	public $nomlocal;
+	/**
+	 * @var string Renter name
+	 */
 	public $nomlocataire;
+	/**
+	 * @var string Rent name
+	 */
 	public $nomloyer;
 	// END MODULEBUILDER PROPERTIES
 
 
+	/**
+	 * @var string SQL query used for the mass generation
+	 */
 	public $sqlquerymassgen = '';
 
 	// If this object has a subtable with lines
 
 	/**
-	 * @var int    Name of subtable line
+	 * ~var int    Name of subtable line
 	 */
 	//public $table_element_line = 'immopaymentdet';
 	/**
-	 * @var int    Field with ID of parent key if this field has a parent
+	 * ~var int    Field with ID of parent key if this field has a parent
 	 */
 	//public $fk_element = 'fk_immopayment';
 	/**
-	 * @var int    Name of subtable class that manage subtable lines
+	 * ~var int    Name of subtable class that manage subtable lines
 	 */
 	//public $class_element_line = 'ImmoPaymentline';
 	/**
-	 * @var array  Array of child tables (child tables to delete before deleting a record)
+	 * ~var array  Array of child tables (child tables to delete before deleting a record)
 	 */
 	//protected $childtables=array('immopaymentdet');
 	/**
-	 * @var ImmoPaymentLine[]     Array of subtable lines
+	 * ~var ImmoPaymentLine[]     Array of subtable lines
 	 */
 	//public $lines = array();
 
@@ -207,7 +265,7 @@ class ImmoPayment extends CommonObject
 	 * @param  int		  	   $closepaidreceipts   	1=Also close payed receipts to paid, 0=Do nothing more
 	 * @param  Societe   	   $thirdparty           Thirdparty
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	/*public function createCommon(User $user, $closepaidreceipts = 0, $thirdparty = null, $notrigger = false)
 	{
@@ -221,7 +279,7 @@ class ImmoPayment extends CommonObject
 		if (array_key_exists('date_creation', $fieldvalues) && empty($fieldvalues['date_creation'])) $fieldvalues['date_creation']=$this->db->idate($now);
 		if (array_key_exists('date_payment', $fieldvalues) && empty($fieldvalues['date_payment'])) $fieldvalues['date_payment']=$this->db->jdate($object->date_payment);
 		if (array_key_exists('fk_user_creat', $fieldvalues) && ! ($fieldvalues['fk_user_creat'] > 0)) $fieldvalues['fk_user_creat']=$user->id;
-		//if (array_key_exists('fk_mode_reglement', $fieldvalues) && ! ($fieldvalues['fk_mode_reglement'] > 0)) $fieldvalues['fk_mode_reglement']=$form->select_types_paiements((GETPOST('fk_mode_reglement')?GETPOST('fk_mode_reglement'):$object->fk_mode_reglement), 'fk_mode_reglement', '', 2);
+		//if (array_key_exists('fk_mode_reglement', $fieldvalues) && ! ($fieldvalues['fk_mode_reglement'] > 0)) $fieldvalues['fk_mode_reglement']=$form->select_types_paiements((GETPOSTINT('fk_mode_reglement')?GETPOSTINT('fk_mode_reglement'):$object->fk_mode_reglement), 'fk_mode_reglement', '', 2);
 		unset($fieldvalues['rowid']);	// The field 'rowid' is reserved field name for autoincrement field so we don't need it into insert.
 
 		$keys=array();
@@ -338,7 +396,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param  User $user      User that creates
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	/*public function create(User $user, $closepaidreceipts = 0, $thirdparty = null, $notrigger = false)
 	{
@@ -350,10 +408,10 @@ class ImmoPayment extends CommonObject
 	 *  Use this->amounts to have list of lines for the payment
 	 *
 	 *  @param      User		$user			User making payment
-	 *  @param      bool 		$notrigger 		false=launch triggers after, true=disable triggers
-	 *  @return     int     					<0 if KO, id of payment if OK
+	 *  @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 *  @return     int     					Return <0 if KO, id of payment if OK
 	 */
-	public function create($user, $notrigger = false)
+	public function create($user, $notrigger = 0)
 	{
 		global $conf, $langs;
 
@@ -369,14 +427,14 @@ class ImmoPayment extends CommonObject
 		}
 
 		// Clean parameters
-		if (isset($this->fk_receipt)) 		$this->fk_receipt = trim($this->fk_receipt);
-		if (isset($this->amount))			$this->amount = trim($this->amount);
-		if (isset($this->fk_mode_reglement)) $this->fk_mode_reglement = trim($this->fk_mode_reglement);
-		if (isset($this->num_payment))      $this->num_payment = trim($this->num_payment);
-		if (isset($this->note_public))		$this->note_public = trim($this->note_public);
-		if (isset($this->fk_account))			$this->fk_account = trim($this->fk_account);
-		if (isset($this->fk_user_creat))	$this->fk_user_creat = trim($this->fk_user_creat);
-		if (isset($this->fk_user_modif))	$this->fk_user_modif = trim($this->fk_user_modif);
+		$this->fk_receipt = (int) trim((string) $this->fk_receipt);
+		$this->amount = trim((string) $this->amount);
+		$this->fk_mode_reglement = (int) trim((string) $this->fk_mode_reglement);
+		$this->num_payment = trim((string) $this->num_payment);
+		if (isset($this->note_public)) $this->note_public = trim((string) $this->note_public);
+		if (isset($this->fk_account)) $this->fk_account = (int) trim((string) $this->fk_account);
+		if (isset($this->fk_user_creat)) $this->fk_user_creat = (int) trim((string) $this->fk_user_creat);
+		if (isset($this->fk_user_modif)) $this->fk_user_modif = (int) trim((string) $this->fk_user_modif);
 
 		$totalamount = 0;
 		foreach ($this->amounts as $key => $value)  // How payment is dispatch
@@ -398,14 +456,16 @@ class ImmoPayment extends CommonObject
 		$this->db->begin();
 
 		if ($totalamount != 0) {
-			$sql = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immopayment (fk_receipt, date_creation, date_payment, amount,";
+			// ref, status and fk_payment are NOT NULL without default value
+			// in the table, so a strict sql_mode (MariaDB 11.4 default)
+			// rejects the INSERT without them.
+			$sql = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immopayment (ref, status, fk_payment, fk_receipt, date_creation, date_payment, amount,";
 			$sql .= " fk_mode_reglement, fk_property, fk_renter, fk_rent, num_payment, note_public, fk_user_creat, fk_account, ";
 			$sql .= "fk_owner)";
-			$sql .= " VALUES (" . $this->fk_receipt . ", '" . $this->db->idate($now) . "',";
+			$sql .= " VALUES ('(PROV)', 1, 0, " . (int) $this->fk_receipt . ", '" . $this->db->idate($now) . "',";
 			$sql .= " '" . $this->db->idate($this->date_payment) . "',";
 			$sql .= " " . $totalamount . ",";
-			$sql .= " " . $this->fk_mode_reglement . ",'" . $this->db->escape($this->fk_property) . "','" .
-				$this->db->escape($this->fk_renter) . "','" . $this->db->escape($this->fk_rent) . "',  '" .
+			$sql .= " " . (int) $this->fk_mode_reglement . "," . (int) $this->fk_property . "," . (int) $this->fk_renter . "," . (int) $this->fk_rent . ",  '" .
 				$this->db->escape($this->num_payment) . "', '" . $this->db->escape($this->note_public) . "', " . $user->id . ",";
 			$sql .= " 0,";
 			$sql .= isset($this->fk_owner)?(int)$this->fk_owner:'null';
@@ -415,7 +475,15 @@ class ImmoPayment extends CommonObject
 			$resql = $this->db->query($sql);
 			if ($resql) {
 				$this->id = $this->db->last_insert_id(MAIN_DB_PREFIX . "ultimateimmo_immopayment");
-				$this->ref = $this->id;
+				// Same provisional reference pattern as CommonObject::createCommon.
+				$sql = "UPDATE " . MAIN_DB_PREFIX . "ultimateimmo_immopayment SET ref = '(PROV" . (int) $this->id . ")' WHERE (ref = '(PROV)' OR ref = '') AND rowid = " . (int) $this->id;
+				$resqlupdate = $this->db->query($sql);
+				if ($resqlupdate === false) {
+					$error++;
+					$this->errors[] = $this->db->lasterror();
+				} else {
+					$this->ref = '(PROV' . $this->id . ')';
+				}
 			} else {
 				$error++;
 			}
@@ -448,7 +516,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param  User $user      User that creates
 	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, Id of created object if OK
+	 * @return int             Return <0 if KO, Id of created object if OK
 	 */
 	/*public function create(User $user, $notrigger = false)
 	{
@@ -519,6 +587,7 @@ class ImmoPayment extends CommonObject
 	 * Function to load data into current object this
 	 *
 	 * @param   stdClass    $obj    Contain data of object from database
+	  * @return void
 	 */
 	private function set_vars_by_db(&$obj)
 	{
@@ -561,12 +630,12 @@ class ImmoPayment extends CommonObject
 	 * Load object in memory from the database
 	 *
 	 * @param int    $id   Id object
-	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @param string|null $ref  Ref
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetchCommon($id, $ref = null, $morewhere = '', $noextrafields = 0)
 	{
-		if (empty($id) && empty($ref)) return false;
+		if (empty($id) && empty($ref)) return 0;
 
 		$array = preg_split("/[\s,]+/", $this->get_field_list());
 		$array[0] = 't.rowid';
@@ -589,7 +658,7 @@ class ImmoPayment extends CommonObject
 
 		dol_syslog(get_class($this) . "::fetch", LOG_DEBUG);
 		if (!empty($id)) $sql .= ' WHERE t.rowid = ' . $id;
-		else $sql .= ' WHERE t.ref = ' . $this->quote($ref, $this->fields['ref']);
+		else $sql .= ' WHERE t.ref = ' . $this->quote((string) $ref, $this->fields['ref']);
 		if ($morewhere) $sql .= $morewhere;
 
 		$res = $this->db->query($sql);
@@ -646,7 +715,7 @@ class ImmoPayment extends CommonObject
 	 *
 	 * @param int    $id   Id object
 	 * @param string $ref  Ref
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	public function fetch($id, $ref = null)
 	{
@@ -662,10 +731,10 @@ class ImmoPayment extends CommonObject
 	 * @param string $sortfield Sort field
 	 * @param int    $limit     offset limit
 	 * @param int    $offset    offset limit
-	 * @param array  $filter    filter array
+	 * @param array<string, mixed>  $filter    filter array
 	 * @param string $filtermode filter mode (AND or OR)
 	 *
-	 * @return int <0 if KO, >0 if OK
+	 * @return int Return <0 if KO, >0 if OK
 	 */
 	public function fetchAll($sortorder = '', $sortfield = '', $limit = 0, $offset = 0, array $filter = array(), $filtermode = 'AND')
 	{
@@ -713,7 +782,7 @@ class ImmoPayment extends CommonObject
 			$num = $this->db->num_rows($resql);
 
 			while ($obj = $this->db->fetch_object($resql)) {
-				$line = new ImmoPaymentLine();
+				$line = new ImmoPaymentLine($this->db);
 
 				$line->rowid = $obj->rowid;
 
@@ -746,7 +815,7 @@ class ImmoPayment extends CommonObject
 	/**
 	 * Load object lines in memory from the database
 	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
+	 * @return int         Return <0 if KO, 0 if not found, >0 if OK
 	 */
 	/*public function fetchLines()
 	{
@@ -761,10 +830,10 @@ class ImmoPayment extends CommonObject
 	 * Update object into database
 	 *
 	 * @param  User $user      User that modifies
-	 * @param  bool $notrigger false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function update(User $user, $notrigger = false)
+	public function update(User $user, $notrigger = 0)
 	{
 		return $this->updateCommon($user, $notrigger);
 	}
@@ -773,10 +842,10 @@ class ImmoPayment extends CommonObject
 	 * Delete object in database
 	 *
 	 * @param User $user       User that deletes
-	 * @param bool $notrigger  false=launch triggers after, true=disable triggers
-	 * @return int             <0 if KO, >0 if OK
+	 * @param  int<0,1> $notrigger 1=Does not execute triggers, 0=Execute triggers
+	 * @return int             Return <0 if KO, >0 if OK
 	 */
-	public function delete(User $user, $notrigger = false)
+	public function delete(User $user, $notrigger = 0)
 	{
 		return $this->deleteCommon($user, $notrigger);
 	}
@@ -893,6 +962,7 @@ class ImmoPayment extends CommonObject
 			if ($status == 1) return $langs->trans('Enabled') . ' ' . img_picto($langs->trans('Enabled'), 'statut4');
 			if ($status == 0) return $langs->trans('Disabled') . ' ' . img_picto($langs->trans('Disabled'), 'statut5');
 		}
+		return '';
 	}
 
 	/**
@@ -951,7 +1021,7 @@ class ImmoPayment extends CommonObject
      *      @param  int		$accountid          Id of bank account to do link with
      *      @param  string	$emetteur_nom       Name of transmitter
      *      @param  string	$emetteur_banque    Name of bank
-     *      @return int                 		<0 if KO, >0 if OK
+     *      @return int                 		Return <0 if KO, >0 if OK
      */
 	public function addPaymentToBank($user, $mode, $label, $accountid, $emetteur_nom, $emetteur_banque)
 	{
@@ -966,7 +1036,7 @@ class ImmoPayment extends CommonObject
 			$acc->fetch($accountid);
 
 			$total = $this->amount;
-			if ($mode == 'immopayment') $amount = $total;
+			$amount = $total;
 
 			// Insert payment into llx_bank
 			$bank_line_id = $acc->addline(
@@ -1090,6 +1160,12 @@ class ImmoPayment extends CommonObject
 		$this->initAsSpecimenCommon();
 	}
 
+	/**
+	 * Load the payment of a renter from the database
+	 *
+	 * @param   int     $id     Id of the receipt of the renter (llxfk_receipt)
+	 * @return  int             1 if loaded, 0 if not found, -1 on error
+	 */
 	public function fetch_by_loyer($id)
 	{
 		$sql = "SELECT ip.rowid as reference, ip.fk_rent, ip.fk_property,";
@@ -1122,11 +1198,12 @@ class ImmoPayment extends CommonObject
 				$this->nomloyer = $obj->nomloyer;
 				$this->fk_owner = $obj->fk_owner;
 
-				1;
+				$this->db->free ( $resql );
+				return 1;
 			} else {
+				$this->db->free ( $resql );
 				return 0;
 			}
-			$this->db->free ( $resql );
 		} else {
 			$this->error = $this->db->error ();
 			return - 1;
@@ -1192,13 +1269,8 @@ class ImmoPayment extends CommonObject
 	}
 }
 
-	/**
-	 * Load object lines in memory from the database
-	 *
-	 * @return int         <0 if KO, 0 if not found, >0 if OK
-	 */
 
-	class ImmoPaymentLine
+	class ImmoPaymentLine extends CommonObjectLine
 	{
 		/**
 		 * @var int rowID
@@ -1225,11 +1297,11 @@ class ImmoPayment extends CommonObject
 		 */
 		public $fk_mode_reglement;
 		/**
-		 * @var int note_public
+		 * @var ?string note_public
 		 */
 		public $note_public;
 		/**
-		 * @var int date_payment
+		 * @var int|string date_payment
 		 */
 		public $date_payment = '';
 		/**
@@ -1240,4 +1312,14 @@ class ImmoPayment extends CommonObject
 		 * @var int fk_receipt
 		 */
 		public $fk_receipt;
+
+		/**
+		 * Constructor
+		 *
+		 * @param DoliDb $db Database handler
+		 */
+		public function __construct(DoliDB $db)
+		{
+			$this->db = $db;
+		}
 	}

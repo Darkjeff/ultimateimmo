@@ -2,6 +2,7 @@
 /* Copyright (C) 2010-2012	Regis Houssin		<regis.houssin@capnetworks.com>
  * Copyright (C) 2010		Laurent Destailleur	<eldy@users.sourceforge.net>
  * Copyright (C) 2018-2020  Philippe GRAND       <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -33,17 +34,26 @@ dol_include_once('/ultimateimmo/core/modules/ultimateimmo/modules_ultimateimmo.p
 class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 {
 	/**
-     * Dolibarr version of the loaded document
-     * @public string
-     */
+	 * Dolibarr version of the loaded document
+	 *
+	 * @var string
+	 */
 	public $version = 'dolibarr';	// 'development', 'experimental', 'dolibarr'
 
+	/**
+	 * @var string Prefix for ultimateimmo references
+	 */
 	public $prefix = 'IM';
 
 	/**
 	 * @var string Error code (or message)
 	 */
 	public $error = '';
+
+	/**
+	 * @var string[] Array of error strings
+	 */
+	public $errors = array();
 
 	/**
 	 * @var string model name
@@ -118,7 +128,7 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 	/**
 	 * 	Return next free value
 	 *
-	 *  @param  Object		$object		Object we need next value for
+	 *  @param  CommonObject		$object		Object we need next value for
 	 *  @return string      			Value if KO, <0 if KO
 	 */
 	public function getNextValue($object)
@@ -142,12 +152,12 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
 		else
 		{
 			dol_syslog("mod_ultimateimmo_standard::getNextValue", LOG_DEBUG);
-			$this->errors[]=$this->db->lasterror;
-			return -1;
+			$this->errors[] = $db->lasterror;
+			return '-1';
 		}
 
 		$date = empty($object->date_creation) ? dol_now() : $object->date_creation;
-		$yymm = strftime("%y%m",$date);
+		$yymm = date("ym", $date);
 
 		if ($max >= (pow(10, 4) - 1)) $num = $max+1;	// If counter > 9999, we do not format on 4 chars, we take number as it is
 		else $num = sprintf("%04s", $max+1);
@@ -160,11 +170,10 @@ class mod_ultimateimmo_standard extends ModeleNumRefUltimateimmo
     /**
      * 	Return next reference not yet used as a reference
      *
-     *  @param	Societe	$objsoc     Object third party
-     *  @param  object	$object	Object object
+     *  @param  CommonObject $object Object we need next value for
      *  @return string      		Next not used reference
      */
-    function ultimateimmo_get_num($object = '')
+    function ultimateimmo_get_num(CommonObject $object)
     {
         return $this->getNextValue($object);
     }

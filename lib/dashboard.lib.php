@@ -17,11 +17,11 @@
  */
 
 /**
- * Get the number of devices
+ * Get the number of active properties
  *
- * @return int
+ * @param   int     $status     Status to count (1 = active)
+ * @return  int                 Number of properties
  */
- // get number property
 function getPropertiesNumber($status)
 {
     global $db;
@@ -36,11 +36,11 @@ function getPropertiesNumber($status)
     return $res;
 }
 /**
- * Get the number of devices
+ * Get the number of active owners
  *
- * @return int
+ * @param   int     $status     Status to count (1 = active)
+ * @return  int                 Number of owners
  */
- // get number property
 function getOwnerNumber($status)
 {
     global $db;
@@ -55,6 +55,12 @@ function getOwnerNumber($status)
     return $res;
 }
 
+/**
+ * Get the number of rents with a given notice state (preavis)
+ *
+ * @param   int     $status     Notice state to count
+ * @return  int                 Number of rents
+ */
 function getRentNumber($status)
 {
     global $db;
@@ -69,6 +75,12 @@ function getRentNumber($status)
     return $res;
 }
 
+/**
+ * Get the number of active renters
+ *
+ * @param   int     $status     Status to count (1 = active)
+ * @return  int                 Number of renters
+ */
 function getRenterNumber($status)
 {
     global $db;

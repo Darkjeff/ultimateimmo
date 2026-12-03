@@ -2,6 +2,7 @@
 /**
  * Copyright (C) 2012-2013 Florian Henry  <florian.henry@open-concept.pro>
  * Copyright (C) 2018-2019 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -41,7 +42,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/functions2.lib.php';
 class pdf_bail_vide extends ModelePDFUltimateimmo
 {
 	 /**
-	 * @var DoliDb Database handler
+	 * @var DoliDB Database handler
 	 */
 	public $db;
 
@@ -66,7 +67,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	public $type;
 
 	/**
-	 * @var array() Minimum version of PHP required by module.
+	 * @var array{int, int} Minimum version of PHP required by module.
 	 * e.g.: PHP ≥ 5.4 = array(5, 4)
 	 */
 	public $phpmin = array(5, 4);
@@ -78,37 +79,37 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	public $version = 'dolibarr';
 
 	/**
-	 * @var int page_largeur
+	 * @var float page_largeur
 	 */
 	public $page_largeur;
 
 	/**
-	 * @var int page_hauteur
+	 * @var float page_hauteur
 	 */
 	public $page_hauteur;
 
 	/**
-	 * @var array format
+	 * @var array{0: float, 1: float} format
 	 */
 	public $format;
 
 	/**
-	 * @var int marge_gauche
+	 * @var float marge_gauche
 	 */
 	public $marge_gauche;
 
 	/**
-	 * @var int marge_droite
+	 * @var float marge_droite
 	 */
 	public $marge_droite;
 
 	/**
-	 * @var int marge_haute
+	 * @var float marge_haute
 	 */
 	public $marge_haute;
 
 	/**
-	 * @var int marge_basse
+	 * @var float marge_basse
 	 */
 	public $marge_basse;
 
@@ -117,6 +118,16 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	 * @var Societe
 	 */
 	public $emetteur;	// Objet societe qui emet
+	/**
+	 * @var array<int|string, mixed> Border style of the frames drawn around the tables
+	 */
+	public $border_style = array();
+
+	/**
+	 * @var int Show product-service code
+	 */
+	public $option_codeproduitservice = 0;
+
 
 	/**
 	 *	Constructor
@@ -144,6 +155,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 		$this->marge_droite=isset($conf->global->MAIN_PDF_MARGIN_RIGHT)?$conf->global->MAIN_PDF_MARGIN_RIGHT:10;
 		$this->marge_haute =isset($conf->global->MAIN_PDF_MARGIN_TOP)?$conf->global->MAIN_PDF_MARGIN_TOP:10;
 		$this->marge_basse =isset($conf->global->MAIN_PDF_MARGIN_BOTTOM)?$conf->global->MAIN_PDF_MARGIN_BOTTOM:10;
+		$this->corner_radius = getDolGlobalInt('MAIN_PDF_FRAME_CORNER_RADIUS', 0);
 
 		$this->option_logo = 1;                    // Affiche logo
 		$this->option_tva = 0;                     // Gere option tva FACTURE_TVAOPTION
@@ -163,11 +175,14 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	}
 
 	/**
-	 * \brief Fonction generant le document sur le disque
-	 * \param agf Objet document a generer (ou id si ancienne methode)
-	 * outputlangs Lang object for output language
-	 * file Name of file to generate
-	 * \return int 1=ok, 0=ko
+	 * Function generating the document on the disk
+	 *
+	 * @param   object      $object      Object to generate the document for
+	 * @param   Translate   $outputlangs Lang object for output language
+	 * @param   string      $file        Name of the file to generate
+	 * @param   int|null    $socid       Id of the third party
+	 * @param   string|null $courrier    Message
+	 * @return  int                       1 if OK, 0 if KO
 	 */
 	function write_file($object, $outputlangs, $file = '', $socid = null, $courrier = null)
 	{
@@ -225,7 +240,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			$default_font_size = pdf_getPDFFontSize($outputlangs);	// Must be after pdf_getInstance
 			$pdf->SetAutoPageBreak(1, 0);
 
-			$heightforinfotot = 50+(4*$nbpayments);	// Height reserved to output the info and total part and payment part
+			$heightforinfotot = 50;	// Height reserved to output the info and total part and payment part
 			$heightforfreetext= (isset($conf->global->MAIN_PDF_FREETEXT_HEIGHT)?$conf->global->MAIN_PDF_FREETEXT_HEIGHT:5);	// Height reserved to output the free text on last page
 			$heightforfooter = $this->marge_basse + (empty($conf->global->MAIN_GENERATE_DOCUMENTS_SHOW_FOOT_DETAILS)?12:22);	// Height reserved to output the footer (value include bottom margin)
 
@@ -244,7 +259,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			$pdf->Open();
 			$pagenb = 0;
 
-			if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+			if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 			$pdf->SetTitle($outputlangs->convToOutputCharset($object->label));
 			$pdf->SetSubject($outputlangs->transnoentities("EmptyHousing"));
@@ -271,9 +286,10 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			$property = new ImmoProperty($this->db);
 			$result = $property->fetch($object->fk_property);
 
-			$paiement = new Immopayment($this->db);
-			$result = $paiement->fetch_by_loyer($object->id);
+			$paiement = new ImmoPayment($this->db);
+			$result = $paiement->fetch_by_loyer((int) $object->id);
 
+			$resql = null;
 			if (! empty($object->id)) {
 				// New page
 				$pdf->AddPage();
@@ -307,6 +323,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				if ($resql) {
 					$num = $this->db->num_rows($resql);
+					$i = 0;
 					while ( $i < $num ) {
 						$objp = $this->db->fetch_object($resql);
 						$i++;
@@ -336,13 +353,14 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				if ($resql) {
 					$num = $this->db->num_rows($resql);
+					$j = 0;
 					while ( $j < $num ) {
 						$objproperty = $this->db->fetch_object($resql);
 						$j++;
 					}
 				}
 
-				$formultimateimmo = new FormUltimateimmo($code);
+				$formultimateimmo = new FormUltimateimmo($this->db);
 
 				$text = $outputlangs->transnoentities("Adresse : ").$property->address.' '.$outputlangs->transnoentities("/ bâtiment : ").$property->building.' '.$outputlangs->transnoentities("/escalier : ").$property->staircase.' '. $outputlangs->transnoentities("/étage : ").$property->numfloor.' '. $outputlangs->transnoentities("/porte : ").$property->numdoor."\n" ;
 				$text .= $property->zip.' '.$property->town.' '.$property->country."\n";
@@ -584,7 +602,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 				// New page
 				$pdf->AddPage();
@@ -624,7 +642,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 				// New page
 				$pdf->AddPage();
@@ -690,7 +708,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 				// New page
 				$pdf->AddPage();
@@ -794,7 +812,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 				// New page
 				$pdf->AddPage();
@@ -884,7 +902,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 				$pdf->MultiCell($widthrecbox, 3, $outputlangs->convToOutputCharset('Paraphes :'), 0, 'R');
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 				// New page
 				$pdf->AddPage();
@@ -950,7 +968,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 				// New page
 				$pdf->AddPage();
@@ -1036,7 +1054,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 				// New page
 				$pdf->AddPage();
@@ -1330,7 +1348,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 				// New page
 				$pdf->AddPage();
@@ -1506,9 +1524,11 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 
 				// Pied de page
 				$this->_pagefoot($pdf, $object, $outputlangs);
-				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 			}
-			$this->db->free($resql);
+			if ($resql) {
+				$this->db->free($resql);
+			}
 
 			$pdf->Close();
 
@@ -1527,9 +1547,9 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	/**
 	 *   Show table for lines
 	 *
-	 *   @param		PDF			$pdf     		Object PDF
+	 *   @param		TCPDF	$pdf     		Object PDF
 	 *   @param		string		$tab_top		Top position of table
-	 *   @param		string		$tab_height		Height of table (rectangle)
+	 *   @param		float		$tab_height		Height of table (rectangle)
 	 *   @param		int			$nexY			Y
 	 *   @param		Translate	$outputlangs	Langs object
 	 *   @param		int			$hidetop		Hide top bar of array
@@ -1543,7 +1563,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 		$default_font_size = pdf_getPDFFontSize($outputlangs);
 
 		//title line
-		$pdf->RoundedRect($this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height, $roundradius, $round_corner = '0110', 'S', $this->border_style, array());
+		$pdf->RoundedRect($this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height, $this->corner_radius, $round_corner = '0110', 'S', $this->border_style, array());
 
 		foreach ($this->cols as $colKey => $colDef) {
 			if (!$this->getColumnStatus($colKey)) continue;
@@ -1564,17 +1584,17 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			}
 		}
 		// Output Rect
-		$this->printRect($pdf, $this->marge_gauche, $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height+1, 0, 0);	// Rect prend une longueur en 3eme param et 4eme param
+		$this->printRect($pdf, $this->marge_gauche, (float) $tab_top, $this->page_largeur-$this->marge_gauche-$this->marge_droite, $tab_height+1, 0, 0);	// Rect prend une longueur en 3eme param et 4eme param
 	}
 
 	/**
 	 *  Show top header of page.
 	 *
-	 *  @param	PDF			$pdf     		Object PDF
+	 *  @param	TCPDF	$pdf     		Object PDF
 	 *  @param  Object		$object     	Object to show
 	 *  @param  int	    	$showaddress    0=no, 1=yes
 	 *  @param  Translate	$outputlangs	Object lang for output
-	 *  @return	void
+	 *  @return	float						Return top shift of the page
 	 */
 	private function _pagehead(&$pdf, $object, $showaddress, $outputlangs)
 	{
@@ -1683,8 +1703,9 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 				$owner->country_code=$tmparray['code'];
 				$owner->country=$tmparray['label'];
 			}*/
-			$carac_emetteur = pdf_build_address($outputlangs, $owner, $object->thirdparty, '', 0, 'source', $object);
+			$carac_emetteur = pdf_build_address($outputlangs, ultimateimmo_owner_to_societe($this->db, $owner), $object->thirdparty, '', 0, 'source', $object);
 
+			$widthrecbox=!empty($conf->global->MAIN_PDF_USE_ISO_LOCATION) ? 92 : 82;
 			// HABITATION PRINCIPALE
 			$pdf->rect($this->marge_gauche, $posy, 4, 4);
 			$pdf->SetXY($this->marge_gauche, $posy);
@@ -1750,6 +1771,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			$result = $renter->fetch($object->fk_renter);
 			$carac_client_name= $outputlangs->convToOutputCharset($renter->getFullName($outputlangs));
 
+			$carac_client = '';
 			$property = new ImmoProperty($this->db);
 			$result = $property->fetch($object->fk_property);
 			$carac_client .= $property->label . "\n";
@@ -1833,17 +1855,17 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 		}
 
 		$pdf->SetTextColor(0, 0, 0);
-		return $top_shift;
+		return (float) $top_shift;
 	}
 
 	/**
 	 *   	Show footer of page. Need this->emetteur object
 	 *
-	 *   	@param	PDF			$pdf     			PDF
+	 *   	@param	TCPDF	$pdf     			PDF
 	 * 		@param	Object		$object				Object to show
 	 *      @param	Translate	$outputlangs		Object lang for output
 	 *      @param	int			$hidefreetext		1=Hide free text
-	 *      @return	int								Return height of bottom margin including footer text
+	 *      @return	float								Return height of bottom margin including footer text
 	 */
 	private function _pagefoot(&$pdf, $object, $outputlangs, $hidefreetext = 0)
 	{
@@ -1856,11 +1878,11 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 	 *  Define Array Column Field
 	 *
 	 *  @param	object			$object    		common object
-	 *  @param	outputlangs		$outputlangs    langs
+	 *  @param	Translate		$outputlangs    langs
 	 *  @param	int			   $hidedetails		Do not show line details
 	 *  @param	int			   $hidedesc		Do not show desc
 	 *  @param	int			   $hideref			Do not show ref
-	 *  @return	null
+	 *  @return	void
 	 */
 	public function defineColumnField($object, $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0)
 	{
@@ -1913,6 +1935,7 @@ class pdf_bail_vide extends ModelePDFUltimateimmo
 			),
 		);
 
+		$parameters = array();
 		$reshook=$hookmanager->executeHooks('defineColumnField', $parameters, $this);    // Note that $object may have been modified by hook
 		if ($reshook < 0) {
 			setEventMessages($hookmanager->error, $hookmanager->errors, 'errors');

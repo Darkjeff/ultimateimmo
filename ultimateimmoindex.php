@@ -4,6 +4,7 @@
  * Copyright (C) 2005-2012 Regis Houssin        <regis.houssin@capnetworks.com>
  * Copyright (C) 2015      Jean-François Ferry	<jfefe@aternatik.fr>
  * Copyright (C) 2018 	   Philippe GRAND 		<philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,20 +26,8 @@
  *	\brief      Home page of ultimateimmo top menu
  */
 
-// Load Dolibarr environment
-$res=0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (! $res && ! empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res=@include($_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp=empty($_SERVER['SCRIPT_FILENAME'])?'':$_SERVER['SCRIPT_FILENAME'];$tmp2=realpath(__FILE__); $i=strlen($tmp)-1; $j=strlen($tmp2)-1;
-while($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i]==$tmp2[$j]) { $i--; $j--; }
-if (! $res && $i > 0 && file_exists(substr($tmp, 0, ($i+1))."/main.inc.php")) $res=@include(substr($tmp, 0, ($i+1))."/main.inc.php");
-if (! $res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php")) $res=@include(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php");
-// Try main.inc.php using relative path
-if (! $res && file_exists("../main.inc.php")) $res=@include("../main.inc.php");
-if (! $res && file_exists("../../main.inc.php")) $res=@include("../../main.inc.php");
-if (! $res && file_exists("../../../main.inc.php")) $res=@include("../../../main.inc.php");
-if (! $res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/core/bootstrap.php';
 
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formfile.class.php';
 dol_include_once('/ultimateimmo/class/immoowner.class.php');
@@ -48,16 +37,16 @@ dol_include_once('/ultimateimmo/class/immoproperty.class.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo"));
 
 $action=GETPOST('action', 'alpha');
-$id = GETPOST('id','int')?GETPOST('id','int'):GETPOST('rowid','int');
+$id = GETPOSTINT('id')?GETPOSTINT('id'):GETPOSTINT('rowid');
 
 
 // Securite acces client
 if (! $user->rights->ultimateimmo->read) accessforbidden();
-$socid=GETPOST('socid','int');
-if (isset($user->societe_id) && $user->societe_id > 0)
+$socid=GETPOSTINT('socid');
+if (isset($user->socid) && $user->socid > 0)
 {
 	$action = '';
-	$socid = $user->societe_id;
+	$socid = $user->socid;
 }
 
 $max=5;
@@ -98,7 +87,7 @@ $sql = "SELECT t.rowid, t.label,";
 $sql.= " d.status, count(d.rowid) as somme";
 $sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner_type as t";
 $sql.= " LEFT JOIN ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d";
-$sql.= " ON t.rowid = d.fk_immoowner_type";
+$sql.= " ON t.rowid = d.fk_owner_type";
 $sql.= " AND d.entity IN (".getEntity('immoowner').")";
 $sql.= " WHERE t.entity IN (".getEntity('immoowner_type').")";
 $sql.= " GROUP BY t.rowid, t.label, d.status";
@@ -129,15 +118,14 @@ if ($result)
 
 $now=dol_now();
 
-// current rule: uptodate = the end date is in future whatever is type
-// old rule: uptodate = if type does not need payment, that end date is null, if type need payment that end date is in future)
-$sql = "SELECT count(*) as somme , d.fk_immoowner_type";
-$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d, ".MAIN_DB_PREFIX."ultimateimmo_immoowner_type as t";
+// current rule: uptodate = the owner is validated. The immoowner
+// table carries no subscription end date at all, the datefin
+// column of the old member-module style query never existed here.
+$sql = "SELECT count(*) as somme , d.fk_owner_type";
+$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d";
 $sql.= " WHERE d.entity IN (".getEntity('immoowner').")";
-//$sql.= " AND d.statut = 1 AND ((t.subscription = 0 AND d.datefin IS NULL) OR d.datefin >= '".$db->idate($now)."')";
-$sql.= " AND d.status = 1 AND d.datefin >= '".$db->idate($now)."'";
-$sql.= " AND t.rowid = d.fk_immoowner_type";
-$sql.= " GROUP BY d.fk_immoowner_type";
+$sql.= " AND d.status = 1";
+$sql.= " GROUP BY d.fk_owner_type";
 
 dol_syslog("index.php::select nb of uptodate owners by type", LOG_DEBUG);
 $result = $db->query($sql);
@@ -148,7 +136,7 @@ if ($result)
 	while ($i < $num)
 	{
 		$objp = $db->fetch_object($result);
-		$OwnerUpToDate[$objp->fk_immoowner_type]=$objp->somme;
+		$OwnerUpToDate[$objp->fk_owner_type]=$objp->somme;
 		$i++;
 	}
 	$db->free();
@@ -161,6 +149,12 @@ print '<div class="fichecenter"><div class="fichethirdleft">';
  * Statistics
  */
 
+$SommeA=0;
+$SommeB=0;
+$SommeC=0;
+$SommeD=0;
+
+
 if ($conf->use_javascript_ajax)
 {
 	print '<div class="div-table-responsive-no-min">';
@@ -168,10 +162,6 @@ if ($conf->use_javascript_ajax)
     print '<tr class="liste_titre"><th colspan="2">'.$langs->trans("Statistics").'</th></tr>';
     print '<tr><td align="center" colspan="2">';
 
-    $SommeA=0;
-    $SommeB=0;
-    $SommeC=0;
-    $SommeD=0;
     $total=0;
     $dataval=array();
     $datalabels=array();
@@ -222,13 +212,16 @@ $Number=array();
 $tot=0;
 $numb=0;
 
-$sql = "SELECT c.notice, c.date_start as datestart";
-$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as d, ".MAIN_DB_PREFIX."ultimateimmo_immoproperty as c";
-$sql.= " WHERE d.entity IN (".getEntity('immoowner').")";
-$sql.= " AND d.rowid = c.fk_soc";
+// List of rent by year: the amounts of the receipts of the years,
+// the receipts table is the one that carries a date and an amount
+// (the old member-module style query read columns that never
+// existed here and the entity filter of the receipts applies).
+$sql = "SELECT c.total_amount as notice, c.date_start as datestart";
+$sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoreceipt as c";
+$sql.= " WHERE c.entity IN (".getEntity('immoreceipt').")";
 if(isset($date_select) && $date_select != '')
 {
-    $sql .= " AND c.datestart LIKE '".$date_select."%'";
+    $sql .= " AND c.date_start LIKE '".$date_select."%'";
 }
 $result = $db->query($sql);
 if ($result)
@@ -291,7 +284,7 @@ $sql.= " a.tms as datem, a.date_creation,";
 $sql.= " ta.rowid as typeid, ta.label";
 $sql.= " FROM ".MAIN_DB_PREFIX."ultimateimmo_immoowner as a, ".MAIN_DB_PREFIX."ultimateimmo_immoowner_type as ta";
 $sql.= " WHERE a.entity IN (".getEntity('immoowner').")";
-$sql.= " AND a.fk_immoowner_type = ta.rowid";
+$sql.= " AND a.fk_owner_type = ta.rowid";
 $sql.= $db->order("a.tms","DESC");
 $sql.= $db->plimit($max, 0);
 
@@ -358,18 +351,22 @@ foreach ($ImmoownerType as $key => $ownertype)
 {
 	print '<tr class="oddeven">';
 	print '<td>'.$ownertype->getNomUrl(1, dol_size(32)).'</td>';
-	print '<td align="right">'.(isset($OwnerToValidate[$key]) && $OwnerToValidate[$key] > 0?$OwnerToValidate[$key]:'').' '.$staticowner->LibStatut(-1,$ownertype->label,0,3).'</td>';
-	print '<td align="right">'.(isset($OwnersValidated[$key]) && ($OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0) > 0) ? $OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0):'').' '.$staticowner->LibStatut(1,$ownertype->label,0,3).'</td>';
-	print '<td align="right">'.(isset($OwnerUpToDate[$key]) && $OwnerUpToDate[$key] > 0 ? $OwnerUpToDate[$key]:'').' '.$staticowner->LibStatut(1,$ownertype->label,$now,3).'</td>';
-	print '<td align="right">'.(isset($OwnersResiliated[$key]) && $OwnersResiliated[$key]> 0 ?$OwnersResiliated[$key]:'').' '.$staticowner->LibStatut(0,$ownertype->label,0,3).'</td>';
+	// LibStatut() takes the display mode as its second argument
+// (4 = badge with the status label). The owner-type label used
+// to sit in that argument by mistake, and the trailing 0/$now/3
+// arguments were silently dropped by PHP (case 43 of TODO.md).
+	print '<td align="right">'.(isset($OwnerToValidate[$key]) && $OwnerToValidate[$key] > 0?$OwnerToValidate[$key]:'').' '.$staticowner->LibStatut(-1, 4).'</td>';
+	print '<td align="right">'.(isset($OwnersValidated[$key]) && ($OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0) > 0) ? $OwnersValidated[$key]-(isset($OwnerUpToDate[$key])?$OwnerUpToDate[$key]:0):'').' '.$staticowner->LibStatut(1, 4).'</td>';
+	print '<td align="right">'.(isset($OwnerUpToDate[$key]) && $OwnerUpToDate[$key] > 0 ? $OwnerUpToDate[$key]:'').' '.$staticowner->LibStatut(1, 4).'</td>';
+	print '<td align="right">'.(isset($OwnersResiliated[$key]) && $OwnersResiliated[$key]> 0 ?$OwnersResiliated[$key]:'').' '.$staticowner->LibStatut(0, 4).'</td>';
 	print "</tr>\n";
 }
 print '<tr class="liste_total">';
 print '<td class="liste_total">'.$langs->trans("Total").'</td>';
-print '<td class="liste_total" align="right">'.$SommeA.' '.$staticowner->LibStatut(-1,$ownertype->label,0,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeB.' '.$staticowner->LibStatut(1,$ownertype->label,0,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeC.' '.$staticowner->LibStatut(1,$ownertype->label,$now,3).'</td>';
-print '<td class="liste_total" align="right">'.$SommeD.' '.$staticowner->LibStatut(0,$ownertype->label,0,3).'</td>';
+print '<td class="liste_total" align="right">'.$SommeA.' '.$staticowner->LibStatut(-1, 4).'</td>';
+print '<td class="liste_total" align="right">'.$SommeB.' '.$staticowner->LibStatut(1, 4).'</td>';
+print '<td class="liste_total" align="right">'.$SommeC.' '.$staticowner->LibStatut(1, 4).'</td>';
+print '<td class="liste_total" align="right">'.$SommeD.' '.$staticowner->LibStatut(0, 4).'</td>';
 print '</tr>';
 
 print "</table>\n";

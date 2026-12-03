@@ -3,6 +3,7 @@
  * Copyright (C) 2004-2005 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2013      Olivier Geffroy      <jeff@jeffinfo.com>
  * Copyright (C) 2018-2019 Philippe GRAND 	    <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,20 +25,8 @@
  * \brief Page accueil ventilation
  */
 
-// Load Dolibarr environment
-$res=0;
-// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
-if (! $res && ! empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res=@include($_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php");
-// Try main.inc.php into web root detected using web root caluclated from SCRIPT_FILENAME
-$tmp=empty($_SERVER['SCRIPT_FILENAME'])?'':$_SERVER['SCRIPT_FILENAME'];$tmp2=realpath(__FILE__); $i=strlen($tmp)-1; $j=strlen($tmp2)-1;
-while($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i]==$tmp2[$j]) { $i--; $j--; }
-if (! $res && $i > 0 && file_exists(substr($tmp, 0, ($i+1))."/main.inc.php")) $res=@include(substr($tmp, 0, ($i+1))."/main.inc.php");
-if (! $res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php")) $res=@include(dirname(substr($tmp, 0, ($i+1)))."/main.inc.php");
-// Try main.inc.php using relative path
-if (! $res && file_exists("../main.inc.php")) $res=@include("../main.inc.php");
-if (! $res && file_exists("../../main.inc.php")) $res=@include("../../main.inc.php");
-if (! $res && file_exists("../../../main.inc.php")) $res=@include("../../../main.inc.php");
-if (! $res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 	
 // Class
@@ -48,37 +37,20 @@ $res = dol_include_once ( "/ultimateimmo/core/modules/ultimateimmo/modules_ultim
 // Load traductions files requiredby by page
 $langs->loadLangs(array("ultimateimmo@ultimateimmo","other","bills"));
 
-$model='chargefourn';
-$action=GETPOST('action');
-
-
 // Filter
-$year = GETPOST('year');
-if ($year == 0) {
-	$year_current = strftime("%Y", time());
+$year = GETPOSTINT('year');
+if (empty($year)) {
+	$year_current = (int) date("Y");
 	$year_start = $year_current;
 } else {
-	$year_current = $year;
-	$year_start = $year;
+	$year_current = (int) $year;
+	$year_start = (int) $year;
 }
 
-$filename = 'chargefourn_' . dol_sanitizeFileName($year_start) . '.pdf';
+$filename = 'chargefourn_' . dol_sanitizeFileName((string) $year_start) . '.pdf';
 $filedir = $conf->ultimateimmo->dir_output . '/chargefourn/';
 
 
-
-if ($action == 'builddoc') {
-	
-	$result = chargefourn_pdf_create($db, $year_start, $model, $langs,$filedir,$filename);
-	
-	if ($result <= 0) {
-		dol_print_error($db, $result);
-		exit();
-	} else {
-		header('Location: ' . $_SERVER["PHP_SELF"] . '?year=' . $year_start);
-		exit();
-	}
-}
 
 /*
  * View
@@ -252,10 +224,6 @@ print '</td></tr></table>';
 	print '<img src="' . DOL_URL_ROOT . '/theme/' . $conf->theme . '/img/pdf2.png" border="0" align="absmiddle" hspace="2px" ></a>';
 	print '</td></tr></table>';
 }
-
-print "<div class=\"tabsAction\">\n";
-print '<a class="butAction" href="' . $_SERVER['PHP_SELF'] . '?action=builddoc&year=' . $year_start . '">' . $langs->trans('GenererPDF') . '</a>';
-print '</div>';
 
 llxFooter('');
 $db->close();

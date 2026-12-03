@@ -1,5 +1,6 @@
 <?php
 /* Copyright (C) 2018-2021 Philippe GRAND <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,7 +25,7 @@
 /**
  * Prepare admin pages header
  *
- * @return array
+ * @return array<int|string, mixed>
  */
 function ultimateimmoAdminPrepareHead()
 {
@@ -105,13 +106,13 @@ function ultimateimmoAdminPrepareHead()
  *  @param  Translate	$outputlangs	Object lang for output
  * 	@param	string		$paramfreetext	Constant name of free text
  * 	@param	Societe		$fromcompany	Object company
- * 	@param	int			$marge_basse	Margin bottom we use for the autobreak
- * 	@param	int			$marge_gauche	Margin left (no more used)
- * 	@param	int			$page_hauteur	Page height (no more used)
+ * 	@param	float		$marge_basse	Margin bottom we use for the autobreak
+ * 	@param	float		$marge_gauche	Margin left (no more used)
+ * 	@param	float		$page_hauteur	Page height (no more used)
  * 	@param	Object		$object			Object shown in PDF
  * 	@param	int			$showdetails	Show company adress details into footer (0=Nothing, 1=Show address, 2=Show managers, 3=Both)
  *  @param	int			$hidefreetext	1=Hide free text, 0=Show free text
- * 	@return	int							Return height of bottom margin including footer text
+ * 	@return	float							Return height of bottom margin including footer text
  */
 function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany, $marge_basse, $marge_gauche, $page_hauteur, $object, $showdetails = 0, $hidefreetext = 0)
 {
@@ -153,7 +154,7 @@ function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany
 		}
 		// Address
 		if ($fromcompany->address) {
-			$line1 .= ($line1 ? " - " : "") . str_replace("\n", ", ", $fromcompany->address);
+			$line1 .= ($line1 ? " - " : "") . str_replace("\n", ", ", (string) $fromcompany->address);
 		}
 		// Zip code
 		if ($fromcompany->zip) {
@@ -191,7 +192,7 @@ function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany
 	// Line 3 of company infos
 	// Juridical status
 	if ($fromcompany->forme_juridique_code) {
-		$line3 .= ($line3 ? " - " : "") . $outputlangs->convToOutputCharset(getFormeJuridiqueLabel($fromcompany->forme_juridique_code));
+		$line3 .= ($line3 ? " - " : "") . $outputlangs->convToOutputCharset(getFormeJuridiqueLabel((string) $fromcompany->forme_juridique_code));
 	}
 	// Capital
 	if ($fromcompany->capital) {
@@ -247,6 +248,7 @@ function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany
 
 	// The start of the bottom of this page footer is positioned according to # of lines
 	$freetextheight = 0;
+	$align = '';
 	if ($line)	// Free text
 	{
 		//$line="sample text<br>\nfd<strong>sf</strong>sdf<br>\nghfghg<br>";
@@ -322,10 +324,10 @@ function pdf_ultimate_pagefoot(&$pdf, $outputlangs, $paramfreetext, $fromcompany
 }
 
 /**
- * @param $title string Title
- * @param $addJsSign bool add Js Lib For Sign Doc
- * @param $addQuagga bool add Js and CSS Lib For Scanner Bar Code
- * @return void
+ * @param   string  $title      Title
+ * @param   bool    $addJsSign  Add Js Lib For Sign Doc
+ * @param   bool    $addQuagga  Add Js and CSS Lib For Scanner Bar Code
+ * @return  void
  */
 function llxHeaderUltimateImmoPublic($title = '', $addJsSign = false, $addQuagga = false)
 {
@@ -348,4 +350,28 @@ function llxHeaderUltimateImmoPublic($title = '', $addJsSign = false, $addQuagga
 <meta name="viewport" content="width=device-width, initial-scale=1"/>';
 	top_htmlhead($head, $title, 0, 0, $moreJs, $moreCss);
 	print '<body>';
+}
+
+/**
+ * Return a Societe mirroring the ImmoOwner contact fields, so an owner
+ * can be passed to the core pdf_build_address() which expects a
+ * Societe as source company. No database read is done: only the
+ * address fields printed by the 'source' mode are mirrored.
+ *
+ * @param DoliDB		$db		Database handler
+ * @param ImmoOwner	$owner	Owner object
+ * @return Societe			Societe carrying the owner address fields
+ */
+function ultimateimmo_owner_to_societe($db, $owner)
+{
+	dol_include_once('/societe/class/societe.class.php');
+
+	$societe = new Societe($db);
+	$societe->address = $owner->address;
+	$societe->zip = $owner->zip;
+	$societe->town = $owner->town;
+	$societe->phone = $owner->phone;
+	$societe->email = $owner->email;
+
+	return $societe;
 }

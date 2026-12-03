@@ -3,6 +3,7 @@
  * Copyright (C) 2005-2006 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2013      Olivier Geffroy      <jeff@jeffinfo.com>
  * Copyright (C) 2018-2019 Philippe GRAND       <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,19 +25,16 @@
  * \brief Page fiche locataire
  */
 
-// Dolibarr environment
-$res=@include("../main.inc.php");
-if (! $res && file_exists("../main.inc.php")) $res=@include("../main.inc.php");
-if (! $res && file_exists("../../main.inc.php")) $res=@include("../../main.inc.php");
-if (! $res && file_exists("../../../main.inc.php")) $res=@include("../../../main.inc.php");
-if (! $res) die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 // Class
 dol_include_once ( "/ultimateimmo/class/immorent.class.php" );
-require_once ('../core/lib/ultimateimmo.lib.php');
+dol_include_once ( "/ultimateimmo/lib/immorent.lib.php" );
 
 // Langs
 $langs->load ( "ultimateimmo@ultimateimmo" );
+$langs->load ( "compta" );
 
 $id = GETPOST ( 'id', 'int' );
 $ref = GETPOST('ref', 'alpha');
@@ -50,23 +48,23 @@ $limit = $conf->liste_limit;
 *
 */
 
-llxheader ( '', $langs->trans ( "bilancontrat" ), '' );
+llxHeader ( '', $langs->trans ( "Bilan" ), '' );
 
 $contrat = new ImmoRent ( $db );
-$result = $contrat->fetch ( $id );
-$head = rent_prepare_head ( $contrat );
+$result = ($id > 0) ? $contrat->fetch ( $id ) : -1;
+$head = immorentPrepareHead ( $contrat );
 
 dol_fiche_head ( $head, 'bilan', $langs->trans ( "Bilan" ), 0, 'agreement' );
 
 $sql = "(SELECT l.date_start as date , l.total_amount as debit, 0 as credit , l.label as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
-$sql .= " WHERE l.fk_rent =" . $id;
+$sql .= " WHERE l.fk_rent =" . (int) $id;
 $sql .= ")";
-$sql .= "UNION (SELECT p.date_payment as date, 0 as debit , p.amount as credit, p.note_public as des";
+$sql .= " UNION (SELECT p.date_payment as date, 0 as debit , p.amount as credit, p.note_public as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
-$sql .= " WHERE p.fk_rent =" . $id;
+$sql .= " WHERE p.fk_rent =" . (int) $id;
 $sql .= ")";
-$sql .= "ORDER BY date";
+$sql .= " ORDER BY date";
 
 $result = $db->query ( $sql );
 if ($result) {
@@ -86,7 +84,7 @@ if ($result) {
 		
 		$objp = $db->fetch_object ( $result );
 		$var = ! $var;
-		print "<tr $bc[$var]>";
+		print "<tr class=\"oddeven\">";
 		
 		print '<td>' . dol_print_date ( $db->jdate ( $objp->date ), 'day' ) . '</td>';
 		print '<td>' . $objp->debit . '</td>';

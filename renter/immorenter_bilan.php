@@ -2,6 +2,7 @@
 /* Copyright (C) 2013-2016 Olivier Geffroy		<jeff@jeffinfo.com>
  * Copyright (C) 2015-2016 Alexandre Spangaro	<aspangaro@zendsi.com>
  * Copyright (C) 2018-2019 Philippe GRAND 	    <philippe.grand@atoo-net.com>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,11 +23,8 @@
  * \ingroup 	ultimateimmo
  * \brief 		Page fiche locataire
  */
-$res = @include ("../../main.inc.php"); // For root directory
-if (! $res)
-	$res = @include ("../../../main.inc.php"); // For "custom" directory
-if (! $res)
-	die("Include of main fails");
+// Load Dolibarr environment through the bootstrap of the module
+require_once __DIR__.'/../core/bootstrap.php';
 
 // Class
 dol_include_once ( "/ultimateimmo/class/immorent.class.php" );
@@ -42,8 +40,8 @@ $ref = GETPOST('ref', 'alpha');
 $mesg = '';
 
 $limit = 500;
-$from_date = dol_mktime(0, 0, 0, GETPOST('frmdtmonth', 'int'), GETPOST('frmdtday', 'int'), GETPOST('frmdtyear', 'int'));
-$to_date = dol_mktime(23, 59, 59, GETPOST('todtmonth', 'int'), GETPOST('todtday', 'int'), GETPOST('todtyear', 'int'));
+$from_date = dol_mktime(0, 0, 0, GETPOSTINT('frmdtmonth'), GETPOSTINT('frmdtday'), GETPOSTINT('frmdtyear'));
+$to_date = dol_mktime(23, 59, 59, GETPOSTINT('todtmonth'), GETPOSTINT('todtday'), GETPOSTINT('todtyear'));
 
 
 // Purge search criteria
@@ -61,7 +59,7 @@ $form = new Form($db);
 $object = new ImmoRenter($db);
 $object->fetch($id, $ref);
 
-llxheader ( '', $langs->trans("Renter").' | '.$langs->trans("Bilan"), '' );
+llxHeader ( '', $langs->trans("Renter").' | '.$langs->trans("Bilan"), '' );
 
 $object->fetch_thirdparty();
 
@@ -96,14 +94,14 @@ print '</td></tr>';
 
 $sql = "(SELECT l.date_start as date , l.total_amount as debit, 0 as credit , l.label as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
-$sql .= " WHERE  l.fk_renter =" . $id;
+$sql .= " WHERE  l.fk_renter =" . (int) $id;
 if (!empty($to_date) && !empty($from_date)) {
 	$sql .= " AND l.date_start BETWEEN '" . $db->idate($from_date) . "' AND '" . $db->idate($to_date) . "'";
 }
 $sql .= ")";
-$sql .= "UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
+$sql .= " UNION (SELECT p.date_payment as date, 0 as debit, p.amount as credit, p.note_public as des";
 $sql .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
-$sql .= " WHERE p.fk_renter =" . $id;
+$sql .= " WHERE p.fk_renter =" . (int) $id;
 if (!empty($to_date) && !empty($from_date)) {
 	$sql .= " AND p.date_payment BETWEEN '".$db->idate($from_date)."' AND '".$db->idate($to_date)."'";
 }
@@ -126,14 +124,14 @@ if ($result) {
 
 	$sql2 = "SELECT SUM(l.total_amount) as debit, 0 as credit ";
 	$sql2 .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immoreceipt as l";
-	$sql2 .= " WHERE l.fk_renter =" . $id;
+	$sql2 .= " WHERE l.fk_renter =" . (int) $id;
 	if (!empty($to_date) && !empty($from_date)) {
 		$sql2 .= " AND l.date_start BETWEEN '" . $db->idate($from_date) . "' AND '" . $db->idate($to_date) . "'";
 	}
 
 	$sql3 = "SELECT 0 as debit , sum(p.amount) as credit";
 	$sql3 .= " FROM " . MAIN_DB_PREFIX . "ultimateimmo_immopayment as p";
-	$sql3 .= " WHERE p.fk_renter =" . $id;
+	$sql3 .= " WHERE p.fk_renter =" . (int) $id;
 	if (!empty($to_date) && !empty($from_date)) {
 		$sql3 .= " AND p.date_payment BETWEEN '".$db->idate($from_date)."' AND '".$db->idate($to_date)."'";
 	}

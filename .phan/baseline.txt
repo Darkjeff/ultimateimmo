@@ -1,0 +1,426 @@
+<?php
+/**
+ * This is an automatically generated baseline for Phan issues.
+ * When Phan is invoked with --load-baseline=path/to/baseline.php,
+ * The pre-existing issues listed in this file won't be emitted.
+ *
+ * This file can be updated by invoking Phan with --save-baseline=path/to/baseline.php
+ * (can be combined with --load-baseline)
+ */
+return [
+    // # Issue statistics:
+    // PhanTypeMismatchArgument : 210+ occurrences
+    // PhanTypeArraySuspiciousNullable : 90+ occurrences
+    // PhanUndeclaredProperty : 80+ occurrences
+    // PhanTypeMismatchArgumentProbablyReal : 50+ occurrences
+    // PhanTypeObjectUnsetDeclaredProperty : 50+ occurrences
+    // PhanDeprecatedProperty : 25+ occurrences
+    // PhanTypeMismatchArgumentNullable : 25+ occurrences
+    // PhanTypeInvalidLeftOperandOfNumericOp : 15+ occurrences
+    // PhanTypePossiblyInvalidDimOffset : 15+ occurrences
+    // PhanUndeclaredClassProperty : 8 occurrences
+    // PhanDeprecatedFunctionInternal : 6 occurrences
+    // PhanDeprecatedFunction : 5 occurrences
+    // PhanRedefineClass : 4 occurrences
+    // PhanParamTooMany : 3 occurrences
+    // PhanTypeInvalidLeftOperandOfAdd : 3 occurrences
+    // PhanEmptyForeach : 1 occurrence
+
+    'file_suppressions' => [
+        'admin/immopayment.php' => [
+            'PhanTypeMismatchArgument' => ['admin/immopayment.php']
+        ],
+        'admin/immoreceipt.php' => [
+            'PhanTypeArraySuspiciousNullable' => ['admin/immoreceipt.php'],
+            'PhanTypeMismatchArgument' => ['admin/immoreceipt.php']
+        ],
+        'building/immobuilding_card.php' => [
+            'PhanTypeMismatchArgumentProbablyReal' => ['building/immobuilding_card.php'],
+            'PhanUndeclaredProperty' => ['building/immobuilding_card.php']
+        ],
+        'building/immobuilding_list.php' => [
+            'PhanTypeMismatchArgument' => ['building/immobuilding_list.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['building/immobuilding_list.php']
+        ],
+        'class/commonobjectultimateimmo.class.php' => [
+            'PhanDeprecatedProperty' => ['\\CommonObjectUltimateImmo::showInputField', '\\CommonObjectUltimateImmo::showOutputField'],
+            'PhanUndeclaredProperty' => ['\\CommonObjectUltimateImmo::showOutputField']
+        ],
+        'class/html.formultimateimmo.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\FormUltimateimmo::getJuridique'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['\\FormUltimateimmo::select_type_property'],
+            'PhanUndeclaredProperty' => ['\\FormUltimateimmo::getPropertyTypeLabel']
+        ],
+        'class/immobuilding.class.php' => [
+            'PhanTypeMismatchArgumentNullable' => ['\\ImmoBuilding::validate'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoBuilding::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoBuilding::createFromClone']
+        ],
+        'class/immocompteur.class.php' => [
+            'PhanTypeMismatchArgumentNullable' => ['\\ImmoCompteur::validate'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoCompteur::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoCompteur::createFromClone', '\\ImmoCompteur::generateDocument']
+        ],
+        'class/immocompteur_cost.class.php' => [
+            'PhanTypeMismatchArgumentNullable' => ['\\ImmoCompteur_Cost::validate'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoCompteur_Cost::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoCompteur_Cost::createFromClone']
+        ],
+        'class/immocompteur_type.class.php' => [
+            'PhanDeprecatedProperty' => ['\\ImmoCompteur_Type::createFromClone'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoCompteur_Type::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoCompteur_Type::createFromClone']
+        ],
+        'class/immocost.class.php' => [
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoCost::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoCost::createFromClone']
+        ],
+        'class/immocost_detail.class.php' => [
+            'PhanDeprecatedProperty' => ['\\ImmoCost_Detail::createFromClone'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoCost_Detail::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoCost_Detail::LibStatut', '\\ImmoCost_Detail::createFromClone']
+        ],
+        'class/immocost_type.class.php' => [
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoCost_Type::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoCost_Type::createFromClone']
+        ],
+        'class/immoindice.class.php' => [
+            'PhanDeprecatedProperty' => ['\\ImmoIndice::createFromClone'],
+            'PhanTypeMismatchArgumentNullable' => ['\\ImmoIndice::validate'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoIndice::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoIndice::createFromClone']
+        ],
+        'class/immoowner.class.php' => [
+            'PhanDeprecatedFunctionInternal' => ['\\ImmoOwner::set_vars_by_db'],
+            'PhanTypeMismatchArgument' => ['\\ImmoOwner::getCivilityLabel', '\\ImmoOwner::getCountry'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoOwner::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoOwner::createFromClone', '\\ImmoOwner::getPropertyLabel']
+        ],
+        'class/immoowner_type.class.php' => [
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoOwner_Type::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoOwner_Type::createFromClone']
+        ],
+        'class/immopayment.class.php' => [
+            'PhanDeprecatedFunctionInternal' => ['\\ImmoPayment::set_vars_by_db'],
+            'PhanDeprecatedProperty' => ['\\ImmoPayment::setPaymentMethods'],
+            'PhanTypeMismatchArgument' => ['\\ImmoPayment::addPaymentToBank', '\\ImmoPayment::fetchCommon'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['\\ImmoPayment::addPaymentToBank'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoPayment::createFromClone'],
+            'PhanUndeclaredClassProperty' => ['\\ImmoPayment::setPaymentMethods'],
+            'PhanUndeclaredProperty' => ['\\ImmoPayment::createFromClone']
+        ],
+        'class/immoproperty.class.php' => [
+            'PhanDeprecatedFunctionInternal' => ['\\ImmoProperty::set_vars_by_db'],
+            'PhanTypeMismatchArgument' => ['\\ImmoProperty::getCountry'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoProperty::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoProperty::createFromClone']
+        ],
+        'class/immoproperty_type.class.php' => [
+            'PhanDeprecatedProperty' => ['\\ImmoProperty_Type::createFromClone'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoProperty_Type::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoProperty_Type::createFromClone']
+        ],
+        'class/immoreceipt.class.php' => [
+            'PhanDeprecatedFunctionInternal' => ['\\ImmoReceipt::set_vars_by_db'],
+            'PhanTypeArraySuspiciousNullable' => ['\\ImmoReceipt::initAsSpecimen'],
+            'PhanTypeMismatchArgument' => ['\\ImmoReceipt::initAsSpecimen'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoReceipt::createFromClone']
+        ],
+        'class/immorent.class.php' => [
+            'PhanDeprecatedFunctionInternal' => ['\\ImmoRent::set_vars_by_db'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoRent::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoRent::createFromClone']
+        ],
+        'class/immorenter.class.php' => [
+            'PhanDeprecatedFunctionInternal' => ['\\ImmoRenter::set_vars_by_db'],
+            'PhanTypeMismatchArgument' => ['\\ImmoRenter::getCivilityLabel', '\\ImmoRenter::getCountry'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoRenter::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoRenter::createFromClone', '\\ImmoRenter::updateCommon']
+        ],
+        'class/immorenter_type.class.php' => [
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoRenter_Type::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoRenter_Type::createFromClone']
+        ],
+        'class/immospreadzone.class.php' => [
+            'PhanTypeMismatchArgumentNullable' => ['\\ImmoSpreadZone::validate'],
+            'PhanTypeObjectUnsetDeclaredProperty' => ['\\ImmoSpreadZone::createFromClone'],
+            'PhanUndeclaredProperty' => ['\\ImmoSpreadZone::createFromClone']
+        ],
+        'class/ultimateimmoapi_immobuilding.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmobuilding::put']
+        ],
+        'class/ultimateimmoapi_immocompteur.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmocompteur::put']
+        ],
+        'class/ultimateimmoapi_immocompteurcost.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmocompteurcost::put']
+        ],
+        'class/ultimateimmoapi_immocost.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmocost::put']
+        ],
+        'class/ultimateimmoapi_immocostdetail.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmocostdetail::put']
+        ],
+        'class/ultimateimmoapi_immocosttype.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmocosttype::put']
+        ],
+        'class/ultimateimmoapi_immoindice.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmoindice::put']
+        ],
+        'class/ultimateimmoapi_immoowner.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmoowner::put']
+        ],
+        'class/ultimateimmoapi_immoownertype.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmoownertype::put']
+        ],
+        'class/ultimateimmoapi_immopayment.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmopayment::put']
+        ],
+        'class/ultimateimmoapi_immoproperty.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmoproperty::put']
+        ],
+        'class/ultimateimmoapi_immoreceipt.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmoreceipt::put']
+        ],
+        'class/ultimateimmoapi_immorent.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmorent::put']
+        ],
+        'class/ultimateimmoapi_immorenter.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmorenter::put']
+        ],
+        'class/ultimateimmoapi_immorentertype.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\UltimateimmoApiImmorentertype::put']
+        ],
+        'compteur/immocompteur_card.php' => [
+            'PhanTypeMismatchArgumentProbablyReal' => ['compteur/immocompteur_card.php'],
+            'PhanUndeclaredProperty' => ['compteur/immocompteur_card.php']
+        ],
+        'compteur/stats.php' => [
+            'PhanTypeInvalidLeftOperandOfNumericOp' => ['compteur/stats.php']
+        ],
+        'compteurcost/immocompteur_cost_card.php' => [
+            'PhanTypeMismatchArgumentProbablyReal' => ['compteurcost/immocompteur_cost_card.php'],
+            'PhanUndeclaredProperty' => ['compteurcost/immocompteur_cost_card.php']
+        ],
+        'compteurcost/immocompteur_cost_list.php' => [
+            'PhanTypeMismatchArgument' => ['compteurcost/immocompteur_cost_list.php']
+        ],
+        'core/modules/modUltimateimmo.class.php' => [
+            'PhanTypeMismatchArgument' => ['\\modUltimateimmo::init']
+        ],
+        'core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php' => [
+            'PhanRedefineClass' => ['core/modules/ultimateimmo/doc/pdf_bail_vide.modules.php'],
+            'PhanTypeInvalidLeftOperandOfAdd' => ['\\pdf_bail_vide::_tableau'],
+            'PhanTypeInvalidLeftOperandOfNumericOp' => ['\\pdf_bail_vide::_tableau'],
+            'PhanTypeMismatchArgument' => ['\\pdf_bail_vide::_pagehead', '\\pdf_bail_vide::_tableau', '\\pdf_bail_vide::write_file'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['\\pdf_bail_vide::write_file'],
+            'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_bail_vide::_tableau'],
+        ],
+        'core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php' => [
+            'PhanTypeInvalidLeftOperandOfAdd' => ['\\pdf_etatpaiement::_tableau'],
+            'PhanTypeInvalidLeftOperandOfNumericOp' => ['\\pdf_etatpaiement::_tableau'],
+            'PhanTypeMismatchArgument' => ['\\pdf_etatpaiement::_pagehead', '\\pdf_etatpaiement::_tableau', '\\pdf_etatpaiement::write_file'],
+            'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_etatpaiement::_tableau'],
+        ],
+        'core/modules/ultimateimmo/doc/pdf_quittance.modules.php' => [
+            'PhanRedefineClass' => ['core/modules/ultimateimmo/doc/pdf_quittance.modules.php'],
+            'PhanTypeMismatchArgument' => ['\\pdf_quittance::_pagehead', '\\pdf_quittance::write_file'],
+            'PhanUndeclaredProperty' => ['\\pdf_quittance::write_file']
+        ],
+        'core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php' => [
+            'PhanRedefineClass' => ['core/modules/ultimateimmo/pdf/pdf_bail_vide.modules.php'],
+            'PhanTypeInvalidLeftOperandOfAdd' => ['\\pdf_bail_vide,1::_tableau'],
+            'PhanTypeInvalidLeftOperandOfNumericOp' => ['\\pdf_bail_vide,1::_tableau'],
+            'PhanTypeMismatchArgument' => ['\\pdf_bail_vide,1::_pagehead', '\\pdf_bail_vide,1::_tableau', '\\pdf_bail_vide,1::write_file'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['\\pdf_bail_vide,1::write_file'],
+            'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_bail_vide,1::_tableau'],
+        ],
+        'core/modules/ultimateimmo/pdf/pdf_quittance.modules.php' => [
+            'PhanRedefineClass' => ['core/modules/ultimateimmo/pdf/pdf_quittance.modules.php'],
+            'PhanTypeMismatchArgument' => ['\\pdf_quittance,1::_pagehead', '\\pdf_quittance,1::write_file'],
+            'PhanUndeclaredProperty' => ['\\pdf_quittance,1::write_file']
+        ],
+        'cost/cost_renter.php' => [
+            'PhanDeprecatedFunction' => ['cost/cost_renter.php'],
+            'PhanTypeArraySuspiciousNullable' => ['cost/cost_renter.php']
+        ],
+        'cost/cost_supplier.php' => [
+            'PhanTypeArraySuspiciousNullable' => ['cost/cost_supplier.php']
+        ],
+        'cost/immocost_list.php' => [
+            'PhanTypeMismatchArgument' => ['cost/immocost_list.php']
+        ],
+        'cost/immocost_type_list.php' => [
+            'PhanTypePossiblyInvalidDimOffset' => ['cost/immocost_type_list.php'],
+            'PhanUndeclaredProperty' => ['cost/immocost_type_list.php']
+        ],
+        'cost/immopreadcharges_card.php' => [
+            'PhanUndeclaredProperty' => ['cost/immopreadcharges_card.php']
+        ],
+        'cost/stats.php' => [
+            'PhanTypeArraySuspiciousNullable' => ['cost/stats.php']
+        ],
+        'cost/ventil_cost.php' => [
+            'PhanTypeInvalidLeftOperandOfNumericOp' => ['cost/ventil_cost.php'],
+            'PhanTypeMismatchArgument' => ['cost/ventil_cost.php'],
+            'PhanUndeclaredProperty' => ['cost/ventil_cost.php']
+        ],
+        'cost_detail/immocost_detail_card.php' => [
+            'PhanUndeclaredProperty' => ['cost_detail/immocost_detail_card.php']
+        ],
+        'cost_detail/immocost_detail_list.php' => [
+            'PhanTypePossiblyInvalidDimOffset' => ['cost_detail/immocost_detail_list.php']
+        ],
+        'cost_type/immocost_type_list.php' => [
+            'PhanTypePossiblyInvalidDimOffset' => ['cost_type/immocost_type_list.php'],
+            'PhanUndeclaredProperty' => ['cost_type/immocost_type_list.php']
+        ],
+        'dashboard.php' => [
+            'PhanUndeclaredProperty' => ['\\UltimateImmoGetBoxesArea']
+        ],
+        'indice/immoindice_list.php' => [
+            'PhanTypeMismatchArgument' => ['indice/immoindice_list.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['indice/immoindice_list.php']
+        ],
+        'lib/ultimateimmo.lib.php' => [
+            'PhanTypeMismatchArgument' => ['\\pdf_ultimate_pagefoot'],
+            'PhanUndeclaredProperty' => ['\\pdf_ultimate_pagefoot']
+        ],
+        'owner/immoowner_agenda.php' => [
+            'PhanDeprecatedProperty' => ['owner/immoowner_agenda.php'],
+            'PhanTypeMismatchArgumentNullable' => ['owner/immoowner_agenda.php'],
+            'PhanUndeclaredProperty' => ['owner/immoowner_agenda.php']
+        ],
+        'owner/immoowner_card.php' => [
+            'PhanDeprecatedProperty' => ['owner/immoowner_card.php'],
+            'PhanTypeMismatchArgumentNullable' => ['owner/immoowner_card.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['owner/immoowner_card.php'],
+            'PhanUndeclaredProperty' => ['owner/immoowner_card.php']
+        ],
+        'owner/immoowner_document.php' => [
+            'PhanDeprecatedProperty' => ['owner/immoowner_document.php'],
+            'PhanTypeMismatchArgumentNullable' => ['owner/immoowner_document.php'],
+            'PhanUndeclaredProperty' => ['owner/immoowner_document.php']
+        ],
+        'owner/immoowner_list.php' => [
+            'PhanTypeMismatchArgument' => ['owner/immoowner_list.php']
+        ],
+        'owner/immoowner_note.php' => [
+            'PhanDeprecatedProperty' => ['owner/immoowner_note.php'],
+            'PhanTypeMismatchArgumentNullable' => ['owner/immoowner_note.php'],
+            'PhanUndeclaredProperty' => ['owner/immoowner_note.php']
+        ],
+        'owner_type/immoowner_type_list.php' => [
+            'PhanUndeclaredProperty' => ['owner_type/immoowner_type_list.php']
+        ],
+        'payment/immopayment_card.php' => [
+            'PhanDeprecatedProperty' => ['payment/immopayment_card.php'],
+            'PhanTypeMismatchArgument' => ['payment/immopayment_card.php'],
+            'PhanTypeMismatchArgumentNullable' => ['payment/immopayment_card.php'],
+            'PhanUndeclaredProperty' => ['payment/immopayment_card.php']
+        ],
+        'payment/immopayment_list.php' => [
+            'PhanParamTooMany' => ['payment/immopayment_list.php'],
+            'PhanTypeMismatchArgument' => ['payment/immopayment_list.php']
+        ],
+        'payment/stats.php' => [
+            'PhanTypeArraySuspiciousNullable' => ['payment/stats.php']
+        ],
+        'property/immoproperty_card.php' => [
+            'PhanTypeMismatchArgument' => ['property/immoproperty_card.php'],
+            'PhanTypeMismatchArgumentNullable' => ['property/immoproperty_card.php'],
+            'PhanUndeclaredProperty' => ['property/immoproperty_card.php']
+        ],
+        'property/immoproperty_compteur.php' => [
+            'PhanTypeMismatchArgument' => ['property/immoproperty_compteur.php']
+        ],
+        'property/immoproperty_list.php' => [
+            'PhanTypeMismatchArgument' => ['property/immoproperty_list.php']
+        ],
+        'receipt/immoreceipt_agenda.php' => [
+            'PhanTypeMismatchArgument' => ['receipt/immoreceipt_agenda.php']
+        ],
+        'receipt/immoreceipt_card.php' => [
+            'PhanParamTooMany' => ['receipt/immoreceipt_card.php'],
+            'PhanTypeInvalidLeftOperandOfNumericOp' => ['receipt/immoreceipt_card.php'],
+            'PhanTypeMismatchArgument' => ['receipt/immoreceipt_card.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['receipt/immoreceipt_card.php']
+        ],
+        'receipt/immoreceipt_document.php' => [
+            'PhanTypeMismatchArgument' => ['receipt/immoreceipt_document.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['receipt/immoreceipt_document.php']
+        ],
+        'receipt/immoreceipt_list.php' => [
+            'PhanTypeInvalidLeftOperandOfNumericOp' => ['receipt/immoreceipt_list.php'],
+            'PhanTypeMismatchArgument' => ['receipt/immoreceipt_list.php']
+        ],
+        'receipt/immoreceipt_note.php' => [
+            'PhanTypeMismatchArgument' => ['receipt/immoreceipt_note.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['receipt/immoreceipt_note.php']
+        ],
+        'receipt/payment/card.php' => [
+            'PhanDeprecatedFunction' => ['receipt/payment/card.php'],
+            'PhanDeprecatedProperty' => ['receipt/payment/card.php'],
+            'PhanEmptyForeach' => ['receipt/payment/card.php']
+        ],
+        'receipt/payment/paiement.php' => [
+            'PhanDeprecatedProperty' => ['receipt/payment/paiement.php'],
+            'PhanTypeMismatchArgument' => ['receipt/payment/paiement.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['receipt/payment/paiement.php'],
+            'PhanUndeclaredProperty' => ['receipt/payment/paiement.php']
+        ],
+        'receipt/payment/stats.php' => [
+            'PhanDeprecatedFunction' => ['receipt/payment/stats.php'],
+            'PhanTypeArraySuspiciousNullable' => ['receipt/payment/stats.php']
+        ],
+        'receipt/stats.php' => [
+            'PhanTypeArraySuspiciousNullable' => ['receipt/stats.php']
+        ],
+        'rent/bilan_contrat.php' => [
+            'PhanDeprecatedFunction' => ['rent/bilan_contrat.php'],
+            'PhanTypeMismatchArgument' => ['rent/bilan_contrat.php']
+        ],
+        'rent/immorent_agenda.php' => [
+            'PhanDeprecatedProperty' => ['rent/immorent_agenda.php'],
+            'PhanTypeMismatchArgumentNullable' => ['rent/immorent_agenda.php']
+        ],
+        'rent/immorent_list.php' => [
+            'PhanTypeMismatchArgument' => ['rent/immorent_list.php']
+        ],
+        'rent/immorent_note.php' => [
+            'PhanDeprecatedProperty' => ['rent/immorent_note.php'],
+            'PhanTypeMismatchArgumentNullable' => ['rent/immorent_note.php']
+        ],
+        'renter/immorenter_bilan.php' => [
+            'PhanTypeMismatchArgument' => ['renter/immorenter_bilan.php']
+        ],
+        'renter/immorenter_card.php' => [
+            'PhanDeprecatedProperty' => ['renter/immorenter_card.php'],
+            'PhanTypeMismatchArgument' => ['renter/immorenter_card.php'],
+            'PhanTypeMismatchArgumentNullable' => ['renter/immorenter_card.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['renter/immorenter_card.php'],
+            'PhanUndeclaredProperty' => ['renter/immorenter_card.php']
+        ],
+        'renter/immorenter_list.php' => [
+            'PhanTypeMismatchArgument' => ['renter/immorenter_list.php'],
+            'PhanTypeMismatchArgumentProbablyReal' => ['renter/immorenter_list.php']
+        ],
+        'renter/immorenter_stats.php' => [
+            'PhanTypeInvalidLeftOperandOfNumericOp' => ['renter/immorenter_stats.php'],
+            'PhanTypeMismatchArgument' => ['renter/immorenter_stats.php']
+        ],
+        'renter/location_card.php' => [
+            'PhanUndeclaredProperty' => ['renter/location_card.php']
+        ],
+        'result/result2.php' => [
+            'PhanDeprecatedFunction' => ['result/result2.php'],
+            'PhanTypeArraySuspiciousNullable' => ['result/result2.php']
+        ],
+        'ultimateimmoindex.php' => [
+            'PhanParamTooMany' => ['ultimateimmoindex.php'],
+            'PhanTypeMismatchArgument' => ['ultimateimmoindex.php']
+        ],
+    ],
+    // 'directory_suppressions' => ['src/directory_name' => ['PhanIssueName1', 'PhanIssueName2']] can be manually added if needed.
+    // (directory_suppressions will currently be ignored by subsequent calls to --save-baseline, but may be preserved in future Phan releases)
+];

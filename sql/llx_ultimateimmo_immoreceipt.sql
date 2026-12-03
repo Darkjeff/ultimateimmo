@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS llx_ultimateimmo_immoreceipt (
    fk_payment INT(11) DEFAULT NULL,
    paye INT(2) NULL DEFAULT 0,
    vat_amount double(24,8) DEFAULT NULL,
-   vat_tx INT(11) DEFAULT NULL,
+   vat_tx double(24,8) DEFAULT NULL,
    date_rent datetime DEFAULT NULL,
    date_start datetime DEFAULT NULL,
    date_end datetime DEFAULT NULL,

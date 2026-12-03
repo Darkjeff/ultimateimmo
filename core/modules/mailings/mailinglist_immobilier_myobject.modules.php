@@ -1,5 +1,6 @@
 <?php
 /* Copyright (C) 2005-2012 Laurent Destailleur  <eldy@users.sourceforge.net>
+ * Copyright (C) 2026 MDW <mdeweerd@users.noreply.github.com>
  *
  * This file is an example to follow to add your own email selector inside
  * the Dolibarr email tool.
@@ -18,16 +19,27 @@ dol_include_once("/ultimateimmo/class/myobject.class.php");
 class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 {
 	// CHANGE THIS: Put here a name not already used
-	var $name='mailinglist_ultimateimmo_myobject';
+	public $name='mailinglist_ultimateimmo_myobject';
 	// CHANGE THIS: Put here a description of your selector module
-	var $desc='My object emailing target selector';
-	// CHANGE THIS: Set to 1 if selector is available for admin users only
-	var $require_admin=0;
+	public $desc='My object emailing target selector';
+	/**
+	 * @var int Set this to 1 if selector is available for admin users only
+	 */
+	public $require_admin=0;
 
-	var $enabled=0;
-	var $require_module=array();
-	var $picto='ultimateimmo@ultimateimmo';
-	var $db;
+	/**
+	 * @var string Condition to enable module
+	 */
+	public $enabled = 'isModEnabled("ultimateimmo")';
+	/**
+	 * @var string[] List of modules this mailing selector depends on
+	 */
+	public $require_module=array();
+	/**
+	 * @var string String with name of icon for the selector (filename without .png)
+	 */
+	public $picto='ultimateimmo@ultimateimmo';
+	public $db;
 
 
 	/**
@@ -37,13 +49,7 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
      */
 	function __construct($db)
 	{
-		global $conf;
-
 		$this->db=$db;
-		if (is_array($conf->modules))
-		{
-			$this->enabled=in_array('ultimateimmo',$conf->modules)?1:0;
-		}
 	}
 
 
@@ -92,8 +98,8 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 	 *  This is the main function that returns the array of emails
 	 *
 	 *  @param	int		$mailing_id    	Id of emailing
-	 *  @param	array	$filtersarray   Requete sql de selection des destinataires
-	 *  @return int           			<0 if error, number of emails added if ok
+	 *  @param	array<int|string, mixed>	$filtersarray   Requete sql de selection des destinataires
+	 *  @return int           			Return <0 if error, number of emails added if ok
 	 */
 	function add_to_target($mailing_id,$filtersarray=array())
 	{
@@ -124,14 +130,13 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 				if ($old <> $obj->email)
 				{
 					$cibles[$j] = array(
-						'email' => $obj->email,
-						'name' => $obj->lastname,
-						'id' => $obj->id,
-						'firstname' => $obj->firstname,
-						'other' => $obj->plan.';'.$obj->partner,
-						'source_url' => $this->url($obj->id),
-						'source_id' => $obj->id,
-						'source_type' => 'dolicloud'
+						'email' => (string) $obj->email,
+						'lastname' => (string) $obj->lastname,
+						'firstname' => (string) $obj->firstname,
+						'other' => (string) $obj->plan.';'.$obj->partner,
+						'source_url' => $this->url((int) $obj->id),
+						'source_id' => (int) $obj->id,
+						'source_type' => 'ultimateimmo_myobject'
 					);
 					$old = $obj->email;
 					$j++;
@@ -156,7 +161,7 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 
 		// ----- Your code end here -----
 
-		return parent::add_to_target($mailing_id, $cibles);
+		return parent::addTargetsToDatabase($mailing_id, $cibles);
 	}
 
 
@@ -166,7 +171,7 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 	 *	array of SQL request that returns two field:
 	 *	One called "label", One called "nb".
 	 *
-	 *	@return		array
+	 *	@return		array<int|string, mixed>
 	 */
 	function getSqlArrayForStats()
 	{
@@ -188,7 +193,7 @@ class mailing_mailinglist_ultimateimmo_myobject extends MailingTargets
 	 *	@param	string	$option		Options
 	 *	@return	int					Nb of recipients or -1 if KO
 	 */
-	function getNbOfRecipients($filter=1,$option='')
+	function getNbOfRecipients($filter='',$option='')
 	{
 		$a=parent::getNbOfRecipients("select count(distinct(email)) as nb from ".MAIN_DB_PREFIX."myobject as p where email IS NOT NULL AND email != ''");
 
