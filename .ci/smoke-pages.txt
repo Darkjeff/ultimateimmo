@@ -17,7 +17,6 @@
 /custom/ultimateimmo/admin/rent_extrafields.php
 /custom/ultimateimmo/admin/renter_extrafields.php
 /custom/ultimateimmo/ajax/addtype.php
-/custom/ultimateimmo/ajax/ajax_get_vis_link_datas.php
 /custom/ultimateimmo/ajax/box.php
 # Excluded: ajax endpoint of the renter portal; it answers 500 when
 # the session holds no renter link (real defect, case 6 of TODO.md).
