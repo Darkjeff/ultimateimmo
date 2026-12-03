@@ -607,7 +607,7 @@ if ($id) {
 				$valuetoshow = $langs->trans("Label");
 			}
 			// Affiche nom du champ
-			if ($showfield && $fieldlist[$field] != 'code') {
+			if ($showfield) {
 				print getTitleFieldOfList($valuetoshow, 0, $_SERVER["PHP_SELF"], ($sortable ? $fieldlist[$field] : ''), ($page ? 'page=' . $page . '&' : ''), $param, "align=" . $align, $sortfield, $sortorder);
 			}
 		}
@@ -696,7 +696,7 @@ if ($id) {
 								$class .= ' nowrap';
 							}
 							// Show value for field
-							if ($showfield && $fieldlist[$field] != 'code') {
+							if ($showfield) {
 								print '<!-- ' . $fieldlist[$field] . ' --><td align="' . $align . '" class="' . $class . '">' . $valuetoshow . '</td>';
 							}
 						}
@@ -918,7 +918,7 @@ function fieldList($fieldlist, $obj = null, $tabname = '', $context = '')
 
 			if ($fieldlist[$field] == 'date_start' || $fieldlist[$field] == 'date_end') {
 				print $form->selectDate((isset($obj->{$fieldlist[$field]}) ? $obj->{$fieldlist[$field]} : ''), $fieldlist[$field].'_'.$context,0,0,1);
-			} elseif (!$transfound && $fieldlist[$field] != 'code') {
+			} elseif (!$transfound) {
 				print '<input type="text" class="flat" value="' . (isset($obj->{$fieldlist[$field]}) ? $obj->{$fieldlist[$field]} : '') . '" name="' . $fieldlist[$field] . '" required="required">';
 			}
 			print '</td>';

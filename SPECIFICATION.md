@@ -1691,3 +1691,14 @@ Update history:
   core checkout. The phan baseline was reset to its placeholder:
   the next analyse.yml run snapshots the shrunken findings and
   commits them with the workflow token.
+
+- 2026-12-03: the dict.php dictionary page now shows the code
+  column of the dictionaries that carry one: the page, a fork
+  of the very old core admin/dict.php, still excluded the
+  code field from the list title and the list values, and its
+  fieldList() printed an empty cell with no input for the
+  code, so an entry created from the page recorded a null
+  code although the five c_ultimateimmo code columns are NOT
+  NULL; the create and edit forms give the code the same
+  required text input the other fields get, like the modern
+  core.

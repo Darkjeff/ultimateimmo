@@ -974,6 +974,20 @@ Warning/Deprecated/Notice now failures):
     placeholder so the next analyse.yml run snapshots the
     shrunken findings and commits them.
 
+64. The dict.php dictionary page never showed the code column
+    of its first five dictionaries: the page is a fork of the
+    very old core admin/dict.php and still carried its
+    exclusion, both in the title line and the value line, of
+    the code field, while the modern core shows the column and
+    even filters on it. Its fieldList() carried the same
+    fossil: the code field of the create and edit forms was
+    an empty cell with no input, so an entry created from the
+    page posted no code and the INSERT recorded null although
+    the code columns of the five c_ultimateimmo dictionaries
+    are NOT NULL. The three exclusions are removed: the list
+    shows the code column and the create and edit forms give
+    the code the same required text input the other fields
+    get.
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
