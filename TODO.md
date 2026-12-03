@@ -988,6 +988,25 @@ Warning/Deprecated/Notice now failures):
     shows the code column and the create and edit forms give
     the code the same required text input the other fields
     get.
+65. Two follow-ups of the code-column dict.php change and of the
+    regenerated phan baseline: the list guards
+    `if ($showfield)` of dict.php wrapped code that could never be
+    skipped, because $showfield is the constant 1 since the fork
+    commented out the getLabelOfField block that could unset it
+    (phpstan flags both as always true); the guards and the dead
+    assignments are gone. And the regenerated baseline carries 22
+    new PhanUndeclaredMethod: the $pdf->AliasNbPages() calls of the
+    bail vide and etat paiement templates, guarded by
+    method_exists but absent from the TCPDF of the 24.0.4 core
+    (FPDF-era API the core pdf_typhon and pdf_storm templates keep
+    the same way); the 22 calls carry the
+    @phan-suppress-current-line annotation of the core now and the
+    three baseline entries are removed. The regenerated baseline is
+    the measure of the previous case: PhanUndeclaredClassMethod is
+    gone (1960+ occurrences) and 430 lines remain, while the
+    argument mismatches went from 70+ to 210+ occurrences, the
+    calls the analysers can finally type-check for real.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.

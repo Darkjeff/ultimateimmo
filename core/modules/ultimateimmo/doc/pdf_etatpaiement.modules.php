@@ -268,7 +268,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 			$pdf->Open();
 			$pagenb = 0;
 
-			if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();
+			if (method_exists($pdf, 'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 
 			$pdf->SetTitle($outputlangs->convToOutputCharset($object->label));
 			$pdf->SetSubject($outputlangs->transnoentities("etatpaiement"));
@@ -340,7 +340,7 @@ class pdf_etatpaiement extends ModelePDFUltimateimmo
 				}
 				// Pied de page
 				$this->_pagefoot($pdf,$object,$outputlangs);
-				if (method_exists($pdf,'AliasNbPages')) $pdf->AliasNbPages();
+				if (method_exists($pdf,'AliasNbPages')) $pdf->AliasNbPages();  // @phan-suppress-current-line PhanUndeclaredMethod
 			}
 			if ($resql) {
 				$this->db->free($resql);

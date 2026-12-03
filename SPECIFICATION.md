@@ -1702,3 +1702,16 @@ Update history:
   NULL; the create and edit forms give the code the same
   required text input the other fields get, like the modern
   core.
+
+- 2026-12-03: the always-true `if ($showfield)` guards of the
+  dict.php list (the constant 1 since the fork commented out
+  getLabelOfField) are unwrapped with their dead assignments, and
+  the 22 guarded $pdf->AliasNbPages() calls of the bail vide and
+  etat paiement templates carry the @phan-suppress-current-line
+  annotation the core gives the same FPDF-era calls (method absent
+  from the TCPDF of 24.0.4); the three PhanUndeclaredMethod
+  baseline entries are removed in the same commit. The regenerated
+  phan baseline of the previous case holds: no
+  PhanUndeclaredClassMethod anymore (1960+ occurrences), 430 lines,
+  and the argument mismatches at 210+ occurrences are the calls
+  the analysers type-check for real now.

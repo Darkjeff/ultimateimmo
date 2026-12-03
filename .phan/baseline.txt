@@ -16,7 +16,6 @@ return [
     // PhanTypeObjectUnsetDeclaredProperty : 50+ occurrences
     // PhanDeprecatedProperty : 25+ occurrences
     // PhanTypeMismatchArgumentNullable : 25+ occurrences
-    // PhanUndeclaredMethod : 20+ occurrences
     // PhanTypeInvalidLeftOperandOfNumericOp : 15+ occurrences
     // PhanTypePossiblyInvalidDimOffset : 15+ occurrences
     // PhanUndeclaredClassProperty : 8 occurrences
@@ -216,14 +215,12 @@ return [
             'PhanTypeMismatchArgument' => ['\\pdf_bail_vide::_pagehead', '\\pdf_bail_vide::_tableau', '\\pdf_bail_vide::write_file'],
             'PhanTypeMismatchArgumentProbablyReal' => ['\\pdf_bail_vide::write_file'],
             'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_bail_vide::_tableau'],
-            'PhanUndeclaredMethod' => ['\\pdf_bail_vide::write_file']
         ],
         'core/modules/ultimateimmo/doc/pdf_etatpaiement.modules.php' => [
             'PhanTypeInvalidLeftOperandOfAdd' => ['\\pdf_etatpaiement::_tableau'],
             'PhanTypeInvalidLeftOperandOfNumericOp' => ['\\pdf_etatpaiement::_tableau'],
             'PhanTypeMismatchArgument' => ['\\pdf_etatpaiement::_pagehead', '\\pdf_etatpaiement::_tableau', '\\pdf_etatpaiement::write_file'],
             'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_etatpaiement::_tableau'],
-            'PhanUndeclaredMethod' => ['\\pdf_etatpaiement::write_file']
         ],
         'core/modules/ultimateimmo/doc/pdf_quittance.modules.php' => [
             'PhanRedefineClass' => ['core/modules/ultimateimmo/doc/pdf_quittance.modules.php'],
@@ -237,7 +234,6 @@ return [
             'PhanTypeMismatchArgument' => ['\\pdf_bail_vide,1::_pagehead', '\\pdf_bail_vide,1::_tableau', '\\pdf_bail_vide,1::write_file'],
             'PhanTypeMismatchArgumentProbablyReal' => ['\\pdf_bail_vide,1::write_file'],
             'PhanTypePossiblyInvalidDimOffset' => ['\\pdf_bail_vide,1::_tableau'],
-            'PhanUndeclaredMethod' => ['\\pdf_bail_vide,1::write_file']
         ],
         'core/modules/ultimateimmo/pdf/pdf_quittance.modules.php' => [
             'PhanRedefineClass' => ['core/modules/ultimateimmo/pdf/pdf_quittance.modules.php'],

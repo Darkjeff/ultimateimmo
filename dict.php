@@ -585,7 +585,6 @@ if ($id) {
 
 			// Determine le nom du champ par rapport aux noms possibles
 			// dans les dictionnaires de donnees
-			$showfield = 1;                                  // By defaut
 			$align = "left";
 			$sortable = 1;
 			$valuetoshow = '';
@@ -607,9 +606,7 @@ if ($id) {
 				$valuetoshow = $langs->trans("Label");
 			}
 			// Affiche nom du champ
-			if ($showfield) {
-				print getTitleFieldOfList($valuetoshow, 0, $_SERVER["PHP_SELF"], ($sortable ? $fieldlist[$field] : ''), ($page ? 'page=' . $page . '&' : ''), $param, "align=" . $align, $sortfield, $sortorder);
-			}
+			print getTitleFieldOfList($valuetoshow, 0, $_SERVER["PHP_SELF"], ($sortable ? $fieldlist[$field] : ''), ($page ? 'page=' . $page . '&' : ''), $param, "align=" . $align, $sortfield, $sortorder);
 		}
 
 		print getTitleFieldOfList($langs->trans("Status"), 0, $_SERVER["PHP_SELF"], "active", ($page ? 'page=' . $page . '&' : ''), $param, 'align="center"', $sortfield, $sortorder);
@@ -657,7 +654,6 @@ if ($id) {
 						$withentity = null;
 
 						foreach ($fieldlist as $field => $value) {
-							$showfield = 1;
 							$align = "left";
 							$valuetoshow = $obj->{$fieldlist[$field]};
 
@@ -696,9 +692,7 @@ if ($id) {
 								$class .= ' nowrap';
 							}
 							// Show value for field
-							if ($showfield) {
-								print '<!-- ' . $fieldlist[$field] . ' --><td align="' . $align . '" class="' . $class . '">' . $valuetoshow . '</td>';
-							}
+							print '<!-- ' . $fieldlist[$field] . ' --><td align="' . $align . '" class="' . $class . '">' . $valuetoshow . '</td>';
 						}
 					}
 
