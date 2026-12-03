@@ -1678,3 +1678,16 @@ Update history:
   every code fits the varchar(8) column; the seed only fills
   an empty table, so an installation already seeded keeps
   its codes.
+
+- 2026-12-03: the 1960+ PhanUndeclaredClassMethod of the phan
+  baseline were config-caused, not code defects: the config
+  parsed only a slice of the core, so TCPDF, TCPDI and Project
+  were unknown classes and every $pdf-> / $project-> call of the
+  module flagged a method that exists in the core checkout. The
+  three context directories the module touches
+  (includes/tecnickcom/tcpdf, includes/tcpdi, projet/class) are
+  parsed for context now, like the whole htdocs the core parses
+  in its own phan run; no stub needed, the classes are in the
+  core checkout. The phan baseline was reset to its placeholder:
+  the next analyse.yml run snapshots the shrunken findings and
+  commits them with the workflow token.

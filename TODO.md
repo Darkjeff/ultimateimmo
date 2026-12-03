@@ -951,6 +951,29 @@ Warning/Deprecated/Notice now failures):
     words keeps them: the guard fills the table only when it
     is still empty.
 
+64. The 1960+ PhanUndeclaredClassMethod of the phan baseline
+    were not code defects: .phan/config.php parsed only a slice
+    of the Dolibarr core, so TCPDF (typed by the @param TCPDF
+    annotations of the five PDF templates and of the
+    pdf_ultimate_pagefoot helper, and by the @return TCPDF|TCPDI
+    of the core pdf_getInstance), TCPDI and Project (a new
+    Project in thirty files) were unknown classes, and every
+    $pdf-> and $project-> call of the module became an
+    undeclared-class finding of a method that exists in the core
+    checkout. The three directories the module actually touches
+    are parsed for context now
+    (includes/tecnickcom/tcpdf, includes/tcpdi, projet/class);
+    the methods they receive were checked against the 24.0.4
+    classes first (case-insensitive match for the FPDF-style
+    calls, setSourceFile/importPage/useTemplate on TCPDI, the
+    method_exists-guarded AliasNbPages on neither, like the core
+    templates the core phan baseline accepts). The Dolibarr
+    stubs were not needed: the classes are in the core checkout
+    the CI already downloads, and the parsed files are the
+    authoritative signatures. The baseline was reset to its
+    placeholder so the next analyse.yml run snapshots the
+    shrunken findings and commits them.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.

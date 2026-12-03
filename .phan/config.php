@@ -83,6 +83,19 @@ return [
 		'dolibarr/htdocs/product/class',
 		'dolibarr/htdocs/societe/class',
 		'dolibarr/htdocs/accountancy/class',
+		// The three context directories of this block were missing,
+		// so phan saw TCPDF (the @param of the pdf_ultimate_pagefoot
+		// helper and of the _pagehead / _tableau methods, and the
+		// @return TCPDF|TCPDI of the core pdf_getInstance), TCPDI and
+		// Project (new Project in thirty files) as unknown classes:
+		// every $pdf-> and $project-> call of the module was a
+		// PhanUndeclaredClassMethod of a method that exists in the
+		// core checkout, 1960+ baseline occurrences. The Dolibarr
+		// core itself parses the whole htdocs in its own phan run,
+		// which is why its baseline carries none of these.
+		'dolibarr/htdocs/includes/tecnickcom/tcpdf',
+		'dolibarr/htdocs/includes/tcpdi',
+		'dolibarr/htdocs/projet/class',
 		// Analysed.
 		'admin',
 		'ajax',
