@@ -74,7 +74,7 @@ $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . 'user as u ON u.fk_socpeople=sp.rowid'
 $sql .= ' INNER JOIN ' . MAIN_DB_PREFIX . $renter->table_element . ' as renter ON renter.fk_soc=sp.fk_soc';
 $sql .= ' WHERE sp.fk_soc=' . (int)$user->socid;
 $sql .= ' AND u.rowid=' . (int)$user->id;
-$sql .= " AND sp.email='" . $db->escape($user->email) . "'";
+$sql .= " AND sp.email='" . $db->escape($user->email ?? '') . "'";
 $sql .= ' AND sp.rowid=' . (int)$user->contact_id;
 $resql = $db->query($sql);
 if (!$resql) {

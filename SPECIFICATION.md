@@ -1592,3 +1592,10 @@ Update history:
   type double, the property a float and the card casts the
   rate. ImmoOwner::getLinesArray() documents its
   array-or-error return the way ImmoBuilding does.
+
+- 2026-12-03: the phan run of the public-interface batch
+  reports the two renter lookups it introduced: the email of
+  a Dolibarr user is nullable and DoliDB::escape() takes a
+  string, so the SQL comparison now falls back to the empty
+  string for a user without an email (public/index.php and
+  ajax/publiccounter.php).
