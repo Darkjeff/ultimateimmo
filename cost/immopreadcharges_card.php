@@ -507,7 +507,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 
 	// Select mail models is same action as presend
-	/*if (GETPOST('modelselected')) {
+	/*if (GETPOST('modelselected', 'alpha')) {
 		$action = 'presend';
 	}
 
@@ -548,7 +548,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 	}
 
 	//Select mail models is same action as presend
-	if (GETPOST('modelselected')) {
+	if (GETPOST('modelselected', 'alpha')) {
 		$action = 'presend';
 	}
 

@@ -31,8 +31,8 @@ dol_include_once('ultimateimmo/class/ultimateimmo_infobox.class.php');
 
 
  $boxid=GETPOSTINT('boxid');
- $boxorder=GETPOST('boxorder');
- $zone=GETPOST('zone');
+ $boxorder=GETPOST('boxorder', 'alpha');
+ $zone=GETPOST('zone', 'alpha');
  $userid=GETPOSTINT('userid');
 
 
@@ -65,7 +65,7 @@ if ($boxorder && $zone != '' &&  $userid > 0)
 	if ($result > 0)
 	{
 		$langs->load("boxes");
-		if (! GETPOST('closing'))
+		if (! GETPOST('closing', 'alpha'))
 		{
 			setEventMessages($langs->trans("BoxAdded"), null);
 		}

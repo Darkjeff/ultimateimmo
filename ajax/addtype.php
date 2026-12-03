@@ -49,8 +49,8 @@ dol_include_once('/gestionparc/lib/device.lib.php');
 dol_include_once('/gestionparc/class/device.class.php');
 
 
-$inputType = GETPOST('typeName');
-$objectType = GETPOST('typeObject');
+$inputType = GETPOST('typeName', 'aZ09');
+$objectType = GETPOST('typeObject', 'aZ09');
 $ret = 0;
 $lastID = 0;
 

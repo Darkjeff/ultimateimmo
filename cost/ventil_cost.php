@@ -49,7 +49,7 @@ $langs->loadLangs(array("ultimateimmo@ultimateimmo", "bills", "compta"));
 // Get parameters
 $mesg = '';
 $id = GETPOSTINT('id');
-$action = GETPOST('action');
+$action = GETPOST('action', 'alpha');
 
 
 $htmlimmo = new FormUltimateimmo($db);
@@ -64,7 +64,7 @@ $ChargeDet = new ImmoCost_Detail($db);
  */
 
 if ($action == 'ventil') {
-	$mesLignesCochees = GETPOST('mesCasesCochees');
+	$mesLignesCochees = GETPOST('mesCasesCochees', 'array:int');
 
 	$cpt = 0;
 	$error = 0;
@@ -75,7 +75,7 @@ if ($action == 'ventil') {
 		$ChargeDet = new ImmoCost_Detail($db);
 
 		// main info loyer
-		$ChargeDet->amount = GETPOST('amount_' . $localid);
+		$ChargeDet->amount = GETPOST('amount_' . $localid, 'alpha');
 		$ChargeDet->fk_cost_type = GETPOSTINT('typecharge');
 		$ChargeDet->fk_immocost = (int) $id;
 		$ChargeDet->fk_property = (int) $localid;

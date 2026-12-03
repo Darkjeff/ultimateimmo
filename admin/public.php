@@ -47,7 +47,7 @@ if (! $user->admin) accessforbidden();
 
 if ($action == 'setULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE')
 {
-    if (GETPOST('value')) dolibarr_set_const($db, 'ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', 1, 'chaine', 0, '', $conf->entity);
+    if (GETPOST('value', 'alpha')) dolibarr_set_const($db, 'ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', 1, 'chaine', 0, '', $conf->entity);
     else dolibarr_set_const($db, 'ULTIMATEIMMO_ENABLE_PUBLIC_INTERFACE', 0, 'chaine', 0, '', $conf->entity);
 }
 

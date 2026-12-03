@@ -34,7 +34,7 @@ dol_include_once('/ultimateimmo/lib/ultimateimmo_immobuilding.lib.php');
 // Load translation files required by the page
 $langs->loadLangs(array("ultimateimmo@ultimateimmo", "companies", "other", "mails"));
 
-$id     = (GETPOST('id') ?GETPOSTINT('id') : GETPOSTINT('facid')); // For backward compatibility
+$id     = (GETPOSTINT('id') ?GETPOSTINT('id') : GETPOSTINT('facid')); // For backward compatibility
 $ref    = GETPOST('ref', 'alpha');
 $lineid = GETPOSTINT('lineid');
 $socid  = GETPOSTINT('socid');
@@ -67,8 +67,8 @@ $permission = $user->rights->ultimateimmo->immobuilding->write;
  */
 
 if ($action == 'addcontact' && $permission) {
-	$contactid = (GETPOST('userid') ? GETPOSTINT('userid') : GETPOSTINT('contactid'));
-	$typeid = (GETPOST('typecontact') ? GETPOST('typecontact') : GETPOST('type'));
+	$contactid = (GETPOSTINT('userid') ? GETPOSTINT('userid') : GETPOSTINT('contactid'));
+	$typeid = (GETPOST('typecontact', 'int') ? GETPOST('typecontact', 'int') : GETPOST('type', 'int'));
 	$result = $object->add_contact($contactid, $typeid, GETPOST("source", 'aZ09'));
 
 	if ($result >= 0) {

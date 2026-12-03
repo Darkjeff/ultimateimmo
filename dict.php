@@ -74,8 +74,8 @@ $actl = array();
 $actl[0] = img_picto($langs->trans("Disabled"), 'switch_off');
 $actl[1] = img_picto($langs->trans("Activated"), 'switch_on');
 
-$listoffset = GETPOST('listoffset');
-$listlimit = GETPOST('listlimit') > 0 ? GETPOST('listlimit') : 1000;    // To avoid too long dictionaries
+$listoffset = GETPOST('listoffset', 'int');
+$listlimit = GETPOST('listlimit', 'int') > 0 ? GETPOST('listlimit', 'int') : 1000;    // To avoid too long dictionaries
 $active = 1;
 
 $sortfield = GETPOST("sortfield", 'alpha');
@@ -135,13 +135,13 @@ if (empty($sortfield) && !empty($tabsqlsort[$id])) {
  * Actions
  */
 
-if (GETPOST('button_removefilter') || GETPOST('button_removefilter.x') || GETPOST('button_removefilter_x')) {
+if (GETPOST('button_removefilter', 'alpha') || GETPOST('button_removefilter.x', 'alpha') || GETPOST('button_removefilter_x', 'alpha')) {
 	$search_country_id = '';
 	$search_code = '';
 }
 
 // Actions add or modify an entry into a dictionary
-if (GETPOST('actionadd') || GETPOST('actionmodify')) {
+if (GETPOST('actionadd', 'alpha') || GETPOST('actionmodify', 'alpha')) {
 	$listfield = explode(',', str_replace(' ', '', $tabfield[$id]));
 	$listfieldinsert = explode(',', $tabfieldinsert[$id]);
 	$listfieldmodify = explode(',', $tabfieldinsert[$id]);
@@ -151,7 +151,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 	$ok = 1;
 
 	// Si verif ok et action add, on ajoute la ligne
-	if ($ok && GETPOST('actionadd')) {
+	if ($ok && GETPOST('actionadd', 'alpha')) {
 		$newid = 0;
 		if ($tabrowid[$id]) {
 			// Recupere id libre pour insertion
@@ -220,7 +220,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 	}
 
 	// Si verif ok et action modify, on modifie la ligne
-	if ($ok && GETPOST('actionmodify')) {
+	if ($ok && GETPOST('actionmodify', 'alpha')) {
 		if ($tabrowid[$id]) {
 			$rowidcol = $tabrowid[$id];
 		} else {
@@ -273,7 +273,7 @@ if (GETPOST('actionadd') || GETPOST('actionmodify')) {
 	//$_GET["id"]=GETPOSTINT('id');       // Force affichage dictionnaire en cours d'edition
 }
 
-if (GETPOST('actioncancel')) {
+if (GETPOST('actioncancel', 'alpha')) {
 	//$_GET["id"]=GETPOSTINT('id');       // Force affichage dictionnaire en cours d'edition
 }
 
@@ -362,11 +362,11 @@ if ($id) {
 	$linkback = '<a href="' . $_SERVER['PHP_SELF'] . '">' . $langs->trans("BackToDictionaryList") . '</a>';
 }
 $titlepicto = 'title_setup';
-if ($id == 10 && GETPOST('from') == 'accountancy') {
+if ($id == 10 && GETPOST('from', 'alpha') == 'accountancy') {
 	$titre = $langs->trans("MenuVatAccounts");
 	$titlepicto = 'title_accountancy';
 }
-if ($id == 7 && GETPOST('from') == 'accountancy') {
+if ($id == 7 && GETPOST('from', 'alpha') == 'accountancy') {
 	$titre = $langs->trans("MenuTaxAccounts");
 	$titlepicto = 'title_accountancy';
 }
@@ -396,7 +396,7 @@ if ($sortorder) {
 if ($sortfield) {
 	$paramwithsearch .= '&sortfield=' . urlencode($sortfield);
 }
-if (GETPOST('from')) {
+if (GETPOST('from', 'alpha')) {
 	$paramwithsearch .= '&from=' . urlencode(GETPOST('from', 'alpha'));
 }
 
@@ -507,10 +507,10 @@ if ($id) {
 
 		$obj = new stdClass();
 		// If data was already input, we define them in obj to populate input fields.
-		if (GETPOST('actionadd')) {
+		if (GETPOST('actionadd', 'alpha')) {
 			foreach ($fieldlist as $key => $val) {
-				if (GETPOST($val) != '') {
-					$obj->$val = GETPOST($val);
+				if (GETPOST($val, 'alpha') != '') {
+					$obj->$val = GETPOST($val, 'alpha');
 				}
 			}
 		}
