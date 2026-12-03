@@ -1319,6 +1319,67 @@ class modUltimateimmo extends DolibarrModules
 			}
 		}
 
+		// The cost types the cost cards, the ventilation and the
+		// adjustment selectors read (fk_cost_type, the dict.php
+		// "ImmoCost_Type" tab) ship the same way: sql/data.sql lists
+		// eighteen of them, but _load_tables() only executes the
+		// llx_*.sql files, so the table stays empty on activation.
+		// The types that exist in every country are recorded for
+		// every country through the module lang files, the way the
+		// core dictionaries do (a language without a module file
+		// falls back to the English label); a French company also
+		// receives the types tied to the French rules, with their
+		// French labels like the diagnostics above. The table is
+		// filled only when it is still empty, so a reactivation
+		// never duplicates nor overwrites what the users recorded
+		// themselves.
+		$langs->load("ultimateimmo@ultimateimmo");
+		$resql = $this->db->query("SELECT COUNT(*) AS nb FROM " . MAIN_DB_PREFIX . "ultimateimmo_immocost_type");
+		$nbcosttype = ($resql ? (int) $this->db->fetch_object($resql)->nb : 0);
+		if ($resql) {
+			$this->db->free($resql);
+		}
+		if ($nbcosttype == 0) {
+			$famrecoverable = $this->transOrEnglish($langs, 'ImmoCostTypeFamilyRecoverable', 'Recoverable (tenant) charge');
+			$famdeductible = $this->transOrEnglish($langs, 'ImmoCostTypeFamilyDeductible', 'Deductible expense');
+			$famnondeductible = $this->transOrEnglish($langs, 'ImmoCostTypeFamilyNonDeductible', 'Non-deductible expense');
+			$famcoownership = $this->transOrEnglish($langs, 'ImmoCostTypeFamilyCoownership', 'Co-ownership management');
+
+			$costtypes = array(
+				// Universal types, refs kept from sql/data.sql
+				array('COSTTYPE001', 'ImmoCostTypeMaintenance', 'Building and equipment maintenance', $famrecoverable),
+				array('COSTTYPE002', 'ImmoCostTypeCommonConsumption', 'Common-area utilities', $famrecoverable),
+				array('COSTTYPE003', 'ImmoCostTypeIndividualConsumption', 'Individual utilities', $famrecoverable),
+				array('COSTTYPE005', 'ImmoCostTypeOther', 'Other', $famrecoverable),
+				array('COSTTYPE006', 'ImmoCostTypeAdminFees', 'Administration and management fees', $famdeductible),
+				array('COSTTYPE007', 'ImmoCostTypeInsurance', 'Insurance premiums', $famdeductible),
+				array('COSTTYPE008', 'ImmoCostTypeRepairs', 'Repair, upkeep and improvement works', $famdeductible),
+				array('COSTTYPE014', 'ImmoCostTypeLoanInterest', 'Loan interest', $famdeductible),
+			);
+
+			if (is_object($mysoc) && $mysoc->country_code == 'FR') {
+				// Types tied to the French rules (labels of sql/data.sql)
+				$costtypes[] = array('COSTTYPE004', null, "Taxe d'enlèvement des ordures ménagères", $famrecoverable);
+				$costtypes[] = array('COSTTYPE009', null, "Charges récupérables non récupérées au départ du locataire", $famdeductible);
+				$costtypes[] = array('COSTTYPE010', null, "Indemnités d'éviction, frais de relogement", $famdeductible);
+				$costtypes[] = array('COSTTYPE011', null, "Taxes foncières, taxes annexes", $famdeductible);
+				$costtypes[] = array('COSTTYPE012', null, "Autres", $famdeductible);
+				$costtypes[] = array('COSTTYPE013', null, "Charge non déductible", $famnondeductible);
+				$costtypes[] = array('COSTTYPE015', null, "Provision pour charge", $famcoownership);
+				$costtypes[] = array('COSTTYPE016', null, "Arrêté des comptes : Charges récupérables/locatives", $famcoownership);
+				$costtypes[] = array('COSTTYPE017', null, "Arrêté des comptes : Charges déductibles", $famcoownership);
+				$costtypes[] = array('COSTTYPE018', null, "Arrêté des comptes : Charges non déductibles", $famcoownership);
+			}
+
+			$sqlcosttype = "INSERT INTO " . MAIN_DB_PREFIX . "ultimateimmo_immocost_type (entity, ref, label, famille, fk_user_create, status, date_creation) VALUES";
+			$i = 0;
+			foreach ($costtypes as $costtype) {
+				$label = (is_null($costtype[1]) ? $costtype[2] : $this->transOrEnglish($langs, $costtype[1], $costtype[2]));
+				$sqlcosttype .= ($i++ ? "," : "") . "\n(" . (int) $conf->entity . ", '" . $this->db->escape($costtype[0]) . "', '" . $this->db->escape($label) . "', '" . $this->db->escape($costtype[3]) . "', 1, 1, NOW())";
+			}
+			$sql[] = $sqlcosttype . ";";
+		}
+
 		// Document templates
 		$moduledir = 'ultimateimmo';
 		$myTmpObjects = array();
@@ -1390,6 +1451,24 @@ class modUltimateimmo extends DolibarrModules
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Return the translation of a module key, or the English
+	 * fallback when the module ships no file for the loaded
+	 * language. The cost-type seed of init() stores the result
+	 * once at activation, so a language without a module lang
+	 * file must not record the raw key.
+	 *
+	 * @param  Translate	$langs		Translation object
+	 * @param  string		$key		Translation key of ultimateimmo@ultimateimmo
+	 * @param  string		$fallback	English label for the languages without a module file
+	 * @return string					Translated label, or the fallback
+	 */
+	private function transOrEnglish($langs, $key, $fallback)
+	{
+		$tmp = $langs->trans($key);
+		return ($tmp != $key && $tmp != '') ? $tmp : $fallback;
 	}
 
 	/**

@@ -1629,3 +1629,22 @@ Update history:
   field there); the test resolves the id to its code with
   dol_getIdFromCode() now.
 
+- 2026-12-03: the cost types follow the diagnostics: the
+  business table ultimateimmo_immocost_type the cost card,
+  the ventilation, the reports and the
+  ULTIMATEIMMO_TYPECOST_ADJUST selector read stayed empty on
+  activation (the eighteen French rows of sql/data.sql never
+  run, _load_tables() only executes the llx_*.sql files), so
+  init() seeds it when still empty: eight universal types
+  for every country through the module lang files
+  (maintenance, common and individual utilities, other,
+  administration fees, insurance, repair works, loan
+  interest) and, for a French company, the ten types tied to
+  the French rules with their French labels. A language
+  without a module lang file falls back to the English
+  label, never to the raw key. The ventilation handler of
+  cost/ventil_cost.php read a typecharge parameter while its
+  select posts fk_cost_type, so every repartition line was
+  recorded with fk_cost_type 0; the handler reads the
+  posted field now.
+

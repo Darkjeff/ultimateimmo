@@ -303,3 +303,17 @@ PaymentMode = Zahlungsmethode
 Contract = Vertrag
 ShowMandataireDetails = Agentendetails anzeigen
 ShowColocataireDetails = Mitbewohnerdetails anzeigen
+
+# Bei der Aktivierung vorbefüllte Kostenarten (ultimateimmo_immocost_type)
+ImmoCostTypeMaintenance = Instandhaltung des Gebäudes und der Anlagen
+ImmoCostTypeCommonConsumption = Gemeinschaftliche Verbrauchskosten
+ImmoCostTypeIndividualConsumption = Einzelne Verbrauchskosten
+ImmoCostTypeOther = Sonstige
+ImmoCostTypeAdminFees = Verwaltungs- und Betreuungskosten
+ImmoCostTypeInsurance = Versicherungsprämien
+ImmoCostTypeRepairs = Reparatur-, Wartungs- und Modernisierungskosten
+ImmoCostTypeLoanInterest = Darlehenszinsen
+ImmoCostTypeFamilyRecoverable = Umlagefähige Kosten
+ImmoCostTypeFamilyDeductible = Abzugsfähige Kosten
+ImmoCostTypeFamilyNonDeductible = Nicht abzugsfähige Kosten
+ImmoCostTypeFamilyCoownership = WEG-Verwaltung

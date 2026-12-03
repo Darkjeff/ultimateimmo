@@ -478,3 +478,17 @@ ImmoTargetOther = Autre
 
 # Cost types for adjustment are not configured
 MissingTypeCostForAdjust = Les types de charges pour l'ajustement ne sont pas configurés. Définissez-les dans la configuration du module (Ajustement des coûts).
+
+# Types de coût préremplis à l'activation (ultimateimmo_immocost_type)
+ImmoCostTypeMaintenance = Entretien de l'immeuble et des équipements
+ImmoCostTypeCommonConsumption = Consommations communes
+ImmoCostTypeIndividualConsumption = Consommations personnelles
+ImmoCostTypeOther = Autres
+ImmoCostTypeAdminFees = Frais d'administration et de gestion
+ImmoCostTypeInsurance = Primes d'assurance
+ImmoCostTypeRepairs = Dépenses de réparation, d'entretien et d'amélioration
+ImmoCostTypeLoanInterest = Intérêts d'emprunt
+ImmoCostTypeFamilyRecoverable = Charge récupérable/locative
+ImmoCostTypeFamilyDeductible = Charge déductible
+ImmoCostTypeFamilyNonDeductible = Charge non déductible
+ImmoCostTypeFamilyCoownership = Syndic de copropriété

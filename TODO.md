@@ -901,6 +901,29 @@ Warning/Deprecated/Notice now failures):
       based paiementcode field); the test resolves the id to
       its code with dol_getIdFromCode() now.
 
+61. The cost types of `ultimateimmo_immocost_type` (the
+    fk_cost_type the cost card, the ventilation, the reports
+    and the ULTIMATEIMMO_TYPECOST_ADJUST selector read, and
+    the dict.php "ImmoCost_Type" tab):
+    - sql/data.sql lists eighteen French types but
+      _load_tables() only executes the llx_*.sql files, so
+      the table stayed empty on every activation: init() now
+      seeds it, only when still empty. The types that exist
+      in every country are recorded for every country through
+      the module lang files (the core dictionary way, with an
+      English fallback for a language the module does not
+      ship), and a French company receives the ten types tied
+      to the French rules (waste tax, land taxes, eviction
+      indemnities, co-ownership lines) with their French
+      labels, like the diagnostics above.
+    - the ventilation of cost/ventil_cost.php never recorded
+      the type: its select posts fk_cost_type (the
+      showInputField() of the core ignores the passed
+      descriptor and reads the object fields) while the
+      handler read a typecharge parameter nothing posts, so
+      every repartition line carried fk_cost_type 0; the
+      handler reads fk_cost_type now.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.
