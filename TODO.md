@@ -939,6 +939,18 @@ Warning/Deprecated/Notice now failures):
     files for every country, with the English fallback for a
     language without a module lang file.
 
+63. The diagnostic codes of the FR seed of
+    c_ultimateimmo_diagnostic were French words spelled out
+    (AMIANTE, PLOMB, TERMITES, ELEC, ASSAIN) instead of the
+    sigles the real estate world uses for the reports; the
+    seed records DAPP, CREP, TER, ELE and SPANC now (DPE, GAZ,
+    ERP, CARREZ, BRUIT and PISCINE already matched). The code
+    column is varchar(8), every new code fits; nothing in the
+    module reads the codes, the dict.php "DiagnosticImmo" tab
+    only lists them, so an installation seeded with the old
+    words keeps them: the guard fills the table only when it
+    is still empty.
+
 On resolution of each case: remove the matching exceptions from the
 two baselines in the same commit (otherwise they regenerate on the
 next run), then resolve the remaining cases in batch.

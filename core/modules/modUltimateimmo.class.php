@@ -1281,14 +1281,14 @@ class modUltimateimmo extends DolibarrModules
 			if ($nbdict == 0) {
 				$sql[] = "INSERT INTO " . MAIN_DB_PREFIX . "c_ultimateimmo_diagnostic (code, entity, label, active) VALUES
 					('DPE', " . (int) $conf->entity . ", 'Diagnostic de performance énergétique', 1),
-					('AMIANTE', " . (int) $conf->entity . ", 'Amiante : dossier amiante des parties privatives (DAPP)', 1),
-					('PLOMB', " . (int) $conf->entity . ", 'Plomb : constat de risque d''exposition au plomb (CREP)', 1),
-					('TERMITES', " . (int) $conf->entity . ", 'Termites : état parasitaire', 1),
-					('ELEC', " . (int) $conf->entity . ", 'État de l''installation intérieure d''électricité', 1),
+					('DAPP', " . (int) $conf->entity . ", 'Amiante : dossier amiante des parties privatives (DAPP)', 1),
+					('CREP', " . (int) $conf->entity . ", 'Plomb : constat de risque d''exposition au plomb (CREP)', 1),
+					('TER', " . (int) $conf->entity . ", 'Termites : état parasitaire', 1),
+					('ELE', " . (int) $conf->entity . ", 'État de l''installation intérieure d''électricité', 1),
 					('GAZ', " . (int) $conf->entity . ", 'État de l''installation intérieure de gaz', 1),
 					('ERP', " . (int) $conf->entity . ", 'État des risques naturels, miniers et technologiques', 1),
 					('CARREZ', " . (int) $conf->entity . ", 'Mesurage de superficie (loi Carrez)', 1),
-					('ASSAIN', " . (int) $conf->entity . ", 'Assainissement non collectif (SPANC)', 1),
+					('SPANC', " . (int) $conf->entity . ", 'Assainissement non collectif (SPANC)', 1),
 					('BRUIT', " . (int) $conf->entity . ", 'Nuisances sonores (aérodrome)', 1),
 					('PISCINE', " . (int) $conf->entity . ", 'Sécurité des piscines', 1);";
 			}

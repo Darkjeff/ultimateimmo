@@ -1669,3 +1669,12 @@ Update history:
   module lang files for every country like the universal cost
   types, with the English fallback for a language the module
   does not ship.
+
+- 2026-12-03: the diagnostic codes of the French seed of
+  c_ultimateimmo_diagnostic now use the sigles the real
+  estate world uses for the reports (DAPP, CREP, TER, ELE,
+  SPANC instead of AMIANTE, PLOMB, TERMITES, ELEC, ASSAIN;
+  DPE, GAZ, ERP, CARREZ, BRUIT and PISCINE already matched),
+  every code fits the varchar(8) column; the seed only fills
+  an empty table, so an installation already seeded keeps
+  its codes.
