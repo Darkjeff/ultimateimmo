@@ -53,7 +53,7 @@ $cancel     = GETPOST('cancel', 'aZ09');
 $backtopage = GETPOST('backtopage', 'alpha');
 $socid 		= GETPOSTINT('socid');
 $accountid	= GETPOSTINT('accountid');
-$fk_mode_reglement	= GETPOST("fk_mode_reglement");
+$fk_mode_reglement	= GETPOST("fk_mode_reglement", 'int');
 $receipt_id = GETPOSTINT('receipt');
 $confirm = GETPOST('confirm', 'alpha');
 
@@ -135,12 +135,12 @@ if (empty($reshook)) {
 
 		$langs->load("other");
 		$upload_dir = $conf->ultimateimmo->dir_output;
-		$file = $upload_dir.'/'.GETPOST('file');
+		$file = $upload_dir.'/'.GETPOST('file', 'alpha');
 		$ret = dol_delete_file($file);
 		if ($ret) {
-			setEventMessages($langs->trans("FileWasRemoved", GETPOST('file')), null, 'mesgs');
+			setEventMessages($langs->trans("FileWasRemoved", GETPOST('file', 'alpha')), null, 'mesgs');
 		} else {
-			setEventMessages($langs->trans("ErrorFailToDeleteFile", GETPOST('file')), null, 'errors');
+			setEventMessages($langs->trans("ErrorFailToDeleteFile", GETPOST('file', 'alpha')), null, 'errors');
 		}
 		$action = '';
 	}
@@ -204,20 +204,20 @@ if (empty($reshook)) {
 			$payment->fk_rent			= GETPOSTINT("fk_rent");
 			$payment->fk_property		= GETPOSTINT("fk_property");
 			$payment->fk_renter			= GETPOSTINT("fk_renter");
-			$payment->amount			= GETPOST("amount");
-			$payment->note_public		= GETPOST("note_public");
+			$payment->amount			= GETPOST("amount", 'alpha');
+			$payment->note_public		= GETPOST("note_public", 'restricthtml');
 			$payment->date_payment		= $date_payment;
 			$payment->fk_receipt		= GETPOSTINT("fk_receipt");
 			$payment->fk_account		= GETPOSTINT("accountid");
 			$payment->fk_mode_reglement = GETPOSTINT("fk_mode_reglement");
-			$payment->num_payment		= GETPOST("num_payment");
+			$payment->num_payment		= GETPOST("num_payment", 'alpha');
 			$payment->fk_owner			= $user->id;
 
 			$id = $payment->create($user);
 			header("Location: " . dol_buildpath('/ultimateimmo/receipt/immoreceipt_card.php', 1) . '?id=' . $payment->fk_receipt);
 			if ($id > 0) {
 				$label = '(CustomerReceiptPayment)';
-				if (GETPOST('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+				if (GETPOST('type', 'int') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 				$result = $payment->addPaymentToBank($user, 'immopayment', $label, $payment->fk_bank, '', '');
 				if ($result <= 0) {
 					$errmsg = $payment->errors;
@@ -254,8 +254,8 @@ if (empty($reshook)) {
 
 			$result = $payment->fetch($id);
 
-			$payment->amount		= GETPOST("amount");
-			$payment->note_public	= GETPOST("note_public");
+			$payment->amount		= GETPOST("amount", 'alpha');
+			$payment->note_public	= GETPOST("note_public", 'restricthtml');
 			$payment->date_payment	= $date_payment;
 
 			$result = $payment->update($user);
@@ -279,7 +279,7 @@ if (empty($reshook)) {
 
 					if (count($tmp_array) > 0) {
 						$reference = $tmp_array[1];
-						$amount = GETPOST('incomeprice_' . $reference);
+						$amount = GETPOST('incomeprice_' . $reference, 'alpha');
 
 						if (!empty($reference) && !empty($amount)) {
 							$payment = new ImmoPayment($db);
@@ -290,12 +290,12 @@ if (empty($reshook)) {
 							$payment->fk_owner			= GETPOSTINT('fk_owner_' . $reference);
 							$payment->amount			= price2num($amount);
 							$payment->amounts			= array($payment->amount);
-							$payment->note_public		= GETPOST('note_public');
+							$payment->note_public		= GETPOST('note_public', 'restricthtml');
 							$payment->date_payment		= $date_payment;
 							$payment->fk_receipt		= GETPOSTINT('receipt_' . $reference);
 							$payment->fk_account		= GETPOSTINT("accountid");
 							$payment->fk_mode_reglement	= GETPOSTINT("fk_mode_reglement");
-							$payment->num_payment		= GETPOST("num_payment");
+							$payment->num_payment		= GETPOST("num_payment", 'alpha');
 
 							$result = $payment->create($user);
 
@@ -304,7 +304,7 @@ if (empty($reshook)) {
 								$error++;
 							} else {
 								$label = '(CustomerReceiptPayment)';
-								if (GETPOST('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+								if (GETPOST('type', 'int') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 								$result = $payment->addPaymentToBank($user, 'immopayment', $label, $payment->fk_account, '', '');
 
 								if ($result <= 0) {
@@ -333,7 +333,7 @@ if (empty($reshook)) {
 		$rent = new ImmoRent($db);
 		$rent->fetch($payment->fk_rent);
 
-		$payment->ref 		= GETPOST('ref');
+		$payment->ref 		= GETPOST('ref', 'alpha');
 
 		$payment->fk_rent 		= GETPOSTINT("fk_rent");
 		$payment->fk_property 	= GETPOSTINT("fk_property");
@@ -341,7 +341,7 @@ if (empty($reshook)) {
 		$payment->fk_soc 		= GETPOSTINT("fk_soc");
 		$payment->fk_owner 		= GETPOSTINT("fk_owner");
 		$payment->date_echeance = $date_echeance;
-		$payment->note_public 	= GETPOST("note_public");
+		$payment->note_public 	= GETPOST("note_public", 'restricthtml');
 		$payment->status 		= GETPOSTINT("status");
 		$payment->date_payment 	= $date_payment;
 		$payment->fk_mode_reglement = (int) $fk_mode_reglement;
@@ -759,12 +759,12 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 
 
 	// Select mail models is same action as presend
-	if (GETPOST('modelselected')) {
+	if (GETPOST('modelselected', 'alpha')) {
 		$action = 'presend';
 	}
 
 	//Select mail models is same action as presend
-	if (GETPOST('modelselected')) $action = 'presend';
+	if (GETPOST('modelselected', 'alpha')) $action = 'presend';
 
 	// Presend form
 	$modelmail = 'immopayment';
@@ -898,7 +898,7 @@ if ($action == 'createall') {
 	print '</td>';
 
 	// note_public
-	print '<td><input name="note_public" size="30" value="' . GETPOST('note_public') . '"</td>';
+	print '<td><input name="note_public" size="30" value="' . GETPOST('note_public', 'alpha') . '"</td>';
 
 	// Payment mode
 	print '<td class="center">';
@@ -911,7 +911,7 @@ if ($action == 'createall') {
 	print '</td>';
 	//var_dump($payment->fk_bank);exit;
 	// num_payment
-	print '<td><input name="num_payment" size="30" value="' . GETPOST('num_payment') . '"</td>';
+	print '<td><input name="num_payment" size="30" value="' . GETPOST('num_payment', 'alpha') . '"</td>';
 
 	print "</tr>\n";
 
@@ -1050,7 +1050,7 @@ if ($action == 'update') {
 	print '<form action="card.php" method="post">';
 	print '<input type="hidden" name="token" value="' . newToken() . '">';
 	print '<input type="hidden" name="action" value="maj">';
-	print '<input type="hidden" name="id" value="' . GETPOST("id") . '">' . "\n";
+	print '<input type="hidden" name="id" value="' . GETPOSTINT("id") . '">' . "\n";
 	print '<input type="hidden" name="receipt" value="' . $receipt_id . '">' . "\n";
 
 	print '<table class="border" width="100%">';

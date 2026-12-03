@@ -53,9 +53,9 @@ $year = date("Y");
 $startyear = $year - 2;
 $endyear = $year;
 
-$mode = GETPOST("mode") ? GETPOST("mode") : 'customer';
-$codageccam = GETPOST('codageccam');
-$typevisit = GETPOST('typevisit');
+$mode = GETPOST("mode", 'alpha') ? GETPOST("mode", 'alpha') : 'customer';
+$codageccam = GETPOST('codageccam', 'alpha');
+$typevisit = GETPOST('typevisit', 'alpha');
 
 if (empty($conf->ultimateimmo->enabled)) accessforbidden();
 

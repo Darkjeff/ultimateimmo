@@ -41,9 +41,9 @@ require_once DOL_DOCUMENT_ROOT.'/societe/class/societe.class.php';
 $langs->loadLangs(array("bills","banks","companies"));
 
 // Security check
-$id=GETPOST('rowid')?GETPOSTINT('rowid'):GETPOSTINT('id');
+$id=GETPOSTINT('rowid')?GETPOSTINT('rowid'):GETPOSTINT('id');
 $action=GETPOST('action', 'aZ09');
-$confirm=GETPOST('confirm');
+$confirm=GETPOST('confirm', 'alpha');
 if ($user->socid > 0) $socid = $user->socid;
 // TODO Add rule to restrict access payment
 //$result = restrictedArea($user, 'facture', $id,'');
@@ -146,7 +146,7 @@ if ($action == 'addall')
 
 				if (count($tmp_array) > 0) {
 					$reference = $tmp_array[1];
-					$amount= GETPOST('incomeprice_'.$reference);
+					$amount= GETPOST('incomeprice_'.$reference, 'alpha');
 
 					if (! empty($reference) && !empty($amount))
 					{
@@ -156,12 +156,12 @@ if ($action == 'addall')
 						$payment->fk_property		= GETPOSTINT('fk_property_'.$reference);
 						$payment->fk_renter			= GETPOSTINT('fk_renter_'.$reference);
 						$payment->amount			= price2num($amount);
-						$payment->note_public		= GETPOST('note_public');
+						$payment->note_public		= GETPOST('note_public', 'restricthtml');
 						$payment->date_payment		= $date_payment;
 						$payment->fk_receipt		= GETPOSTINT('receipt_'.$reference);
 						$payment->fk_bank			= GETPOSTINT("accountid");
 						$payment->fk_mode_reglement	= GETPOSTINT("fk_mode_reglement");
-						$payment->num_payment		= GETPOST("num_payment");
+						$payment->num_payment		= GETPOST("num_payment", 'alpha');
 						$payment->fk_owner			= $user->id;
 
 						$result = $payment->create ($user);
@@ -305,7 +305,7 @@ if ($action == 'createall')
 	print '</td>';
 
 	// Comment
-	print '<td><input name="comment" size="30" value="' . GETPOST('note_public') . '"</td>';
+	print '<td><input name="comment" size="30" value="' . GETPOST('note_public', 'alpha') . '"</td>';
 
 	// Payment mode
 	print '<td align="center">';
@@ -318,7 +318,7 @@ if ($action == 'createall')
 	print '</td>';
 
 	// num_payment
-	print '<td><input name="num_payment" size="30" value="' . GETPOST('num_payment') . '"</td>';
+	print '<td><input name="num_payment" size="30" value="' . GETPOST('num_payment', 'alpha') . '"</td>';
 
 
 	print "</tr>\n";

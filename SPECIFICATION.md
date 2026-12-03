@@ -1599,3 +1599,16 @@ Update history:
   string, so the SQL comparison now falls back to the empty
   string for a user without an email (public/index.php and
   ajax/publiccounter.php).
+
+- 2026-12-03: every GETPOST call of the module now carries an
+  explicit filter argument (182 bare calls in 52 files): int
+  for the ids and the numeric flags, alpha for the strings and
+  the amounts (alpha is the alphanohtml default made visible),
+  aZ09 for the class-name fragments, restricthtml for the
+  public and private note textareas (precedent of
+  receipt/payment/paiement.php), array:int for the cost
+  ventilation checkboxes, array:alpha for the receipt
+  payment checkboxes, GETPOSTINT where the ternary already
+  cast the rowids, and alpha for the dynamic dictionary
+  fields of dict.php, matching the alphanohtml default the
+  core relies on there.

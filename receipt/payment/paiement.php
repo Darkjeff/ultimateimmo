@@ -106,18 +106,18 @@ $form = new Form($db);
 if ($action == 'add_payment') {
 	$error = 0;
 //var_dump($id);exit;
-	if (GETPOST('cancel')) {
+	if (GETPOST('cancel', 'alpha')) {
 		$loc = dol_buildpath("/ultimateimmo/receipt/immoreceipt_card.php", 1) . '?id=' . $id;
 		header("Location: " . $loc);
 		exit;
 	}
 
-	if (!GETPOST('fk_mode_reglement') > 0) {
+	if (!GETPOST('fk_mode_reglement', 'int') > 0) {
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("PaymentMode"));
 		setEventMessages($mesg, null, 'errors');
 		$error++;
 	}
-	if (GETPOST('reyear') == '') {
+	if (GETPOST('reyear', 'int') == '') {
 		$mesg = $langs->trans("ErrorFieldRequired", $langs->transnoentities("Date"));
 		setEventMessages($mesg, null, 'errors');
 		$error++;
@@ -166,7 +166,7 @@ if ($action == 'add_payment') {
 			$payment->amounts      = $amounts;   // Tableau de montant
 			$payment->fk_mode_reglement  = GETPOSTINT('fk_mode_reglement');
 			$payment->fk_bank  = GETPOSTINT('fk_bank');
-			$payment->num_payment  = GETPOST('num_payment');
+			$payment->num_payment  = GETPOST('num_payment', 'alpha');
 			$payment->note_public  = GETPOST('note_public', 'restricthtml');
 
 			if (!$error) {
@@ -180,7 +180,7 @@ if ($action == 'add_payment') {
 
 			if (!$error) {
 				$label = '(CustomerReceiptPayment)';
-				if (GETPOST('type') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
+				if (GETPOST('type', 'int') == ImmoReceipt::TYPE_CREDIT_NOTE) $label = '(CustomerReceiptPaymentBack)';
 				$result = $payment->addPaymentToBank($user, 'immopayment', $label, $_POST['accountid'], '', '');
 				if ($result <= 0) {
 					$errmsg = $payment->errors;
@@ -309,7 +309,7 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		print '</td></tr>';
 
 		print '<tr><td class="fieldrequired">' . $langs->trans("PaymentMode") . '</td><td colspan="2">';
-		$form->select_types_paiements((GETPOST('fk_mode_reglement') ? GETPOST('fk_mode_reglement') : $paymentstatic->fk_mode_reglement), 'fk_mode_reglement');
+		$form->select_types_paiements((GETPOST('fk_mode_reglement', 'int') ? GETPOST('fk_mode_reglement', 'int') : $paymentstatic->fk_mode_reglement), 'fk_mode_reglement');
 		print "</td>\n";
 		print '</tr>';
 
@@ -327,7 +327,7 @@ if (GETPOST('action', 'aZ09') == 'create') {
 		print '<td><input name="num_paiement" type="text" value="' . $paymentnum . '"></td></tr>';
 
 		// Check transmitter
-		print '<tr><td class="' . (GETPOST('fk_mode_reglement') == 'CHQ' ? 'fieldrequired ' : '') . 'fieldrequireddyn">' . $langs->transnoentities('CheckTransmitter');
+		print '<tr><td class="' . (GETPOST('fk_mode_reglement', 'int') == 'CHQ' ? 'fieldrequired ' : '') . 'fieldrequireddyn">' . $langs->transnoentities('CheckTransmitter');
 		print '</td>';
 		print '<td><input id="fieldchqemetteur" name="chqemetteur" size="30" type="text" value="' . GETPOST('chqemetteur', 'alphanohtml') . '"></td></tr>';
 

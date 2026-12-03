@@ -39,7 +39,7 @@ $langs->loadLangs(array("ultimateimmo@ultimateimmo", "companies", "other"));
 
 
 $action = GETPOST('action', 'aZ09');
-$confirm = GETPOST('confirm');
+$confirm = GETPOST('confirm', 'alpha');
 $id = (GETPOSTINT('socid') ? GETPOSTINT('socid') : GETPOSTINT('id'));
 $ref = GETPOST('ref', 'alpha');
 

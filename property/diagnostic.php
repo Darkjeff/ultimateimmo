@@ -35,7 +35,7 @@ dol_include_once('/ultimateimmo/class/immoowner.class.php');
 $langs->loadLangs(array("ultimateimmo@ultimateimmo"));
 
 // Parameters
-$id = GETPOST('rowid') ? GETPOSTINT('rowid') : GETPOSTINT('id');
+$id = GETPOSTINT('rowid') ? GETPOSTINT('rowid') : GETPOSTINT('id');
 $action = GETPOST('action', 'alpha');
 $backtopage = GETPOST('backtopage', 'alpha');
 
